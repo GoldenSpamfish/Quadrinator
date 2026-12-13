@@ -266,3 +266,27 @@ def warren_truss_bay_cmds(
                 ))
                 k_idx += 1
     return cmds
+
+
+def run_brep_interference(
+    sc_path: Path,
+    *,
+    thresh_mm3: float = 0.05,
+    timeout: int = 300,
+) -> Tuple[List[Dict], int]:
+    """FAIL-CLOSED SolidCraft B-Rep interference query (`solidcraft-cli run --in <file> --results`).
+
+    NEVER uses `sc.eval_design(..., commands=...)`, which silently drops `command_results` and returns 0 hits!
+    Raises RuntimeError if SolidCraft omits the `interferences` list or exceeds its boolean budget.
+    Returns `(filtered_hits, pairs_checked)`.
+    """
+    res = sc.run_script([sc.cmd("inspect.interference")], in_file=sc_path, results=True, timeout=timeout)
+    if not isinstance(res, list) or len(res) < 1 or not isinstance(res[0], dict) or "interferences" not in res[0]:
+        raise RuntimeError(f"FAIL-CLOSED B-Rep audit error on {sc_path}: unexpected results payload: {str(res)[:300]}")
+    payload = res[0]
+    if payload.get("budget_exceeded", False):
+        raise RuntimeError(f"FAIL-CLOSED B-Rep audit error on {sc_path}: boolean budget_exceeded=True!")
+    checked = int(payload.get("checked", 0))
+    raw_hits = payload.get("interferences", [])
+    real = [h for h in raw_hits if float(h.get("volume_mm3", h.get("volume", 0.0))) > thresh_mm3]
+    return real, checked

@@ -1,14 +1,14 @@
 {
   "project_id": "quadrinator",
   "domain": "general",
-  "verdict": "NO_GO",
-  "verdict_reason": "1 required Gate-1 CDR check(s) FAILED \u2014 resolve blockers before ordering hardware.",
-  "gate1_pass_count": 0,
-  "gate1_marginal_count": 0,
-  "gate1_fail_count": 1,
-  "gate1_unverified_count": 9,
+  "verdict": "CONDITIONAL_GO",
+  "verdict_reason": "0 blockers, 2 PASS / 3 WARN, but 5 required Gate-1 check(s) remain UNVERIFIED. Safe for Gate-2 Bench HITL electronics if blind spots are accepted.",
+  "gate1_pass_count": 2,
+  "gate1_marginal_count": 3,
+  "gate1_fail_count": 0,
+  "gate1_unverified_count": 5,
   "gate1_total_required": 10,
-  "coverage_pct": 10.0,
+  "coverage_pct": 50.0,
   "items": [
     {
       "check_id": "sys.requirements_integrity",
@@ -17,7 +17,7 @@
       "tier": 0,
       "gate": "gate1_cdr",
       "required": true,
-      "status": "UNVERIFIED",
+      "status": "WARN",
       "solver_available": true,
       "rationale": "Enforces absolute engineering safety floors and blocks silent loosening of locked requirements or control modes."
     },
@@ -28,7 +28,7 @@
       "tier": 1,
       "gate": "gate1_cdr",
       "required": true,
-      "status": "UNVERIFIED",
+      "status": "PASS",
       "solver_available": true,
       "rationale": "Rejects stale CAD/KiCad JSON reports predating source edits and cross-checks system.yaml against real CAD bodies, KiCad schematics, and cross-domain conservation laws."
     },
@@ -39,7 +39,7 @@
       "tier": 1,
       "gate": "gate1_cdr",
       "required": true,
-      "status": "UNVERIFIED",
+      "status": "PASS",
       "solver_available": true,
       "rationale": "Eliminates brittle CAD rebuilds and silent parametric drift."
     },
@@ -61,7 +61,7 @@
       "tier": 1,
       "gate": "gate1_cdr",
       "required": true,
-      "status": "FAIL",
+      "status": "WARN",
       "solver_available": true,
       "rationale": "Ray-casts 3D meshes to catch sub-1.5mm thin walls, grazing Z-fighting slivers, acute <55-deg razor knife-edges, and sharp unfilleted exterior corners before fabrication."
     },
@@ -94,7 +94,7 @@
       "tier": 1,
       "gate": "gate1_cdr",
       "required": true,
-      "status": "UNVERIFIED",
+      "status": "WARN",
       "solver_available": true,
       "rationale": "Guarantees every structural body has a verified multi-DOF load path to ground with sufficient bolt engagement."
     },

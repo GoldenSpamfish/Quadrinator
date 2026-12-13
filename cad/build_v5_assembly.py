@@ -632,14 +632,10 @@ def build_full_4quad_assembly_v5() -> Path:
 # ==============================================================================
 
 def _audit_interferences(sc_path: Path, label: str, thresh_mm3: float = 0.05) -> List[Dict]:
-    res = sc.eval_design(sc_path, commands=[sc.cmd("inspect.interference")])
-    hits = []
-    for cr in res.get("command_results", []):
-        hits.extend(cr.get("interferences", cr.get("pairs", [])))
-    real = [h for h in hits if h.get("volume_mm3", h.get("volume", 1.0)) > thresh_mm3]
-    print(f"  [{label}] {len(real)} B-Rep interference(s) > {thresh_mm3} mm³", flush=True)
+    real, checked = c.run_brep_interference(sc_path, thresh_mm3=thresh_mm3)
+    print(f"  [{label}] {len(real)} B-Rep interference(s) > {thresh_mm3} mm³ (checked {checked} candidate pairs)", flush=True)
     for h in real[:15]:
-        print("     HIT:", h, flush=True)
+        print(f"     HIT: {h.get('a')} <-> {h.get('b')} = {h.get('volume_mm3', 0):.2f} mm³ @ {h.get('center')}", flush=True)
     return real
 
 

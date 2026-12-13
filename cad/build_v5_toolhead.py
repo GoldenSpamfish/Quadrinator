@@ -353,8 +353,8 @@ def build_crossing_and_umbilicals_v5(
         (p_in1[2],           p_in1[0],        p_in1[1],        16.2),
         (78.0,               cx_w - 6.0,      cy_w - 37.2,     18.0),
         (89.5,               cx_w - 13.5,     cy_w - 43.0,     17.4),
-        (102.0,              barb_x,          barb_y,          16.2),
-        (c.CZ_LOW_BOT + 0.8, barb_x,          barb_y,          16.0),
+        (102.0,              barb_x,          barb_y,          17.2),
+        (c.CZ_LOW_BOT + 0.8, barb_x,          barb_y,          18.2),
     ]
     airway_inner = [
         (p_in0[2] + 1.0,     p_in0[0],        p_in0[1],        11.2),
@@ -431,8 +431,8 @@ def build_crossing_and_umbilicals_v5(
         *_sad_poly_z("Mono_EarAccess_L", m_sad, [(-3.2, -21.0), (3.2, -21.0), (3.2, -9.0), (-3.2, -9.0)], z_shroud_bot - 1.0, 75.20, radii=0.0, op="cut", target="Crossing_Lower_Deck"),
         *_sad_poly_z("Mono_EarAccess_R", m_sad, [(-3.2,   9.0), (3.2,   9.0), (3.2, 21.0), (-3.2, 21.0)], z_shroud_bot - 1.0, 75.20, radii=0.0, op="cut", target="Crossing_Lower_Deck"),
 
-        # F. Carve Goliath Screw-Head Pockets (4x Ø6.0x2.8 for pre-bolted CHC+Ring module!), Ring Ear M3 Inserts (2x), & PTFE Tunnel!
-        *_sad_cyl_z("Mono_PTFEThroat", m_sad, 0.0, 0.0, 7.6, z_deck_bot - 2.5, 83.0, op="cut", target="Crossing_Lower_Deck"),
+        # F. Carve Goliath Screw-Head Pockets (4x Ø6.0x2.8 for pre-bolted CHC+Ring module!), Ring Ear M3 Inserts (2x), & Ø5.6 PTFE Throat!
+        *_sad_cyl_z("Mono_PTFEThroat", m_sad, 0.0, 0.0, 5.6, z_deck_bot - 2.5, 85.0, op="cut", target="Crossing_Lower_Deck"),
         *[cmd for idx, (gx, gy) in enumerate(goliath_pts) for cmd in _sad_cyl_z(f"Mono_GolHeadClr_{idx}", m_sad, gx, gy, 6.0, z_deck_bot - 0.5, z_deck_bot + 2.8)],
         *_sad_cyl_z("Mono_EarM3_L", m_sad, 0.0, -15.5, c.M3_INSERT, z_deck_bot - 0.5, z_deck_bot + 6.5),
         *_sad_cyl_z("Mono_EarM3_R", m_sad, 0.0, +15.5, c.M3_INSERT, z_deck_bot - 0.5, z_deck_bot + 6.5),
@@ -686,15 +686,11 @@ def build_and_verify_toolhead() -> None:
             if any(k in ln for k in ("CRIT=", "[CRITICAL", "[FAIL    ]")):
                 print("  DFM:", ln, flush=True)
 
-    # Exact B-Rep interference check on mated `asm_toolhead_detail.sc`!
-    res = sc.eval_design(p_det, commands=[sc.cmd("inspect.interference")])
-    hits = []
-    for cr in res.get("command_results", []):
-        hits.extend(cr.get("interferences", cr.get("pairs", [])))
-    real_hits = [h for h in hits if h.get("volume_mm3", h.get("volume", 1.0)) > 0.05]
-    print(f"\n[B-Rep Interference] asm_toolhead_detail.sc: {len(real_hits)} hits (>0.05 mm³)", flush=True)
+    # Exact FAIL-CLOSED B-Rep interference check on mated `asm_toolhead_detail.sc`!
+    real_hits, checked = c.run_brep_interference(p_det, thresh_mm3=0.05)
+    print(f"\n[B-Rep Interference] asm_toolhead_detail.sc: {len(real_hits)} hits (>0.05 mm³, checked {checked} pairs)", flush=True)
     for h in real_hits[:15]:
-        print("  HIT:", h, flush=True)
+        print(f"  HIT: {h.get('a')} <-> {h.get('b')} = {h.get('volume_mm3', 0):.2f} mm³ @ {h.get('center')}", flush=True)
 
     # Render multiple tight zoomed QA plates showing the EXACT areas the user called out!
     sc.snapshot_cad(p_det, c.RENDERS_DIR / "v51_toolhead_monolith_iso.png", view="iso", width=1500, height=1100, quality="ultra")

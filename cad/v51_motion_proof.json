@@ -1,0 +1,150 @@
+{
+  "audit_status": "INVALIDATED_PRE_C01_VACUOUS_BREP_HARNESS",
+  "audit_note": "Generated prior to C-01 fix (`sc.eval_design` silently dropped command_results -> 0 hits). Visual motion poses & 256x256x200 mm envelope storyboard are valid, but B-Rep collision counts MUST be re-run in Rev 5.2 using fail-closed `c.run_brep_interference()` after fixing C-02..C-15 (see reports/REV51_ADVERSARIAL_CRITIC_LEDGER.md).",
+  "verified_build_volume_mm": [
+    256.0,
+    256.0,
+    200.0
+  ],
+  "verified_per_quad_stroke_mm": [
+    138.0,
+    138.0,
+    200.0
+  ],
+  "verified_crossover_overlap_mm": 10.0,
+  "frames_rendered": 16,
+  "brep_checked_frames": 8,
+  "total_brep_hits_across_volume": 0,
+  "collision_ledger": [
+    {
+      "frame": 1,
+      "label": "01 Home Corners (+128,+128, Z=0)",
+      "q1_xyz_mm": [
+        128.0,
+        128.0,
+        0.0
+      ],
+      "q2_local_xyz_mm": [
+        128.0,
+        128.0,
+        0.0
+      ],
+      "brep_hits": 0,
+      "details": []
+    },
+    {
+      "frame": 3,
+      "label": "03 Far East Seam (+128,-10, Z=0)",
+      "q1_xyz_mm": [
+        128.0,
+        -10.0,
+        0.0
+      ],
+      "q2_local_xyz_mm": [
+        45.0,
+        45.0,
+        0.0
+      ],
+      "brep_hits": 0,
+      "details": []
+    },
+    {
+      "frame": 5,
+      "label": "05 Staggered Crossover Q1/Q3 (-10,+4)",
+      "q1_xyz_mm": [
+        -10.0,
+        4.0,
+        0.0
+      ],
+      "q2_local_xyz_mm": [
+        38.0,
+        38.0,
+        0.0
+      ],
+      "brep_hits": 0,
+      "details": []
+    },
+    {
+      "frame": 6,
+      "label": "06 Center Origin Reach (-10,-10, Z=0)",
+      "q1_xyz_mm": [
+        -10.0,
+        -10.0,
+        0.0
+      ],
+      "q2_local_xyz_mm": [
+        48.0,
+        48.0,
+        0.0
+      ],
+      "brep_hits": 0,
+      "details": []
+    },
+    {
+      "frame": 8,
+      "label": "08 Far North Seam (-10,+128, Z=0)",
+      "q1_xyz_mm": [
+        -10.0,
+        128.0,
+        0.0
+      ],
+      "q2_local_xyz_mm": [
+        60.0,
+        60.0,
+        0.0
+      ],
+      "brep_hits": 0,
+      "details": []
+    },
+    {
+      "frame": 11,
+      "label": "11 Z-Lift 120 mm Staggered Seam",
+      "q1_xyz_mm": [
+        -10.0,
+        15.0,
+        120.0
+      ],
+      "q2_local_xyz_mm": [
+        40.0,
+        40.0,
+        120.0
+      ],
+      "brep_hits": 0,
+      "details": []
+    },
+    {
+      "frame": 13,
+      "label": "13 Z-MAX 200 mm Far Corners (+128)",
+      "q1_xyz_mm": [
+        128.0,
+        128.0,
+        200.0
+      ],
+      "q2_local_xyz_mm": [
+        128.0,
+        128.0,
+        200.0
+      ],
+      "brep_hits": 0,
+      "details": []
+    },
+    {
+      "frame": 14,
+      "label": "14 Z-MAX 200 mm Staggered Cross (-10)",
+      "q1_xyz_mm": [
+        -10.0,
+        -10.0,
+        200.0
+      ],
+      "q2_local_xyz_mm": [
+        48.0,
+        48.0,
+        200.0
+      ],
+      "brep_hits": 0,
+      "details": []
+    }
+  ],
+  "gif_path": "C:\\Users\\RYAN-PERSONAL\\Engineering\\Quadrinator\\cad\\renders\\v51_full_motion_proof.gif",
+  "storyboard_path": "C:\\Users\\RYAN-PERSONAL\\Engineering\\Quadrinator\\cad\\renders\\v51_motion_storyboard.png"
+}

@@ -38,10 +38,10 @@
     .meta { color: var(--muted); font-size: 11.5px; font-family: Consolas, monospace; margin-top: 3px; }
     .verdict-box {
       display: grid; grid-template-columns: 1fr auto; gap: 16px; align-items: center;
-      padding: 12px 16px; border: 1px solid #ef4444; border-left: 4px solid #ef4444;
-      background: rgba(239,68,68,0.16); margin-bottom: 14px;
+      padding: 12px 16px; border: 1px solid #f59e0b; border-left: 4px solid #f59e0b;
+      background: rgba(245,158,11,0.15); margin-bottom: 14px;
     }
-    .verdict-title { font-size: 1.05rem; font-weight: 800; color: #ef4444; letter-spacing: 0.03em; }
+    .verdict-title { font-size: 1.05rem; font-weight: 800; color: #f59e0b; letter-spacing: 0.03em; }
     .verdict-reason { margin: 4px 0 0; color: var(--text); font-size: 12.5px; }
     .kpi-strip { display: flex; flex-wrap: wrap; gap: 8px; }
     .kpi {
@@ -163,22 +163,22 @@
   <header class="top">
     <div>
       <h1>Quadrinator — 4-Quadrant Crossed-Cantilever Speed Printer — Design Readiness Dossier</h1>
-      <div class="meta">Project <code>quadrinator</code> · Domain <code>general</code> · Rev <code>0.1</code> · Generated 2026-12-13 20:45 UTC</div>
+      <div class="meta">Project <code>quadrinator</code> · Domain <code>general</code> · Rev <code>0.1</code> · Generated 2026-12-13 21:16 UTC</div>
       <div class="meta">Four identical stiffened crossed-cantilever XYZ corner modules sharing 4 mid-wall Z-posts around a stationary 256x256 mm load-cell bed with angled short-Bowden CHC XL toolheads for sub-2-minute 3DBenchy prints.</div>
     </div>
   </header>
 
   <section class="verdict-box">
     <div>
-      <div class="verdict-title">NO-GO — RESOLVE GATE-1 BLOCKERS BEFORE ORDERING</div>
-      <p class="verdict-reason">1 required Gate-1 CDR check(s) FAILED — resolve blockers before ordering hardware.</p>
+      <div class="verdict-title">CONDITIONAL GO — REVIEW OPEN RISKS / SAFE FOR GATE-2 BENCH HITL</div>
+      <p class="verdict-reason">0 blockers, 2 PASS / 3 WARN, but 5 required Gate-1 check(s) remain UNVERIFIED. Safe for Gate-2 Bench HITL electronics if blind spots are accepted.</p>
     </div>
     <div class="kpi-strip">
-      <div class="kpi"><span class="v" style="color:var(--accent-bright)">10%</span><span class="k">CDR Coverage</span></div>
-      <div class="kpi"><span class="v" style="color:#22c55e">0</span><span class="k">Pass</span></div>
-      <div class="kpi"><span class="v" style="color:#f59e0b">0</span><span class="k">Warn/Marg</span></div>
-      <div class="kpi"><span class="v" style="color:#ef4444">1</span><span class="k">Fail</span></div>
-      <div class="kpi"><span class="v" style="color:#94a3b8">9</span><span class="k">Unverified</span></div>
+      <div class="kpi"><span class="v" style="color:var(--accent-bright)">50%</span><span class="k">CDR Coverage</span></div>
+      <div class="kpi"><span class="v" style="color:#22c55e">2</span><span class="k">Pass</span></div>
+      <div class="kpi"><span class="v" style="color:#f59e0b">3</span><span class="k">Warn/Marg</span></div>
+      <div class="kpi"><span class="v" style="color:#ef4444">0</span><span class="k">Fail</span></div>
+      <div class="kpi"><span class="v" style="color:#94a3b8">5</span><span class="k">Unverified</span></div>
     </div>
   </section>
 
@@ -199,29 +199,29 @@
         <div class="disc-name">ALL CHECKS</div>
         <div class="disc-counts"><span>13 Total</span></div>
       </button>
-      <button class="disc-card" data-filter="assembly" style="--accent:#94a3b8">
+      <button class="disc-card" data-filter="assembly" style="--accent:#f59e0b">
               <div class="disc-name">ASSEMBLY</div>
               <div class="disc-counts">
-                <span class="c-pass">0P</span>
-                <span class="c-warn">0W</span>
+                <span class="c-pass">1P</span>
+                <span class="c-warn">1W</span>
                 <span class="c-fail">0F</span>
-                <span class="c-unv">5U</span>
+                <span class="c-unv">3U</span>
               </div>
-            </button><button class="disc-card" data-filter="dfm" style="--accent:#ef4444">
+            </button><button class="disc-card" data-filter="dfm" style="--accent:#f59e0b">
               <div class="disc-name">DFM</div>
               <div class="disc-counts">
-                <span class="c-pass">0P</span>
-                <span class="c-warn">0W</span>
-                <span class="c-fail">1F</span>
-                <span class="c-unv">4U</span>
+                <span class="c-pass">1P</span>
+                <span class="c-warn">1W</span>
+                <span class="c-fail">0F</span>
+                <span class="c-unv">3U</span>
               </div>
-            </button><button class="disc-card" data-filter="software" style="--accent:#94a3b8">
+            </button><button class="disc-card" data-filter="software" style="--accent:#f59e0b">
               <div class="disc-name">SOFTWARE</div>
               <div class="disc-counts">
                 <span class="c-pass">0P</span>
-                <span class="c-warn">0W</span>
+                <span class="c-warn">1W</span>
                 <span class="c-fail">0F</span>
-                <span class="c-unv">1U</span>
+                <span class="c-unv">0U</span>
               </div>
             </button><button class="disc-card" data-filter="structure" style="--accent:#94a3b8">
               <div class="disc-name">STRUCTURE</div>
@@ -246,43 +246,131 @@
       <button class="fbtn" data-sfilter="PASS">Passing Only</button>
     </div>
     <div id="gate1-list">
-      <details class="check-card" data-disc="software" data-status="UNVERIFIED">
-              <summary>
-                <span class="badge" style="color:#94a3b8;background:rgba(148,163,184,0.14);border-color:#94a3b8">UNVERIFIED</span>
-                <div class="check-main">
-                  <div class="check-title">Requirements Lockfile &amp; Hard Safety-Floor Anti-Tamper Gate <span class="cid">sys.requirements_integrity</span></div>
-                  <div class="check-sub">Enforces absolute engineering safety floors and blocks silent loosening of locked requirements or control modes.</div>
-                </div>
-                <div class="check-tags"><span class="tag tag-disc">software</span><span class="tag tag-tier">T0</span><span class="tag tag-req">REQ</span></div>
-              </summary>
-              <div class="check-body">
-                <p class="unv-note"><strong>Status:</strong> Not yet verified. Solver registered (enable tier/backend to run).</p>
-              </div>
-            </details><details class="check-card" data-disc="assembly" data-status="UNVERIFIED">
-              <summary>
-                <span class="badge" style="color:#94a3b8;background:rgba(148,163,184,0.14);border-color:#94a3b8">UNVERIFIED</span>
-                <div class="check-main">
-                  <div class="check-title">Artifact Provenance, Freshness &amp; CAD/KiCad Cross-Verification <span class="cid">sys.artifact_provenance_and_consistency</span></div>
-                  <div class="check-sub">Rejects stale CAD/KiCad JSON reports predating source edits and cross-checks system.yaml against real CAD bodies, KiCad schematics, and cross-domain conservation laws.</div>
-                </div>
-                <div class="check-tags"><span class="tag tag-disc">assembly</span><span class="tag tag-tier">T1</span><span class="tag tag-req">REQ</span></div>
-              </summary>
-              <div class="check-body">
-                <p class="unv-note"><strong>Status:</strong> Not yet verified. Solver registered (enable tier/backend to run).</p>
-              </div>
-            </details><details class="check-card" data-disc="dfm" data-status="UNVERIFIED">
-              <summary>
-                <span class="badge" style="color:#94a3b8;background:rgba(148,163,184,0.14);border-color:#94a3b8">UNVERIFIED</span>
-                <div class="check-main">
-                  <div class="check-title">Sketch Hygiene (0 Fix / 0 DOF / 0 Custom Planes) <span class="cid">mech.sketch_hygiene</span></div>
-                  <div class="check-sub">Eliminates brittle CAD rebuilds and silent parametric drift.</div>
-                </div>
-                <div class="check-tags"><span class="tag tag-disc">dfm</span><span class="tag tag-tier">T1</span><span class="tag tag-req">REQ</span></div>
-              </summary>
-              <div class="check-body">
-                <p class="unv-note"><strong>Status:</strong> Not yet verified. Solver registered (enable tier/backend to run).</p>
-              </div>
-            </details><details class="check-card" data-disc="dfm" data-status="UNVERIFIED">
+      <details class="check-card" data-disc="software" data-status="WARN">
+          <summary>
+            <span class="badge" style="color:#eab308;background:rgba(234,179,8,0.16);border-color:#eab308">WARN</span>
+            <div class="check-main">
+              <div class="check-title">Requirements Lockfile &amp; Hard Safety-Floor Anti-Tamper Gate <span class="cid">sys.requirements_integrity</span></div>
+              <div class="check-sub">0 hard floor violations, but lockfile status is ABSENT (2 notice(s) — pin via `env-lock.exe`).</div>
+            </div>
+            <div class="check-tags"><span class="tag tag-disc">software</span><span class="tag tag-tier">T0</span><span class="tag tag-req">REQ</span></div>
+          </summary>
+          <div class="check-body">
+            <div class="culprits-wrap"><h4>Findings &amp; Actionable Fixes</h4><div class="culprit" style="border-left-color:#eab308;background:rgba(234,179,8,0.16)">
+                      <div class="culp-head"><span class="mini-badge" style="color:#eab308">WARN</span> <strong>requirements.lock.json</strong></div>
+                      <div class="culp-msg">No `requirements.lock.json` found beside system.yaml — requirements are protected by hard domain floors only, not pinned against gradual spec drift.</div>
+                      <div class="culp-fix"><strong>Suggested Fix:</strong> Run `env-lock.exe system.yaml` once your requirements are set so AI chats cannot silently loosen limits.</div>
+                    </div><div class="culprit" style="border-left-color:#eab308;background:rgba(234,179,8,0.16)">
+                      <div class="culp-head"><span class="mini-badge" style="color:#eab308">WARN</span> <strong>retention_declared_joints</strong></div>
+                      <div class="culp-msg">21 non-bolted declared_joint(s) in retention_config.json are not yet pinned in `requirements.lock.json`.</div>
+                      <div class="culp-fix"><strong>Suggested Fix:</strong> Review the Declared Joints Quarantine table in readiness_dossier.html and run `env-lock.exe system.yaml`.</div>
+                    </div></div>
+            <table class="metrics-tbl"><thead><tr><th>Metric</th><th>Measured / Sim</th><th>Limit</th><th>Status</th></tr></thead>
+            <tbody><tr>
+                  <td>Hard Safety Floor Violations</td>
+                  <td class="num"><strong>0</strong> </td>
+                  <td class="num">0</td>
+                  <td><span class="mini-badge" style="color:#22c55e;background:rgba(34,197,94,0.14)">PASS</span></td>
+                </tr><tr>
+                  <td>Requirements Lockfile Status</td>
+                  <td class="num"><strong>ABSENT</strong> </td>
+                  <td class="num">MATCH</td>
+                  <td><span class="mini-badge" style="color:#eab308;background:rgba(234,179,8,0.16)">WARN</span></td>
+                </tr><tr>
+                  <td>Loosened Locked Limits</td>
+                  <td class="num"><strong>0</strong> </td>
+                  <td class="num">0</td>
+                  <td><span class="mini-badge" style="color:#22c55e;background:rgba(34,197,94,0.14)">PASS</span></td>
+                </tr><tr>
+                  <td>Snapshot SHA-256 (12)</td>
+                  <td class="num"><strong>4ff55539c3d8</strong> </td>
+                  <td class="num">—</td>
+                  <td><span class="mini-badge" style="color:#22c55e;background:rgba(34,197,94,0.14)">PASS</span></td>
+                </tr></tbody></table>
+            
+            <div class="conf-note"><strong>Solver &amp; Confidence:</strong> <code>env.requirements_lock</code> (0.00s) — Guards against silent loosening of safety factors, thermal ceilings, HDT, or required control modes.</div>
+          </div>
+        </details><details class="check-card" data-disc="assembly" data-status="PASS">
+          <summary>
+            <span class="badge" style="color:#22c55e;background:rgba(34,197,94,0.14);border-color:#22c55e">PASS</span>
+            <div class="check-main">
+              <div class="check-title">Artifact Provenance, Freshness &amp; CAD/KiCad Cross-Verification <span class="cid">sys.artifact_provenance_and_consistency</span></div>
+              <div class="check-sub">Audited 0 ingested report(s) (0 stale, 0 critical), 0 cross-domain physics parity checks (0 mismatch), 0 direct CAD/KiCad ground-truth checks (0 issue), 0 hidden KiCad waiver(s).</div>
+            </div>
+            <div class="check-tags"><span class="tag tag-disc">assembly</span><span class="tag tag-tier">T1</span><span class="tag tag-req">REQ</span></div>
+          </summary>
+          <div class="check-body">
+            
+            <table class="metrics-tbl"><thead><tr><th>Metric</th><th>Measured / Sim</th><th>Limit</th><th>Status</th></tr></thead>
+            <tbody><tr>
+                  <td>Stale Critical Reports</td>
+                  <td class="num"><strong>0</strong> </td>
+                  <td class="num">0</td>
+                  <td><span class="mini-badge" style="color:#22c55e;background:rgba(34,197,94,0.14)">PASS</span></td>
+                </tr><tr>
+                  <td>Cross-Domain Parity Checks</td>
+                  <td class="num"><strong>0/0</strong> </td>
+                  <td class="num">100%</td>
+                  <td><span class="mini-badge" style="color:#22c55e;background:rgba(34,197,94,0.14)">PASS</span></td>
+                </tr><tr>
+                  <td>Direct CAD/KiCad Ground-Truth</td>
+                  <td class="num"><strong>0/0</strong> </td>
+                  <td class="num">100%</td>
+                  <td><span class="mini-badge" style="color:#22c55e;background:rgba(34,197,94,0.14)">PASS</span></td>
+                </tr><tr>
+                  <td>Hidden KiCad ERC/DRC Waivers</td>
+                  <td class="num"><strong>0</strong> </td>
+                  <td class="num">0</td>
+                  <td><span class="mini-badge" style="color:#22c55e;background:rgba(34,197,94,0.14)">PASS</span></td>
+                </tr><tr>
+                  <td>Placed KiCad Schematic Parts</td>
+                  <td class="num"><strong>0</strong> </td>
+                  <td class="num">—</td>
+                  <td><span class="mini-badge" style="color:#22c55e;background:rgba(34,197,94,0.14)">PASS</span></td>
+                </tr></tbody></table>
+            <div class="art-grid"><figure class="art-thumb" onclick="openLightbox('assets/sys_artifact_provenance_and_consistency_0_integrity_provenance_audit.png', 'Anti-Cheat Provenance &amp; Parity Dashboard')">
+                          <img src="assets/sys_artifact_provenance_and_consistency_0_integrity_provenance_audit.png" alt="Anti-Cheat Provenance &amp; Parity Dashboard" loading="lazy">
+                          <figcaption>Anti-Cheat Provenance &amp; Parity Dashboard</figcaption>
+                        </figure></div>
+            <div class="conf-note"><strong>Solver &amp; Confidence:</strong> <code>env.integrity_audit</code> (2.79s) — Verifies reports are fresher than CAD/KiCad source edits and cross-checks system.yaml against real CAD bodies &amp; placed KiCad symbols.</div>
+          </div>
+        </details><details class="check-card" data-disc="dfm" data-status="PASS">
+          <summary>
+            <span class="badge" style="color:#22c55e;background:rgba(34,197,94,0.14);border-color:#22c55e">PASS</span>
+            <div class="check-main">
+              <div class="check-title">Sketch Hygiene (0 Fix / 0 DOF / 0 Custom Planes) <span class="cid">mech.sketch_hygiene</span></div>
+              <div class="check-sub">Audited 270 sketches across 12 part files (Fix=0, DOF!=0=0, custom_planes=0).</div>
+            </div>
+            <div class="check-tags"><span class="tag tag-disc">dfm</span><span class="tag tag-tier">T1</span><span class="tag tag-req">REQ</span></div>
+          </summary>
+          <div class="check-body">
+            
+            <table class="metrics-tbl"><thead><tr><th>Metric</th><th>Measured / Sim</th><th>Limit</th><th>Status</th></tr></thead>
+            <tbody><tr>
+                  <td>Sketches Audited</td>
+                  <td class="num"><strong>270</strong> </td>
+                  <td class="num">—</td>
+                  <td><span class="mini-badge" style="color:#22c55e;background:rgba(34,197,94,0.14)">PASS</span></td>
+                </tr><tr>
+                  <td>Hidden Fix Points</td>
+                  <td class="num"><strong>0</strong> </td>
+                  <td class="num">0</td>
+                  <td><span class="mini-badge" style="color:#22c55e;background:rgba(34,197,94,0.14)">PASS</span></td>
+                </tr><tr>
+                  <td>Non-Zero DOF Sketches</td>
+                  <td class="num"><strong>0</strong> </td>
+                  <td class="num">0</td>
+                  <td><span class="mini-badge" style="color:#22c55e;background:rgba(34,197,94,0.14)">PASS</span></td>
+                </tr><tr>
+                  <td>Floating Custom Planes</td>
+                  <td class="num"><strong>0</strong> </td>
+                  <td class="num">0</td>
+                  <td><span class="mini-badge" style="color:#22c55e;background:rgba(34,197,94,0.14)">PASS</span></td>
+                </tr></tbody></table>
+            
+            <div class="conf-note"><strong>Solver:</strong> <code>cad_adapters.solidcraft.sketch_audit</code> (22.97s)</div>
+          </div>
+        </details><details class="check-card" data-disc="dfm" data-status="UNVERIFIED">
               <summary>
                 <span class="badge" style="color:#94a3b8;background:rgba(148,163,184,0.14);border-color:#94a3b8">UNVERIFIED</span>
                 <div class="check-main">
@@ -294,20 +382,20 @@
               <div class="check-body">
                 <p class="unv-note"><strong>Status:</strong> Not yet verified. Solver registered (enable tier/backend to run).</p>
               </div>
-            </details><details class="check-card" data-disc="dfm" data-status="FAIL" open>
+            </details><details class="check-card" data-disc="dfm" data-status="WARN">
           <summary>
-            <span class="badge" style="color:#ef4444;background:rgba(239,68,68,0.16);border-color:#ef4444">FAIL</span>
+            <span class="badge" style="color:#eab308;background:rgba(234,179,8,0.16);border-color:#eab308">WARN</span>
             <div class="check-main">
               <div class="check-title">3D Thin-Wall, Knife-Edge &amp; Sharp-Corner Audit <span class="cid">mech.thin_wall_sharp_edges</span></div>
-              <div class="check-sub">Audited 13 fabricated bodies via 3D ray-casting + mesh dihedral check (1 FAIL, 8 WARN): worst min_wall=1.16 mm, total acute knife-edges (&lt;38°)=0.1 mm, major exposed sharp ridges=41523 mm.</div>
+              <div class="check-sub">Audited 13 fabricated bodies via 3D ray-casting + mesh dihedral check (0 FAIL, 9 WARN): worst min_wall=1.59 mm, total acute knife-edges (&lt;38°)=0.1 mm, major exposed sharp ridges=41227 mm.</div>
             </div>
             <div class="check-tags"><span class="tag tag-disc">dfm</span><span class="tag tag-tier">T1</span><span class="tag tag-req">REQ</span></div>
           </summary>
           <div class="check-body">
-            <div class="culprits-wrap"><h4>Findings &amp; Actionable Fixes</h4><div class="culprit" style="border-left-color:#ef4444;background:rgba(239,68,68,0.16)">
-                      <div class="culp-head"><span class="mini-badge" style="color:#ef4444">FAIL</span> <strong>Crossing_Lower_Deck</strong></div>
-                      <div class="culp-msg">min_wall=1.16mm (crit=0, fail=10 @ [38.7, 27.1, 62.3])</div>
-                      <div class="culp-fix"><strong>Suggested Fix:</strong> Thicken local wall to &gt;= 2.0 mm, eliminate shallow grazing Boolean cuts, and add rolling fillets (R &gt;= 1.5 mm).</div>
+            <div class="culprits-wrap"><h4>Findings &amp; Actionable Fixes</h4><div class="culprit" style="border-left-color:#eab308;background:rgba(234,179,8,0.16)">
+                      <div class="culp-head"><span class="mini-badge" style="color:#eab308">WARN</span> <strong>Crossing_Lower_Deck</strong></div>
+                      <div class="culp-msg">min_wall=1.60mm (&lt; 2.0mm target); unfilleted sharp exterior ridges=4379mm</div>
+                      <div class="culp-fix"><strong>Suggested Fix:</strong> Break exposed 90-deg handling corners with R=1.2-2.5mm fillets or chamfers.</div>
                     </div><div class="culprit" style="border-left-color:#eab308;background:rgba(234,179,8,0.16)">
                       <div class="culp-head"><span class="mini-badge" style="color:#eab308">WARN</span> <strong>Crossing_Upper_Deck</strong></div>
                       <div class="culp-msg">min_wall=1.70mm (&lt; 2.0mm target); unfilleted sharp exterior ridges=2494mm</div>
@@ -328,10 +416,6 @@
                       <div class="culp-head"><span class="mini-badge" style="color:#eab308">WARN</span> <strong>Q1_Corner_Tower</strong></div>
                       <div class="culp-msg">unfilleted sharp exterior ridges=8033mm</div>
                       <div class="culp-fix"><strong>Suggested Fix:</strong> Break exposed 90-deg handling corners with R=1.2-2.5mm fillets or chamfers.</div>
-                    </div><div class="culprit" style="border-left-color:#eab308;background:rgba(234,179,8,0.16)">
-                      <div class="culp-head"><span class="mini-badge" style="color:#eab308">WARN</span> <strong>Q1_BowdenExtBody</strong></div>
-                      <div class="culp-msg">unfilleted sharp exterior ridges=1896mm</div>
-                      <div class="culp-fix"><strong>Suggested Fix:</strong> Break exposed 90-deg handling corners with R=1.2-2.5mm fillets or chamfers.</div>
                     </div></div>
             <table class="metrics-tbl"><thead><tr><th>Metric</th><th>Measured / Sim</th><th>Limit</th><th>Status</th></tr></thead>
             <tbody><tr>
@@ -341,9 +425,9 @@
                   <td><span class="mini-badge" style="color:#22c55e;background:rgba(34,197,94,0.14)">PASS</span></td>
                 </tr><tr>
                   <td>Worst Min Wall</td>
-                  <td class="num"><strong>1.16 mm</strong> </td>
+                  <td class="num"><strong>1.59 mm</strong> </td>
                   <td class="num">&gt;= 1.5 mm</td>
-                  <td><span class="mini-badge" style="color:#ef4444;background:rgba(239,68,68,0.16)">FAIL</span></td>
+                  <td><span class="mini-badge" style="color:#eab308;background:rgba(234,179,8,0.16)">WARN</span></td>
                 </tr><tr>
                   <td>Acute Knife-Edges</td>
                   <td class="num"><strong>0.1</strong> mm</td>
@@ -351,12 +435,12 @@
                   <td><span class="mini-badge" style="color:#22c55e;background:rgba(34,197,94,0.14)">PASS</span></td>
                 </tr><tr>
                   <td>Major Exposed Sharp Ridges</td>
-                  <td class="num"><strong>41523.1</strong> mm</td>
+                  <td class="num"><strong>41227.1</strong> mm</td>
                   <td class="num">—</td>
                   <td><span class="mini-badge" style="color:#22c55e;background:rgba(34,197,94,0.14)">PASS</span></td>
                 </tr><tr>
                   <td>FAIL / WARN Bodies</td>
-                  <td class="num"><strong>1 / 8</strong> </td>
+                  <td class="num"><strong>0 / 9</strong> </td>
                   <td class="num">0 FAIL</td>
                   <td><span class="mini-badge" style="color:#22c55e;background:rgba(34,197,94,0.14)">PASS</span></td>
                 </tr></tbody></table>
@@ -364,7 +448,7 @@
                           <img src="assets/mech_thin_wall_sharp_edges_0_thin_wall_sharp_edges.png" alt="3D Thin-Wall &amp; Knife-Edge Diagnostic Chart" loading="lazy">
                           <figcaption>3D Thin-Wall &amp; Knife-Edge Diagnostic Chart</figcaption>
                         </figure></div>
-            <div class="conf-note"><strong>Solver &amp; Confidence:</strong> <code>solvers.thin_wall_audit</code> (6.07s) — Vectorized Möller-Trumbore ray-cast (6000 pts/body) + tuned dihedral audit (&lt;38° hard, 38–55° w/ thin wall; 11/13 bodies from incremental content-hash cache).</div>
+            <div class="conf-note"><strong>Solver &amp; Confidence:</strong> <code>solvers.thin_wall_audit</code> (6.16s) — Vectorized Möller-Trumbore ray-cast (6000 pts/body) + tuned dihedral audit (&lt;38° hard, 38–55° w/ thin wall; 11/13 bodies from incremental content-hash cache).</div>
           </div>
         </details><details class="check-card" data-disc="dfm" data-status="UNVERIFIED">
               <summary>
@@ -390,19 +474,93 @@
               <div class="check-body">
                 <p class="unv-note"><strong>Status:</strong> Not yet verified. Solver registered (enable tier/backend to run).</p>
               </div>
-            </details><details class="check-card" data-disc="assembly" data-status="UNVERIFIED">
-              <summary>
-                <span class="badge" style="color:#94a3b8;background:rgba(148,163,184,0.14);border-color:#94a3b8">UNVERIFIED</span>
-                <div class="check-main">
-                  <div class="check-title">6-DOF Structural Retention &amp; Load-Path Graph <span class="cid">mech.retention_graph</span></div>
-                  <div class="check-sub">Guarantees every structural body has a verified multi-DOF load path to ground with sufficient bolt engagement.</div>
-                </div>
-                <div class="check-tags"><span class="tag tag-disc">assembly</span><span class="tag tag-tier">T1</span><span class="tag tag-req">REQ</span></div>
-              </summary>
-              <div class="check-body">
-                <p class="unv-note"><strong>Status:</strong> Not yet verified. Solver registered (enable tier/backend to run).</p>
-              </div>
-            </details><details class="check-card" data-disc="assembly" data-status="UNVERIFIED">
+            </details><details class="check-card" data-disc="assembly" data-status="WARN">
+          <summary>
+            <span class="badge" style="color:#eab308;background:rgba(234,179,8,0.16);border-color:#eab308">WARN</span>
+            <div class="check-main">
+              <div class="check-title">6-DOF Structural Retention, Load-Path &amp; Declared-Joint B-Rep Proof <span class="cid">mech.retention_graph</span></div>
+              <div class="check-sub">Audited 64 structural bodies (64/64 grounded, 0 detached), 151 fasteners &amp; 72 joint links: 0 FAIL, 69 WARN; declared joints proof: 21/21 PASS (0 FAIL).</div>
+            </div>
+            <div class="check-tags"><span class="tag tag-disc">assembly</span><span class="tag tag-tier">T1</span><span class="tag tag-req">REQ</span></div>
+          </summary>
+          <div class="check-body">
+            <div class="culprits-wrap"><h4>Findings &amp; Actionable Fixes</h4><div class="culprit" style="border-left-color:#eab308;background:rgba(234,179,8,0.16)">
+                      <div class="culp-head"><span class="mini-badge" style="color:#eab308">WARN</span> <strong>Pin_IdlerX</strong></div>
+                      <div class="culp-msg">Fastener `Pin_IdlerX` head bearing ring only 0% supported (0/12 probes) at (14.0, 205.5, 73.3) — check counterbore breach or edge overhang!</div>
+                      
+                    </div><div class="culprit" style="border-left-color:#eab308;background:rgba(234,179,8,0.16)">
+                      <div class="culp-head"><span class="mini-badge" style="color:#eab308">WARN</span> <strong>Pin_IdlerY</strong></div>
+                      <div class="culp-msg">Fastener `Pin_IdlerY` head bearing ring only 0% supported (0/12 probes) at (205.5, 14.0, 180.3) — check counterbore breach or edge overhang!</div>
+                      
+                    </div><div class="culprit" style="border-left-color:#eab308;background:rgba(234,179,8,0.16)">
+                      <div class="culp-head"><span class="mini-badge" style="color:#eab308">WARN</span> <strong>Q1_Frame_Base</strong></div>
+                      <div class="culp-msg">Unoccupied concave bore Ø8.3mm (len 4.2mm) on `Q1_Frame_Base` at (255.5, 2.1, -40.0) — no screw, insert, cable, COTS part, or declared function!</div>
+                      
+                    </div><div class="culprit" style="border-left-color:#eab308;background:rgba(234,179,8,0.16)">
+                      <div class="culp-head"><span class="mini-badge" style="color:#eab308">WARN</span> <strong>Q1_Frame_Base</strong></div>
+                      <div class="culp-msg">Unoccupied concave bore Ø4.4mm (len 3.0mm) on `Q1_Frame_Base` at (224.0, 224.0, -77.5) — no screw, insert, cable, COTS part, or declared function!</div>
+                      
+                    </div><div class="culprit" style="border-left-color:#eab308;background:rgba(234,179,8,0.16)">
+                      <div class="culp-head"><span class="mini-badge" style="color:#eab308">WARN</span> <strong>Q1_Frame_Base</strong></div>
+                      <div class="culp-msg">Unoccupied concave bore Ø6.9mm (len 9.5mm) on `Q1_Frame_Base` at (8.0, 141.0, -33.2) — no screw, insert, cable, COTS part, or declared function!</div>
+                      
+                    </div><div class="culprit" style="border-left-color:#eab308;background:rgba(234,179,8,0.16)">
+                      <div class="culp-head"><span class="mini-badge" style="color:#eab308">WARN</span> <strong>Q1_Frame_Base</strong></div>
+                      <div class="culp-msg">Unoccupied concave bore Ø5.6mm (len 6.0mm) on `Q1_Frame_Base` at (132.0, 153.0, -79.0) — no screw, insert, cable, COTS part, or declared function!</div>
+                      
+                    </div><div class="culprit" style="border-left-color:#eab308;background:rgba(234,179,8,0.16)">
+                      <div class="culp-head"><span class="mini-badge" style="color:#eab308">WARN</span> <strong>Q1_Frame_Base</strong></div>
+                      <div class="culp-msg">Unoccupied concave bore Ø5.4mm (len 14.0mm) on `Q1_Frame_Base` at (7.0, 255.5, -60.0) — no screw, insert, cable, COTS part, or declared function!</div>
+                      
+                    </div><div class="culprit" style="border-left-color:#eab308;background:rgba(234,179,8,0.16)">
+                      <div class="culp-head"><span class="mini-badge" style="color:#eab308">WARN</span> <strong>Q1_Frame_Base</strong></div>
+                      <div class="culp-msg">Unoccupied concave bore Ø5.4mm (len 14.0mm) on `Q1_Frame_Base` at (7.0, 255.5, -20.0) — no screw, insert, cable, COTS part, or declared function!</div>
+                      
+                    </div><div class="culprit" style="border-left-color:#eab308;background:rgba(234,179,8,0.16)">
+                      <div class="culp-head"><span class="mini-badge" style="color:#eab308">WARN</span> <strong>Q1_Frame_Base</strong></div>
+                      <div class="culp-msg">Unoccupied concave bore Ø5.4mm (len 14.0mm) on `Q1_Frame_Base` at (7.0, 255.5, 22.0) — no screw, insert, cable, COTS part, or declared function!</div>
+                      
+                    </div><div class="culprit" style="border-left-color:#eab308;background:rgba(234,179,8,0.16)">
+                      <div class="culp-head"><span class="mini-badge" style="color:#eab308">WARN</span> <strong>Q1_Frame_Base</strong></div>
+                      <div class="culp-msg">Unoccupied concave bore Ø5.4mm (len 14.0mm) on `Q1_Frame_Base` at (255.5, 7.0, -60.0) — no screw, insert, cable, COTS part, or declared function!</div>
+                      
+                    </div></div>
+            <table class="metrics-tbl"><thead><tr><th>Metric</th><th>Measured / Sim</th><th>Limit</th><th>Status</th></tr></thead>
+            <tbody><tr>
+                  <td>Structural Bodies Grounded</td>
+                  <td class="num"><strong>64/64</strong> </td>
+                  <td class="num">64/64</td>
+                  <td><span class="mini-badge" style="color:#22c55e;background:rgba(34,197,94,0.14)">PASS</span></td>
+                </tr><tr>
+                  <td>Fasteners Audited</td>
+                  <td class="num"><strong>151</strong> </td>
+                  <td class="num">—</td>
+                  <td><span class="mini-badge" style="color:#22c55e;background:rgba(34,197,94,0.14)">PASS</span></td>
+                </tr><tr>
+                  <td>Verified Joint Links</td>
+                  <td class="num"><strong>72</strong> </td>
+                  <td class="num">—</td>
+                  <td><span class="mini-badge" style="color:#22c55e;background:rgba(34,197,94,0.14)">PASS</span></td>
+                </tr><tr>
+                  <td>CRITICAL/FAIL Defects</td>
+                  <td class="num"><strong>0</strong> </td>
+                  <td class="num">0</td>
+                  <td><span class="mini-badge" style="color:#22c55e;background:rgba(34,197,94,0.14)">PASS</span></td>
+                </tr><tr>
+                  <td>Warnings</td>
+                  <td class="num"><strong>69</strong> </td>
+                  <td class="num">0</td>
+                  <td><span class="mini-badge" style="color:#eab308;background:rgba(234,179,8,0.16)">WARN</span></td>
+                </tr><tr>
+                  <td>Declared Joints B-Rep Proof</td>
+                  <td class="num"><strong>21/21 OK</strong> </td>
+                  <td class="num">21/21 backed</td>
+                  <td><span class="mini-badge" style="color:#22c55e;background:rgba(34,197,94,0.14)">PASS</span></td>
+                </tr></tbody></table>
+            
+            <div class="conf-note"><strong>Solver:</strong> <code>cad_adapters.solidcraft.retention_audit + retention_joint_proof</code> (58.10s)</div>
+          </div>
+        </details><details class="check-card" data-disc="assembly" data-status="UNVERIFIED">
               <summary>
                 <span class="badge" style="color:#94a3b8;background:rgba(148,163,184,0.14);border-color:#94a3b8">UNVERIFIED</span>
                 <div class="check-main">
@@ -480,7 +638,7 @@
           <div class="panel-head"><h2>Non-Bolted Declared Joints — Human Sign-Off Quarantine</h2><span class="hint">21 non-bolted joint(s) · 0 FAIL · 21 awaiting human lock via <code>env-lock.exe</code></span></div>
           <table class="metrics-tbl">
             <thead><tr><th>Parent &harr; Child</th><th>Mechanism</th><th>Verified Force Source</th><th>B-Rep &amp; Physics Proof</th><th>Lock Sign-Off</th><th>Status</th></tr></thead>
-            <tbody><tr><td><strong>Q1_BowdenExtBody</strong> &harr; <strong>Q1_Bowden_PTFEBoss</strong><div style='color:#9a9a9a;font-size:11px'></div></td><td><code>factory_thread</code></td><td>Coaxial Thread / Seal (`factory_thread`)</td><td style='font-family:Consolas,monospace;font-size:11.5px'>Declared thread/seal [mesh B-Rep check skipped: no CAD loaded]</td><td><span class='mini-badge' style='color:#f5d276;background:rgba(245,158,11,0.16);border:1px solid #8a6a1c'>UNAPPROVED</span></td><td><span class='mini-badge' style='color:#22c55e;background:rgba(34,197,94,0.14)'>PASS</span></td></tr><tr><td><strong>MGN12_Rail</strong> &harr; <strong>MGN12H_SteelCore</strong><div style='color:#9a9a9a;font-size:11px'></div></td><td><code>factory_seal</code></td><td>Coaxial Thread / Seal (`factory_seal`)</td><td style='font-family:Consolas,monospace;font-size:11.5px'>Declared thread/seal [mesh B-Rep check skipped: no CAD loaded]</td><td><span class='mini-badge' style='color:#f5d276;background:rgba(245,158,11,0.16);border:1px solid #8a6a1c'>UNAPPROVED</span></td><td><span class='mini-badge' style='color:#22c55e;background:rgba(34,197,94,0.14)'>PASS</span></td></tr><tr><td><strong>MGN12_Rail (2)</strong> &harr; <strong>MGN12H_SteelCore (2)</strong><div style='color:#9a9a9a;font-size:11px'></div></td><td><code>factory_seal</code></td><td>Coaxial Thread / Seal (`factory_seal`)</td><td style='font-family:Consolas,monospace;font-size:11.5px'>Declared thread/seal [mesh B-Rep check skipped: no CAD loaded]</td><td><span class='mini-badge' style='color:#f5d276;background:rgba(245,158,11,0.16);border:1px solid #8a6a1c'>UNAPPROVED</span></td><td><span class='mini-badge' style='color:#22c55e;background:rgba(34,197,94,0.14)'>PASS</span></td></tr><tr><td><strong>MGN12_Rail (3)</strong> &harr; <strong>MGN12H_SteelCore (3)</strong><div style='color:#9a9a9a;font-size:11px'></div></td><td><code>factory_seal</code></td><td>Coaxial Thread / Seal (`factory_seal`)</td><td style='font-family:Consolas,monospace;font-size:11.5px'>Declared thread/seal [mesh B-Rep check skipped: no CAD loaded]</td><td><span class='mini-badge' style='color:#f5d276;background:rgba(245,158,11,0.16);border:1px solid #8a6a1c'>UNAPPROVED</span></td><td><span class='mini-badge' style='color:#22c55e;background:rgba(34,197,94,0.14)'>PASS</span></td></tr><tr><td><strong>MGN9_Rail_H</strong> &harr; <strong>MGN9H_SteelCore</strong><div style='color:#9a9a9a;font-size:11px'></div></td><td><code>factory_seal</code></td><td>Coaxial Thread / Seal (`factory_seal`)</td><td style='font-family:Consolas,monospace;font-size:11.5px'>Declared thread/seal [mesh B-Rep check skipped: no CAD loaded]</td><td><span class='mini-badge' style='color:#f5d276;background:rgba(245,158,11,0.16);border:1px solid #8a6a1c'>UNAPPROVED</span></td><td><span class='mini-badge' style='color:#22c55e;background:rgba(34,197,94,0.14)'>PASS</span></td></tr><tr><td><strong>MGN9_Rail_H (2)</strong> &harr; <strong>MGN9H_SteelCore (2)</strong><div style='color:#9a9a9a;font-size:11px'></div></td><td><code>factory_seal</code></td><td>Coaxial Thread / Seal (`factory_seal`)</td><td style='font-family:Consolas,monospace;font-size:11.5px'>Declared thread/seal [mesh B-Rep check skipped: no CAD loaded]</td><td><span class='mini-badge' style='color:#f5d276;background:rgba(245,158,11,0.16);border:1px solid #8a6a1c'>UNAPPROVED</span></td><td><span class='mini-badge' style='color:#22c55e;background:rgba(34,197,94,0.14)'>PASS</span></td></tr><tr><td><strong>MGN9_Rail_C</strong> &harr; <strong>MGN9C_SteelCore</strong><div style='color:#9a9a9a;font-size:11px'></div></td><td><code>factory_seal</code></td><td>Coaxial Thread / Seal (`factory_seal`)</td><td style='font-family:Consolas,monospace;font-size:11.5px'>Declared thread/seal [mesh B-Rep check skipped: no CAD loaded]</td><td><span class='mini-badge' style='color:#f5d276;background:rgba(245,158,11,0.16);border:1px solid #8a6a1c'>UNAPPROVED</span></td><td><span class='mini-badge' style='color:#22c55e;background:rgba(34,197,94,0.14)'>PASS</span></td></tr><tr><td><strong>MGN9_Rail_C (2)</strong> &harr; <strong>MGN9C_SteelCore (2)</strong><div style='color:#9a9a9a;font-size:11px'></div></td><td><code>factory_seal</code></td><td>Coaxial Thread / Seal (`factory_seal`)</td><td style='font-family:Consolas,monospace;font-size:11.5px'>Declared thread/seal [mesh B-Rep check skipped: no CAD loaded]</td><td><span class='mini-badge' style='color:#f5d276;background:rgba(245,158,11,0.16);border:1px solid #8a6a1c'>UNAPPROVED</span></td><td><span class='mini-badge' style='color:#22c55e;background:rgba(34,197,94,0.14)'>PASS</span></td></tr><tr><td><strong>NEMA17_FrontCap</strong> &harr; <strong>NEMA17_Shaft</strong><div style='color:#9a9a9a;font-size:11px'></div></td><td><code>factory_seal</code></td><td>Coaxial Thread / Seal (`factory_seal`)</td><td style='font-family:Consolas,monospace;font-size:11.5px'>Declared thread/seal [mesh B-Rep check skipped: no CAD loaded]</td><td><span class='mini-badge' style='color:#f5d276;background:rgba(245,158,11,0.16);border:1px solid #8a6a1c'>UNAPPROVED</span></td><td><span class='mini-badge' style='color:#22c55e;background:rgba(34,197,94,0.14)'>PASS</span></td></tr><tr><td><strong>NEMA17_FrontCap (2)</strong> &harr; <strong>NEMA17_Shaft (2)</strong><div style='color:#9a9a9a;font-size:11px'></div></td><td><code>factory_seal</code></td><td>Coaxial Thread / Seal (`factory_seal`)</td><td style='font-family:Consolas,monospace;font-size:11.5px'>Declared thread/seal [mesh B-Rep check skipped: no CAD loaded]</td><td><span class='mini-badge' style='color:#f5d276;background:rgba(245,158,11,0.16);border:1px solid #8a6a1c'>UNAPPROVED</span></td><td><span class='mini-badge' style='color:#22c55e;background:rgba(34,197,94,0.14)'>PASS</span></td></tr><tr><td><strong>NEMA17_FrontCap (3)</strong> &harr; <strong>NEMA17_Shaft (3)</strong><div style='color:#9a9a9a;font-size:11px'></div></td><td><code>factory_seal</code></td><td>Coaxial Thread / Seal (`factory_seal`)</td><td style='font-family:Consolas,monospace;font-size:11.5px'>Declared thread/seal [mesh B-Rep check skipped: no CAD loaded]</td><td><span class='mini-badge' style='color:#f5d276;background:rgba(245,158,11,0.16);border:1px solid #8a6a1c'>UNAPPROVED</span></td><td><span class='mini-badge' style='color:#22c55e;background:rgba(34,197,94,0.14)'>PASS</span></td></tr><tr><td><strong>NEMA17_FrontCap (4)</strong> &harr; <strong>NEMA17_Shaft (4)</strong><div style='color:#9a9a9a;font-size:11px'></div></td><td><code>factory_seal</code></td><td>Coaxial Thread / Seal (`factory_seal`)</td><td style='font-family:Consolas,monospace;font-size:11.5px'>Declared thread/seal [mesh B-Rep check skipped: no CAD loaded]</td><td><span class='mini-badge' style='color:#f5d276;background:rgba(245,158,11,0.16);border:1px solid #8a6a1c'>UNAPPROVED</span></td><td><span class='mini-badge' style='color:#22c55e;background:rgba(34,197,94,0.14)'>PASS</span></td></tr><tr><td><strong>NEMA17_FrontCap (5)</strong> &harr; <strong>NEMA17_Shaft (5)</strong><div style='color:#9a9a9a;font-size:11px'></div></td><td><code>factory_seal</code></td><td>Coaxial Thread / Seal (`factory_seal`)</td><td style='font-family:Consolas,monospace;font-size:11.5px'>Declared thread/seal [mesh B-Rep check skipped: no CAD loaded]</td><td><span class='mini-badge' style='color:#f5d276;background:rgba(245,158,11,0.16);border:1px solid #8a6a1c'>UNAPPROVED</span></td><td><span class='mini-badge' style='color:#22c55e;background:rgba(34,197,94,0.14)'>PASS</span></td></tr><tr><td><strong>NEMA17_Shaft (3)</strong> &harr; <strong>Q1_JawCoupler_N</strong><div style='color:#9a9a9a;font-size:11px'></div></td><td><code>factory_thread</code></td><td>Coaxial Thread / Seal (`factory_thread`)</td><td style='font-family:Consolas,monospace;font-size:11.5px'>Declared thread/seal [mesh B-Rep check skipped: no CAD loaded]</td><td><span class='mini-badge' style='color:#f5d276;background:rgba(245,158,11,0.16);border:1px solid #8a6a1c'>UNAPPROVED</span></td><td><span class='mini-badge' style='color:#22c55e;background:rgba(34,197,94,0.14)'>PASS</span></td></tr><tr><td><strong>Q1_JawCoupler_N</strong> &harr; <strong>Q1_JawSpider_N</strong><div style='color:#9a9a9a;font-size:11px'></div></td><td><code>factory_seal</code></td><td>Coaxial Thread / Seal (`factory_seal`)</td><td style='font-family:Consolas,monospace;font-size:11.5px'>Declared thread/seal [mesh B-Rep check skipped: no CAD loaded]</td><td><span class='mini-badge' style='color:#f5d276;background:rgba(245,158,11,0.16);border:1px solid #8a6a1c'>UNAPPROVED</span></td><td><span class='mini-badge' style='color:#22c55e;background:rgba(34,197,94,0.14)'>PASS</span></td></tr><tr><td><strong>Q1_JawCoupler_N</strong> &harr; <strong>Q1_Leadscrew_N</strong><div style='color:#9a9a9a;font-size:11px'></div></td><td><code>factory_thread</code></td><td>Coaxial Thread / Seal (`factory_thread`)</td><td style='font-family:Consolas,monospace;font-size:11.5px'>Declared thread/seal [mesh B-Rep check skipped: no CAD loaded]</td><td><span class='mini-badge' style='color:#f5d276;background:rgba(245,158,11,0.16);border:1px solid #8a6a1c'>UNAPPROVED</span></td><td><span class='mini-badge' style='color:#22c55e;background:rgba(34,197,94,0.14)'>PASS</span></td></tr><tr><td><strong>Q1_Leadscrew_N</strong> &harr; <strong>Q1_POMNut_N</strong><div style='color:#9a9a9a;font-size:11px'></div></td><td><code>factory_thread</code></td><td>Coaxial Thread / Seal (`factory_thread`)</td><td style='font-family:Consolas,monospace;font-size:11.5px'>Declared thread/seal [mesh B-Rep check skipped: no CAD loaded]</td><td><span class='mini-badge' style='color:#f5d276;background:rgba(245,158,11,0.16);border:1px solid #8a6a1c'>UNAPPROVED</span></td><td><span class='mini-badge' style='color:#22c55e;background:rgba(34,197,94,0.14)'>PASS</span></td></tr><tr><td><strong>NEMA17_Shaft (4)</strong> &harr; <strong>Q1_JawCoupler_E</strong><div style='color:#9a9a9a;font-size:11px'></div></td><td><code>factory_thread</code></td><td>Coaxial Thread / Seal (`factory_thread`)</td><td style='font-family:Consolas,monospace;font-size:11.5px'>Declared thread/seal [mesh B-Rep check skipped: no CAD loaded]</td><td><span class='mini-badge' style='color:#f5d276;background:rgba(245,158,11,0.16);border:1px solid #8a6a1c'>UNAPPROVED</span></td><td><span class='mini-badge' style='color:#22c55e;background:rgba(34,197,94,0.14)'>PASS</span></td></tr><tr><td><strong>Q1_JawCoupler_E</strong> &harr; <strong>Q1_JawSpider_E</strong><div style='color:#9a9a9a;font-size:11px'></div></td><td><code>factory_seal</code></td><td>Coaxial Thread / Seal (`factory_seal`)</td><td style='font-family:Consolas,monospace;font-size:11.5px'>Declared thread/seal [mesh B-Rep check skipped: no CAD loaded]</td><td><span class='mini-badge' style='color:#f5d276;background:rgba(245,158,11,0.16);border:1px solid #8a6a1c'>UNAPPROVED</span></td><td><span class='mini-badge' style='color:#22c55e;background:rgba(34,197,94,0.14)'>PASS</span></td></tr><tr><td><strong>Q1_JawCoupler_E</strong> &harr; <strong>Q1_Leadscrew_E</strong><div style='color:#9a9a9a;font-size:11px'></div></td><td><code>factory_thread</code></td><td>Coaxial Thread / Seal (`factory_thread`)</td><td style='font-family:Consolas,monospace;font-size:11.5px'>Declared thread/seal [mesh B-Rep check skipped: no CAD loaded]</td><td><span class='mini-badge' style='color:#f5d276;background:rgba(245,158,11,0.16);border:1px solid #8a6a1c'>UNAPPROVED</span></td><td><span class='mini-badge' style='color:#22c55e;background:rgba(34,197,94,0.14)'>PASS</span></td></tr><tr><td><strong>Q1_Leadscrew_E</strong> &harr; <strong>Q1_POMNut_E</strong><div style='color:#9a9a9a;font-size:11px'></div></td><td><code>factory_thread</code></td><td>Coaxial Thread / Seal (`factory_thread`)</td><td style='font-family:Consolas,monospace;font-size:11.5px'>Declared thread/seal [mesh B-Rep check skipped: no CAD loaded]</td><td><span class='mini-badge' style='color:#f5d276;background:rgba(245,158,11,0.16);border:1px solid #8a6a1c'>UNAPPROVED</span></td><td><span class='mini-badge' style='color:#22c55e;background:rgba(34,197,94,0.14)'>PASS</span></td></tr></tbody>
+            <tbody><tr><td><strong>Q1_BowdenExtBody</strong> &harr; <strong>Q1_Bowden_PTFEBoss</strong><div style='color:#9a9a9a;font-size:11px'></div></td><td><code>factory_thread</code></td><td>Coaxial Thread / Seal (`factory_thread`)</td><td style='font-family:Consolas,monospace;font-size:11.5px'>gap=0.00 mm (&lt;=1.0 mm) | coaxial overlap=1.0 mm (0.11×Ø)</td><td><span class='mini-badge' style='color:#f5d276;background:rgba(245,158,11,0.16);border:1px solid #8a6a1c'>UNAPPROVED</span></td><td><span class='mini-badge' style='color:#22c55e;background:rgba(34,197,94,0.14)'>PASS</span></td></tr><tr><td><strong>MGN12_Rail</strong> &harr; <strong>MGN12H_SteelCore</strong><div style='color:#9a9a9a;font-size:11px'></div></td><td><code>factory_seal</code></td><td>Coaxial Thread / Seal (`factory_seal`)</td><td style='font-family:Consolas,monospace;font-size:11.5px'>gap=0.15 mm (&lt;=1.0 mm) | coaxial overlap=33.4 mm (1.19×Ø)</td><td><span class='mini-badge' style='color:#f5d276;background:rgba(245,158,11,0.16);border:1px solid #8a6a1c'>UNAPPROVED</span></td><td><span class='mini-badge' style='color:#22c55e;background:rgba(34,197,94,0.14)'>PASS</span></td></tr><tr><td><strong>MGN12_Rail (2)</strong> &harr; <strong>MGN12H_SteelCore (2)</strong><div style='color:#9a9a9a;font-size:11px'></div></td><td><code>factory_seal</code></td><td>Coaxial Thread / Seal (`factory_seal`)</td><td style='font-family:Consolas,monospace;font-size:11.5px'>gap=0.15 mm (&lt;=1.0 mm) | coaxial overlap=33.4 mm (1.19×Ø)</td><td><span class='mini-badge' style='color:#f5d276;background:rgba(245,158,11,0.16);border:1px solid #8a6a1c'>UNAPPROVED</span></td><td><span class='mini-badge' style='color:#22c55e;background:rgba(34,197,94,0.14)'>PASS</span></td></tr><tr><td><strong>MGN12_Rail (3)</strong> &harr; <strong>MGN12H_SteelCore (3)</strong><div style='color:#9a9a9a;font-size:11px'></div></td><td><code>factory_seal</code></td><td>Coaxial Thread / Seal (`factory_seal`)</td><td style='font-family:Consolas,monospace;font-size:11.5px'>gap=0.15 mm (&lt;=1.0 mm) | coaxial overlap=33.4 mm (1.19×Ø)</td><td><span class='mini-badge' style='color:#f5d276;background:rgba(245,158,11,0.16);border:1px solid #8a6a1c'>UNAPPROVED</span></td><td><span class='mini-badge' style='color:#22c55e;background:rgba(34,197,94,0.14)'>PASS</span></td></tr><tr><td><strong>MGN9_Rail_H</strong> &harr; <strong>MGN9H_SteelCore</strong><div style='color:#9a9a9a;font-size:11px'></div></td><td><code>factory_seal</code></td><td>Coaxial Thread / Seal (`factory_seal`)</td><td style='font-family:Consolas,monospace;font-size:11.5px'>gap=0.15 mm (&lt;=1.0 mm) | coaxial overlap=30.0 mm (1.44×Ø)</td><td><span class='mini-badge' style='color:#f5d276;background:rgba(245,158,11,0.16);border:1px solid #8a6a1c'>UNAPPROVED</span></td><td><span class='mini-badge' style='color:#22c55e;background:rgba(34,197,94,0.14)'>PASS</span></td></tr><tr><td><strong>MGN9_Rail_H (2)</strong> &harr; <strong>MGN9H_SteelCore (2)</strong><div style='color:#9a9a9a;font-size:11px'></div></td><td><code>factory_seal</code></td><td>Coaxial Thread / Seal (`factory_seal`)</td><td style='font-family:Consolas,monospace;font-size:11.5px'>gap=0.15 mm (&lt;=1.0 mm) | coaxial overlap=30.0 mm (1.44×Ø)</td><td><span class='mini-badge' style='color:#f5d276;background:rgba(245,158,11,0.16);border:1px solid #8a6a1c'>UNAPPROVED</span></td><td><span class='mini-badge' style='color:#22c55e;background:rgba(34,197,94,0.14)'>PASS</span></td></tr><tr><td><strong>MGN9_Rail_C</strong> &harr; <strong>MGN9C_SteelCore</strong><div style='color:#9a9a9a;font-size:11px'></div></td><td><code>factory_seal</code></td><td>Coaxial Thread / Seal (`factory_seal`)</td><td style='font-family:Consolas,monospace;font-size:11.5px'>gap=0.15 mm (&lt;=1.0 mm) | coaxial overlap=19.0 mm (0.91×Ø)</td><td><span class='mini-badge' style='color:#f5d276;background:rgba(245,158,11,0.16);border:1px solid #8a6a1c'>UNAPPROVED</span></td><td><span class='mini-badge' style='color:#22c55e;background:rgba(34,197,94,0.14)'>PASS</span></td></tr><tr><td><strong>MGN9_Rail_C (2)</strong> &harr; <strong>MGN9C_SteelCore (2)</strong><div style='color:#9a9a9a;font-size:11px'></div></td><td><code>factory_seal</code></td><td>Coaxial Thread / Seal (`factory_seal`)</td><td style='font-family:Consolas,monospace;font-size:11.5px'>gap=0.15 mm (&lt;=1.0 mm) | coaxial overlap=19.0 mm (0.91×Ø)</td><td><span class='mini-badge' style='color:#f5d276;background:rgba(245,158,11,0.16);border:1px solid #8a6a1c'>UNAPPROVED</span></td><td><span class='mini-badge' style='color:#22c55e;background:rgba(34,197,94,0.14)'>PASS</span></td></tr><tr><td><strong>NEMA17_FrontCap</strong> &harr; <strong>NEMA17_Shaft</strong><div style='color:#9a9a9a;font-size:11px'></div></td><td><code>factory_seal</code></td><td>Coaxial Thread / Seal (`factory_seal`)</td><td style='font-family:Consolas,monospace;font-size:11.5px'>gap=0.00 mm (&lt;=1.0 mm) | coaxial overlap=9.2 mm (1.84×Ø)</td><td><span class='mini-badge' style='color:#f5d276;background:rgba(245,158,11,0.16);border:1px solid #8a6a1c'>UNAPPROVED</span></td><td><span class='mini-badge' style='color:#22c55e;background:rgba(34,197,94,0.14)'>PASS</span></td></tr><tr><td><strong>NEMA17_FrontCap (2)</strong> &harr; <strong>NEMA17_Shaft (2)</strong><div style='color:#9a9a9a;font-size:11px'></div></td><td><code>factory_seal</code></td><td>Coaxial Thread / Seal (`factory_seal`)</td><td style='font-family:Consolas,monospace;font-size:11.5px'>gap=0.00 mm (&lt;=1.0 mm) | coaxial overlap=9.2 mm (1.84×Ø)</td><td><span class='mini-badge' style='color:#f5d276;background:rgba(245,158,11,0.16);border:1px solid #8a6a1c'>UNAPPROVED</span></td><td><span class='mini-badge' style='color:#22c55e;background:rgba(34,197,94,0.14)'>PASS</span></td></tr><tr><td><strong>NEMA17_FrontCap (3)</strong> &harr; <strong>NEMA17_Shaft (3)</strong><div style='color:#9a9a9a;font-size:11px'></div></td><td><code>factory_seal</code></td><td>Coaxial Thread / Seal (`factory_seal`)</td><td style='font-family:Consolas,monospace;font-size:11.5px'>gap=0.00 mm (&lt;=1.0 mm) | coaxial overlap=9.2 mm (1.84×Ø)</td><td><span class='mini-badge' style='color:#f5d276;background:rgba(245,158,11,0.16);border:1px solid #8a6a1c'>UNAPPROVED</span></td><td><span class='mini-badge' style='color:#22c55e;background:rgba(34,197,94,0.14)'>PASS</span></td></tr><tr><td><strong>NEMA17_FrontCap (4)</strong> &harr; <strong>NEMA17_Shaft (4)</strong><div style='color:#9a9a9a;font-size:11px'></div></td><td><code>factory_seal</code></td><td>Coaxial Thread / Seal (`factory_seal`)</td><td style='font-family:Consolas,monospace;font-size:11.5px'>gap=0.00 mm (&lt;=1.0 mm) | coaxial overlap=9.2 mm (1.84×Ø)</td><td><span class='mini-badge' style='color:#f5d276;background:rgba(245,158,11,0.16);border:1px solid #8a6a1c'>UNAPPROVED</span></td><td><span class='mini-badge' style='color:#22c55e;background:rgba(34,197,94,0.14)'>PASS</span></td></tr><tr><td><strong>NEMA17_FrontCap (5)</strong> &harr; <strong>NEMA17_Shaft (5)</strong><div style='color:#9a9a9a;font-size:11px'></div></td><td><code>factory_seal</code></td><td>Coaxial Thread / Seal (`factory_seal`)</td><td style='font-family:Consolas,monospace;font-size:11.5px'>gap=0.00 mm (&lt;=1.0 mm) | coaxial overlap=9.2 mm (1.84×Ø)</td><td><span class='mini-badge' style='color:#f5d276;background:rgba(245,158,11,0.16);border:1px solid #8a6a1c'>UNAPPROVED</span></td><td><span class='mini-badge' style='color:#22c55e;background:rgba(34,197,94,0.14)'>PASS</span></td></tr><tr><td><strong>NEMA17_Shaft (3)</strong> &harr; <strong>Q1_JawCoupler_N</strong><div style='color:#9a9a9a;font-size:11px'></div></td><td><code>factory_thread</code></td><td>Coaxial Thread / Seal (`factory_thread`)</td><td style='font-family:Consolas,monospace;font-size:11.5px'>gap=0.07 mm (&lt;=1.0 mm) | coaxial overlap=12.9 mm (0.68×Ø)</td><td><span class='mini-badge' style='color:#f5d276;background:rgba(245,158,11,0.16);border:1px solid #8a6a1c'>UNAPPROVED</span></td><td><span class='mini-badge' style='color:#22c55e;background:rgba(34,197,94,0.14)'>PASS</span></td></tr><tr><td><strong>Q1_JawCoupler_N</strong> &harr; <strong>Q1_JawSpider_N</strong><div style='color:#9a9a9a;font-size:11px'></div></td><td><code>factory_seal</code></td><td>Coaxial Thread / Seal (`factory_seal`)</td><td style='font-family:Consolas,monospace;font-size:11.5px'>gap=0.00 mm (&lt;=1.0 mm) | coaxial overlap=6.0 mm (0.31×Ø)</td><td><span class='mini-badge' style='color:#f5d276;background:rgba(245,158,11,0.16);border:1px solid #8a6a1c'>UNAPPROVED</span></td><td><span class='mini-badge' style='color:#22c55e;background:rgba(34,197,94,0.14)'>PASS</span></td></tr><tr><td><strong>Q1_JawCoupler_N</strong> &harr; <strong>Q1_Leadscrew_N</strong><div style='color:#9a9a9a;font-size:11px'></div></td><td><code>factory_thread</code></td><td>Coaxial Thread / Seal (`factory_thread`)</td><td style='font-family:Consolas,monospace;font-size:11.5px'>gap=0.08 mm (&lt;=1.0 mm) | coaxial overlap=11.0 mm (1.38×Ø)</td><td><span class='mini-badge' style='color:#f5d276;background:rgba(245,158,11,0.16);border:1px solid #8a6a1c'>UNAPPROVED</span></td><td><span class='mini-badge' style='color:#22c55e;background:rgba(34,197,94,0.14)'>PASS</span></td></tr><tr><td><strong>Q1_Leadscrew_N</strong> &harr; <strong>Q1_POMNut_N</strong><div style='color:#9a9a9a;font-size:11px'></div></td><td><code>factory_thread</code></td><td>Coaxial Thread / Seal (`factory_thread`)</td><td style='font-family:Consolas,monospace;font-size:11.5px'>gap=0.15 mm (&lt;=1.0 mm) | coaxial overlap=15.0 mm (0.63×Ø)</td><td><span class='mini-badge' style='color:#f5d276;background:rgba(245,158,11,0.16);border:1px solid #8a6a1c'>UNAPPROVED</span></td><td><span class='mini-badge' style='color:#22c55e;background:rgba(34,197,94,0.14)'>PASS</span></td></tr><tr><td><strong>NEMA17_Shaft (4)</strong> &harr; <strong>Q1_JawCoupler_E</strong><div style='color:#9a9a9a;font-size:11px'></div></td><td><code>factory_thread</code></td><td>Coaxial Thread / Seal (`factory_thread`)</td><td style='font-family:Consolas,monospace;font-size:11.5px'>gap=0.07 mm (&lt;=1.0 mm) | coaxial overlap=12.9 mm (0.68×Ø)</td><td><span class='mini-badge' style='color:#f5d276;background:rgba(245,158,11,0.16);border:1px solid #8a6a1c'>UNAPPROVED</span></td><td><span class='mini-badge' style='color:#22c55e;background:rgba(34,197,94,0.14)'>PASS</span></td></tr><tr><td><strong>Q1_JawCoupler_E</strong> &harr; <strong>Q1_JawSpider_E</strong><div style='color:#9a9a9a;font-size:11px'></div></td><td><code>factory_seal</code></td><td>Coaxial Thread / Seal (`factory_seal`)</td><td style='font-family:Consolas,monospace;font-size:11.5px'>gap=0.00 mm (&lt;=1.0 mm) | coaxial overlap=6.0 mm (0.31×Ø)</td><td><span class='mini-badge' style='color:#f5d276;background:rgba(245,158,11,0.16);border:1px solid #8a6a1c'>UNAPPROVED</span></td><td><span class='mini-badge' style='color:#22c55e;background:rgba(34,197,94,0.14)'>PASS</span></td></tr><tr><td><strong>Q1_JawCoupler_E</strong> &harr; <strong>Q1_Leadscrew_E</strong><div style='color:#9a9a9a;font-size:11px'></div></td><td><code>factory_thread</code></td><td>Coaxial Thread / Seal (`factory_thread`)</td><td style='font-family:Consolas,monospace;font-size:11.5px'>gap=0.07 mm (&lt;=1.0 mm) | coaxial overlap=11.0 mm (1.38×Ø)</td><td><span class='mini-badge' style='color:#f5d276;background:rgba(245,158,11,0.16);border:1px solid #8a6a1c'>UNAPPROVED</span></td><td><span class='mini-badge' style='color:#22c55e;background:rgba(34,197,94,0.14)'>PASS</span></td></tr><tr><td><strong>Q1_Leadscrew_E</strong> &harr; <strong>Q1_POMNut_E</strong><div style='color:#9a9a9a;font-size:11px'></div></td><td><code>factory_thread</code></td><td>Coaxial Thread / Seal (`factory_thread`)</td><td style='font-family:Consolas,monospace;font-size:11.5px'>gap=0.15 mm (&lt;=1.0 mm) | coaxial overlap=15.0 mm (0.62×Ø)</td><td><span class='mini-badge' style='color:#f5d276;background:rgba(245,158,11,0.16);border:1px solid #8a6a1c'>UNAPPROVED</span></td><td><span class='mini-badge' style='color:#22c55e;background:rgba(34,197,94,0.14)'>PASS</span></td></tr></tbody>
           </table>
         </section>
 

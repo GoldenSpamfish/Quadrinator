@@ -41,6 +41,9 @@ reports/benchy_p1s_test/timelapse_nosupport/*.avi
 reports/benchy_p1s_test/timelapse_nosupport/*.gif
 reports/benchy_p1s_test/timelapse_nosupport/*.mp4
 reports/benchy_p1s_test/timelapse_nosupport/frames/
+cad/renders/_v51_anim_frames/
+cad/_tmp_*.sc
+cad/parts/_anim_*.sc
 reports/benchy_p1s_test/quadrinator_3d_studio.html
 reports/benchy_scale_study/plate_1.gcode
 reports/benchy_p1s_test/*_sim.gcode

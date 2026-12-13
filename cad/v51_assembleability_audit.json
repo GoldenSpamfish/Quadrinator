@@ -1,7 +1,7 @@
 {
   "fastener_groups_checked": 28,
-  "fastener_groups_passed": 28,
-  "all_passed": true,
+  "fastener_groups_passed": 25,
+  "all_passed": false,
   "open_trough_belts": {
     "north_x_z_mm": 65.5,
     "east_y_z_mm": 172.5,
@@ -19,8 +19,10 @@
       "group": "Base_SeamN_M5",
       "fastener": "3x M5x25 SHCS",
       "axis": "+X",
-      "status": "PASS",
-      "obstructions": []
+      "status": "FAIL",
+      "obstructions": [
+        "Q1_Frame_Base (1188.94 mm\u00b3)"
+      ]
     },
     {
       "step": 1,
@@ -75,8 +77,10 @@
       "group": "Tower_PostSeamN_M5",
       "fastener": "4x M5x25 SHCS",
       "axis": "+X",
-      "status": "PASS",
-      "obstructions": []
+      "status": "FAIL",
+      "obstructions": [
+        "Q1_Corner_Tower (396.31 mm\u00b3)"
+      ]
     },
     {
       "step": 4,
@@ -91,8 +95,11 @@
       "group": "Bowden_Base_M3",
       "fastener": "4x M3x12 SHCS (top)",
       "axis": "+Z",
-      "status": "PASS",
-      "obstructions": []
+      "status": "FAIL",
+      "obstructions": [
+        "NEMA17_RearCap (25.42 mm\u00b3)",
+        "NEMA17_Stator (990.39 mm\u00b3)"
+      ]
     },
     {
       "step": 4,

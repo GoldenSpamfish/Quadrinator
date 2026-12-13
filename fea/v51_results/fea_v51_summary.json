@@ -1,0 +1,125 @@
+{
+  "tapered_ztruss_5052": {
+    "element_type": "C3D10",
+    "n_elements": 55152,
+    "n_nodes": 101075,
+    "u_max_mm": 0.26165,
+    "vm_p99_MPa": 10.7064,
+    "vm_max_MPa": 26.9018,
+    "safety_factor_p99": 18.027,
+    "safety_factor_z_peel": 209.055,
+    "first_mode_hz": 370.249,
+    "modes": [
+      {
+        "mode": 1,
+        "freq_hz": 370.249
+      },
+      {
+        "mode": 2,
+        "freq_hz": 963.602
+      },
+      {
+        "mode": 3,
+        "freq_hz": 1257.684
+      },
+      {
+        "mode": 4,
+        "freq_hz": 1995.439
+      },
+      {
+        "mode": 5,
+        "freq_hz": 3192.169
+      },
+      {
+        "mode": 6,
+        "freq_hz": 4266.64
+      }
+    ],
+    "plot_path": "C:\\Users\\RYAN-PERSONAL\\Engineering\\Quadrinator\\fea\\v51_results\\01_tapered_ztruss_5052\\calculix_fea_modal.png",
+    "mass_g": 44.3
+  },
+  "tapered_ztruss_composite": {
+    "k_ztruss_3d_N_mm": 60.4,
+    "k_composite_N_mm": 128.0,
+    "u_tip_15N_mm": 0.1172,
+    "f1_loaded_worst_hz": 165.1
+  },
+  "monolith_toolhead_pacf": {
+    "element_type": "C3D10",
+    "n_elements": 181605,
+    "n_nodes": 316110,
+    "u_max_mm": 0.02356,
+    "vm_p99_MPa": 0.5761,
+    "vm_max_MPa": 6.6462,
+    "safety_factor_p99": 130.186,
+    "safety_factor_z_peel": 135.615,
+    "first_mode_hz": 1195.437,
+    "modes": [
+      {
+        "mode": 1,
+        "freq_hz": 1195.437
+      },
+      {
+        "mode": 2,
+        "freq_hz": 1409.29
+      },
+      {
+        "mode": 3,
+        "freq_hz": 1814.308
+      },
+      {
+        "mode": 4,
+        "freq_hz": 2443.548
+      },
+      {
+        "mode": 5,
+        "freq_hz": 2746.528
+      },
+      {
+        "mode": 6,
+        "freq_hz": 2818.333
+      }
+    ],
+    "plot_path": "C:\\Users\\RYAN-PERSONAL\\Engineering\\Quadrinator\\fea\\v51_results\\02_monolith_toolhead_pacf\\calculix_fea_modal.png",
+    "mass_g": 75.5
+  },
+  "warren_lgantry_pahtcf": {
+    "element_type": "C3D10",
+    "n_elements": 334457,
+    "n_nodes": 573937,
+    "u_max_mm": 0.03373,
+    "vm_p99_MPa": 0.5071,
+    "vm_max_MPa": 3.6509,
+    "safety_factor_p99": 128.18,
+    "safety_factor_z_peel": 549.618,
+    "first_mode_hz": 838.722,
+    "modes": [
+      {
+        "mode": 1,
+        "freq_hz": 838.722
+      },
+      {
+        "mode": 2,
+        "freq_hz": 893.791
+      },
+      {
+        "mode": 3,
+        "freq_hz": 1038.394
+      },
+      {
+        "mode": 4,
+        "freq_hz": 1088.862
+      },
+      {
+        "mode": 5,
+        "freq_hz": 1110.258
+      },
+      {
+        "mode": 6,
+        "freq_hz": 1126.73
+      }
+    ],
+    "plot_path": "C:\\Users\\RYAN-PERSONAL\\Engineering\\Quadrinator\\fea\\v51_results\\03_warren_lgantry_pahtcf\\calculix_fea_modal.png",
+    "mass_g": 1005.8
+  }
+}

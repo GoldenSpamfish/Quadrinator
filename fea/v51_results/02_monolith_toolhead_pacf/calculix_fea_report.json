@@ -1,0 +1,131 @@
+{
+  "n_nodes": 316110,
+  "n_elements": 181605,
+  "element_type": "C3D10",
+  "mesh_size_mm": 3.2,
+  "volume_cm3": 61.872,
+  "mass_g": 75.48,
+  "n_fixed_nodes": 60966,
+  "n_loaded_nodes": 101943,
+  "total_applied_force_N": [
+    -10.0,
+    -10.0,
+    -5.0
+  ],
+  "u_max_mm": 0.02356,
+  "u_max_xyz_mm": [
+    59.19,
+    16.76,
+    51.5
+  ],
+  "u_max_vec_mm": [
+    -0.02046,
+    -0.00841,
+    -0.00811
+  ],
+  "vm_max_MPa": 6.6462,
+  "vm_p99_MPa": 0.5761,
+  "z_peel_max_MPa": 1.9979,
+  "z_peel_p99_MPa": 0.3097,
+  "hotspots": [
+    {
+      "vm_MPa": 6.646,
+      "szz_MPa": 0.458,
+      "u_mm": 0.0025,
+      "xyz_mm": [
+        44.06,
+        15.0,
+        86.97
+      ]
+    },
+    {
+      "vm_MPa": 1.928,
+      "szz_MPa": 0.659,
+      "u_mm": 0.0106,
+      "xyz_mm": [
+        50.13,
+        26.84,
+        69.15
+      ]
+    },
+    {
+      "vm_MPa": 1.11,
+      "szz_MPa": -0.956,
+      "u_mm": 0.002,
+      "xyz_mm": [
+        22.38,
+        49.96,
+        80.34
+      ]
+    },
+    {
+      "vm_MPa": 0.755,
+      "szz_MPa": -0.033,
+      "u_mm": 0.0139,
+      "xyz_mm": [
+        28.35,
+        31.25,
+        62.26
+      ]
+    },
+    {
+      "vm_MPa": 0.608,
+      "szz_MPa": 0.622,
+      "u_mm": 0.0001,
+      "xyz_mm": [
+        35.17,
+        64.17,
+        113.12
+      ]
+    }
+  ],
+  "modes": [
+    {
+      "mode": 1,
+      "freq_hz": 1195.437
+    },
+    {
+      "mode": 2,
+      "freq_hz": 1409.29
+    },
+    {
+      "mode": 3,
+      "freq_hz": 1814.308
+    },
+    {
+      "mode": 4,
+      "freq_hz": 2443.548
+    },
+    {
+      "mode": 5,
+      "freq_hz": 2746.528
+    },
+    {
+      "mode": 6,
+      "freq_hz": 2818.333
+    }
+  ],
+  "first_mode_hz": 1195.437,
+  "part_name": "Rev 5.1 Monolithic Subtractive PPA-CF Toolhead (5G + 15N)",
+  "material": {
+    "name": "Bambu PPA-CF FDM (Orthotropic)",
+    "E_xy_MPa": 5500.0,
+    "E_z_MPa": 3200.0,
+    "nu": 0.35,
+    "density_kg_m3": 1220.0,
+    "yield_MPa": 75.0,
+    "interlayer_yield_MPa": 42.0,
+    "orthotropic": true
+  },
+  "safety_factor_p99": 130.186,
+  "safety_factor_peak": 11.285,
+  "safety_factor_z_peel": 135.615,
+  "min_safety_factor": 2.5,
+  "max_deflection_mm": 0.1,
+  "min_first_mode_hz": 180.0,
+  "excitation_hz": null,
+  "elapsed_s": 174.7,
+  "resonance_separation_pct": null,
+  "plot_path": "C:\\Users\\RYAN-PERSONAL\\Engineering\\Quadrinator\\fea\\v51_results\\02_monolith_toolhead_pacf\\calculix_fea_modal.png",
+  "report_path": "C:\\Users\\RYAN-PERSONAL\\Engineering\\Quadrinator\\fea\\v51_results\\02_monolith_toolhead_pacf\\calculix_fea_report.json"
+}

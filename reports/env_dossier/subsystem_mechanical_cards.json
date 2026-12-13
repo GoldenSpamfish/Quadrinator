@@ -1,19 +1,620 @@
 [
   {
+    "check_id": "sys.requirements_integrity",
+    "title": "Requirements Lockfile & Hard Safety-Floor Anti-Tamper Gate",
+    "discipline": "software",
+    "tier": 0,
+    "status": "WARN",
+    "summary": "0 hard floor violations, but lockfile status is ABSENT (2 notice(s) \u2014 pin via `env-lock.exe`).",
+    "solver": "env.requirements_lock",
+    "backend": "windows-native",
+    "margin": 0.0,
+    "confidence_note": "Guards against silent loosening of safety factors, thermal ceilings, HDT, or required control modes.",
+    "elapsed_s": 0.001,
+    "cache_key": "ebd80137d039726a",
+    "cached": false,
+    "timestamp_utc": "2026-12-13T21:13:54.048581+00:00",
+    "metrics": [
+      {
+        "name": "Hard Safety Floor Violations",
+        "value": 0,
+        "unit": "",
+        "limit": "0",
+        "margin": 1.0,
+        "status": "PASS"
+      },
+      {
+        "name": "Requirements Lockfile Status",
+        "value": "ABSENT",
+        "unit": "",
+        "limit": "MATCH",
+        "margin": 0.0,
+        "status": "WARN"
+      },
+      {
+        "name": "Loosened Locked Limits",
+        "value": 0,
+        "unit": "",
+        "limit": "0",
+        "margin": 1.0,
+        "status": "PASS"
+      },
+      {
+        "name": "Snapshot SHA-256 (12)",
+        "value": "4ff55539c3d8",
+        "unit": "",
+        "limit": null,
+        "margin": null,
+        "status": "PASS"
+      }
+    ],
+    "culprits": [
+      {
+        "entity": "requirements.lock.json",
+        "message": "No `requirements.lock.json` found beside system.yaml \u2014 requirements are protected by hard domain floors only, not pinned against gradual spec drift.",
+        "severity": "WARN",
+        "location_xyz_mm": null,
+        "suggested_fix": "Run `env-lock.exe system.yaml` once your requirements are set so AI chats cannot silently loosen limits.",
+        "contribution_pct": null
+      },
+      {
+        "entity": "retention_declared_joints",
+        "message": "21 non-bolted declared_joint(s) in retention_config.json are not yet pinned in `requirements.lock.json`.",
+        "severity": "WARN",
+        "location_xyz_mm": null,
+        "suggested_fix": "Review the Declared Joints Quarantine table in readiness_dossier.html and run `env-lock.exe system.yaml`.",
+        "contribution_pct": null
+      }
+    ],
+    "artifacts": [],
+    "raw": {
+      "lock_path": "C:\\Users\\RYAN-PERSONAL\\Engineering\\Quadrinator\\requirements.lock.json",
+      "lock_state": "ABSENT",
+      "floor_violations": 0,
+      "loosened_count": 0,
+      "changed_count": 0,
+      "current_sha256": "4ff55539c3d848cadaa9b3be1da561ec52bcee9cec9ee07d89c84faed4e76f5a",
+      "declared_joints_count": 21,
+      "declared_joints_sha256": "747fbb937d07f3a07207d88129799312500d72ef0f2c781f7d956bcd6c772fee"
+    }
+  },
+  {
+    "check_id": "sys.artifact_provenance_and_consistency",
+    "title": "Artifact Provenance, Freshness & CAD/KiCad Cross-Verification",
+    "discipline": "assembly",
+    "tier": 1,
+    "status": "PASS",
+    "summary": "Audited 0 ingested report(s) (0 stale, 0 critical), 0 cross-domain physics parity checks (0 mismatch), 0 direct CAD/KiCad ground-truth checks (0 issue), 0 hidden KiCad waiver(s).",
+    "solver": "env.integrity_audit",
+    "backend": "windows-native",
+    "margin": 1.0,
+    "confidence_note": "Verifies reports are fresher than CAD/KiCad source edits and cross-checks system.yaml against real CAD bodies & placed KiCad symbols.",
+    "elapsed_s": 2.792,
+    "cache_key": "be311e8aa1ac2129",
+    "cached": false,
+    "timestamp_utc": "2026-12-13T21:13:56.844403+00:00",
+    "metrics": [
+      {
+        "name": "Stale Critical Reports",
+        "value": 0,
+        "unit": "",
+        "limit": "0",
+        "margin": 1.0,
+        "status": "PASS"
+      },
+      {
+        "name": "Cross-Domain Parity Checks",
+        "value": "0/0",
+        "unit": "",
+        "limit": "100%",
+        "margin": null,
+        "status": "PASS"
+      },
+      {
+        "name": "Direct CAD/KiCad Ground-Truth",
+        "value": "0/0",
+        "unit": "",
+        "limit": "100%",
+        "margin": null,
+        "status": "PASS"
+      },
+      {
+        "name": "Hidden KiCad ERC/DRC Waivers",
+        "value": 0,
+        "unit": "",
+        "limit": "0",
+        "margin": null,
+        "status": "PASS"
+      },
+      {
+        "name": "Placed KiCad Schematic Parts",
+        "value": 0,
+        "unit": "",
+        "limit": null,
+        "margin": null,
+        "status": "PASS"
+      }
+    ],
+    "culprits": [],
+    "artifacts": [
+      {
+        "label": "Anti-Cheat Provenance & Parity Dashboard",
+        "path": "C:\\Users\\RYAN-PERSONAL\\Engineering\\Quadrinator\\reports\\env_dossier\\integrity_provenance_audit.png",
+        "kind": "image"
+      }
+    ],
+    "raw": {
+      "pillars": {
+        "CAD Provenance": "PASS",
+        "EDA Provenance": "PASS",
+        "Physics Parity": "PASS",
+        "CAD/KiCad Truth": "PASS"
+      },
+      "stale_reports": [],
+      "excluded_eda_waivers": 0,
+      "kicad_placed_count": 0
+    }
+  },
+  {
+    "check_id": "mech.sketch_hygiene",
+    "title": "Sketch Hygiene (0 Fix / 0 DOF / 0 Custom Planes)",
+    "discipline": "dfm",
+    "tier": 1,
+    "status": "PASS",
+    "summary": "Audited 270 sketches across 12 part files (Fix=0, DOF!=0=0, custom_planes=0).",
+    "solver": "cad_adapters.solidcraft.sketch_audit",
+    "backend": "windows-native",
+    "margin": 1.0,
+    "confidence_note": "",
+    "elapsed_s": 22.967,
+    "cache_key": "7044c774328ceaf1",
+    "cached": false,
+    "timestamp_utc": "2026-12-13T21:14:19.820672+00:00",
+    "metrics": [
+      {
+        "name": "Sketches Audited",
+        "value": 270,
+        "unit": "",
+        "limit": null,
+        "margin": null,
+        "status": "PASS"
+      },
+      {
+        "name": "Hidden Fix Points",
+        "value": 0,
+        "unit": "",
+        "limit": "0",
+        "margin": 1.0,
+        "status": "PASS"
+      },
+      {
+        "name": "Non-Zero DOF Sketches",
+        "value": 0,
+        "unit": "",
+        "limit": "0",
+        "margin": 1.0,
+        "status": "PASS"
+      },
+      {
+        "name": "Floating Custom Planes",
+        "value": 0,
+        "unit": "",
+        "limit": "0",
+        "margin": 1.0,
+        "status": "PASS"
+      }
+    ],
+    "culprits": [],
+    "artifacts": [],
+    "raw": {}
+  },
+  {
+    "check_id": "mech.retention_graph",
+    "title": "6-DOF Structural Retention, Load-Path & Declared-Joint B-Rep Proof",
+    "discipline": "assembly",
+    "tier": 1,
+    "status": "WARN",
+    "summary": "Audited 64 structural bodies (64/64 grounded, 0 detached), 151 fasteners & 72 joint links: 0 FAIL, 69 WARN; declared joints proof: 21/21 PASS (0 FAIL).",
+    "solver": "cad_adapters.solidcraft.retention_audit + retention_joint_proof",
+    "backend": "windows-native",
+    "margin": -1.0,
+    "confidence_note": "",
+    "elapsed_s": 58.104,
+    "cache_key": "7044c774328ceaf1",
+    "cached": false,
+    "timestamp_utc": "2026-12-13T21:15:53.058316+00:00",
+    "metrics": [
+      {
+        "name": "Structural Bodies Grounded",
+        "value": "64/64",
+        "unit": "",
+        "limit": "64/64",
+        "margin": 1.0,
+        "status": "PASS"
+      },
+      {
+        "name": "Fasteners Audited",
+        "value": 151,
+        "unit": "",
+        "limit": null,
+        "margin": null,
+        "status": "PASS"
+      },
+      {
+        "name": "Verified Joint Links",
+        "value": 72,
+        "unit": "",
+        "limit": null,
+        "margin": null,
+        "status": "PASS"
+      },
+      {
+        "name": "CRITICAL/FAIL Defects",
+        "value": 0,
+        "unit": "",
+        "limit": "0",
+        "margin": 1.0,
+        "status": "PASS"
+      },
+      {
+        "name": "Warnings",
+        "value": 69,
+        "unit": "",
+        "limit": "0",
+        "margin": 0.0,
+        "status": "WARN"
+      },
+      {
+        "name": "Declared Joints B-Rep Proof",
+        "value": "21/21 OK",
+        "unit": "",
+        "limit": "21/21 backed",
+        "margin": 1.0,
+        "status": "PASS"
+      }
+    ],
+    "culprits": [
+      {
+        "entity": "Pin_IdlerX",
+        "message": "Fastener `Pin_IdlerX` head bearing ring only 0% supported (0/12 probes) at (14.0, 205.5, 73.3) \u2014 check counterbore breach or edge overhang!",
+        "severity": "WARN",
+        "location_xyz_mm": null,
+        "suggested_fix": null,
+        "contribution_pct": null
+      },
+      {
+        "entity": "Pin_IdlerY",
+        "message": "Fastener `Pin_IdlerY` head bearing ring only 0% supported (0/12 probes) at (205.5, 14.0, 180.3) \u2014 check counterbore breach or edge overhang!",
+        "severity": "WARN",
+        "location_xyz_mm": null,
+        "suggested_fix": null,
+        "contribution_pct": null
+      },
+      {
+        "entity": "Q1_Frame_Base",
+        "message": "Unoccupied concave bore \u00d88.3mm (len 4.2mm) on `Q1_Frame_Base` at (255.5, 2.1, -40.0) \u2014 no screw, insert, cable, COTS part, or declared function!",
+        "severity": "WARN",
+        "location_xyz_mm": null,
+        "suggested_fix": null,
+        "contribution_pct": null
+      },
+      {
+        "entity": "Q1_Frame_Base",
+        "message": "Unoccupied concave bore \u00d84.4mm (len 3.0mm) on `Q1_Frame_Base` at (224.0, 224.0, -77.5) \u2014 no screw, insert, cable, COTS part, or declared function!",
+        "severity": "WARN",
+        "location_xyz_mm": null,
+        "suggested_fix": null,
+        "contribution_pct": null
+      },
+      {
+        "entity": "Q1_Frame_Base",
+        "message": "Unoccupied concave bore \u00d86.9mm (len 9.5mm) on `Q1_Frame_Base` at (8.0, 141.0, -33.2) \u2014 no screw, insert, cable, COTS part, or declared function!",
+        "severity": "WARN",
+        "location_xyz_mm": null,
+        "suggested_fix": null,
+        "contribution_pct": null
+      },
+      {
+        "entity": "Q1_Frame_Base",
+        "message": "Unoccupied concave bore \u00d85.6mm (len 6.0mm) on `Q1_Frame_Base` at (132.0, 153.0, -79.0) \u2014 no screw, insert, cable, COTS part, or declared function!",
+        "severity": "WARN",
+        "location_xyz_mm": null,
+        "suggested_fix": null,
+        "contribution_pct": null
+      },
+      {
+        "entity": "Q1_Frame_Base",
+        "message": "Unoccupied concave bore \u00d85.4mm (len 14.0mm) on `Q1_Frame_Base` at (7.0, 255.5, -60.0) \u2014 no screw, insert, cable, COTS part, or declared function!",
+        "severity": "WARN",
+        "location_xyz_mm": null,
+        "suggested_fix": null,
+        "contribution_pct": null
+      },
+      {
+        "entity": "Q1_Frame_Base",
+        "message": "Unoccupied concave bore \u00d85.4mm (len 14.0mm) on `Q1_Frame_Base` at (7.0, 255.5, -20.0) \u2014 no screw, insert, cable, COTS part, or declared function!",
+        "severity": "WARN",
+        "location_xyz_mm": null,
+        "suggested_fix": null,
+        "contribution_pct": null
+      },
+      {
+        "entity": "Q1_Frame_Base",
+        "message": "Unoccupied concave bore \u00d85.4mm (len 14.0mm) on `Q1_Frame_Base` at (7.0, 255.5, 22.0) \u2014 no screw, insert, cable, COTS part, or declared function!",
+        "severity": "WARN",
+        "location_xyz_mm": null,
+        "suggested_fix": null,
+        "contribution_pct": null
+      },
+      {
+        "entity": "Q1_Frame_Base",
+        "message": "Unoccupied concave bore \u00d85.4mm (len 14.0mm) on `Q1_Frame_Base` at (255.5, 7.0, -60.0) \u2014 no screw, insert, cable, COTS part, or declared function!",
+        "severity": "WARN",
+        "location_xyz_mm": null,
+        "suggested_fix": null,
+        "contribution_pct": null
+      }
+    ],
+    "artifacts": [],
+    "raw": {
+      "declared_joint_audit": {
+        "total_declared_joints": 21,
+        "passed": 21,
+        "failed": 0,
+        "warned": 0,
+        "meshes_verified": true,
+        "pass": true,
+        "joints": [
+          {
+            "a": "Q1_BowdenExtBody",
+            "b": "Q1_Bowden_PTFEBoss",
+            "mechanism": "factory_thread",
+            "force_source": "Coaxial Thread / Seal (`factory_thread`)",
+            "proof_summary": "gap=0.00 mm (<=1.0 mm) | coaxial overlap=1.0 mm (0.11\u00d7\u00d8)",
+            "status": "PASS",
+            "code": "VERIFIED",
+            "locked": false,
+            "note": ""
+          },
+          {
+            "a": "MGN12_Rail",
+            "b": "MGN12H_SteelCore",
+            "mechanism": "factory_seal",
+            "force_source": "Coaxial Thread / Seal (`factory_seal`)",
+            "proof_summary": "gap=0.15 mm (<=1.0 mm) | coaxial overlap=33.4 mm (1.19\u00d7\u00d8)",
+            "status": "PASS",
+            "code": "VERIFIED",
+            "locked": false,
+            "note": ""
+          },
+          {
+            "a": "MGN12_Rail (2)",
+            "b": "MGN12H_SteelCore (2)",
+            "mechanism": "factory_seal",
+            "force_source": "Coaxial Thread / Seal (`factory_seal`)",
+            "proof_summary": "gap=0.15 mm (<=1.0 mm) | coaxial overlap=33.4 mm (1.19\u00d7\u00d8)",
+            "status": "PASS",
+            "code": "VERIFIED",
+            "locked": false,
+            "note": ""
+          },
+          {
+            "a": "MGN12_Rail (3)",
+            "b": "MGN12H_SteelCore (3)",
+            "mechanism": "factory_seal",
+            "force_source": "Coaxial Thread / Seal (`factory_seal`)",
+            "proof_summary": "gap=0.15 mm (<=1.0 mm) | coaxial overlap=33.4 mm (1.19\u00d7\u00d8)",
+            "status": "PASS",
+            "code": "VERIFIED",
+            "locked": false,
+            "note": ""
+          },
+          {
+            "a": "MGN9_Rail_H",
+            "b": "MGN9H_SteelCore",
+            "mechanism": "factory_seal",
+            "force_source": "Coaxial Thread / Seal (`factory_seal`)",
+            "proof_summary": "gap=0.15 mm (<=1.0 mm) | coaxial overlap=30.0 mm (1.44\u00d7\u00d8)",
+            "status": "PASS",
+            "code": "VERIFIED",
+            "locked": false,
+            "note": ""
+          },
+          {
+            "a": "MGN9_Rail_H (2)",
+            "b": "MGN9H_SteelCore (2)",
+            "mechanism": "factory_seal",
+            "force_source": "Coaxial Thread / Seal (`factory_seal`)",
+            "proof_summary": "gap=0.15 mm (<=1.0 mm) | coaxial overlap=30.0 mm (1.44\u00d7\u00d8)",
+            "status": "PASS",
+            "code": "VERIFIED",
+            "locked": false,
+            "note": ""
+          },
+          {
+            "a": "MGN9_Rail_C",
+            "b": "MGN9C_SteelCore",
+            "mechanism": "factory_seal",
+            "force_source": "Coaxial Thread / Seal (`factory_seal`)",
+            "proof_summary": "gap=0.15 mm (<=1.0 mm) | coaxial overlap=19.0 mm (0.91\u00d7\u00d8)",
+            "status": "PASS",
+            "code": "VERIFIED",
+            "locked": false,
+            "note": ""
+          },
+          {
+            "a": "MGN9_Rail_C (2)",
+            "b": "MGN9C_SteelCore (2)",
+            "mechanism": "factory_seal",
+            "force_source": "Coaxial Thread / Seal (`factory_seal`)",
+            "proof_summary": "gap=0.15 mm (<=1.0 mm) | coaxial overlap=19.0 mm (0.91\u00d7\u00d8)",
+            "status": "PASS",
+            "code": "VERIFIED",
+            "locked": false,
+            "note": ""
+          },
+          {
+            "a": "NEMA17_FrontCap",
+            "b": "NEMA17_Shaft",
+            "mechanism": "factory_seal",
+            "force_source": "Coaxial Thread / Seal (`factory_seal`)",
+            "proof_summary": "gap=0.00 mm (<=1.0 mm) | coaxial overlap=9.2 mm (1.84\u00d7\u00d8)",
+            "status": "PASS",
+            "code": "VERIFIED",
+            "locked": false,
+            "note": ""
+          },
+          {
+            "a": "NEMA17_FrontCap (2)",
+            "b": "NEMA17_Shaft (2)",
+            "mechanism": "factory_seal",
+            "force_source": "Coaxial Thread / Seal (`factory_seal`)",
+            "proof_summary": "gap=0.00 mm (<=1.0 mm) | coaxial overlap=9.2 mm (1.84\u00d7\u00d8)",
+            "status": "PASS",
+            "code": "VERIFIED",
+            "locked": false,
+            "note": ""
+          },
+          {
+            "a": "NEMA17_FrontCap (3)",
+            "b": "NEMA17_Shaft (3)",
+            "mechanism": "factory_seal",
+            "force_source": "Coaxial Thread / Seal (`factory_seal`)",
+            "proof_summary": "gap=0.00 mm (<=1.0 mm) | coaxial overlap=9.2 mm (1.84\u00d7\u00d8)",
+            "status": "PASS",
+            "code": "VERIFIED",
+            "locked": false,
+            "note": ""
+          },
+          {
+            "a": "NEMA17_FrontCap (4)",
+            "b": "NEMA17_Shaft (4)",
+            "mechanism": "factory_seal",
+            "force_source": "Coaxial Thread / Seal (`factory_seal`)",
+            "proof_summary": "gap=0.00 mm (<=1.0 mm) | coaxial overlap=9.2 mm (1.84\u00d7\u00d8)",
+            "status": "PASS",
+            "code": "VERIFIED",
+            "locked": false,
+            "note": ""
+          },
+          {
+            "a": "NEMA17_FrontCap (5)",
+            "b": "NEMA17_Shaft (5)",
+            "mechanism": "factory_seal",
+            "force_source": "Coaxial Thread / Seal (`factory_seal`)",
+            "proof_summary": "gap=0.00 mm (<=1.0 mm) | coaxial overlap=9.2 mm (1.84\u00d7\u00d8)",
+            "status": "PASS",
+            "code": "VERIFIED",
+            "locked": false,
+            "note": ""
+          },
+          {
+            "a": "NEMA17_Shaft (3)",
+            "b": "Q1_JawCoupler_N",
+            "mechanism": "factory_thread",
+            "force_source": "Coaxial Thread / Seal (`factory_thread`)",
+            "proof_summary": "gap=0.07 mm (<=1.0 mm) | coaxial overlap=12.9 mm (0.68\u00d7\u00d8)",
+            "status": "PASS",
+            "code": "VERIFIED",
+            "locked": false,
+            "note": ""
+          },
+          {
+            "a": "Q1_JawCoupler_N",
+            "b": "Q1_JawSpider_N",
+            "mechanism": "factory_seal",
+            "force_source": "Coaxial Thread / Seal (`factory_seal`)",
+            "proof_summary": "gap=0.00 mm (<=1.0 mm) | coaxial overlap=6.0 mm (0.31\u00d7\u00d8)",
+            "status": "PASS",
+            "code": "VERIFIED",
+            "locked": false,
+            "note": ""
+          },
+          {
+            "a": "Q1_JawCoupler_N",
+            "b": "Q1_Leadscrew_N",
+            "mechanism": "factory_thread",
+            "force_source": "Coaxial Thread / Seal (`factory_thread`)",
+            "proof_summary": "gap=0.08 mm (<=1.0 mm) | coaxial overlap=11.0 mm (1.38\u00d7\u00d8)",
+            "status": "PASS",
+            "code": "VERIFIED",
+            "locked": false,
+            "note": ""
+          },
+          {
+            "a": "Q1_Leadscrew_N",
+            "b": "Q1_POMNut_N",
+            "mechanism": "factory_thread",
+            "force_source": "Coaxial Thread / Seal (`factory_thread`)",
+            "proof_summary": "gap=0.15 mm (<=1.0 mm) | coaxial overlap=15.0 mm (0.63\u00d7\u00d8)",
+            "status": "PASS",
+            "code": "VERIFIED",
+            "locked": false,
+            "note": ""
+          },
+          {
+            "a": "NEMA17_Shaft (4)",
+            "b": "Q1_JawCoupler_E",
+            "mechanism": "factory_thread",
+            "force_source": "Coaxial Thread / Seal (`factory_thread`)",
+            "proof_summary": "gap=0.07 mm (<=1.0 mm) | coaxial overlap=12.9 mm (0.68\u00d7\u00d8)",
+            "status": "PASS",
+            "code": "VERIFIED",
+            "locked": false,
+            "note": ""
+          },
+          {
+            "a": "Q1_JawCoupler_E",
+            "b": "Q1_JawSpider_E",
+            "mechanism": "factory_seal",
+            "force_source": "Coaxial Thread / Seal (`factory_seal`)",
+            "proof_summary": "gap=0.00 mm (<=1.0 mm) | coaxial overlap=6.0 mm (0.31\u00d7\u00d8)",
+            "status": "PASS",
+            "code": "VERIFIED",
+            "locked": false,
+            "note": ""
+          },
+          {
+            "a": "Q1_JawCoupler_E",
+            "b": "Q1_Leadscrew_E",
+            "mechanism": "factory_thread",
+            "force_source": "Coaxial Thread / Seal (`factory_thread`)",
+            "proof_summary": "gap=0.07 mm (<=1.0 mm) | coaxial overlap=11.0 mm (1.38\u00d7\u00d8)",
+            "status": "PASS",
+            "code": "VERIFIED",
+            "locked": false,
+            "note": ""
+          },
+          {
+            "a": "Q1_Leadscrew_E",
+            "b": "Q1_POMNut_E",
+            "mechanism": "factory_thread",
+            "force_source": "Coaxial Thread / Seal (`factory_thread`)",
+            "proof_summary": "gap=0.15 mm (<=1.0 mm) | coaxial overlap=15.0 mm (0.62\u00d7\u00d8)",
+            "status": "PASS",
+            "code": "VERIFIED",
+            "locked": false,
+            "note": ""
+          }
+        ]
+      }
+    }
+  },
+  {
     "check_id": "mech.thin_wall_sharp_edges",
     "title": "3D Thin-Wall, Knife-Edge & Sharp-Corner Audit",
     "discipline": "dfm",
     "tier": 1,
-    "status": "FAIL",
-    "summary": "Audited 13 fabricated bodies via 3D ray-casting + mesh dihedral check (1 FAIL, 8 WARN): worst min_wall=1.16 mm, total acute knife-edges (<38\u00b0)=0.1 mm, major exposed sharp ridges=41523 mm.",
+    "status": "WARN",
+    "summary": "Audited 13 fabricated bodies via 3D ray-casting + mesh dihedral check (0 FAIL, 9 WARN): worst min_wall=1.59 mm, total acute knife-edges (<38\u00b0)=0.1 mm, major exposed sharp ridges=41227 mm.",
     "solver": "solvers.thin_wall_audit",
     "backend": "windows-native",
-    "margin": -0.23,
+    "margin": 0.06,
     "confidence_note": "Vectorized M\u00f6ller-Trumbore ray-cast (6000 pts/body) + tuned dihedral audit (<38\u00b0 hard, 38\u201355\u00b0 w/ thin wall; 11/13 bodies from incremental content-hash cache).",
-    "elapsed_s": 6.069,
-    "cache_key": "66aaf38d5d72a6e7",
+    "elapsed_s": 6.16,
+    "cache_key": "aa82b392a0c92a12",
     "cached": false,
-    "timestamp_utc": "2026-12-13T20:45:44.630980+00:00",
+    "timestamp_utc": "2026-12-13T21:15:59.232513+00:00",
     "metrics": [
       {
         "name": "Bodies Audited",
@@ -25,11 +626,11 @@
       },
       {
         "name": "Worst Min Wall",
-        "value": "1.16 mm",
+        "value": "1.59 mm",
         "unit": "",
         "limit": ">= 1.5 mm",
-        "margin": -0.23,
-        "status": "FAIL"
+        "margin": 0.06,
+        "status": "WARN"
       },
       {
         "name": "Acute Knife-Edges",
@@ -41,7 +642,7 @@
       },
       {
         "name": "Major Exposed Sharp Ridges",
-        "value": 41523.1,
+        "value": 41227.1,
         "unit": "mm",
         "limit": null,
         "margin": null,
@@ -49,7 +650,7 @@
       },
       {
         "name": "FAIL / WARN Bodies",
-        "value": "1 / 8",
+        "value": "0 / 9",
         "unit": "",
         "limit": "0 FAIL",
         "margin": null,
@@ -59,10 +660,10 @@
     "culprits": [
       {
         "entity": "Crossing_Lower_Deck",
-        "message": "min_wall=1.16mm (crit=0, fail=10 @ [38.7, 27.1, 62.3])",
-        "severity": "FAIL",
+        "message": "min_wall=1.60mm (< 2.0mm target); unfilleted sharp exterior ridges=4379mm",
+        "severity": "WARN",
         "location_xyz_mm": null,
-        "suggested_fix": "Thicken local wall to >= 2.0 mm, eliminate shallow grazing Boolean cuts, and add rolling fillets (R >= 1.5 mm).",
+        "suggested_fix": "Break exposed 90-deg handling corners with R=1.2-2.5mm fillets or chamfers.",
         "contribution_pct": null
       },
       {
@@ -104,14 +705,6 @@
         "location_xyz_mm": null,
         "suggested_fix": "Break exposed 90-deg handling corners with R=1.2-2.5mm fillets or chamfers.",
         "contribution_pct": null
-      },
-      {
-        "entity": "Q1_BowdenExtBody",
-        "message": "unfilleted sharp exterior ridges=1896mm",
-        "severity": "WARN",
-        "location_xyz_mm": null,
-        "suggested_fix": "Break exposed 90-deg handling corners with R=1.2-2.5mm fillets or chamfers.",
-        "contribution_pct": null
       }
     ],
     "artifacts": [
@@ -123,12 +716,12 @@
     ],
     "raw": {
       "parts_audited": 13,
-      "fail_parts": 1,
-      "warn_parts": 8,
-      "min_wall_mm": 1.157,
+      "fail_parts": 0,
+      "warn_parts": 9,
+      "min_wall_mm": 1.591,
       "total_knife_edge_mm": 0.1,
       "max_part_knife_edge_mm": 0.1,
-      "total_major_sharp_edge_mm": 41523.1
+      "total_major_sharp_edge_mm": 41227.1
     }
   }
 ]

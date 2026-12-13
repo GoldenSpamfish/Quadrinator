@@ -152,8 +152,13 @@ def _add_hud(img_path: Path, title: str, subtitle: str, badge: str) -> Image.Ima
     draw.text((16, 30), subtitle, fill=(224, 224, 224), font=f_sub)
     # Right-side status pill
     bx0 = w - 255
-    draw.rectangle([bx0, 10, w - 14, 42], fill=(26, 46, 32), outline=(46, 204, 113), width=1)
-    draw.text((bx0 + 12, 18), badge, fill=(46, 204, 113), font=f_sub)
+    is_bad = ("HIT" in badge and "0 HIT" not in badge) or ("FAIL" in badge)
+    if is_bad:
+        draw.rectangle([bx0, 10, w - 14, 42], fill=(56, 22, 22), outline=(231, 76, 60), width=1)
+        draw.text((bx0 + 12, 18), badge, fill=(231, 76, 60), font=f_sub)
+    else:
+        draw.rectangle([bx0, 10, w - 14, 42], fill=(26, 46, 32), outline=(46, 204, 113), width=1)
+        draw.text((bx0 + 12, 18), badge, fill=(46, 204, 113), font=f_sub)
     return im
 
 
@@ -162,9 +167,7 @@ def run_motion_animation_proof() -> None:
     anim_dir = c.RENDERS_DIR / "_v51_anim_frames"
     anim_dir.mkdir(parents=True, exist_ok=True)
     zt = c.TOWER_Z_TOP
-
-    # Ensure canonical nominal crossing/monolith is on disk BEFORE rigid-translation frames!
-    th5.build_crossing_and_umbilicals_v5(c.CX_NOM, c.CY_NOM, build_full_hose=False)
+    # Do NOT overwrite cad/parts/*.sc here (keep full CPAP hoses intact on disk!).
 
     # 16 Choreographed Full-Volume Frames: (label, (q1_x, q1_y), (q2_x, q2_y), z_lift_mm, run_brep_check)
     # Q1 & Q3 share Pose A (180° symmetric); Q2 & Q4 share Pose B (180° symmetric) -> staggered non-colliding crossover!

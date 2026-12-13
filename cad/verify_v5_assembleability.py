@@ -24,11 +24,8 @@ import v5_common as c  # noqa: E402
 
 
 def _eval_interferences(sc_path: Path) -> List[Dict[str, Any]]:
-    res = sc.eval_design(sc_path, commands=[sc.cmd("inspect.interference")])
-    hits: List[Dict[str, Any]] = []
-    for cr in res.get("command_results", []):
-        hits.extend(cr.get("interferences", cr.get("pairs", [])))
-    return [h for h in hits if h.get("volume_mm3", h.get("volume", 1.0)) > 0.08]
+    real, _ = c.run_brep_interference(sc_path, thresh_mm3=0.08)
+    return real
 
 
 def _driver_cyl_cmds(name: str, p_start: Tuple[float, float, float], axis: str, length: float = 45.0, dia: float = 5.8) -> List[sc.Cmd]:
@@ -158,7 +155,8 @@ def run_assembleability_audit() -> Dict[str, Any]:
         hits = _eval_interferences(tmp_asm)
         hit_map: Dict[str, List[str]] = {}
         for h in hits:
-            a, b = str(h.get("body_a", h.get("bodyA", ""))), str(h.get("body_b", h.get("bodyB", "")))
+            a = str(h.get("a", h.get("body_a", h.get("bodyA", ""))))
+            b = str(h.get("b", h.get("body_b", h.get("bodyB", ""))))
             for np_, no_ in ((a, b), (b, a)):
                 if "Probe_" in np_ and "Probe_" not in no_:
                     key = np_.split("Probe_", 1)[1]

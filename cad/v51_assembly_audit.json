@@ -1,14 +1,135 @@
 {
-  "quad_nominal_hits": 0,
-  "quad_nominal_details": [],
-  "full_4quad_hits": 0,
-  "full_4quad_details": [],
-  "stroke_6corner_hits": {
-    "Z0_Inner_Crossover_(-10,-10)": 0,
-    "Z0_Outer_North_(-10,+128)": 0,
-    "Z0_Outer_East_(+128,-10)": 0,
-    "Z0_Far_Corner_(+128,+128)": 0,
-    "Z200_Inner_Cross_(-10,-10)": 0,
-    "Z200_Far_Corner_(+128,+128)": 0
-  }
+  "status": "FAIL_HONEST_BASELINE_REV51",
+  "note": "Fail-closed C-01 fix applied; see reports/REV51_ADVERSARIAL_CRITIC_LEDGER.md for C-02..C-15 remediation roadmap.",
+  "toolhead_hits": 18,
+  "toolhead_pairs_checked": 40,
+  "quad_nominal_hits": 221,
+  "quad_pairs_checked": 337,
+  "top_quad_hits": [
+    {
+      "a": "Q1_JawCoupler_E",
+      "b": "Q1_JawSpider_E",
+      "vol_mm3": 1368.67
+    },
+    {
+      "a": "Q1_JawCoupler_N",
+      "b": "Q1_JawSpider_N",
+      "vol_mm3": 1368.67
+    },
+    {
+      "a": "Q1_Corner_Tower",
+      "b": "MGN12_Rail (3)",
+      "vol_mm3": 1043.86
+    },
+    {
+      "a": "Q1_LGantry_Box",
+      "b": "Tensioner_Cartridge_Body (2)",
+      "vol_mm3": 1035.52
+    },
+    {
+      "a": "Q1_LGantry_Box",
+      "b": "Tensioner_Cartridge_Body",
+      "vol_mm3": 1035.52
+    },
+    {
+      "a": "Q1_BowdenExtBody",
+      "b": "NEMA17_FrontCap (5)",
+      "vol_mm3": 875.47
+    },
+    {
+      "a": "Crossing_Lower_Deck",
+      "b": "Wire_ToolheadArc",
+      "vol_mm3": 549.96
+    },
+    {
+      "a": "Q1_BowdenExtBody",
+      "b": "NEMA17_Stator (5)",
+      "vol_mm3": 299.87
+    },
+    {
+      "a": "NEMA17_RearCap (5)",
+      "b": "Wire_MotorE_A",
+      "vol_mm3": 254.17
+    },
+    {
+      "a": "Q1_Frame_Base",
+      "b": "NEMA17_JST_Housing (3)",
+      "vol_mm3": 221.76
+    },
+    {
+      "a": "Q1_Frame_Base",
+      "b": "NEMA17_JST_Housing (4)",
+      "vol_mm3": 221.76
+    },
+    {
+      "a": "NEMA17_RearCap (5)",
+      "b": "Wire_MotorE_B",
+      "vol_mm3": 167.21
+    },
+    {
+      "a": "Q1_Corner_Tower",
+      "b": "Wire_ToolheadArc",
+      "vol_mm3": 152.36
+    },
+    {
+      "a": "Crossing_Lower_Deck",
+      "b": "TH_SCS_ThermalRing",
+      "vol_mm3": 145.11
+    },
+    {
+      "a": "Crossing_Lower_Deck",
+      "b": "CHC_PTFE_Collet",
+      "vol_mm3": 144.13
+    },
+    {
+      "a": "Q1_Frame_Base",
+      "b": "Wire_MotorZN_B",
+      "vol_mm3": 125.97
+    },
+    {
+      "a": "Q1_LGantry_Box",
+      "b": "GT2_20T_Pulley",
+      "vol_mm3": 115.93
+    },
+    {
+      "a": "Q1_LGantry_Box",
+      "b": "GT2_20T_Pulley (2)",
+      "vol_mm3": 115.93
+    },
+    {
+      "a": "Bolt_Crossing_2",
+      "b": "Wire_ToolheadArc",
+      "vol_mm3": 78.07
+    },
+    {
+      "a": "Crossing_Lower_Deck",
+      "b": "CHC_PTFE_Tube",
+      "vol_mm3": 74.91
+    },
+    {
+      "a": "Q1_LGantry_Box",
+      "b": "Bolt_FlexMGN12_1",
+      "vol_mm3": 69.03
+    },
+    {
+      "a": "Q1_LGantry_Box",
+      "b": "Bolt_FlexMGN12_2",
+      "vol_mm3": 69.03
+    },
+    {
+      "a": "Q1_LGantry_Box",
+      "b": "Bolt_FlexMGN12_0",
+      "vol_mm3": 69.03
+    },
+    {
+      "a": "Q1_LGantry_Box",
+      "b": "Bolt_FlexMGN12_3",
+      "vol_mm3": 69.03
+    },
+    {
+      "a": "Q1_LGantry_Box",
+      "b": "MGN9_Rail_H (2)",
+      "vol_mm3": 65.47
+    }
+  ]
 }
