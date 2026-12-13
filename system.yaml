@@ -1,0 +1,296 @@
+# VeriMent Composable System Manifest — Quadrinator
+# Edit & lock requirements interactively via `env-reqs system.yaml`
+
+project:
+  id: quadrinator
+  name: "Quadrinator — 4-Quadrant Crossed-Cantilever Speed Printer"
+  domain: general
+  version: "0.1"
+  description: "Four identical stiffened crossed-cantilever XYZ corner modules sharing 4 mid-wall Z-posts around a stationary 256x256 mm load-cell bed with angled short-Bowden CHC XL toolheads for sub-2-minute 3DBenchy prints."
+  modules:
+    - mechanical
+    - electronics
+    - thermal
+    - software
+
+# Verified Phase-1 component datasheets (cross-referenced in PROJECT_STATE.md)
+bom_specs:
+  - {id: "chc_xl_air", name: "Trianglelab CHC XL Air-Cooled", qty: 4, mass_g: 48.0, power_w: 128.0, voltage_v: 24.0, peak_a: 5.3, unit_cost_usd: 75.0}
+  - {id: "nozzle_v6", name: "Bondtech CHT V6 or Slice AP3X Nozzle", qty: 4, mass_g: 3.0, unit_cost_usd: 25.0}
+  - {id: "mgn9_rail_200", name: "HIWIN MGN9 Linear Rail (~200 mm)", qty: 16, mass_g: 76.0, unit_cost_usd: 14.0}
+  - {id: "mgn9h_carriage", name: "HIWIN MGN9H Outer Carriage", qty: 8, mass_g: 26.0, unit_cost_usd: 12.0}
+  - {id: "mgn9c_carriage", name: "HIWIN MGN9C Crossing Carriage", qty: 8, mass_g: 16.0, unit_cost_usd: 10.0}
+  - {id: "cf_stiffener", name: "12x22x1.5 mm Vertical-Web Rectangular CF Tube Stiffener (~162 mm)", qty: 8, mass_g: 25.0, unit_cost_usd: 9.0}
+  - {id: "fan_2510", name: "2510 24V Axial Heatsink Cooling Fan (25x25x10 mm)", qty: 4, mass_g: 8.0, power_w: 1.2, voltage_v: 24.0, peak_a: 0.05, unit_cost_usd: 4.5}
+  - {id: "endstop_d2f", name: "Omron D2F-L Microswitch Stationary Corner XY Endstop", qty: 8, mass_g: 2.0, unit_cost_usd: 2.0}
+  - {id: "ws7040_cpap", name: "WS7040 24V Brushless CPAP Blower Kit", qty: 2, mass_g: 80.0, power_w: 65.0, voltage_v: 24.0, peak_a: 2.7, unit_cost_usd: 45.0}
+  - {id: "mgn12_z_rail", name: "HIWIN MGN12 Z-Rail (~280 mm, 2 per shared mid-wall post)", qty: 8, mass_g: 185.0, unit_cost_usd: 18.0}
+  - {id: "t8x4_leadscrew", name: "T8x4 Leadscrew (~280 mm) + Floating POM Nut + Bottom Bearing + 20T Pulley", qty: 8, mass_g: 120.0, unit_cost_usd: 9.0}
+  - {id: "mcu_quad", name: "BTT SKR Pico (4x TMC2209: X/Y/Z/E, CHC XL on 10A HB)", qty: 4, mass_g: 55.0, voltage_v: 24.0, unit_cost_usd: 38.0}
+  - {id: "host_sbc", name: "Raspberry Pi 4 / BTT Pi", qty: 1, mass_g: 50.0, power_w: 8.0, voltage_v: 5.0, unit_cost_usd: 50.0}
+  - {id: "stepper_xy", name: "StepperOnline 17HS16-2004S1 (XY)", qty: 8, mass_g: 280.0, voltage_v: 24.0, peak_a: 2.0, unit_cost_usd: 12.0}
+  - {id: "stepper_ze", name: "Usongshine 17HS4401 (4x Corner Z + 4x Bowden E)", qty: 8, mass_g: 280.0, voltage_v: 24.0, peak_a: 1.5, unit_cost_usd: 7.5}
+  - {id: "bed_stack", name: "Bambu 257x257 PEI + 1/4 in MIC-6 + 110V 500W Heater + SSR", qty: 1, mass_g: 1400.0, power_w: 500.0, voltage_v: 110.0, unit_cost_usd: 110.0}
+  - {id: "load_cell_kit", name: "3x Under-Bed Load Cells + ADS1220 24-bit SPI ADC", qty: 1, mass_g: 45.0, voltage_v: 3.3, unit_cost_usd: 30.0}
+  - {id: "psu_24v", name: "Mean Well 24V 750W PSU (or LRS-600-24)", qty: 1, mass_g: 1000.0, voltage_v: 24.0, unit_cost_usd: 75.0}
+
+requirements:
+  min_tolerance_yield_pct: 95.0
+  sources:
+    "mechanical.calculix.max_deflection_mm": ai_inferred
+    "mechanical.calculix.min_first_mode_hz": ai_inferred
+    "mechanical.calculix.min_safety_factor": ai_inferred
+    "mode:bed_mesh_leveling": user_primary
+    "mode:input_shaping_calibration": user_primary
+    "mode:thermal_runaway_protection": user_primary
+    "requirements.min_tolerance_yield_pct": ai_inferred
+  custom_requirements:
+    - id: printable_bed_xy_mm
+      name: "Total Printable Bed Width & Depth (Bambu Plate)"
+      operator: ">="
+      value: 256.0
+      unit: "mm"
+      group: mission
+      source: user_primary
+      notes: "Matches standard 257x257 mm Bambu X1/P1/A1 magnetic spring-steel PEI plate (128x128 mm per quadrant)."
+    - id: quadrant_xy_stroke_mm
+      name: "Per-Quadrant XY Travel (Including Seam Overlap)"
+      operator: ">="
+      value: 133.0
+      unit: "mm"
+      group: mission
+      source: ai_inferred
+      notes: "128 mm nominal quadrant + >= 5 mm overlap across center x=0/y=0 seams for staggered interlocking & bridge reach."
+    - id: build_height_z_mm
+      name: "Usable Build Height (Z)"
+      operator: ">="
+      value: 200.0
+      unit: "mm"
+      group: mission
+      source: ai_inferred
+      notes: "Shorter stiffer printed columns (edit to 256 mm in env-reqs if full Bambu cube is desired)."
+    - id: benchy_print_time_s
+      name: "4-Quadrant #SpeedBoatRace 3DBenchy Print Time"
+      operator: "<="
+      value: 120.0
+      unit: "s"
+      group: mission
+      source: user_primary
+      notes: "Sub-2-minute SpeedBoatRace Benchy (0.25 mm layers, 2 walls, 10% infill) proving 3x+ speed gain."
+    - id: per_head_peak_flow_mm3s
+      name: "Sustained Peak Volumetric Flow per Toolhead (PLA)"
+      operator: ">="
+      value: 50.0
+      unit: "mm³/s"
+      group: thermal
+      source: ai_inferred
+      notes: "Supports ~20-24 mm³/s average flow per quadrant with corners/retract duty cycle using CHC XL."
+    - id: per_head_xy_accel_mms2
+      name: "Per-Quadrant Ringing-Free XY Acceleration"
+      operator: ">="
+      value: 20000.0
+      unit: "mm/s²"
+      group: mission
+      source: ai_inferred
+      notes: "Required to keep each quadrant well under 8-min single-head Benchy equivalent with Input Shaper."
+    - id: h2d_max_printed_dim_mm
+      name: "Max Printed Frame Module Dimension (Bambu H2D Single-Nozzle)"
+      operator: "<="
+      value: 315.0
+      unit: "mm"
+      group: manufacturing
+      source: user_primary
+      notes: "Fits flat on Bambu Lab H2D (325x320x325 mm single-nozzle envelope) with >= 5 mm margin."
+    - id: nozzle_bed_clearance_mm
+      name: "Tilted Toolhead Block-to-Layer Vertical Clearance"
+      operator: ">="
+      value: 1.0
+      unit: "mm"
+      group: structures
+      source: user_primary
+      notes: "Nozzle tip must be the strictly lowest and furthest-inward feature so hotend/sock never hits printed layers."
+    - id: heater_mosfet_min_rating_a
+      name: "Per-Hotend MOSFET Continuous Rating (CHC XL 5.3A Peak)"
+      operator: ">="
+      value: 8.0
+      unit: "A"
+      group: electrical
+      source: ai_inferred
+      notes: "128 W CHC XL pulls 5.3 A inrush; must use 10 A HB channels on SKR Pico, never 70 W HE ports."
+    - id: xy_seam_alignment_mm
+      name: "4-Nozzle Relative XY Seam Registration Error"
+      operator: "<="
+      value: 0.05
+      unit: "mm"
+      group: mission
+      source: ai_inferred
+      notes: "Calibrated after nozzle swaps via DIY magnetic upward USB nozzle camera puck (Axiscope) at (0,0)."
+    - id: z_seam_step_mm
+      name: "4-Nozzle Heated Z-Offset Agreement at Center Seam"
+      operator: "<="
+      value: 0.03
+      unit: "mm"
+      group: mission
+      source: ai_inferred
+      notes: "Auto-zeroed per quadrant by independent Corner-Z tapping stationary under-bed load cells (ADS1220)."
+  optimization_targets:
+    - id: benchy_time_opt
+      name: "3DBenchy Total Print Time"
+      direction: minimize
+      source: user_primary
+      unit: "s"
+      reference: 120.0
+      priority: high
+      notes: "Push well under 2 minutes while keeping clean staggered seams and intact cabin bridges."
+    - id: moving_tip_mass_g
+      name: "Moving Crossing Carriage + Toolhead Tip Mass"
+      direction: minimize
+      source: user_primary
+      unit: "g"
+      reference: 90.0
+      priority: high
+      notes: "Minimizing tip mass maximizes cantilever natural frequency and 24V stepper acceleration headroom."
+    - id: cantilever_first_mode_hz
+      name: "Stiffened Cantilever 1st Natural Frequency (f₁)"
+      direction: maximize
+      source: user_primary
+      unit: "Hz"
+      reference: 120.0
+      priority: high
+      metric_key: fea_first_mode_hz
+      notes: "Higher f1 directly unlocks higher Klipper Input Shaper acceleration without ringing."
+    - id: bom_total_cost
+      name: "Total Build BOM Cost"
+      direction: minimize
+      source: user_primary
+      unit: "USD"
+      reference: 1200.0
+      priority: high
+      metric_key: bom_total_usd
+      notes: "Keep overall 4-quadrant build affordable via budget 24V MCUs/steppers, printed H2D frame, and targeted SCS plates."
+mechanical:
+  assembly_sc: "cad/asm_quad_corner_module.sc"
+  retention_config: "cad/retention_config.json"
+  part_files:
+    - "cad/parts/01_crossing_lower_pacf.sc"
+    - "cad/parts/01_crossing_upper_pacf.sc"
+    - "cad/parts/01_cpap_nozzle_duct.sc"
+    - "cad/parts/01_lgantry_box_q1.sc"
+    - "cad/parts/01_belt_tensioner_q1.sc"
+    - "cad/parts/01_frame_base_q1.sc"
+    - "cad/parts/01_frame_tower_q1.sc"
+    - "cad/parts/01_elec_door_bezel.sc"
+    - "cad/parts/01_bowden_extruder_mount.sc"
+    - "cad/parts/01_ztruss_root_plug.sc"
+    - "cad/parts/02_scs_ztruss_beam.sc"
+    - "cad/parts/02_scs_root_bracket.sc"
+  calculix:
+    min_safety_factor: 2.0
+    max_deflection_mm: 0.05
+    min_first_mode_hz: 100.0
+
+software:
+  controller: "quad_klipper_4x_skr_pico"
+  companion: "raspberry_pi_4"
+  firmware: "klipper"
+  firmware_version: "0.12.0"
+  frame_type: "crossed_cantilever_quad_independent_z"
+  controller_supply_v: 24.0
+  required_modes:
+    - bed_mesh_leveling
+    - input_shaping_calibration
+    - thermal_runaway_protection
+    - xy_outer_corner_homing
+    - z_safe_retract_and_loadcell_homing
+    - quad_independent_bed_mesh
+    - nozzle_xy_camera_calibration
+    - z_leadscrew_sync_check
+    - quad_layer_sync_barrier
+    - seam_zone_collision_interlock
+    - global_emergency_stop_fanout
+    - heater_inrush_stagger_control
+    - shared_probe_bus_arbitration
+  custom_modes:
+    - id: xy_outer_corner_homing
+      title: "Per-Quadrant Outer-Corner XY Homing (Seam-Safe Direction)"
+      source: user_primary
+      required_states: []
+      notes: "Each quadrant homes X & Y outward toward its own outer corner (+/-128 mm) via endstops or TMC2209 stallguard so homing never approaches the center (0,0) seam."
+    - id: z_safe_retract_and_loadcell_homing
+      title: "Sequential Heated-Nozzle Z-Homing via Stationary Under-Bed Load Cells"
+      source: user_primary
+      required_states: [bed_z_height]
+      notes: "All 4 heads park outward first, then sequentially tap the stationary ADS1220 load-cell bed at print temperature to zero all 4 independent Corner-Z axes (<= 0.03 mm step)."
+    - id: quad_independent_bed_mesh
+      title: "4-Quadrant Independent Local Bed Mesh Compensation"
+      source: user_primary
+      required_states: [bed_z_height]
+      notes: "Each SKR Pico Klipper instance builds and applies its own local 128x128 mm bed mesh via the shared load-cell trigger line fanned out to all 4 probe inputs."
+    - id: nozzle_xy_camera_calibration
+      title: "4-Nozzle Relative XY Seam Calibration (DIY Magnetic Upward Camera)"
+      source: user_primary
+      required_states: [pilot_video_feed]
+      notes: "Removable magnetic USB nozzle camera puck placed near (0,0) aligns all 4 tilted CHC XL orifices via Axiscope to <= 0.05 mm after nozzle swaps."
+    - id: z_leadscrew_sync_check
+      title: "Synced Dual-Leadscrew Corner-Gantry Tram Verification"
+      source: user_primary
+      required_states: [bed_z_height]
+      notes: "Checks that each quadrant's two belt-synced T8x4 leadscrew corners sit parallel to the stationary bed via multi-point quadrant load-cell taps."
+    - id: quad_layer_sync_barrier
+      title: "4-Instance Klipper Per-Layer Synchronization Coordinator (< 1 ms)"
+      source: user_primary
+      required_states: []
+      notes: "Host Pi coordinator synchronizes all 4 independent Klipper Unix sockets at every layer boundary so no quadrant advances to Layer N+1 until all 4 complete Layer N."
+    - id: seam_zone_collision_interlock
+      title: "Cross-Quadrant Seam-Zone Yield & Keep-Out Collision Interlock"
+      source: user_primary
+      required_states: []
+      notes: "Enforces hard per-quadrant soft/hard travel bounds plus ;QUAD_YIELD host/GPIO handshakes whenever one nozzle crosses x=0 or y=0 for staggered seams or unbroken bridges."
+    - id: global_emergency_stop_fanout
+      title: "Synchronized 4-MCU Global E-Stop & Fault Broadcast"
+      source: user_primary
+      required_states: [heater_temp_c]
+      notes: "Any thermal runaway, MCU disconnect, driver error, or physical E-stop on one SKR Pico immediately halts all 4 Klipper instances and kills all 4x 128W CHC XL heaters + AC bed SSR."
+    - id: heater_inrush_stagger_control
+      title: "Coordinated 4-Hotend Warmup Sequencing & 24V Bus Protection"
+      source: user_primary
+      required_states: [heater_temp_c]
+      notes: "Host coordinator staggers 4x 128W (5.3A peak) CHC XL heat-ups so simultaneous inrush stays safely inside 24V PSU and SKR Pico 10A HB channel limits."
+    - id: shared_probe_bus_arbitration
+      title: "Stationary Load-Cell Probe Single-Tap Mutex Arbitration"
+      source: user_primary
+      required_states: [bed_z_height]
+      notes: "Host coordinator guarantees only one quadrant taps the shared under-bed load cell at a time during Z-homing and meshing so simultaneous touches never corrupt readings."
+  peripherals:
+    - {id: "ntc_thermistor_100k", count: 4, note: "4x CHC XL thermistors + 1x stationary bed thermistor"}
+    - {id: "bltouch_z_probe", note: "Stationary 3x under-bed load cells + ADS1220 SPI ADC digital probe trigger fanned to all 4 SKR Picos"}
+    - {id: "adxl345_imu", count: 1, note: "Single removable USB-C ADXL345/KUSBA (0 g during printing; tune each quadrant once)"}
+    - {id: "usb_camera_uvc", note: "DIY magnetic upward USB nozzle calibration camera puck (Axiscope) at (0,0)"}
+
+harness:
+  battery_voltage_nom_v: 24.0
+  battery_voltage_sag_v: 23.0
+  pack_internal_resistance_ohm: 0.015
+  ambient_temp_c: 25.0
+  operating_temp_c: 55.0
+  branches:
+    - name: "24V PSU -> Q1-Q4 SKR Pico (Each: CHC XL + 4 Steppers)"
+      nominal_v: 24.0
+      min_load_v: 22.0
+      cruise_a: 5.5
+      peak_a: 10.0
+      awg: 14
+      length_one_way_m: 0.70
+      connector_mohm_total: 6.0
+      upstream_fuse_a: 15.0
+      insulated_bundle: true
+    - name: "24V PSU -> 2x WS7040 Remote CPAP Blowers"
+      nominal_v: 24.0
+      min_load_v: 22.0
+      cruise_a: 3.5
+      peak_a: 5.5
+      awg: 16
+      length_one_way_m: 0.65
+      connector_mohm_total: 8.0
+      upstream_fuse_a: 10.0
+      insulated_bundle: true

@@ -1,0 +1,198 @@
+{
+  "ztruss_5052": {
+    "element_type": "C3D10",
+    "n_elements": 57135,
+    "n_nodes": 104876,
+    "u_max_mm": 0.26831,
+    "vm_p99_MPa": 11.9385,
+    "vm_max_MPa": 34.9306,
+    "safety_factor_p99": 16.166,
+    "safety_factor_z_peel": 185.256,
+    "first_mode_hz": 336.399,
+    "modes": [
+      {
+        "mode": 1,
+        "freq_hz": 336.399
+      },
+      {
+        "mode": 2,
+        "freq_hz": 693.389
+      },
+      {
+        "mode": 3,
+        "freq_hz": 1211.564
+      },
+      {
+        "mode": 4,
+        "freq_hz": 1957.527
+      },
+      {
+        "mode": 5,
+        "freq_hz": 2997.415
+      },
+      {
+        "mode": 6,
+        "freq_hz": 3702.94
+      }
+    ],
+    "plot_path": "C:\\Users\\RYAN-PERSONAL\\Engineering\\Quadrinator\\fea\\v5_results\\01_ztruss_5052\\calculix_fea_modal.png"
+  },
+  "saddle_ppacf": {
+    "element_type": "C3D10",
+    "n_elements": 92822,
+    "n_nodes": 169983,
+    "u_max_mm": 0.02963,
+    "vm_p99_MPa": 1.07,
+    "vm_max_MPa": 52.1831,
+    "safety_factor_p99": 70.093,
+    "safety_factor_z_peel": 90.988,
+    "first_mode_hz": 235.091,
+    "modes": [
+      {
+        "mode": 1,
+        "freq_hz": 235.091
+      },
+      {
+        "mode": 2,
+        "freq_hz": 296.986
+      },
+      {
+        "mode": 3,
+        "freq_hz": 383.135
+      },
+      {
+        "mode": 4,
+        "freq_hz": 463.085
+      },
+      {
+        "mode": 5,
+        "freq_hz": 1069.874
+      },
+      {
+        "mode": 6,
+        "freq_hz": 1199.74
+      }
+    ],
+    "plot_path": "C:\\Users\\RYAN-PERSONAL\\Engineering\\Quadrinator\\fea\\v5_results\\02_saddle_ppacf\\calculix_fea_modal.png"
+  },
+  "crossing_ppacf": {
+    "element_type": "C3D10",
+    "n_elements": 74558,
+    "n_nodes": 140177,
+    "u_max_mm": 0.09022,
+    "vm_p99_MPa": 2.0564,
+    "vm_max_MPa": 7.3002,
+    "safety_factor_p99": 36.472,
+    "safety_factor_z_peel": 368.098,
+    "first_mode_hz": 399.995,
+    "modes": [
+      {
+        "mode": 1,
+        "freq_hz": 399.995
+      },
+      {
+        "mode": 2,
+        "freq_hz": 500.66
+      },
+      {
+        "mode": 3,
+        "freq_hz": 1301.902
+      },
+      {
+        "mode": 4,
+        "freq_hz": 2839.918
+      },
+      {
+        "mode": 5,
+        "freq_hz": 3765.216
+      },
+      {
+        "mode": 6,
+        "freq_hz": 4302.516
+      }
+    ],
+    "plot_path": "C:\\Users\\RYAN-PERSONAL\\Engineering\\Quadrinator\\fea\\v5_results\\03_crossing_ppacf\\calculix_fea_modal.png"
+  },
+  "lgantry_pahtcf": {
+    "element_type": "C3D10",
+    "n_elements": 332925,
+    "n_nodes": 566081,
+    "u_max_mm": 0.00672,
+    "vm_p99_MPa": 0.448,
+    "vm_max_MPa": 14.5388,
+    "safety_factor_p99": 145.089,
+    "safety_factor_z_peel": 537.313,
+    "first_mode_hz": 918.834,
+    "modes": [
+      {
+        "mode": 1,
+        "freq_hz": 918.834
+      },
+      {
+        "mode": 2,
+        "freq_hz": 951.344
+      },
+      {
+        "mode": 3,
+        "freq_hz": 1120.182
+      },
+      {
+        "mode": 4,
+        "freq_hz": 1170.478
+      },
+      {
+        "mode": 5,
+        "freq_hz": 1793.485
+      },
+      {
+        "mode": 6,
+        "freq_hz": 1826.09
+      }
+    ],
+    "plot_path": "C:\\Users\\RYAN-PERSONAL\\Engineering\\Quadrinator\\fea\\v5_results\\04_lgantry_pahtcf\\calculix_fea_modal.png"
+  },
+  "tower_asa": {
+    "element_type": "C3D10",
+    "n_elements": 152697,
+    "n_nodes": 275904,
+    "u_max_mm": 0.13073,
+    "vm_p99_MPa": 0.6314,
+    "vm_max_MPa": 1.3827,
+    "safety_factor_p99": 66.519,
+    "safety_factor_z_peel": 63.663,
+    "first_mode_hz": 239.454,
+    "modes": [
+      {
+        "mode": 1,
+        "freq_hz": 239.454
+      },
+      {
+        "mode": 2,
+        "freq_hz": 240.302
+      },
+      {
+        "mode": 3,
+        "freq_hz": 258.552
+      },
+      {
+        "mode": 4,
+        "freq_hz": 324.282
+      },
+      {
+        "mode": 5,
+        "freq_hz": 366.882
+      },
+      {
+        "mode": 6,
+        "freq_hz": 387.231
+      }
+    ],
+    "plot_path": "C:\\Users\\RYAN-PERSONAL\\Engineering\\Quadrinator\\fea\\v5_results\\05_tower_asa\\calculix_fea_modal.png"
+  },
+  "ztruss_composite": {
+    "k_ztruss_3d_N_mm": 58.9,
+    "k_composite_N_mm": 126.5,
+    "u_tip_15N_mm": 0.1186,
+    "f1_loaded_worst_hz": 158.5
+  }
+}

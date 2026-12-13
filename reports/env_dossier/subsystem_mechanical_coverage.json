@@ -1,0 +1,157 @@
+{
+  "project_id": "quadrinator",
+  "domain": "general",
+  "verdict": "NO_GO",
+  "verdict_reason": "1 required Gate-1 CDR check(s) FAILED \u2014 resolve blockers before ordering hardware.",
+  "gate1_pass_count": 0,
+  "gate1_marginal_count": 0,
+  "gate1_fail_count": 1,
+  "gate1_unverified_count": 9,
+  "gate1_total_required": 10,
+  "coverage_pct": 10.0,
+  "items": [
+    {
+      "check_id": "sys.requirements_integrity",
+      "title": "Requirements Lockfile & Hard Safety-Floor Anti-Tamper Gate",
+      "discipline": "software",
+      "tier": 0,
+      "gate": "gate1_cdr",
+      "required": true,
+      "status": "UNVERIFIED",
+      "solver_available": true,
+      "rationale": "Enforces absolute engineering safety floors and blocks silent loosening of locked requirements or control modes."
+    },
+    {
+      "check_id": "sys.artifact_provenance_and_consistency",
+      "title": "Artifact Provenance, Freshness & CAD/KiCad Cross-Verification",
+      "discipline": "assembly",
+      "tier": 1,
+      "gate": "gate1_cdr",
+      "required": true,
+      "status": "UNVERIFIED",
+      "solver_available": true,
+      "rationale": "Rejects stale CAD/KiCad JSON reports predating source edits and cross-checks system.yaml against real CAD bodies, KiCad schematics, and cross-domain conservation laws."
+    },
+    {
+      "check_id": "mech.sketch_hygiene",
+      "title": "Sketch Hygiene (0 Fix / 0 DOF / 0 Custom Planes)",
+      "discipline": "dfm",
+      "tier": 1,
+      "gate": "gate1_cdr",
+      "required": true,
+      "status": "UNVERIFIED",
+      "solver_available": true,
+      "rationale": "Eliminates brittle CAD rebuilds and silent parametric drift."
+    },
+    {
+      "check_id": "mech.dfm_lint",
+      "title": "B-Rep DFM & Printability Audit",
+      "discipline": "dfm",
+      "tier": 1,
+      "gate": "gate1_cdr",
+      "required": true,
+      "status": "UNVERIFIED",
+      "solver_available": true,
+      "rationale": "Catches bad overhangs, build-plate fit, and print orientation defects before fabrication."
+    },
+    {
+      "check_id": "mech.thin_wall_sharp_edges",
+      "title": "3D Thin-Wall, Knife-Edge & Sharp-Corner Audit",
+      "discipline": "dfm",
+      "tier": 1,
+      "gate": "gate1_cdr",
+      "required": true,
+      "status": "FAIL",
+      "solver_available": true,
+      "rationale": "Ray-casts 3D meshes to catch sub-1.5mm thin walls, grazing Z-fighting slivers, acute <55-deg razor knife-edges, and sharp unfilleted exterior corners before fabrication."
+    },
+    {
+      "check_id": "mech.seam_protrusion_and_macro_audit",
+      "title": "3D Seam-Protrusion, Void-Intrusion & Macro Contact-Sheet Audit",
+      "discipline": "dfm",
+      "tier": 1,
+      "gate": "gate1_cdr",
+      "required": false,
+      "status": "UNVERIFIED",
+      "solver_available": true,
+      "rationale": "Detects buried-loft underside root caps, boolean pocket intrusions, envelope overhangs, and FEA seam notch spikes, and renders a 6-tile close-up macro contact sheet."
+    },
+    {
+      "check_id": "mech.mate_continuity",
+      "title": "Fastener Mate Continuity & Actuator Orientation",
+      "discipline": "assembly",
+      "tier": 1,
+      "gate": "gate1_cdr",
+      "required": true,
+      "status": "UNVERIFIED",
+      "solver_available": true,
+      "rationale": "Prevents floating fastener gaps and blind/backwards mounting faces."
+    },
+    {
+      "check_id": "mech.retention_graph",
+      "title": "6-DOF Structural Retention & Load-Path Graph",
+      "discipline": "assembly",
+      "tier": 1,
+      "gate": "gate1_cdr",
+      "required": true,
+      "status": "UNVERIFIED",
+      "solver_available": true,
+      "rationale": "Guarantees every structural body has a verified multi-DOF load path to ground with sufficient bolt engagement."
+    },
+    {
+      "check_id": "mech.assembly_sequence",
+      "title": "Autonomous Disassembly & Tool-Clearance Plan",
+      "discipline": "assembly",
+      "tier": 1,
+      "gate": "gate1_cdr",
+      "required": true,
+      "status": "UNVERIFIED",
+      "solver_available": true,
+      "rationale": "Proves parts can be physically assembled without blocking one another or losing hex-driver reach."
+    },
+    {
+      "check_id": "mech.parametric_adapt",
+      "title": "Parametric Adaptation Stress-Test",
+      "discipline": "dfm",
+      "tier": 1,
+      "gate": "gate1_cdr",
+      "required": false,
+      "status": "UNVERIFIED",
+      "solver_available": true,
+      "rationale": "Ensures CAD regenerates cleanly when host dimensions or vendor stock tolerances vary."
+    },
+    {
+      "check_id": "mech.tolerance_stackup",
+      "title": "Monte Carlo Tolerance-Perturbed Assembly & Motion",
+      "discipline": "assembly",
+      "tier": 2,
+      "gate": "gate1_cdr",
+      "required": true,
+      "status": "UNVERIFIED",
+      "solver_available": true,
+      "rationale": "Perturbs CAD geometry with published Bambu/SendCutSend/CNC process errors to catch real-world jamming and binding."
+    },
+    {
+      "check_id": "mech.fea_static_contact",
+      "title": "Static Contact & Bolted-Joint FEA",
+      "discipline": "structure",
+      "tier": 1,
+      "gate": "gate1_cdr",
+      "required": true,
+      "status": "UNVERIFIED",
+      "solver_available": true,
+      "rationale": "Verifies stress, interlayer Z-peel, deflection, and bolt friction/slip safety factors under peak loads."
+    },
+    {
+      "check_id": "mech.fea_heavy_modal",
+      "title": "Heavy Continuum / Modal FEA (CalculiX)",
+      "discipline": "structure",
+      "tier": 2,
+      "gate": "gate1_cdr",
+      "required": false,
+      "status": "UNVERIFIED",
+      "solver_available": true,
+      "rationale": "High-fidelity tet/hex contact, bolt pretension, and structural eigenfrequencies (requires CalculiX backend)."
+    }
+  ]
+}

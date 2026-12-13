@@ -1,0 +1,134 @@
+[
+  {
+    "check_id": "mech.thin_wall_sharp_edges",
+    "title": "3D Thin-Wall, Knife-Edge & Sharp-Corner Audit",
+    "discipline": "dfm",
+    "tier": 1,
+    "status": "FAIL",
+    "summary": "Audited 13 fabricated bodies via 3D ray-casting + mesh dihedral check (1 FAIL, 8 WARN): worst min_wall=1.16 mm, total acute knife-edges (<38\u00b0)=0.1 mm, major exposed sharp ridges=41523 mm.",
+    "solver": "solvers.thin_wall_audit",
+    "backend": "windows-native",
+    "margin": -0.23,
+    "confidence_note": "Vectorized M\u00f6ller-Trumbore ray-cast (6000 pts/body) + tuned dihedral audit (<38\u00b0 hard, 38\u201355\u00b0 w/ thin wall; 11/13 bodies from incremental content-hash cache).",
+    "elapsed_s": 6.069,
+    "cache_key": "66aaf38d5d72a6e7",
+    "cached": false,
+    "timestamp_utc": "2026-12-13T20:45:44.630980+00:00",
+    "metrics": [
+      {
+        "name": "Bodies Audited",
+        "value": 13,
+        "unit": "",
+        "limit": null,
+        "margin": null,
+        "status": "PASS"
+      },
+      {
+        "name": "Worst Min Wall",
+        "value": "1.16 mm",
+        "unit": "",
+        "limit": ">= 1.5 mm",
+        "margin": -0.23,
+        "status": "FAIL"
+      },
+      {
+        "name": "Acute Knife-Edges",
+        "value": 0.1,
+        "unit": "mm",
+        "limit": "<= 12 mm/part",
+        "margin": 0.99,
+        "status": "PASS"
+      },
+      {
+        "name": "Major Exposed Sharp Ridges",
+        "value": 41523.1,
+        "unit": "mm",
+        "limit": null,
+        "margin": null,
+        "status": "PASS"
+      },
+      {
+        "name": "FAIL / WARN Bodies",
+        "value": "1 / 8",
+        "unit": "",
+        "limit": "0 FAIL",
+        "margin": null,
+        "status": "PASS"
+      }
+    ],
+    "culprits": [
+      {
+        "entity": "Crossing_Lower_Deck",
+        "message": "min_wall=1.16mm (crit=0, fail=10 @ [38.7, 27.1, 62.3])",
+        "severity": "FAIL",
+        "location_xyz_mm": null,
+        "suggested_fix": "Thicken local wall to >= 2.0 mm, eliminate shallow grazing Boolean cuts, and add rolling fillets (R >= 1.5 mm).",
+        "contribution_pct": null
+      },
+      {
+        "entity": "Crossing_Upper_Deck",
+        "message": "min_wall=1.70mm (< 2.0mm target); unfilleted sharp exterior ridges=2494mm",
+        "severity": "WARN",
+        "location_xyz_mm": null,
+        "suggested_fix": "Break exposed 90-deg handling corners with R=1.2-2.5mm fillets or chamfers.",
+        "contribution_pct": null
+      },
+      {
+        "entity": "TH_CPAP_Duct",
+        "message": "min_wall=1.59mm (< 2.0mm target); unfilleted sharp exterior ridges=2208mm",
+        "severity": "WARN",
+        "location_xyz_mm": null,
+        "suggested_fix": "Break exposed 90-deg handling corners with R=1.2-2.5mm fillets or chamfers.",
+        "contribution_pct": null
+      },
+      {
+        "entity": "Q1_LGantry_Box",
+        "message": "min_wall=1.77mm (< 2.0mm target); unfilleted sharp exterior ridges=9634mm",
+        "severity": "WARN",
+        "location_xyz_mm": null,
+        "suggested_fix": "Break exposed 90-deg handling corners with R=1.2-2.5mm fillets or chamfers.",
+        "contribution_pct": null
+      },
+      {
+        "entity": "Q1_Frame_Base",
+        "message": "unfilleted sharp exterior ridges=8738mm",
+        "severity": "WARN",
+        "location_xyz_mm": null,
+        "suggested_fix": "Break exposed 90-deg handling corners with R=1.2-2.5mm fillets or chamfers.",
+        "contribution_pct": null
+      },
+      {
+        "entity": "Q1_Corner_Tower",
+        "message": "unfilleted sharp exterior ridges=8033mm",
+        "severity": "WARN",
+        "location_xyz_mm": null,
+        "suggested_fix": "Break exposed 90-deg handling corners with R=1.2-2.5mm fillets or chamfers.",
+        "contribution_pct": null
+      },
+      {
+        "entity": "Q1_BowdenExtBody",
+        "message": "unfilleted sharp exterior ridges=1896mm",
+        "severity": "WARN",
+        "location_xyz_mm": null,
+        "suggested_fix": "Break exposed 90-deg handling corners with R=1.2-2.5mm fillets or chamfers.",
+        "contribution_pct": null
+      }
+    ],
+    "artifacts": [
+      {
+        "label": "3D Thin-Wall & Knife-Edge Diagnostic Chart",
+        "path": "C:\\Users\\RYAN-PERSONAL\\Engineering\\Quadrinator\\reports\\env_dossier\\thin_wall_sharp_edges.png",
+        "kind": "image"
+      }
+    ],
+    "raw": {
+      "parts_audited": 13,
+      "fail_parts": 1,
+      "warn_parts": 8,
+      "min_wall_mm": 1.157,
+      "total_knife_edge_mm": 0.1,
+      "max_part_knife_edge_mm": 0.1,
+      "total_major_sharp_edge_mm": 41523.1
+    }
+  }
+]

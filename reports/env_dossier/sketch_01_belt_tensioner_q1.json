@@ -1,0 +1,42 @@
+{
+  "sc_path": "C:\\Users\\RYAN-PERSONAL\\Engineering\\Quadrinator\\cad\\parts\\01_belt_tensioner_q1.sc",
+  "pass": true,
+  "elapsed_s": 0.17,
+  "summary": {
+    "components_audited": 1,
+    "sketches_audited": 4,
+    "offending_sketches": 0,
+    "bad_fixed_pts": 0,
+    "nonzero_dof_sketches": 0,
+    "custom_planes": 0,
+    "axis_aligned_custom_planes": 0,
+    "compound_custom_planes_allowed": 0,
+    "root_sketches": 0,
+    "visible_dims": 25,
+    "edge_or_local_dims": 8,
+    "origin_dims": 17,
+    "proj_curves": 1
+  },
+  "per_component": {
+    "Belt_Tensioner_Cartridge": {
+      "sketches_total": 4,
+      "sketches_audited": 4,
+      "procedural_sketches_skipped": 0,
+      "custom_planes": 0,
+      "axis_aligned_custom_planes": 0,
+      "bad_fixed_sketches": 0,
+      "bad_fixed_pts": 0,
+      "nonzero_dof_sketches": 0,
+      "bad_status_sketches": 0,
+      "zero_dim_no_proj_sketches": 0,
+      "visible_dims": 25,
+      "edge_or_local_dims": 8,
+      "origin_dims": 17,
+      "proj_curves": 1,
+      "proj_pts": 2
+    }
+  },
+  "offenders": [],
+  "custom_plane_offenders": [],
+  "compound_custom_planes_allowed": []
+}

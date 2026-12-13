@@ -1,0 +1,42 @@
+{
+  "sc_path": "C:\\Users\\RYAN-PERSONAL\\Engineering\\Quadrinator\\cad\\parts\\02_scs_root_bracket.sc",
+  "pass": true,
+  "elapsed_s": 0.19,
+  "summary": {
+    "components_audited": 1,
+    "sketches_audited": 4,
+    "offending_sketches": 0,
+    "bad_fixed_pts": 0,
+    "nonzero_dof_sketches": 0,
+    "custom_planes": 0,
+    "axis_aligned_custom_planes": 0,
+    "compound_custom_planes_allowed": 0,
+    "root_sketches": 0,
+    "visible_dims": 58,
+    "edge_or_local_dims": 14,
+    "origin_dims": 44,
+    "proj_curves": 0
+  },
+  "per_component": {
+    "SCS_RootBracket_5052_0080": {
+      "sketches_total": 4,
+      "sketches_audited": 4,
+      "procedural_sketches_skipped": 0,
+      "custom_planes": 0,
+      "axis_aligned_custom_planes": 0,
+      "bad_fixed_sketches": 0,
+      "bad_fixed_pts": 0,
+      "nonzero_dof_sketches": 0,
+      "bad_status_sketches": 0,
+      "zero_dim_no_proj_sketches": 0,
+      "visible_dims": 58,
+      "edge_or_local_dims": 14,
+      "origin_dims": 44,
+      "proj_curves": 0,
+      "proj_pts": 0
+    }
+  },
+  "offenders": [],
+  "custom_plane_offenders": [],
+  "compound_custom_planes_allowed": []
+}

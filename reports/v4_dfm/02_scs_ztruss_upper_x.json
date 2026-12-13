@@ -1,0 +1,2926 @@
+{
+  "target": "C:\\Users\\RYAN-PERSONAL\\Engineering\\Quadrinator\\cad\\parts\\02_scs_ztruss_upper_x.sc",
+  "elapsed_s": 2.22,
+  "overall_status": "FAIL",
+  "total_parts": 1,
+  "parts": [
+    {
+      "body": "Q1_SheetStiff_UpperX",
+      "source_file": "02_scs_ztruss_upper_x.sc",
+      "is_gear": false,
+      "status": "FAIL",
+      "elapsed_s": 1.26,
+      "bbox_mm": {
+        "min": [
+          4.0,
+          41.0,
+          92.0
+        ],
+        "max": [
+          199.0,
+          72.0,
+          152.0
+        ]
+      },
+      "counts": {
+        "CRITICAL": 0,
+        "FAIL": 16,
+        "WARN": 1
+      },
+      "defects": [
+        {
+          "check": "Check 2: Structural Thin-Neck",
+          "code": "THIN_STRUCTURAL_NECK",
+          "severity": "FAIL",
+          "subtype": "lobe_bridge_bottleneck",
+          "axis": "X",
+          "xyz": [
+            110.0,
+            60.13,
+            141.46
+          ],
+          "area_mm2": 52.0,
+          "max_thick_mm": 2.83,
+          "area_drop_pct": 5.5,
+          "supported_volumes_cm3": [
+            6.6,
+            8.0
+          ],
+          "message": "3D lobe-to-lobe structural neck on X=110.0 mm at (110.0, 60.1, 141.5): only 52.0 mm\u00b2 (t=2.8 mm, -6% area drop) bridges 6.6 cm\u00b3 & 8.0 cm\u00b3 housings!"
+        },
+        {
+          "check": "Check 3: Fillet & Edge Consistency",
+          "code": "INCONSISTENT_PARTIAL_FILLET",
+          "severity": "FAIL",
+          "xyz": [
+            197.0,
+            59.0,
+            93.5
+          ],
+          "fillet_radius_mm": 1.5,
+          "sharp_edge_len_mm": 35.0,
+          "message": "Partial fillet break at (197.0, 59.0, 93.5): R1.5 mm fillet terminates abruptly into unfilleted 35.0 mm sharp 90\u00b0 exterior edge!"
+        },
+        {
+          "check": "Check 3: Fillet & Edge Consistency",
+          "code": "INCONSISTENT_PARTIAL_FILLET",
+          "severity": "FAIL",
+          "xyz": [
+            197.0,
+            59.0,
+            128.5
+          ],
+          "fillet_radius_mm": 1.5,
+          "sharp_edge_len_mm": 35.0,
+          "message": "Partial fillet break at (197.0, 59.0, 128.5): R1.5 mm fillet terminates abruptly into unfilleted 35.0 mm sharp 90\u00b0 exterior edge!"
+        },
+        {
+          "check": "Check 3: Fillet & Edge Consistency",
+          "code": "INCONSISTENT_PARTIAL_FILLET",
+          "severity": "FAIL",
+          "xyz": [
+            197.0,
+            46.0,
+            128.5
+          ],
+          "fillet_radius_mm": 1.5,
+          "sharp_edge_len_mm": 35.0,
+          "message": "Partial fillet break at (197.0, 46.0, 128.5): R1.5 mm fillet terminates abruptly into unfilleted 35.0 mm sharp 90\u00b0 exterior edge!"
+        },
+        {
+          "check": "Check 3: Fillet & Edge Consistency",
+          "code": "INCONSISTENT_PARTIAL_FILLET",
+          "severity": "FAIL",
+          "xyz": [
+            197.0,
+            46.0,
+            93.5
+          ],
+          "fillet_radius_mm": 1.5,
+          "sharp_edge_len_mm": 35.0,
+          "message": "Partial fillet break at (197.0, 46.0, 93.5): R1.5 mm fillet terminates abruptly into unfilleted 35.0 mm sharp 90\u00b0 exterior edge!"
+        },
+        {
+          "check": "Check 3: Fillet & Edge Consistency",
+          "code": "INCONSISTENT_PARTIAL_FILLET",
+          "severity": "FAIL",
+          "xyz": [
+            33.17,
+            61.5,
+            148.5
+          ],
+          "fillet_radius_mm": 2.0,
+          "sharp_edge_len_mm": 18.2,
+          "message": "Partial fillet break at (33.2, 61.5, 148.5): R2.0 mm fillet terminates abruptly into unfilleted 18.2 mm sharp 90\u00b0 exterior edge!"
+        },
+        {
+          "check": "Check 3: Fillet & Edge Consistency",
+          "code": "INCONSISTENT_PARTIAL_FILLET",
+          "severity": "FAIL",
+          "xyz": [
+            15.0,
+            61.5,
+            148.5
+          ],
+          "fillet_radius_mm": 2.0,
+          "sharp_edge_len_mm": 18.2,
+          "message": "Partial fillet break at (15.0, 61.5, 148.5): R2.0 mm fillet terminates abruptly into unfilleted 18.2 mm sharp 90\u00b0 exterior edge!"
+        },
+        {
+          "check": "Check 3: Fillet & Edge Consistency",
+          "code": "INCONSISTENT_PARTIAL_FILLET",
+          "severity": "FAIL",
+          "xyz": [
+            15.0,
+            61.5,
+            137.5
+          ],
+          "fillet_radius_mm": 2.0,
+          "sharp_edge_len_mm": 18.2,
+          "message": "Partial fillet break at (15.0, 61.5, 137.5): R2.0 mm fillet terminates abruptly into unfilleted 18.2 mm sharp 90\u00b0 exterior edge!"
+        },
+        {
+          "check": "Check 3: Fillet & Edge Consistency",
+          "code": "INCONSISTENT_PARTIAL_FILLET",
+          "severity": "FAIL",
+          "xyz": [
+            33.17,
+            61.5,
+            137.5
+          ],
+          "fillet_radius_mm": 2.0,
+          "sharp_edge_len_mm": 18.2,
+          "message": "Partial fillet break at (33.2, 61.5, 137.5): R2.0 mm fillet terminates abruptly into unfilleted 18.2 mm sharp 90\u00b0 exterior edge!"
+        },
+        {
+          "check": "Check 3: Fillet & Edge Consistency",
+          "code": "UNFILLETED_INTERIOR_CORNER",
+          "severity": "FAIL",
+          "xyz": [
+            100.5,
+            63.5,
+            150.0
+          ],
+          "length_mm": 193.0,
+          "groove_deg": 90.0,
+          "message": "Unfilleted concave interior corner (193.0 mm long, 90\u00b0 groove) at (100.5, 63.5, 150.0) \u2014 fillet interior corners FIRST!"
+        },
+        {
+          "check": "Check 3: Fillet & Edge Consistency",
+          "code": "UNFILLETED_INTERIOR_CORNER",
+          "severity": "FAIL",
+          "xyz": [
+            100.5,
+            61.5,
+            136.0
+          ],
+          "length_mm": 193.0,
+          "groove_deg": 90.0,
+          "message": "Unfilleted concave interior corner (193.0 mm long, 90\u00b0 groove) at (100.5, 61.5, 136.0) \u2014 fillet interior corners FIRST!"
+        },
+        {
+          "check": "Check 3: Fillet & Edge Consistency",
+          "code": "UNFILLETED_INTERIOR_CORNER",
+          "severity": "FAIL",
+          "xyz": [
+            197.0,
+            54.0,
+            134.0
+          ],
+          "length_mm": 12.8,
+          "groove_deg": 90.0,
+          "message": "Unfilleted concave interior corner (12.8 mm long, 90\u00b0 groove) at (197.0, 54.0, 134.0) \u2014 fillet interior corners FIRST!"
+        },
+        {
+          "check": "Check 3: Fillet & Edge Consistency",
+          "code": "UNFILLETED_INTERIOR_CORNER",
+          "severity": "FAIL",
+          "xyz": [
+            197.0,
+            67.75,
+            150.0
+          ],
+          "length_mm": 8.5,
+          "groove_deg": 90.0,
+          "message": "Unfilleted concave interior corner (8.5 mm long, 90\u00b0 groove) at (197.0, 67.8, 150.0) \u2014 fillet interior corners FIRST!"
+        },
+        {
+          "check": "Check 6: Boolean & Fillet Hygiene",
+          "code": "SLIVER_STEP_ARTIFACT",
+          "severity": "FAIL",
+          "xyz": [
+            197.0,
+            71.6,
+            151.6
+          ],
+          "area_mm2": 0.48,
+          "est_width_mm": 0.2,
+          "message": "Sliver / poke-through step artifact (0.48 mm\u00b2, ~0.20 mm wide, 2.4 mm long) at (197.0, 71.6, 151.6) \u2014 build bracing subtractively or trim flush to outer perimeter!"
+        },
+        {
+          "check": "Check 6: Boolean & Fillet Hygiene",
+          "code": "SLIVER_STEP_ARTIFACT",
+          "severity": "FAIL",
+          "xyz": [
+            196.5,
+            46.87,
+            134.37
+          ],
+          "area_mm2": 0.84,
+          "est_width_mm": 0.51,
+          "message": "Sliver / poke-through step artifact (0.84 mm\u00b2, ~0.51 mm wide, 1.7 mm long) at (196.5, 46.9, 134.4) \u2014 build bracing subtractively or trim flush to outer perimeter!"
+        },
+        {
+          "check": "Check 6: Boolean & Fillet Hygiene",
+          "code": "SLIVER_STEP_ARTIFACT",
+          "severity": "FAIL",
+          "xyz": [
+            196.5,
+            62.03,
+            134.41
+          ],
+          "area_mm2": 2.84,
+          "est_width_mm": 0.71,
+          "message": "Sliver / poke-through step artifact (2.84 mm\u00b2, ~0.71 mm wide, 4.0 mm long) at (196.5, 62.0, 134.4) \u2014 build bracing subtractively or trim flush to outer perimeter!"
+        },
+        {
+          "check": "Check 3: Fillet & Edge Consistency",
+          "code": "SHARP_EXTERIOR_EDGE",
+          "severity": "WARN",
+          "xyz": [
+            100.5,
+            70.25,
+            152.0
+          ],
+          "count": 73,
+          "longest_mm": 193.0,
+          "message": "73 sharp exposed exterior edges (longest 193.0 mm) left unfilleted \u2014 apply a uniform 0.5 mm chamfer or continuous small fillet."
+        }
+      ],
+      "check1_holes": {
+        "holes_checked": 15,
+        "slots_checked": 0,
+        "defects": [],
+        "details": [
+          {
+            "kind": "circular hole/counterbore",
+            "feature": "F14",
+            "diameter_mm": 3.4,
+            "depth_mm": 2.0,
+            "center_xyz": [
+              11.5,
+              51.0,
+              135.0
+            ],
+            "axis": [
+              0.0,
+              0.0,
+              1.0
+            ],
+            "enclosed_pct": 100.0,
+            "min_wall_mm": 2.5,
+            "required_wall_mm": 1.5,
+            "is_direct_tap_m3": false,
+            "deliberate_split": false
+          },
+          {
+            "kind": "circular hole/counterbore",
+            "feature": "F14",
+            "diameter_mm": 3.4,
+            "depth_mm": 2.0,
+            "center_xyz": [
+              31.5,
+              51.0,
+              135.0
+            ],
+            "axis": [
+              0.0,
+              0.0,
+              1.0
+            ],
+            "enclosed_pct": 100.0,
+            "min_wall_mm": 2.5,
+            "required_wall_mm": 1.5,
+            "is_direct_tap_m3": false,
+            "deliberate_split": false
+          },
+          {
+            "kind": "circular hole/counterbore",
+            "feature": "F14",
+            "diameter_mm": 3.4,
+            "depth_mm": 2.0,
+            "center_xyz": [
+              51.5,
+              51.0,
+              135.0
+            ],
+            "axis": [
+              0.0,
+              0.0,
+              1.0
+            ],
+            "enclosed_pct": 100.0,
+            "min_wall_mm": 2.5,
+            "required_wall_mm": 1.5,
+            "is_direct_tap_m3": false,
+            "deliberate_split": false
+          },
+          {
+            "kind": "circular hole/counterbore",
+            "feature": "F14",
+            "diameter_mm": 3.4,
+            "depth_mm": 2.0,
+            "center_xyz": [
+              71.5,
+              51.0,
+              135.0
+            ],
+            "axis": [
+              0.0,
+              0.0,
+              1.0
+            ],
+            "enclosed_pct": 100.0,
+            "min_wall_mm": 2.5,
+            "required_wall_mm": 1.5,
+            "is_direct_tap_m3": false,
+            "deliberate_split": false
+          },
+          {
+            "kind": "circular hole/counterbore",
+            "feature": "F14",
+            "diameter_mm": 3.4,
+            "depth_mm": 2.0,
+            "center_xyz": [
+              91.5,
+              51.0,
+              135.0
+            ],
+            "axis": [
+              0.0,
+              0.0,
+              1.0
+            ],
+            "enclosed_pct": 100.0,
+            "min_wall_mm": 2.5,
+            "required_wall_mm": 1.5,
+            "is_direct_tap_m3": false,
+            "deliberate_split": false
+          },
+          {
+            "kind": "circular hole/counterbore",
+            "feature": "F14",
+            "diameter_mm": 3.4,
+            "depth_mm": 2.0,
+            "center_xyz": [
+              111.5,
+              51.0,
+              135.0
+            ],
+            "axis": [
+              0.0,
+              0.0,
+              1.0
+            ],
+            "enclosed_pct": 100.0,
+            "min_wall_mm": 2.5,
+            "required_wall_mm": 1.5,
+            "is_direct_tap_m3": false,
+            "deliberate_split": false
+          },
+          {
+            "kind": "circular hole/counterbore",
+            "feature": "F14",
+            "diameter_mm": 3.4,
+            "depth_mm": 2.0,
+            "center_xyz": [
+              131.5,
+              51.0,
+              135.0
+            ],
+            "axis": [
+              0.0,
+              0.0,
+              1.0
+            ],
+            "enclosed_pct": 100.0,
+            "min_wall_mm": 2.5,
+            "required_wall_mm": 1.5,
+            "is_direct_tap_m3": false,
+            "deliberate_split": false
+          },
+          {
+            "kind": "circular hole/counterbore",
+            "feature": "F14",
+            "diameter_mm": 3.4,
+            "depth_mm": 2.0,
+            "center_xyz": [
+              151.5,
+              51.0,
+              135.0
+            ],
+            "axis": [
+              0.0,
+              0.0,
+              1.0
+            ],
+            "enclosed_pct": 100.0,
+            "min_wall_mm": 2.5,
+            "required_wall_mm": 1.5,
+            "is_direct_tap_m3": false,
+            "deliberate_split": false
+          },
+          {
+            "kind": "circular hole/counterbore",
+            "feature": "F14",
+            "diameter_mm": 3.4,
+            "depth_mm": 2.0,
+            "center_xyz": [
+              171.5,
+              51.0,
+              135.0
+            ],
+            "axis": [
+              0.0,
+              0.0,
+              1.0
+            ],
+            "enclosed_pct": 100.0,
+            "min_wall_mm": 2.5,
+            "required_wall_mm": 1.5,
+            "is_direct_tap_m3": false,
+            "deliberate_split": false
+          },
+          {
+            "kind": "circular hole/counterbore",
+            "feature": "F20",
+            "diameter_mm": 3.4,
+            "depth_mm": 2.5,
+            "center_xyz": [
+              197.75,
+              46.0,
+              133.5
+            ],
+            "axis": [
+              1.0,
+              0.0,
+              0.0
+            ],
+            "enclosed_pct": 100.0,
+            "min_wall_mm": 2.07,
+            "required_wall_mm": 1.5,
+            "is_direct_tap_m3": false,
+            "deliberate_split": false
+          },
+          {
+            "kind": "circular hole/counterbore",
+            "feature": "F20",
+            "diameter_mm": 3.4,
+            "depth_mm": 2.5,
+            "center_xyz": [
+              197.75,
+              62.0,
+              133.5
+            ],
+            "axis": [
+              1.0,
+              0.0,
+              0.0
+            ],
+            "enclosed_pct": 100.0,
+            "min_wall_mm": 1.77,
+            "required_wall_mm": 1.5,
+            "is_direct_tap_m3": false,
+            "deliberate_split": false
+          },
+          {
+            "kind": "circular hole/counterbore",
+            "feature": "F20",
+            "diameter_mm": 3.4,
+            "depth_mm": 2.5,
+            "center_xyz": [
+              197.75,
+              62.0,
+              148.5
+            ],
+            "axis": [
+              1.0,
+              0.0,
+              0.0
+            ],
+            "enclosed_pct": 100.0,
+            "min_wall_mm": 1.8,
+            "required_wall_mm": 1.5,
+            "is_direct_tap_m3": false,
+            "deliberate_split": false
+          },
+          {
+            "kind": "circular hole/counterbore",
+            "feature": "F20",
+            "diameter_mm": 3.4,
+            "depth_mm": 2.0,
+            "center_xyz": [
+              198.0,
+              46.0,
+              148.5
+            ],
+            "axis": [
+              1.0,
+              0.0,
+              0.0
+            ],
+            "enclosed_pct": 100.0,
+            "min_wall_mm": 1.8,
+            "required_wall_mm": 1.5,
+            "is_direct_tap_m3": false,
+            "deliberate_split": false
+          },
+          {
+            "kind": "circular hole/counterbore",
+            "feature": "F20",
+            "diameter_mm": 3.4,
+            "depth_mm": 2.0,
+            "center_xyz": [
+              198.0,
+              49.5,
+              99.0
+            ],
+            "axis": [
+              1.0,
+              0.0,
+              0.0
+            ],
+            "enclosed_pct": 100.0,
+            "min_wall_mm": 1.84,
+            "required_wall_mm": 1.5,
+            "is_direct_tap_m3": false,
+            "deliberate_split": false
+          },
+          {
+            "kind": "circular hole/counterbore",
+            "feature": "F20",
+            "diameter_mm": 3.4,
+            "depth_mm": 2.0,
+            "center_xyz": [
+              198.0,
+              55.5,
+              99.0
+            ],
+            "axis": [
+              1.0,
+              0.0,
+              0.0
+            ],
+            "enclosed_pct": 100.0,
+            "min_wall_mm": 1.77,
+            "required_wall_mm": 1.5,
+            "is_direct_tap_m3": false,
+            "deliberate_split": false
+          }
+        ]
+      },
+      "check2_thin_necks": {
+        "volume_cm3": 14.54,
+        "defects": [
+          {
+            "check": "Check 2: Structural Thin-Neck",
+            "code": "THIN_STRUCTURAL_NECK",
+            "severity": "FAIL",
+            "subtype": "lobe_bridge_bottleneck",
+            "axis": "X",
+            "xyz": [
+              110.0,
+              60.13,
+              141.46
+            ],
+            "area_mm2": 52.0,
+            "max_thick_mm": 2.83,
+            "area_drop_pct": 5.5,
+            "supported_volumes_cm3": [
+              6.6,
+              8.0
+            ],
+            "message": "3D lobe-to-lobe structural neck on X=110.0 mm at (110.0, 60.1, 141.5): only 52.0 mm\u00b2 (t=2.8 mm, -6% area drop) bridges 6.6 cm\u00b3 & 8.0 cm\u00b3 housings!"
+          }
+        ],
+        "axis_min_area_mm2": {
+          "X": 49.0,
+          "Y": 44.0,
+          "Z": 14.0
+        }
+      },
+      "check3_fillets": {
+        "skipped_gear": false,
+        "unfilleted_interior_count": 4,
+        "major_interior_count": 4,
+        "partial_fillet_breaks_count": 108,
+        "chamfer_chain_breaks_count": 0,
+        "pinched_fillet_junctions_count": 0,
+        "sharp_exterior_count": 73,
+        "blend_face_count": 32,
+        "chamfer_face_count": 0,
+        "partial_breaks": [
+          {
+            "xyz": [
+              197.0,
+              59.0,
+              93.5
+            ],
+            "fillet_radius_mm": 1.5,
+            "sharp_edge_len_mm": 35.0,
+            "sharp_edge_mid": [
+              197.0,
+              59.0,
+              111.0
+            ],
+            "sharp_faces": [
+              "F17:side:l4",
+              "F17:start"
+            ]
+          },
+          {
+            "xyz": [
+              197.0,
+              59.0,
+              128.5
+            ],
+            "fillet_radius_mm": 1.5,
+            "sharp_edge_len_mm": 35.0,
+            "sharp_edge_mid": [
+              197.0,
+              59.0,
+              111.0
+            ],
+            "sharp_faces": [
+              "F17:side:l4",
+              "F17:start"
+            ]
+          },
+          {
+            "xyz": [
+              197.0,
+              46.0,
+              128.5
+            ],
+            "fillet_radius_mm": 1.5,
+            "sharp_edge_len_mm": 35.0,
+            "sharp_edge_mid": [
+              197.0,
+              46.0,
+              111.0
+            ],
+            "sharp_faces": [
+              "F17:side:l2",
+              "F17:start"
+            ]
+          },
+          {
+            "xyz": [
+              197.0,
+              46.0,
+              93.5
+            ],
+            "fillet_radius_mm": 1.5,
+            "sharp_edge_len_mm": 35.0,
+            "sharp_edge_mid": [
+              197.0,
+              46.0,
+              111.0
+            ],
+            "sharp_faces": [
+              "F17:side:l2",
+              "F17:start"
+            ]
+          },
+          {
+            "xyz": [
+              33.17,
+              61.5,
+              148.5
+            ],
+            "fillet_radius_mm": 2.0,
+            "sharp_edge_len_mm": 18.2,
+            "sharp_edge_mid": [
+              24.08,
+              61.5,
+              148.5
+            ],
+            "sharp_faces": [
+              "F23:side:l1",
+              "F8:side:l1"
+            ]
+          },
+          {
+            "xyz": [
+              15.0,
+              61.5,
+              148.5
+            ],
+            "fillet_radius_mm": 2.0,
+            "sharp_edge_len_mm": 18.2,
+            "sharp_edge_mid": [
+              24.08,
+              61.5,
+              148.5
+            ],
+            "sharp_faces": [
+              "F23:side:l1",
+              "F8:side:l1"
+            ]
+          },
+          {
+            "xyz": [
+              15.0,
+              61.5,
+              137.5
+            ],
+            "fillet_radius_mm": 2.0,
+            "sharp_edge_len_mm": 18.2,
+            "sharp_edge_mid": [
+              24.08,
+              61.5,
+              137.5
+            ],
+            "sharp_faces": [
+              "F23:side:l3",
+              "F8:side:l1"
+            ]
+          },
+          {
+            "xyz": [
+              33.17,
+              61.5,
+              137.5
+            ],
+            "fillet_radius_mm": 2.0,
+            "sharp_edge_len_mm": 18.2,
+            "sharp_edge_mid": [
+              24.08,
+              61.5,
+              137.5
+            ],
+            "sharp_faces": [
+              "F23:side:l3",
+              "F8:side:l1"
+            ]
+          },
+          {
+            "xyz": [
+              62.33,
+              61.5,
+              148.5
+            ],
+            "fillet_radius_mm": 2.0,
+            "sharp_edge_len_mm": 18.2,
+            "sharp_edge_mid": [
+              53.25,
+              61.5,
+              148.5
+            ],
+            "sharp_faces": [
+              "F26:side:l1",
+              "F8:side:l1"
+            ]
+          },
+          {
+            "xyz": [
+              44.17,
+              61.5,
+              148.5
+            ],
+            "fillet_radius_mm": 2.0,
+            "sharp_edge_len_mm": 18.2,
+            "sharp_edge_mid": [
+              53.25,
+              61.5,
+              148.5
+            ],
+            "sharp_faces": [
+              "F26:side:l1",
+              "F8:side:l1"
+            ]
+          },
+          {
+            "xyz": [
+              44.17,
+              61.5,
+              137.5
+            ],
+            "fillet_radius_mm": 2.0,
+            "sharp_edge_len_mm": 18.2,
+            "sharp_edge_mid": [
+              53.25,
+              61.5,
+              137.5
+            ],
+            "sharp_faces": [
+              "F26:side:l3",
+              "F8:side:l1"
+            ]
+          },
+          {
+            "xyz": [
+              62.33,
+              61.5,
+              137.5
+            ],
+            "fillet_radius_mm": 2.0,
+            "sharp_edge_len_mm": 18.2,
+            "sharp_edge_mid": [
+              53.25,
+              61.5,
+              137.5
+            ],
+            "sharp_faces": [
+              "F26:side:l3",
+              "F8:side:l1"
+            ]
+          },
+          {
+            "xyz": [
+              91.5,
+              61.5,
+              148.5
+            ],
+            "fillet_radius_mm": 2.0,
+            "sharp_edge_len_mm": 18.2,
+            "sharp_edge_mid": [
+              82.42,
+              61.5,
+              148.5
+            ],
+            "sharp_faces": [
+              "F29:side:l1",
+              "F8:side:l1"
+            ]
+          },
+          {
+            "xyz": [
+              73.33,
+              61.5,
+              148.5
+            ],
+            "fillet_radius_mm": 2.0,
+            "sharp_edge_len_mm": 18.2,
+            "sharp_edge_mid": [
+              82.42,
+              61.5,
+              148.5
+            ],
+            "sharp_faces": [
+              "F29:side:l1",
+              "F8:side:l1"
+            ]
+          },
+          {
+            "xyz": [
+              73.33,
+              61.5,
+              137.5
+            ],
+            "fillet_radius_mm": 2.0,
+            "sharp_edge_len_mm": 18.2,
+            "sharp_edge_mid": [
+              82.42,
+              61.5,
+              137.5
+            ],
+            "sharp_faces": [
+              "F29:side:l3",
+              "F8:side:l1"
+            ]
+          },
+          {
+            "xyz": [
+              91.5,
+              61.5,
+              137.5
+            ],
+            "fillet_radius_mm": 2.0,
+            "sharp_edge_len_mm": 18.2,
+            "sharp_edge_mid": [
+              82.42,
+              61.5,
+              137.5
+            ],
+            "sharp_faces": [
+              "F29:side:l3",
+              "F8:side:l1"
+            ]
+          },
+          {
+            "xyz": [
+              120.67,
+              61.5,
+              148.5
+            ],
+            "fillet_radius_mm": 2.0,
+            "sharp_edge_len_mm": 18.2,
+            "sharp_edge_mid": [
+              111.58,
+              61.5,
+              148.5
+            ],
+            "sharp_faces": [
+              "F32:side:l1",
+              "F8:side:l1"
+            ]
+          },
+          {
+            "xyz": [
+              102.5,
+              61.5,
+              148.5
+            ],
+            "fillet_radius_mm": 2.0,
+            "sharp_edge_len_mm": 18.2,
+            "sharp_edge_mid": [
+              111.58,
+              61.5,
+              148.5
+            ],
+            "sharp_faces": [
+              "F32:side:l1",
+              "F8:side:l1"
+            ]
+          },
+          {
+            "xyz": [
+              102.5,
+              61.5,
+              137.5
+            ],
+            "fillet_radius_mm": 2.0,
+            "sharp_edge_len_mm": 18.2,
+            "sharp_edge_mid": [
+              111.58,
+              61.5,
+              137.5
+            ],
+            "sharp_faces": [
+              "F32:side:l3",
+              "F8:side:l1"
+            ]
+          },
+          {
+            "xyz": [
+              120.67,
+              61.5,
+              137.5
+            ],
+            "fillet_radius_mm": 2.0,
+            "sharp_edge_len_mm": 18.2,
+            "sharp_edge_mid": [
+              111.58,
+              61.5,
+              137.5
+            ],
+            "sharp_faces": [
+              "F32:side:l3",
+              "F8:side:l1"
+            ]
+          },
+          {
+            "xyz": [
+              149.83,
+              61.5,
+              148.5
+            ],
+            "fillet_radius_mm": 2.0,
+            "sharp_edge_len_mm": 18.2,
+            "sharp_edge_mid": [
+              140.75,
+              61.5,
+              148.5
+            ],
+            "sharp_faces": [
+              "F35:side:l1",
+              "F8:side:l1"
+            ]
+          },
+          {
+            "xyz": [
+              131.67,
+              61.5,
+              148.5
+            ],
+            "fillet_radius_mm": 2.0,
+            "sharp_edge_len_mm": 18.2,
+            "sharp_edge_mid": [
+              140.75,
+              61.5,
+              148.5
+            ],
+            "sharp_faces": [
+              "F35:side:l1",
+              "F8:side:l1"
+            ]
+          },
+          {
+            "xyz": [
+              131.67,
+              61.5,
+              137.5
+            ],
+            "fillet_radius_mm": 2.0,
+            "sharp_edge_len_mm": 18.2,
+            "sharp_edge_mid": [
+              140.75,
+              61.5,
+              137.5
+            ],
+            "sharp_faces": [
+              "F35:side:l3",
+              "F8:side:l1"
+            ]
+          },
+          {
+            "xyz": [
+              149.83,
+              61.5,
+              137.5
+            ],
+            "fillet_radius_mm": 2.0,
+            "sharp_edge_len_mm": 18.2,
+            "sharp_edge_mid": [
+              140.75,
+              61.5,
+              137.5
+            ],
+            "sharp_faces": [
+              "F35:side:l3",
+              "F8:side:l1"
+            ]
+          },
+          {
+            "xyz": [
+              179.0,
+              61.5,
+              148.5
+            ],
+            "fillet_radius_mm": 2.0,
+            "sharp_edge_len_mm": 18.2,
+            "sharp_edge_mid": [
+              169.92,
+              61.5,
+              148.5
+            ],
+            "sharp_faces": [
+              "F38:side:l1",
+              "F8:side:l1"
+            ]
+          },
+          {
+            "xyz": [
+              160.83,
+              61.5,
+              148.5
+            ],
+            "fillet_radius_mm": 2.0,
+            "sharp_edge_len_mm": 18.2,
+            "sharp_edge_mid": [
+              169.92,
+              61.5,
+              148.5
+            ],
+            "sharp_faces": [
+              "F38:side:l1",
+              "F8:side:l1"
+            ]
+          },
+          {
+            "xyz": [
+              160.83,
+              61.5,
+              137.5
+            ],
+            "fillet_radius_mm": 2.0,
+            "sharp_edge_len_mm": 18.2,
+            "sharp_edge_mid": [
+              169.92,
+              61.5,
+              137.5
+            ],
+            "sharp_faces": [
+              "F38:side:l3",
+              "F8:side:l1"
+            ]
+          },
+          {
+            "xyz": [
+              179.0,
+              61.5,
+              137.5
+            ],
+            "fillet_radius_mm": 2.0,
+            "sharp_edge_len_mm": 18.2,
+            "sharp_edge_mid": [
+              169.92,
+              61.5,
+              137.5
+            ],
+            "sharp_faces": [
+              "F38:side:l3",
+              "F8:side:l1"
+            ]
+          },
+          {
+            "xyz": [
+              33.17,
+              63.5,
+              137.5
+            ],
+            "fillet_radius_mm": 2.0,
+            "sharp_edge_len_mm": 18.2,
+            "sharp_edge_mid": [
+              24.08,
+              63.5,
+              137.5
+            ],
+            "sharp_faces": [
+              "F23:side:l3",
+              "F5:side:l3"
+            ]
+          },
+          {
+            "xyz": [
+              15.0,
+              63.5,
+              137.5
+            ],
+            "fillet_radius_mm": 2.0,
+            "sharp_edge_len_mm": 18.2,
+            "sharp_edge_mid": [
+              24.08,
+              63.5,
+              137.5
+            ],
+            "sharp_faces": [
+              "F23:side:l3",
+              "F5:side:l3"
+            ]
+          },
+          {
+            "xyz": [
+              15.0,
+              63.5,
+              148.5
+            ],
+            "fillet_radius_mm": 2.0,
+            "sharp_edge_len_mm": 18.2,
+            "sharp_edge_mid": [
+              24.08,
+              63.5,
+              148.5
+            ],
+            "sharp_faces": [
+              "F23:side:l1",
+              "F5:side:l3"
+            ]
+          },
+          {
+            "xyz": [
+              33.17,
+              63.5,
+              148.5
+            ],
+            "fillet_radius_mm": 2.0,
+            "sharp_edge_len_mm": 18.2,
+            "sharp_edge_mid": [
+              24.08,
+              63.5,
+              148.5
+            ],
+            "sharp_faces": [
+              "F23:side:l1",
+              "F5:side:l3"
+            ]
+          },
+          {
+            "xyz": [
+              62.33,
+              63.5,
+              137.5
+            ],
+            "fillet_radius_mm": 2.0,
+            "sharp_edge_len_mm": 18.2,
+            "sharp_edge_mid": [
+              53.25,
+              63.5,
+              137.5
+            ],
+            "sharp_faces": [
+              "F26:side:l3",
+              "F5:side:l3"
+            ]
+          },
+          {
+            "xyz": [
+              44.17,
+              63.5,
+              137.5
+            ],
+            "fillet_radius_mm": 2.0,
+            "sharp_edge_len_mm": 18.2,
+            "sharp_edge_mid": [
+              53.25,
+              63.5,
+              137.5
+            ],
+            "sharp_faces": [
+              "F26:side:l3",
+              "F5:side:l3"
+            ]
+          },
+          {
+            "xyz": [
+              44.17,
+              63.5,
+              148.5
+            ],
+            "fillet_radius_mm": 2.0,
+            "sharp_edge_len_mm": 18.2,
+            "sharp_edge_mid": [
+              53.25,
+              63.5,
+              148.5
+            ],
+            "sharp_faces": [
+              "F26:side:l1",
+              "F5:side:l3"
+            ]
+          },
+          {
+            "xyz": [
+              62.33,
+              63.5,
+              148.5
+            ],
+            "fillet_radius_mm": 2.0,
+            "sharp_edge_len_mm": 18.2,
+            "sharp_edge_mid": [
+              53.25,
+              63.5,
+              148.5
+            ],
+            "sharp_faces": [
+              "F26:side:l1",
+              "F5:side:l3"
+            ]
+          },
+          {
+            "xyz": [
+              91.5,
+              63.5,
+              137.5
+            ],
+            "fillet_radius_mm": 2.0,
+            "sharp_edge_len_mm": 18.2,
+            "sharp_edge_mid": [
+              82.42,
+              63.5,
+              137.5
+            ],
+            "sharp_faces": [
+              "F29:side:l3",
+              "F5:side:l3"
+            ]
+          },
+          {
+            "xyz": [
+              73.33,
+              63.5,
+              137.5
+            ],
+            "fillet_radius_mm": 2.0,
+            "sharp_edge_len_mm": 18.2,
+            "sharp_edge_mid": [
+              82.42,
+              63.5,
+              137.5
+            ],
+            "sharp_faces": [
+              "F29:side:l3",
+              "F5:side:l3"
+            ]
+          },
+          {
+            "xyz": [
+              73.33,
+              63.5,
+              148.5
+            ],
+            "fillet_radius_mm": 2.0,
+            "sharp_edge_len_mm": 18.2,
+            "sharp_edge_mid": [
+              82.42,
+              63.5,
+              148.5
+            ],
+            "sharp_faces": [
+              "F29:side:l1",
+              "F5:side:l3"
+            ]
+          },
+          {
+            "xyz": [
+              91.5,
+              63.5,
+              148.5
+            ],
+            "fillet_radius_mm": 2.0,
+            "sharp_edge_len_mm": 18.2,
+            "sharp_edge_mid": [
+              82.42,
+              63.5,
+              148.5
+            ],
+            "sharp_faces": [
+              "F29:side:l1",
+              "F5:side:l3"
+            ]
+          },
+          {
+            "xyz": [
+              120.67,
+              63.5,
+              137.5
+            ],
+            "fillet_radius_mm": 2.0,
+            "sharp_edge_len_mm": 18.2,
+            "sharp_edge_mid": [
+              111.58,
+              63.5,
+              137.5
+            ],
+            "sharp_faces": [
+              "F32:side:l3",
+              "F5:side:l3"
+            ]
+          },
+          {
+            "xyz": [
+              102.5,
+              63.5,
+              137.5
+            ],
+            "fillet_radius_mm": 2.0,
+            "sharp_edge_len_mm": 18.2,
+            "sharp_edge_mid": [
+              111.58,
+              63.5,
+              137.5
+            ],
+            "sharp_faces": [
+              "F32:side:l3",
+              "F5:side:l3"
+            ]
+          },
+          {
+            "xyz": [
+              102.5,
+              63.5,
+              148.5
+            ],
+            "fillet_radius_mm": 2.0,
+            "sharp_edge_len_mm": 18.2,
+            "sharp_edge_mid": [
+              111.58,
+              63.5,
+              148.5
+            ],
+            "sharp_faces": [
+              "F32:side:l1",
+              "F5:side:l3"
+            ]
+          },
+          {
+            "xyz": [
+              120.67,
+              63.5,
+              148.5
+            ],
+            "fillet_radius_mm": 2.0,
+            "sharp_edge_len_mm": 18.2,
+            "sharp_edge_mid": [
+              111.58,
+              63.5,
+              148.5
+            ],
+            "sharp_faces": [
+              "F32:side:l1",
+              "F5:side:l3"
+            ]
+          },
+          {
+            "xyz": [
+              149.83,
+              63.5,
+              137.5
+            ],
+            "fillet_radius_mm": 2.0,
+            "sharp_edge_len_mm": 18.2,
+            "sharp_edge_mid": [
+              140.75,
+              63.5,
+              137.5
+            ],
+            "sharp_faces": [
+              "F35:side:l3",
+              "F5:side:l3"
+            ]
+          },
+          {
+            "xyz": [
+              131.67,
+              63.5,
+              137.5
+            ],
+            "fillet_radius_mm": 2.0,
+            "sharp_edge_len_mm": 18.2,
+            "sharp_edge_mid": [
+              140.75,
+              63.5,
+              137.5
+            ],
+            "sharp_faces": [
+              "F35:side:l3",
+              "F5:side:l3"
+            ]
+          },
+          {
+            "xyz": [
+              131.67,
+              63.5,
+              148.5
+            ],
+            "fillet_radius_mm": 2.0,
+            "sharp_edge_len_mm": 18.2,
+            "sharp_edge_mid": [
+              140.75,
+              63.5,
+              148.5
+            ],
+            "sharp_faces": [
+              "F35:side:l1",
+              "F5:side:l3"
+            ]
+          },
+          {
+            "xyz": [
+              149.83,
+              63.5,
+              148.5
+            ],
+            "fillet_radius_mm": 2.0,
+            "sharp_edge_len_mm": 18.2,
+            "sharp_edge_mid": [
+              140.75,
+              63.5,
+              148.5
+            ],
+            "sharp_faces": [
+              "F35:side:l1",
+              "F5:side:l3"
+            ]
+          },
+          {
+            "xyz": [
+              179.0,
+              63.5,
+              137.5
+            ],
+            "fillet_radius_mm": 2.0,
+            "sharp_edge_len_mm": 18.2,
+            "sharp_edge_mid": [
+              169.92,
+              63.5,
+              137.5
+            ],
+            "sharp_faces": [
+              "F38:side:l3",
+              "F5:side:l3"
+            ]
+          },
+          {
+            "xyz": [
+              160.83,
+              63.5,
+              137.5
+            ],
+            "fillet_radius_mm": 2.0,
+            "sharp_edge_len_mm": 18.2,
+            "sharp_edge_mid": [
+              169.92,
+              63.5,
+              137.5
+            ],
+            "sharp_faces": [
+              "F38:side:l3",
+              "F5:side:l3"
+            ]
+          },
+          {
+            "xyz": [
+              160.83,
+              63.5,
+              148.5
+            ],
+            "fillet_radius_mm": 2.0,
+            "sharp_edge_len_mm": 18.2,
+            "sharp_edge_mid": [
+              169.92,
+              63.5,
+              148.5
+            ],
+            "sharp_faces": [
+              "F38:side:l1",
+              "F5:side:l3"
+            ]
+          },
+          {
+            "xyz": [
+              179.0,
+              63.5,
+              148.5
+            ],
+            "fillet_radius_mm": 2.0,
+            "sharp_edge_len_mm": 18.2,
+            "sharp_edge_mid": [
+              169.92,
+              63.5,
+              148.5
+            ],
+            "sharp_faces": [
+              "F38:side:l1",
+              "F5:side:l3"
+            ]
+          },
+          {
+            "xyz": [
+              197.0,
+              42.5,
+              152.0
+            ],
+            "fillet_radius_mm": 1.5,
+            "sharp_edge_len_mm": 19.0,
+            "sharp_edge_mid": [
+              197.0,
+              52.0,
+              152.0
+            ],
+            "sharp_faces": [
+              "F17:start",
+              "F8:top"
+            ]
+          },
+          {
+            "xyz": [
+              197.0,
+              41.0,
+              150.5
+            ],
+            "fillet_radius_mm": 1.5,
+            "sharp_edge_len_mm": 19.0,
+            "sharp_edge_mid": [
+              197.0,
+              41.0,
+              141.0
+            ],
+            "sharp_faces": [
+              "F17:side:l8",
+              "F17:start"
+            ]
+          },
+          {
+            "xyz": [
+              197.0,
+              41.0,
+              131.5
+            ],
+            "fillet_radius_mm": 1.5,
+            "sharp_edge_len_mm": 19.0,
+            "sharp_edge_mid": [
+              197.0,
+              41.0,
+              141.0
+            ],
+            "sharp_faces": [
+              "F17:side:l8",
+              "F17:start"
+            ]
+          },
+          {
+            "xyz": [
+              197.0,
+              72.0,
+              131.5
+            ],
+            "fillet_radius_mm": 1.5,
+            "sharp_edge_len_mm": 18.5,
+            "sharp_edge_mid": [
+              197.0,
+              72.0,
+              140.75
+            ],
+            "sharp_faces": [
+              "F17:side:l6",
+              "F17:start"
+            ]
+          },
+          {
+            "xyz": [
+              197.0,
+              60.5,
+              130.0
+            ],
+            "fillet_radius_mm": 1.5,
+            "sharp_edge_len_mm": 10.0,
+            "sharp_edge_mid": [
+              197.0,
+              65.5,
+              130.0
+            ],
+            "sharp_faces": [
+              "F17:side:l5",
+              "F17:start"
+            ]
+          },
+          {
+            "xyz": [
+              197.0,
+              70.5,
+              130.0
+            ],
+            "fillet_radius_mm": 1.5,
+            "sharp_edge_len_mm": 10.0,
+            "sharp_edge_mid": [
+              197.0,
+              65.5,
+              130.0
+            ],
+            "sharp_faces": [
+              "F17:side:l5",
+              "F17:start"
+            ]
+          },
+          {
+            "xyz": [
+              197.0,
+              47.5,
+              92.0
+            ],
+            "fillet_radius_mm": 1.5,
+            "sharp_edge_len_mm": 10.0,
+            "sharp_edge_mid": [
+              197.0,
+              52.5,
+              92.0
+            ],
+            "sharp_faces": [
+              "F17:side:l3",
+              "F17:start"
+            ]
+          },
+          {
+            "xyz": [
+              197.0,
+              57.5,
+              92.0
+            ],
+            "fillet_radius_mm": 1.5,
+            "sharp_edge_len_mm": 10.0,
+            "sharp_edge_mid": [
+              197.0,
+              52.5,
+              92.0
+            ],
+            "sharp_faces": [
+              "F17:side:l3",
+              "F17:start"
+            ]
+          },
+          {
+            "xyz": [
+              13.0,
+              61.5,
+              146.5
+            ],
+            "fillet_radius_mm": 2.0,
+            "sharp_edge_len_mm": 7.0,
+            "sharp_edge_mid": [
+              13.0,
+              61.5,
+              143.0
+            ],
+            "sharp_faces": [
+              "F23:side:l4",
+              "F8:side:l1"
+            ]
+          },
+          {
+            "xyz": [
+              13.0,
+              61.5,
+              139.5
+            ],
+            "fillet_radius_mm": 2.0,
+            "sharp_edge_len_mm": 7.0,
+            "sharp_edge_mid": [
+              13.0,
+              61.5,
+              143.0
+            ],
+            "sharp_faces": [
+              "F23:side:l4",
+              "F8:side:l1"
+            ]
+          },
+          {
+            "xyz": [
+              35.17,
+              61.5,
+              139.5
+            ],
+            "fillet_radius_mm": 2.0,
+            "sharp_edge_len_mm": 7.0,
+            "sharp_edge_mid": [
+              35.17,
+              61.5,
+              143.0
+            ],
+            "sharp_faces": [
+              "F23:side:l2",
+              "F8:side:l1"
+            ]
+          },
+          {
+            "xyz": [
+              35.17,
+              61.5,
+              146.5
+            ],
+            "fillet_radius_mm": 2.0,
+            "sharp_edge_len_mm": 7.0,
+            "sharp_edge_mid": [
+              35.17,
+              61.5,
+              143.0
+            ],
+            "sharp_faces": [
+              "F23:side:l2",
+              "F8:side:l1"
+            ]
+          },
+          {
+            "xyz": [
+              42.17,
+              61.5,
+              146.5
+            ],
+            "fillet_radius_mm": 2.0,
+            "sharp_edge_len_mm": 7.0,
+            "sharp_edge_mid": [
+              42.17,
+              61.5,
+              143.0
+            ],
+            "sharp_faces": [
+              "F26:side:l4",
+              "F8:side:l1"
+            ]
+          },
+          {
+            "xyz": [
+              42.17,
+              61.5,
+              139.5
+            ],
+            "fillet_radius_mm": 2.0,
+            "sharp_edge_len_mm": 7.0,
+            "sharp_edge_mid": [
+              42.17,
+              61.5,
+              143.0
+            ],
+            "sharp_faces": [
+              "F26:side:l4",
+              "F8:side:l1"
+            ]
+          },
+          {
+            "xyz": [
+              64.33,
+              61.5,
+              139.5
+            ],
+            "fillet_radius_mm": 2.0,
+            "sharp_edge_len_mm": 7.0,
+            "sharp_edge_mid": [
+              64.33,
+              61.5,
+              143.0
+            ],
+            "sharp_faces": [
+              "F26:side:l2",
+              "F8:side:l1"
+            ]
+          },
+          {
+            "xyz": [
+              64.33,
+              61.5,
+              146.5
+            ],
+            "fillet_radius_mm": 2.0,
+            "sharp_edge_len_mm": 7.0,
+            "sharp_edge_mid": [
+              64.33,
+              61.5,
+              143.0
+            ],
+            "sharp_faces": [
+              "F26:side:l2",
+              "F8:side:l1"
+            ]
+          },
+          {
+            "xyz": [
+              71.33,
+              61.5,
+              146.5
+            ],
+            "fillet_radius_mm": 2.0,
+            "sharp_edge_len_mm": 7.0,
+            "sharp_edge_mid": [
+              71.33,
+              61.5,
+              143.0
+            ],
+            "sharp_faces": [
+              "F29:side:l4",
+              "F8:side:l1"
+            ]
+          },
+          {
+            "xyz": [
+              71.33,
+              61.5,
+              139.5
+            ],
+            "fillet_radius_mm": 2.0,
+            "sharp_edge_len_mm": 7.0,
+            "sharp_edge_mid": [
+              71.33,
+              61.5,
+              143.0
+            ],
+            "sharp_faces": [
+              "F29:side:l4",
+              "F8:side:l1"
+            ]
+          },
+          {
+            "xyz": [
+              93.5,
+              61.5,
+              139.5
+            ],
+            "fillet_radius_mm": 2.0,
+            "sharp_edge_len_mm": 7.0,
+            "sharp_edge_mid": [
+              93.5,
+              61.5,
+              143.0
+            ],
+            "sharp_faces": [
+              "F29:side:l2",
+              "F8:side:l1"
+            ]
+          },
+          {
+            "xyz": [
+              93.5,
+              61.5,
+              146.5
+            ],
+            "fillet_radius_mm": 2.0,
+            "sharp_edge_len_mm": 7.0,
+            "sharp_edge_mid": [
+              93.5,
+              61.5,
+              143.0
+            ],
+            "sharp_faces": [
+              "F29:side:l2",
+              "F8:side:l1"
+            ]
+          },
+          {
+            "xyz": [
+              100.5,
+              61.5,
+              146.5
+            ],
+            "fillet_radius_mm": 2.0,
+            "sharp_edge_len_mm": 7.0,
+            "sharp_edge_mid": [
+              100.5,
+              61.5,
+              143.0
+            ],
+            "sharp_faces": [
+              "F32:side:l4",
+              "F8:side:l1"
+            ]
+          },
+          {
+            "xyz": [
+              100.5,
+              61.5,
+              139.5
+            ],
+            "fillet_radius_mm": 2.0,
+            "sharp_edge_len_mm": 7.0,
+            "sharp_edge_mid": [
+              100.5,
+              61.5,
+              143.0
+            ],
+            "sharp_faces": [
+              "F32:side:l4",
+              "F8:side:l1"
+            ]
+          },
+          {
+            "xyz": [
+              122.67,
+              61.5,
+              139.5
+            ],
+            "fillet_radius_mm": 2.0,
+            "sharp_edge_len_mm": 7.0,
+            "sharp_edge_mid": [
+              122.67,
+              61.5,
+              143.0
+            ],
+            "sharp_faces": [
+              "F32:side:l2",
+              "F8:side:l1"
+            ]
+          },
+          {
+            "xyz": [
+              122.67,
+              61.5,
+              146.5
+            ],
+            "fillet_radius_mm": 2.0,
+            "sharp_edge_len_mm": 7.0,
+            "sharp_edge_mid": [
+              122.67,
+              61.5,
+              143.0
+            ],
+            "sharp_faces": [
+              "F32:side:l2",
+              "F8:side:l1"
+            ]
+          },
+          {
+            "xyz": [
+              129.67,
+              61.5,
+              146.5
+            ],
+            "fillet_radius_mm": 2.0,
+            "sharp_edge_len_mm": 7.0,
+            "sharp_edge_mid": [
+              129.67,
+              61.5,
+              143.0
+            ],
+            "sharp_faces": [
+              "F35:side:l4",
+              "F8:side:l1"
+            ]
+          },
+          {
+            "xyz": [
+              129.67,
+              61.5,
+              139.5
+            ],
+            "fillet_radius_mm": 2.0,
+            "sharp_edge_len_mm": 7.0,
+            "sharp_edge_mid": [
+              129.67,
+              61.5,
+              143.0
+            ],
+            "sharp_faces": [
+              "F35:side:l4",
+              "F8:side:l1"
+            ]
+          },
+          {
+            "xyz": [
+              151.83,
+              61.5,
+              139.5
+            ],
+            "fillet_radius_mm": 2.0,
+            "sharp_edge_len_mm": 7.0,
+            "sharp_edge_mid": [
+              151.83,
+              61.5,
+              143.0
+            ],
+            "sharp_faces": [
+              "F35:side:l2",
+              "F8:side:l1"
+            ]
+          },
+          {
+            "xyz": [
+              151.83,
+              61.5,
+              146.5
+            ],
+            "fillet_radius_mm": 2.0,
+            "sharp_edge_len_mm": 7.0,
+            "sharp_edge_mid": [
+              151.83,
+              61.5,
+              143.0
+            ],
+            "sharp_faces": [
+              "F35:side:l2",
+              "F8:side:l1"
+            ]
+          },
+          {
+            "xyz": [
+              158.83,
+              61.5,
+              146.5
+            ],
+            "fillet_radius_mm": 2.0,
+            "sharp_edge_len_mm": 7.0,
+            "sharp_edge_mid": [
+              158.83,
+              61.5,
+              143.0
+            ],
+            "sharp_faces": [
+              "F38:side:l4",
+              "F8:side:l1"
+            ]
+          },
+          {
+            "xyz": [
+              158.83,
+              61.5,
+              139.5
+            ],
+            "fillet_radius_mm": 2.0,
+            "sharp_edge_len_mm": 7.0,
+            "sharp_edge_mid": [
+              158.83,
+              61.5,
+              143.0
+            ],
+            "sharp_faces": [
+              "F38:side:l4",
+              "F8:side:l1"
+            ]
+          },
+          {
+            "xyz": [
+              181.0,
+              61.5,
+              139.5
+            ],
+            "fillet_radius_mm": 2.0,
+            "sharp_edge_len_mm": 7.0,
+            "sharp_edge_mid": [
+              181.0,
+              61.5,
+              143.0
+            ],
+            "sharp_faces": [
+              "F38:side:l2",
+              "F8:side:l1"
+            ]
+          },
+          {
+            "xyz": [
+              181.0,
+              61.5,
+              146.5
+            ],
+            "fillet_radius_mm": 2.0,
+            "sharp_edge_len_mm": 7.0,
+            "sharp_edge_mid": [
+              181.0,
+              61.5,
+              143.0
+            ],
+            "sharp_faces": [
+              "F38:side:l2",
+              "F8:side:l1"
+            ]
+          },
+          {
+            "xyz": [
+              35.17,
+              63.5,
+              146.5
+            ],
+            "fillet_radius_mm": 2.0,
+            "sharp_edge_len_mm": 7.0,
+            "sharp_edge_mid": [
+              35.17,
+              63.5,
+              143.0
+            ],
+            "sharp_faces": [
+              "F23:side:l2",
+              "F5:side:l3"
+            ]
+          },
+          {
+            "xyz": [
+              35.17,
+              63.5,
+              139.5
+            ],
+            "fillet_radius_mm": 2.0,
+            "sharp_edge_len_mm": 7.0,
+            "sharp_edge_mid": [
+              35.17,
+              63.5,
+              143.0
+            ],
+            "sharp_faces": [
+              "F23:side:l2",
+              "F5:side:l3"
+            ]
+          },
+          {
+            "xyz": [
+              13.0,
+              63.5,
+              139.5
+            ],
+            "fillet_radius_mm": 2.0,
+            "sharp_edge_len_mm": 7.0,
+            "sharp_edge_mid": [
+              13.0,
+              63.5,
+              143.0
+            ],
+            "sharp_faces": [
+              "F23:side:l4",
+              "F5:side:l3"
+            ]
+          },
+          {
+            "xyz": [
+              13.0,
+              63.5,
+              146.5
+            ],
+            "fillet_radius_mm": 2.0,
+            "sharp_edge_len_mm": 7.0,
+            "sharp_edge_mid": [
+              13.0,
+              63.5,
+              143.0
+            ],
+            "sharp_faces": [
+              "F23:side:l4",
+              "F5:side:l3"
+            ]
+          },
+          {
+            "xyz": [
+              64.33,
+              63.5,
+              146.5
+            ],
+            "fillet_radius_mm": 2.0,
+            "sharp_edge_len_mm": 7.0,
+            "sharp_edge_mid": [
+              64.33,
+              63.5,
+              143.0
+            ],
+            "sharp_faces": [
+              "F26:side:l2",
+              "F5:side:l3"
+            ]
+          },
+          {
+            "xyz": [
+              64.33,
+              63.5,
+              139.5
+            ],
+            "fillet_radius_mm": 2.0,
+            "sharp_edge_len_mm": 7.0,
+            "sharp_edge_mid": [
+              64.33,
+              63.5,
+              143.0
+            ],
+            "sharp_faces": [
+              "F26:side:l2",
+              "F5:side:l3"
+            ]
+          },
+          {
+            "xyz": [
+              42.17,
+              63.5,
+              139.5
+            ],
+            "fillet_radius_mm": 2.0,
+            "sharp_edge_len_mm": 7.0,
+            "sharp_edge_mid": [
+              42.17,
+              63.5,
+              143.0
+            ],
+            "sharp_faces": [
+              "F26:side:l4",
+              "F5:side:l3"
+            ]
+          },
+          {
+            "xyz": [
+              42.17,
+              63.5,
+              146.5
+            ],
+            "fillet_radius_mm": 2.0,
+            "sharp_edge_len_mm": 7.0,
+            "sharp_edge_mid": [
+              42.17,
+              63.5,
+              143.0
+            ],
+            "sharp_faces": [
+              "F26:side:l4",
+              "F5:side:l3"
+            ]
+          },
+          {
+            "xyz": [
+              93.5,
+              63.5,
+              146.5
+            ],
+            "fillet_radius_mm": 2.0,
+            "sharp_edge_len_mm": 7.0,
+            "sharp_edge_mid": [
+              93.5,
+              63.5,
+              143.0
+            ],
+            "sharp_faces": [
+              "F29:side:l2",
+              "F5:side:l3"
+            ]
+          },
+          {
+            "xyz": [
+              93.5,
+              63.5,
+              139.5
+            ],
+            "fillet_radius_mm": 2.0,
+            "sharp_edge_len_mm": 7.0,
+            "sharp_edge_mid": [
+              93.5,
+              63.5,
+              143.0
+            ],
+            "sharp_faces": [
+              "F29:side:l2",
+              "F5:side:l3"
+            ]
+          },
+          {
+            "xyz": [
+              71.33,
+              63.5,
+              139.5
+            ],
+            "fillet_radius_mm": 2.0,
+            "sharp_edge_len_mm": 7.0,
+            "sharp_edge_mid": [
+              71.33,
+              63.5,
+              143.0
+            ],
+            "sharp_faces": [
+              "F29:side:l4",
+              "F5:side:l3"
+            ]
+          },
+          {
+            "xyz": [
+              71.33,
+              63.5,
+              146.5
+            ],
+            "fillet_radius_mm": 2.0,
+            "sharp_edge_len_mm": 7.0,
+            "sharp_edge_mid": [
+              71.33,
+              63.5,
+              143.0
+            ],
+            "sharp_faces": [
+              "F29:side:l4",
+              "F5:side:l3"
+            ]
+          },
+          {
+            "xyz": [
+              122.67,
+              63.5,
+              146.5
+            ],
+            "fillet_radius_mm": 2.0,
+            "sharp_edge_len_mm": 7.0,
+            "sharp_edge_mid": [
+              122.67,
+              63.5,
+              143.0
+            ],
+            "sharp_faces": [
+              "F32:side:l2",
+              "F5:side:l3"
+            ]
+          },
+          {
+            "xyz": [
+              122.67,
+              63.5,
+              139.5
+            ],
+            "fillet_radius_mm": 2.0,
+            "sharp_edge_len_mm": 7.0,
+            "sharp_edge_mid": [
+              122.67,
+              63.5,
+              143.0
+            ],
+            "sharp_faces": [
+              "F32:side:l2",
+              "F5:side:l3"
+            ]
+          },
+          {
+            "xyz": [
+              100.5,
+              63.5,
+              139.5
+            ],
+            "fillet_radius_mm": 2.0,
+            "sharp_edge_len_mm": 7.0,
+            "sharp_edge_mid": [
+              100.5,
+              63.5,
+              143.0
+            ],
+            "sharp_faces": [
+              "F32:side:l4",
+              "F5:side:l3"
+            ]
+          },
+          {
+            "xyz": [
+              100.5,
+              63.5,
+              146.5
+            ],
+            "fillet_radius_mm": 2.0,
+            "sharp_edge_len_mm": 7.0,
+            "sharp_edge_mid": [
+              100.5,
+              63.5,
+              143.0
+            ],
+            "sharp_faces": [
+              "F32:side:l4",
+              "F5:side:l3"
+            ]
+          },
+          {
+            "xyz": [
+              151.83,
+              63.5,
+              146.5
+            ],
+            "fillet_radius_mm": 2.0,
+            "sharp_edge_len_mm": 7.0,
+            "sharp_edge_mid": [
+              151.83,
+              63.5,
+              143.0
+            ],
+            "sharp_faces": [
+              "F35:side:l2",
+              "F5:side:l3"
+            ]
+          },
+          {
+            "xyz": [
+              151.83,
+              63.5,
+              139.5
+            ],
+            "fillet_radius_mm": 2.0,
+            "sharp_edge_len_mm": 7.0,
+            "sharp_edge_mid": [
+              151.83,
+              63.5,
+              143.0
+            ],
+            "sharp_faces": [
+              "F35:side:l2",
+              "F5:side:l3"
+            ]
+          },
+          {
+            "xyz": [
+              129.67,
+              63.5,
+              139.5
+            ],
+            "fillet_radius_mm": 2.0,
+            "sharp_edge_len_mm": 7.0,
+            "sharp_edge_mid": [
+              129.67,
+              63.5,
+              143.0
+            ],
+            "sharp_faces": [
+              "F35:side:l4",
+              "F5:side:l3"
+            ]
+          },
+          {
+            "xyz": [
+              129.67,
+              63.5,
+              146.5
+            ],
+            "fillet_radius_mm": 2.0,
+            "sharp_edge_len_mm": 7.0,
+            "sharp_edge_mid": [
+              129.67,
+              63.5,
+              143.0
+            ],
+            "sharp_faces": [
+              "F35:side:l4",
+              "F5:side:l3"
+            ]
+          },
+          {
+            "xyz": [
+              181.0,
+              63.5,
+              146.5
+            ],
+            "fillet_radius_mm": 2.0,
+            "sharp_edge_len_mm": 7.0,
+            "sharp_edge_mid": [
+              181.0,
+              63.5,
+              143.0
+            ],
+            "sharp_faces": [
+              "F38:side:l2",
+              "F5:side:l3"
+            ]
+          },
+          {
+            "xyz": [
+              181.0,
+              63.5,
+              139.5
+            ],
+            "fillet_radius_mm": 2.0,
+            "sharp_edge_len_mm": 7.0,
+            "sharp_edge_mid": [
+              181.0,
+              63.5,
+              143.0
+            ],
+            "sharp_faces": [
+              "F38:side:l2",
+              "F5:side:l3"
+            ]
+          },
+          {
+            "xyz": [
+              158.83,
+              63.5,
+              139.5
+            ],
+            "fillet_radius_mm": 2.0,
+            "sharp_edge_len_mm": 7.0,
+            "sharp_edge_mid": [
+              158.83,
+              63.5,
+              143.0
+            ],
+            "sharp_faces": [
+              "F38:side:l4",
+              "F5:side:l3"
+            ]
+          },
+          {
+            "xyz": [
+              158.83,
+              63.5,
+              146.5
+            ],
+            "fillet_radius_mm": 2.0,
+            "sharp_edge_len_mm": 7.0,
+            "sharp_edge_mid": [
+              158.83,
+              63.5,
+              143.0
+            ],
+            "sharp_faces": [
+              "F38:side:l4",
+              "F5:side:l3"
+            ]
+          }
+        ],
+        "chamfer_breaks": [],
+        "pinched_junctions": [],
+        "defects": [
+          {
+            "check": "Check 3: Fillet & Edge Consistency",
+            "code": "INCONSISTENT_PARTIAL_FILLET",
+            "severity": "FAIL",
+            "xyz": [
+              197.0,
+              59.0,
+              93.5
+            ],
+            "fillet_radius_mm": 1.5,
+            "sharp_edge_len_mm": 35.0,
+            "message": "Partial fillet break at (197.0, 59.0, 93.5): R1.5 mm fillet terminates abruptly into unfilleted 35.0 mm sharp 90\u00b0 exterior edge!"
+          },
+          {
+            "check": "Check 3: Fillet & Edge Consistency",
+            "code": "INCONSISTENT_PARTIAL_FILLET",
+            "severity": "FAIL",
+            "xyz": [
+              197.0,
+              59.0,
+              128.5
+            ],
+            "fillet_radius_mm": 1.5,
+            "sharp_edge_len_mm": 35.0,
+            "message": "Partial fillet break at (197.0, 59.0, 128.5): R1.5 mm fillet terminates abruptly into unfilleted 35.0 mm sharp 90\u00b0 exterior edge!"
+          },
+          {
+            "check": "Check 3: Fillet & Edge Consistency",
+            "code": "INCONSISTENT_PARTIAL_FILLET",
+            "severity": "FAIL",
+            "xyz": [
+              197.0,
+              46.0,
+              128.5
+            ],
+            "fillet_radius_mm": 1.5,
+            "sharp_edge_len_mm": 35.0,
+            "message": "Partial fillet break at (197.0, 46.0, 128.5): R1.5 mm fillet terminates abruptly into unfilleted 35.0 mm sharp 90\u00b0 exterior edge!"
+          },
+          {
+            "check": "Check 3: Fillet & Edge Consistency",
+            "code": "INCONSISTENT_PARTIAL_FILLET",
+            "severity": "FAIL",
+            "xyz": [
+              197.0,
+              46.0,
+              93.5
+            ],
+            "fillet_radius_mm": 1.5,
+            "sharp_edge_len_mm": 35.0,
+            "message": "Partial fillet break at (197.0, 46.0, 93.5): R1.5 mm fillet terminates abruptly into unfilleted 35.0 mm sharp 90\u00b0 exterior edge!"
+          },
+          {
+            "check": "Check 3: Fillet & Edge Consistency",
+            "code": "INCONSISTENT_PARTIAL_FILLET",
+            "severity": "FAIL",
+            "xyz": [
+              33.17,
+              61.5,
+              148.5
+            ],
+            "fillet_radius_mm": 2.0,
+            "sharp_edge_len_mm": 18.2,
+            "message": "Partial fillet break at (33.2, 61.5, 148.5): R2.0 mm fillet terminates abruptly into unfilleted 18.2 mm sharp 90\u00b0 exterior edge!"
+          },
+          {
+            "check": "Check 3: Fillet & Edge Consistency",
+            "code": "INCONSISTENT_PARTIAL_FILLET",
+            "severity": "FAIL",
+            "xyz": [
+              15.0,
+              61.5,
+              148.5
+            ],
+            "fillet_radius_mm": 2.0,
+            "sharp_edge_len_mm": 18.2,
+            "message": "Partial fillet break at (15.0, 61.5, 148.5): R2.0 mm fillet terminates abruptly into unfilleted 18.2 mm sharp 90\u00b0 exterior edge!"
+          },
+          {
+            "check": "Check 3: Fillet & Edge Consistency",
+            "code": "INCONSISTENT_PARTIAL_FILLET",
+            "severity": "FAIL",
+            "xyz": [
+              15.0,
+              61.5,
+              137.5
+            ],
+            "fillet_radius_mm": 2.0,
+            "sharp_edge_len_mm": 18.2,
+            "message": "Partial fillet break at (15.0, 61.5, 137.5): R2.0 mm fillet terminates abruptly into unfilleted 18.2 mm sharp 90\u00b0 exterior edge!"
+          },
+          {
+            "check": "Check 3: Fillet & Edge Consistency",
+            "code": "INCONSISTENT_PARTIAL_FILLET",
+            "severity": "FAIL",
+            "xyz": [
+              33.17,
+              61.5,
+              137.5
+            ],
+            "fillet_radius_mm": 2.0,
+            "sharp_edge_len_mm": 18.2,
+            "message": "Partial fillet break at (33.2, 61.5, 137.5): R2.0 mm fillet terminates abruptly into unfilleted 18.2 mm sharp 90\u00b0 exterior edge!"
+          },
+          {
+            "check": "Check 3: Fillet & Edge Consistency",
+            "code": "UNFILLETED_INTERIOR_CORNER",
+            "severity": "FAIL",
+            "xyz": [
+              100.5,
+              63.5,
+              150.0
+            ],
+            "length_mm": 193.0,
+            "groove_deg": 90.0,
+            "message": "Unfilleted concave interior corner (193.0 mm long, 90\u00b0 groove) at (100.5, 63.5, 150.0) \u2014 fillet interior corners FIRST!"
+          },
+          {
+            "check": "Check 3: Fillet & Edge Consistency",
+            "code": "UNFILLETED_INTERIOR_CORNER",
+            "severity": "FAIL",
+            "xyz": [
+              100.5,
+              61.5,
+              136.0
+            ],
+            "length_mm": 193.0,
+            "groove_deg": 90.0,
+            "message": "Unfilleted concave interior corner (193.0 mm long, 90\u00b0 groove) at (100.5, 61.5, 136.0) \u2014 fillet interior corners FIRST!"
+          },
+          {
+            "check": "Check 3: Fillet & Edge Consistency",
+            "code": "UNFILLETED_INTERIOR_CORNER",
+            "severity": "FAIL",
+            "xyz": [
+              197.0,
+              54.0,
+              134.0
+            ],
+            "length_mm": 12.8,
+            "groove_deg": 90.0,
+            "message": "Unfilleted concave interior corner (12.8 mm long, 90\u00b0 groove) at (197.0, 54.0, 134.0) \u2014 fillet interior corners FIRST!"
+          },
+          {
+            "check": "Check 3: Fillet & Edge Consistency",
+            "code": "UNFILLETED_INTERIOR_CORNER",
+            "severity": "FAIL",
+            "xyz": [
+              197.0,
+              67.75,
+              150.0
+            ],
+            "length_mm": 8.5,
+            "groove_deg": 90.0,
+            "message": "Unfilleted concave interior corner (8.5 mm long, 90\u00b0 groove) at (197.0, 67.8, 150.0) \u2014 fillet interior corners FIRST!"
+          },
+          {
+            "check": "Check 3: Fillet & Edge Consistency",
+            "code": "SHARP_EXTERIOR_EDGE",
+            "severity": "WARN",
+            "xyz": [
+              100.5,
+              70.25,
+              152.0
+            ],
+            "count": 73,
+            "longest_mm": 193.0,
+            "message": "73 sharp exposed exterior edges (longest 193.0 mm) left unfilleted \u2014 apply a uniform 0.5 mm chamfer or continuous small fillet."
+          }
+        ]
+      },
+      "check4_fdm": {
+        "best_orientation": {
+          "orientation": "+X (right side down)",
+          "bed_normal": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "bed_contact_mm2": 1120.8,
+          "raw_overhang_mm2": 174.2,
+          "bridged_mm2": 75.5,
+          "unsupported_overhang_mm2": 98.7,
+          "unsupported_overhang_pct": 0.59,
+          "worst_overhang_xyz": [
+            13.0,
+            62.17,
+            144.17
+          ]
+        },
+        "all_orientations": [
+          {
+            "orientation": "-Z (upright)",
+            "bed_normal": [
+              0.0,
+              0.0,
+              -1.0
+            ],
+            "bed_contact_mm2": 20.4,
+            "raw_overhang_mm2": 4823.8,
+            "bridged_mm2": 0.0,
+            "unsupported_overhang_mm2": 4823.8,
+            "unsupported_overhang_pct": 28.79,
+            "worst_overhang_xyz": [
+              109.68,
+              61.09,
+              134.0
+            ]
+          },
+          {
+            "orientation": "+Z (inverted)",
+            "bed_normal": [
+              0.0,
+              0.0,
+              1.0
+            ],
+            "bed_contact_mm2": 1745.1,
+            "raw_overhang_mm2": 3102.8,
+            "bridged_mm2": 0.0,
+            "unsupported_overhang_mm2": 3102.8,
+            "unsupported_overhang_pct": 18.52,
+            "worst_overhang_xyz": [
+              191.08,
+              52.26,
+              136.0
+            ]
+          },
+          {
+            "orientation": "-X (front plate down)",
+            "bed_normal": [
+              -1.0,
+              0.0,
+              0.0
+            ],
+            "bed_contact_mm2": 76.0,
+            "raw_overhang_mm2": 1217.6,
+            "bridged_mm2": 31.8,
+            "unsupported_overhang_mm2": 1185.8,
+            "unsupported_overhang_pct": 7.08,
+            "worst_overhang_xyz": [
+              197.0,
+              57.9,
+              138.13
+            ]
+          },
+          {
+            "orientation": "+X (right side down)",
+            "bed_normal": [
+              1.0,
+              0.0,
+              0.0
+            ],
+            "bed_contact_mm2": 1120.8,
+            "raw_overhang_mm2": 174.2,
+            "bridged_mm2": 75.5,
+            "unsupported_overhang_mm2": 98.7,
+            "unsupported_overhang_pct": 0.59,
+            "worst_overhang_xyz": [
+              13.0,
+              62.17,
+              144.17
+            ]
+          },
+          {
+            "orientation": "-Y (front down)",
+            "bed_normal": [
+              0.0,
+              -1.0,
+              0.0
+            ],
+            "bed_contact_mm2": 38.4,
+            "raw_overhang_mm2": 2185.3,
+            "bridged_mm2": 0.0,
+            "unsupported_overhang_mm2": 2185.3,
+            "unsupported_overhang_pct": 13.04,
+            "worst_overhang_xyz": [
+              189.55,
+              61.5,
+              146.03
+            ]
+          },
+          {
+            "orientation": "+Y (rear down)",
+            "bed_normal": [
+              0.0,
+              1.0,
+              0.0
+            ],
+            "bed_contact_mm2": 77.5,
+            "raw_overhang_mm2": 2129.3,
+            "bridged_mm2": 0.0,
+            "unsupported_overhang_mm2": 2129.3,
+            "unsupported_overhang_pct": 12.71,
+            "worst_overhang_xyz": [
+              192.39,
+              63.5,
+              140.62
+            ]
+          }
+        ],
+        "defects": []
+      },
+      "check6_hygiene": {
+        "skipped_gear": false,
+        "sliver_count": 3,
+        "hole_fillet_collision_count": 0,
+        "dead_end_concave_count": 0,
+        "defects": [
+          {
+            "check": "Check 6: Boolean & Fillet Hygiene",
+            "code": "SLIVER_STEP_ARTIFACT",
+            "severity": "FAIL",
+            "xyz": [
+              197.0,
+              71.6,
+              151.6
+            ],
+            "area_mm2": 0.48,
+            "est_width_mm": 0.2,
+            "message": "Sliver / poke-through step artifact (0.48 mm\u00b2, ~0.20 mm wide, 2.4 mm long) at (197.0, 71.6, 151.6) \u2014 build bracing subtractively or trim flush to outer perimeter!"
+          },
+          {
+            "check": "Check 6: Boolean & Fillet Hygiene",
+            "code": "SLIVER_STEP_ARTIFACT",
+            "severity": "FAIL",
+            "xyz": [
+              196.5,
+              46.87,
+              134.37
+            ],
+            "area_mm2": 0.84,
+            "est_width_mm": 0.51,
+            "message": "Sliver / poke-through step artifact (0.84 mm\u00b2, ~0.51 mm wide, 1.7 mm long) at (196.5, 46.9, 134.4) \u2014 build bracing subtractively or trim flush to outer perimeter!"
+          },
+          {
+            "check": "Check 6: Boolean & Fillet Hygiene",
+            "code": "SLIVER_STEP_ARTIFACT",
+            "severity": "FAIL",
+            "xyz": [
+              196.5,
+              62.03,
+              134.41
+            ],
+            "area_mm2": 2.84,
+            "est_width_mm": 0.71,
+            "message": "Sliver / poke-through step artifact (2.84 mm\u00b2, ~0.71 mm wide, 4.0 mm long) at (196.5, 62.0, 134.4) \u2014 build bracing subtractively or trim flush to outer perimeter!"
+          }
+        ]
+      },
+      "check5_mating": {
+        "mismatches_count": 0,
+        "defects": []
+      }
+    }
+  ]
+}

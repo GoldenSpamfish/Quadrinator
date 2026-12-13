@@ -1,0 +1,131 @@
+{
+  "n_nodes": 275904,
+  "n_elements": 152697,
+  "element_type": "C3D10",
+  "mesh_size_mm": 7.5,
+  "volume_cm3": 639.481,
+  "mass_g": 671.46,
+  "n_fixed_nodes": 23028,
+  "n_loaded_nodes": 28016,
+  "total_applied_force_N": [
+    -28.0,
+    -28.0,
+    -20.0
+  ],
+  "u_max_mm": 0.13073,
+  "u_max_xyz_mm": [
+    222.0,
+    256.0,
+    143.98
+  ],
+  "u_max_vec_mm": [
+    -0.09212,
+    -0.09268,
+    -0.00396
+  ],
+  "vm_max_MPa": 1.3827,
+  "vm_p99_MPa": 0.6314,
+  "z_peel_max_MPa": 1.5399,
+  "z_peel_p99_MPa": 0.4084,
+  "hotspots": [
+    {
+      "vm_MPa": 1.383,
+      "szz_MPa": 1.54,
+      "u_mm": 0.0003,
+      "xyz_mm": [
+        255.94,
+        252.69,
+        1.23
+      ]
+    },
+    {
+      "vm_MPa": 1.321,
+      "szz_MPa": -1.401,
+      "u_mm": 0.1175,
+      "xyz_mm": [
+        255.5,
+        247.36,
+        115.0
+      ]
+    },
+    {
+      "vm_MPa": 1.062,
+      "szz_MPa": -1.038,
+      "u_mm": 0.1275,
+      "xyz_mm": [
+        255.5,
+        247.23,
+        153.5
+      ]
+    },
+    {
+      "vm_MPa": 0.787,
+      "szz_MPa": 0.882,
+      "u_mm": 0.0278,
+      "xyz_mm": [
+        247.36,
+        254.97,
+        39.0
+      ]
+    },
+    {
+      "vm_MPa": 0.753,
+      "szz_MPa": -0.133,
+      "u_mm": 0.0257,
+      "xyz_mm": [
+        191.95,
+        243.0,
+        289.87
+      ]
+    }
+  ],
+  "modes": [
+    {
+      "mode": 1,
+      "freq_hz": 239.454
+    },
+    {
+      "mode": 2,
+      "freq_hz": 240.302
+    },
+    {
+      "mode": 3,
+      "freq_hz": 258.552
+    },
+    {
+      "mode": 4,
+      "freq_hz": 324.282
+    },
+    {
+      "mode": 5,
+      "freq_hz": 366.882
+    },
+    {
+      "mode": 6,
+      "freq_hz": 387.231
+    }
+  ],
+  "first_mode_hz": 239.454,
+  "part_name": "Rev 5.0 315 mm Diamond-Truss H2D Tower (Orthotropic ASA)",
+  "material": {
+    "name": "Bambu ASA FDM (Orthotropic)",
+    "E_xy_MPa": 2100.0,
+    "E_z_MPa": 1550.0,
+    "nu": 0.38,
+    "density_kg_m3": 1050.0,
+    "yield_MPa": 42.0,
+    "interlayer_yield_MPa": 26.0,
+    "orthotropic": true
+  },
+  "safety_factor_p99": 66.519,
+  "safety_factor_peak": 30.375,
+  "safety_factor_z_peel": 63.663,
+  "min_safety_factor": 2.0,
+  "max_deflection_mm": 0.12,
+  "min_first_mode_hz": 100.0,
+  "excitation_hz": null,
+  "elapsed_s": 133.71,
+  "resonance_separation_pct": null,
+  "plot_path": "C:\\Users\\RYAN-PERSONAL\\Engineering\\Quadrinator\\fea\\v5_results\\05_tower_asa\\calculix_fea_modal.png",
+  "report_path": "C:\\Users\\RYAN-PERSONAL\\Engineering\\Quadrinator\\fea\\v5_results\\05_tower_asa\\calculix_fea_report.json"
+}

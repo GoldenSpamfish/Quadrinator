@@ -1,0 +1,368 @@
+{
+  "sc_path": "cad\\asm_toolhead_detail.sc",
+  "pass": false,
+  "elapsed_s": 27.16,
+  "counts": {
+    "total_bodies": 41,
+    "structural_bodies": 25,
+    "grounded_structural": 1,
+    "detached_structural": 24,
+    "detached_islands": 19,
+    "fasteners_audited": 16,
+    "inserts_audited": 0,
+    "bolted_edges": 5,
+    "declared_edges": 0,
+    "critical": 19,
+    "fail": 0,
+    "warn": 27
+  },
+  "detached_islands": [
+    [
+      "CHC_Cu_Sleeve"
+    ],
+    [
+      "CHC_CopperCore"
+    ],
+    [
+      "CHC_CeramicMCH"
+    ],
+    [
+      "CHC_Clip1"
+    ],
+    [
+      "CHC_Clip2"
+    ],
+    [
+      "CHC_Clip3"
+    ],
+    [
+      "CHC_SiliconeSock"
+    ],
+    [
+      "CHC_WireLeadA_Stub"
+    ],
+    [
+      "CHC_WireLeadB_Stub"
+    ],
+    [
+      "CHC_WireZipCollar"
+    ],
+    [
+      "CHC_Heatbreak_Ti"
+    ],
+    [
+      "CHC_Heatbreak_Cu"
+    ],
+    [
+      "CHC_Heatsink",
+      "Crossing_Lower_Deck",
+      "Crossing_Upper_Deck",
+      "Fan_Housing",
+      "TH_CPAP_Duct",
+      "TH_SCS_ThermalRing"
+    ],
+    [
+      "CHC_PTFE_Collet"
+    ],
+    [
+      "CHC_Collet_Clip"
+    ],
+    [
+      "Fan_Rotor"
+    ],
+    [
+      "Fan_HubSticker"
+    ],
+    [
+      "Crossing_Lower_Deck (1)"
+    ],
+    [
+      "CHC_PTFE_Tube"
+    ]
+  ],
+  "findings": [
+    {
+      "severity": "CRITICAL",
+      "code": "DETACHED_ISLAND",
+      "body": "CHC_Cu_Sleeve",
+      "message": "Detached floating sub-assembly (1 body(s) with ZERO load path to ground): ['CHC_Cu_Sleeve']"
+    },
+    {
+      "severity": "CRITICAL",
+      "code": "DETACHED_ISLAND",
+      "body": "CHC_CopperCore",
+      "message": "Detached floating sub-assembly (1 body(s) with ZERO load path to ground): ['CHC_CopperCore']"
+    },
+    {
+      "severity": "CRITICAL",
+      "code": "DETACHED_ISLAND",
+      "body": "CHC_CeramicMCH",
+      "message": "Detached floating sub-assembly (1 body(s) with ZERO load path to ground): ['CHC_CeramicMCH']"
+    },
+    {
+      "severity": "CRITICAL",
+      "code": "DETACHED_ISLAND",
+      "body": "CHC_Clip1",
+      "message": "Detached floating sub-assembly (1 body(s) with ZERO load path to ground): ['CHC_Clip1']"
+    },
+    {
+      "severity": "CRITICAL",
+      "code": "DETACHED_ISLAND",
+      "body": "CHC_Clip2",
+      "message": "Detached floating sub-assembly (1 body(s) with ZERO load path to ground): ['CHC_Clip2']"
+    },
+    {
+      "severity": "CRITICAL",
+      "code": "DETACHED_ISLAND",
+      "body": "CHC_Clip3",
+      "message": "Detached floating sub-assembly (1 body(s) with ZERO load path to ground): ['CHC_Clip3']"
+    },
+    {
+      "severity": "CRITICAL",
+      "code": "DETACHED_ISLAND",
+      "body": "CHC_SiliconeSock",
+      "message": "Detached floating sub-assembly (1 body(s) with ZERO load path to ground): ['CHC_SiliconeSock']"
+    },
+    {
+      "severity": "CRITICAL",
+      "code": "DETACHED_ISLAND",
+      "body": "CHC_WireLeadA_Stub",
+      "message": "Detached floating sub-assembly (1 body(s) with ZERO load path to ground): ['CHC_WireLeadA_Stub']"
+    },
+    {
+      "severity": "CRITICAL",
+      "code": "DETACHED_ISLAND",
+      "body": "CHC_WireLeadB_Stub",
+      "message": "Detached floating sub-assembly (1 body(s) with ZERO load path to ground): ['CHC_WireLeadB_Stub']"
+    },
+    {
+      "severity": "CRITICAL",
+      "code": "DETACHED_ISLAND",
+      "body": "CHC_WireZipCollar",
+      "message": "Detached floating sub-assembly (1 body(s) with ZERO load path to ground): ['CHC_WireZipCollar']"
+    },
+    {
+      "severity": "CRITICAL",
+      "code": "DETACHED_ISLAND",
+      "body": "CHC_Heatbreak_Ti",
+      "message": "Detached floating sub-assembly (1 body(s) with ZERO load path to ground): ['CHC_Heatbreak_Ti']"
+    },
+    {
+      "severity": "CRITICAL",
+      "code": "DETACHED_ISLAND",
+      "body": "CHC_Heatbreak_Cu",
+      "message": "Detached floating sub-assembly (1 body(s) with ZERO load path to ground): ['CHC_Heatbreak_Cu']"
+    },
+    {
+      "severity": "CRITICAL",
+      "code": "DETACHED_ISLAND",
+      "body": "CHC_Heatsink",
+      "message": "Detached floating sub-assembly (6 body(s) with ZERO load path to ground): ['CHC_Heatsink', 'TH_SCS_ThermalRing', 'Crossing_Lower_Deck', 'Crossing_Upper_Deck', 'Fan_Housing', 'TH_CPAP_Duct']"
+    },
+    {
+      "severity": "CRITICAL",
+      "code": "DETACHED_ISLAND",
+      "body": "CHC_PTFE_Collet",
+      "message": "Detached floating sub-assembly (1 body(s) with ZERO load path to ground): ['CHC_PTFE_Collet']"
+    },
+    {
+      "severity": "CRITICAL",
+      "code": "DETACHED_ISLAND",
+      "body": "CHC_Collet_Clip",
+      "message": "Detached floating sub-assembly (1 body(s) with ZERO load path to ground): ['CHC_Collet_Clip']"
+    },
+    {
+      "severity": "CRITICAL",
+      "code": "DETACHED_ISLAND",
+      "body": "Fan_Rotor",
+      "message": "Detached floating sub-assembly (1 body(s) with ZERO load path to ground): ['Fan_Rotor']"
+    },
+    {
+      "severity": "CRITICAL",
+      "code": "DETACHED_ISLAND",
+      "body": "Fan_HubSticker",
+      "message": "Detached floating sub-assembly (1 body(s) with ZERO load path to ground): ['Fan_HubSticker']"
+    },
+    {
+      "severity": "CRITICAL",
+      "code": "DETACHED_ISLAND",
+      "body": "Crossing_Lower_Deck (1)",
+      "message": "Detached floating sub-assembly (1 body(s) with ZERO load path to ground): ['Crossing_Lower_Deck (1)']"
+    },
+    {
+      "severity": "CRITICAL",
+      "code": "DETACHED_ISLAND",
+      "body": "CHC_PTFE_Tube",
+      "message": "Detached floating sub-assembly (1 body(s) with ZERO load path to ground): ['CHC_PTFE_Tube']"
+    },
+    {
+      "severity": "WARN",
+      "code": "UNUSED_ORPHAN_HOLE",
+      "body": "CHC_Cu_Sleeve",
+      "message": "Unoccupied concave bore \u00d85.9mm (len 5.2mm) on `CHC_Cu_Sleeve` at (5.8, 5.8, 29.6) \u2014 no screw, insert, cable, COTS part, or declared function!"
+    },
+    {
+      "severity": "WARN",
+      "code": "UNUSED_ORPHAN_HOLE",
+      "body": "CHC_Heatsink",
+      "message": "Unoccupied concave bore \u00d84.2mm (len 15.7mm) on `CHC_Heatsink` at (25.8, 25.8, 78.6) \u2014 no screw, insert, cable, COTS part, or declared function!"
+    },
+    {
+      "severity": "WARN",
+      "code": "UNUSED_ORPHAN_HOLE",
+      "body": "CHC_PTFE_Collet",
+      "message": "Unoccupied concave bore \u00d84.2mm (len 4.0mm) on `CHC_PTFE_Collet` at (31.6, 31.6, 92.8) \u2014 no screw, insert, cable, COTS part, or declared function!"
+    },
+    {
+      "severity": "WARN",
+      "code": "UNUSED_ORPHAN_HOLE",
+      "body": "TH_CPAP_Duct",
+      "message": "Unoccupied concave bore \u00d811.4mm (len 3.8mm) on `TH_CPAP_Duct` at (47.4, 17.9, 56.3) \u2014 no screw, insert, cable, COTS part, or declared function!"
+    },
+    {
+      "severity": "WARN",
+      "code": "UNUSED_ORPHAN_HOLE",
+      "body": "Crossing_Lower_Deck",
+      "message": "Unoccupied concave bore \u00d87.6mm (len 4.9mm) on `Crossing_Lower_Deck` at (30.2, 30.2, 89.4) \u2014 no screw, insert, cable, COTS part, or declared function!"
+    },
+    {
+      "severity": "WARN",
+      "code": "UNUSED_ORPHAN_HOLE",
+      "body": "Crossing_Lower_Deck",
+      "message": "Unoccupied concave bore \u00d814.2mm (len 2.5mm) on `Crossing_Lower_Deck` at (47.7, 18.2, 57.0) \u2014 no screw, insert, cable, COTS part, or declared function!"
+    },
+    {
+      "severity": "WARN",
+      "code": "UNUSED_ORPHAN_HOLE",
+      "body": "Crossing_Lower_Deck",
+      "message": "Unoccupied concave bore \u00d811.4mm (len 9.1mm) on `Crossing_Lower_Deck` at (49.8, 20.4, 62.2) \u2014 no screw, insert, cable, COTS part, or declared function!"
+    },
+    {
+      "severity": "WARN",
+      "code": "UNUSED_ORPHAN_HOLE",
+      "body": "Crossing_Lower_Deck",
+      "message": "Unoccupied concave bore \u00d83.4mm (len 2.6mm) on `Crossing_Lower_Deck` at (43.5, 46.0, 115.3) \u2014 no screw, insert, cable, COTS part, or declared function!"
+    },
+    {
+      "severity": "WARN",
+      "code": "UNUSED_ORPHAN_HOLE",
+      "body": "Crossing_Lower_Deck",
+      "message": "Unoccupied concave bore \u00d83.4mm (len 2.6mm) on `Crossing_Lower_Deck` at (58.5, 46.0, 115.3) \u2014 no screw, insert, cable, COTS part, or declared function!"
+    },
+    {
+      "severity": "WARN",
+      "code": "UNUSED_ORPHAN_HOLE",
+      "body": "Crossing_Lower_Deck",
+      "message": "Unoccupied concave bore \u00d83.4mm (len 2.6mm) on `Crossing_Lower_Deck` at (58.5, 56.0, 115.3) \u2014 no screw, insert, cable, COTS part, or declared function!"
+    },
+    {
+      "severity": "WARN",
+      "code": "UNUSED_ORPHAN_HOLE",
+      "body": "Crossing_Lower_Deck",
+      "message": "Unoccupied concave bore \u00d83.4mm (len 2.6mm) on `Crossing_Lower_Deck` at (43.5, 56.0, 115.3) \u2014 no screw, insert, cable, COTS part, or declared function!"
+    },
+    {
+      "severity": "WARN",
+      "code": "UNUSED_ORPHAN_HOLE",
+      "body": "Crossing_Lower_Deck",
+      "message": "Unoccupied concave bore \u00d86.0mm (len 2.3mm) on `Crossing_Lower_Deck` at (43.5, 46.0, 117.8) \u2014 no screw, insert, cable, COTS part, or declared function!"
+    },
+    {
+      "severity": "WARN",
+      "code": "UNUSED_ORPHAN_HOLE",
+      "body": "Crossing_Lower_Deck",
+      "message": "Unoccupied concave bore \u00d86.0mm (len 2.3mm) on `Crossing_Lower_Deck` at (58.5, 46.0, 117.8) \u2014 no screw, insert, cable, COTS part, or declared function!"
+    },
+    {
+      "severity": "WARN",
+      "code": "UNUSED_ORPHAN_HOLE",
+      "body": "Crossing_Lower_Deck",
+      "message": "Unoccupied concave bore \u00d86.0mm (len 2.3mm) on `Crossing_Lower_Deck` at (58.5, 56.0, 117.8) \u2014 no screw, insert, cable, COTS part, or declared function!"
+    },
+    {
+      "severity": "WARN",
+      "code": "UNUSED_ORPHAN_HOLE",
+      "body": "Crossing_Lower_Deck",
+      "message": "Unoccupied concave bore \u00d86.0mm (len 2.3mm) on `Crossing_Lower_Deck` at (43.5, 56.0, 117.8) \u2014 no screw, insert, cable, COTS part, or declared function!"
+    },
+    {
+      "severity": "WARN",
+      "code": "UNUSED_ORPHAN_HOLE",
+      "body": "Crossing_Upper_Deck",
+      "message": "Unoccupied concave bore \u00d812.0mm (len 23.0mm) on `Crossing_Upper_Deck` at (37.0, 10.5, 130.5) \u2014 no screw, insert, cable, COTS part, or declared function!"
+    },
+    {
+      "severity": "WARN",
+      "code": "UNUSED_ORPHAN_HOLE",
+      "body": "Crossing_Upper_Deck",
+      "message": "Unoccupied concave bore \u00d87.6mm (len 4.9mm) on `Crossing_Upper_Deck` at (36.4, 36.4, 121.5) \u2014 no screw, insert, cable, COTS part, or declared function!"
+    },
+    {
+      "severity": "WARN",
+      "code": "UNUSED_ORPHAN_HOLE",
+      "body": "Crossing_Upper_Deck",
+      "message": "Unoccupied concave bore \u00d83.4mm (len 2.6mm) on `Crossing_Upper_Deck` at (46.0, 43.5, 122.7) \u2014 no screw, insert, cable, COTS part, or declared function!"
+    },
+    {
+      "severity": "WARN",
+      "code": "UNUSED_ORPHAN_HOLE",
+      "body": "Crossing_Upper_Deck",
+      "message": "Unoccupied concave bore \u00d83.4mm (len 2.6mm) on `Crossing_Upper_Deck` at (56.0, 43.5, 122.7) \u2014 no screw, insert, cable, COTS part, or declared function!"
+    },
+    {
+      "severity": "WARN",
+      "code": "UNUSED_ORPHAN_HOLE",
+      "body": "Crossing_Upper_Deck",
+      "message": "Unoccupied concave bore \u00d83.4mm (len 2.6mm) on `Crossing_Upper_Deck` at (56.0, 58.5, 122.7) \u2014 no screw, insert, cable, COTS part, or declared function!"
+    },
+    {
+      "severity": "WARN",
+      "code": "UNUSED_ORPHAN_HOLE",
+      "body": "Crossing_Upper_Deck",
+      "message": "Unoccupied concave bore \u00d83.4mm (len 2.6mm) on `Crossing_Upper_Deck` at (46.0, 58.5, 122.7) \u2014 no screw, insert, cable, COTS part, or declared function!"
+    },
+    {
+      "severity": "WARN",
+      "code": "UNUSED_ORPHAN_HOLE",
+      "body": "Crossing_Upper_Deck",
+      "message": "Unoccupied concave bore \u00d86.0mm (len 2.4mm) on `Crossing_Upper_Deck` at (46.0, 43.5, 120.2) \u2014 no screw, insert, cable, COTS part, or declared function!"
+    },
+    {
+      "severity": "WARN",
+      "code": "UNUSED_ORPHAN_HOLE",
+      "body": "Crossing_Upper_Deck",
+      "message": "Unoccupied concave bore \u00d86.0mm (len 2.4mm) on `Crossing_Upper_Deck` at (56.0, 43.5, 120.2) \u2014 no screw, insert, cable, COTS part, or declared function!"
+    },
+    {
+      "severity": "WARN",
+      "code": "UNUSED_ORPHAN_HOLE",
+      "body": "Crossing_Upper_Deck",
+      "message": "Unoccupied concave bore \u00d86.0mm (len 2.4mm) on `Crossing_Upper_Deck` at (56.0, 58.5, 120.2) \u2014 no screw, insert, cable, COTS part, or declared function!"
+    },
+    {
+      "severity": "WARN",
+      "code": "UNUSED_ORPHAN_HOLE",
+      "body": "Crossing_Upper_Deck",
+      "message": "Unoccupied concave bore \u00d86.0mm (len 2.4mm) on `Crossing_Upper_Deck` at (46.0, 58.5, 120.2) \u2014 no screw, insert, cable, COTS part, or declared function!"
+    },
+    {
+      "severity": "WARN",
+      "code": "UNUSED_ORPHAN_HOLE",
+      "body": "Crossing_Upper_Deck",
+      "message": "Unoccupied concave bore \u00d82.8mm (len 6.8mm) on `Crossing_Upper_Deck` at (33.5, 45.0, 123.4) \u2014 no screw, insert, cable, COTS part, or declared function!"
+    },
+    {
+      "severity": "WARN",
+      "code": "UNUSED_ORPHAN_HOLE",
+      "body": "Crossing_Upper_Deck",
+      "message": "Unoccupied concave bore \u00d82.8mm (len 6.8mm) on `Crossing_Upper_Deck` at (33.5, 60.0, 123.4) \u2014 no screw, insert, cable, COTS part, or declared function!"
+    }
+  ],
+  "load_paths": [
+    {
+      "body": "CHC_Volcano_Nozzle",
+      "depth": 0,
+      "via": "GROUND"
+    }
+  ]
+}

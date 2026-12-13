@@ -1,0 +1,131 @@
+{
+  "n_nodes": 566081,
+  "n_elements": 332925,
+  "element_type": "C3D10",
+  "mesh_size_mm": 6.5,
+  "volume_cm3": 729.562,
+  "mass_g": 839.0,
+  "n_fixed_nodes": 24303,
+  "n_loaded_nodes": 19552,
+  "total_applied_force_N": [
+    60.0,
+    60.0,
+    0.0
+  ],
+  "u_max_mm": 0.00672,
+  "u_max_xyz_mm": [
+    200.05,
+    28.55,
+    72.0
+  ],
+  "u_max_vec_mm": [
+    -0.00201,
+    0.0059,
+    0.00252
+  ],
+  "vm_max_MPa": 14.5388,
+  "vm_p99_MPa": 0.448,
+  "z_peel_max_MPa": 1.6856,
+  "z_peel_p99_MPa": 0.067,
+  "hotspots": [
+    {
+      "vm_MPa": 14.539,
+      "szz_MPa": -1.943,
+      "u_mm": 0.0067,
+      "xyz_mm": [
+        200.05,
+        28.55,
+        72.0
+      ]
+    },
+    {
+      "vm_MPa": 13.953,
+      "szz_MPa": -1.865,
+      "u_mm": 0.0065,
+      "xyz_mm": [
+        28.55,
+        200.05,
+        166.0
+      ]
+    },
+    {
+      "vm_MPa": 2.33,
+      "szz_MPa": 1.387,
+      "u_mm": 0.0,
+      "xyz_mm": [
+        226.94,
+        0.86,
+        100.01
+      ]
+    },
+    {
+      "vm_MPa": 2.249,
+      "szz_MPa": 1.249,
+      "u_mm": 0.0,
+      "xyz_mm": [
+        0.66,
+        226.74,
+        137.99
+      ]
+    },
+    {
+      "vm_MPa": 1.852,
+      "szz_MPa": 0.259,
+      "u_mm": 0.0018,
+      "xyz_mm": [
+        208.63,
+        29.5,
+        94.86
+      ]
+    }
+  ],
+  "modes": [
+    {
+      "mode": 1,
+      "freq_hz": 918.834
+    },
+    {
+      "mode": 2,
+      "freq_hz": 951.344
+    },
+    {
+      "mode": 3,
+      "freq_hz": 1120.182
+    },
+    {
+      "mode": 4,
+      "freq_hz": 1170.478
+    },
+    {
+      "mode": 5,
+      "freq_hz": 1793.485
+    },
+    {
+      "mode": 6,
+      "freq_hz": 1826.09
+    }
+  ],
+  "first_mode_hz": 918.834,
+  "part_name": "Rev 5.0 94 mm Diamond-Truss L-Gantry (Orthotropic PAHT-CF)",
+  "material": {
+    "name": "Bambu PAHT-CF FDM (Orthotropic)",
+    "E_xy_MPa": 4200.0,
+    "E_z_MPa": 2400.0,
+    "nu": 0.36,
+    "density_kg_m3": 1150.0,
+    "yield_MPa": 65.0,
+    "interlayer_yield_MPa": 36.0,
+    "orthotropic": true
+  },
+  "safety_factor_p99": 145.089,
+  "safety_factor_peak": 4.471,
+  "safety_factor_z_peel": 537.313,
+  "min_safety_factor": 2.0,
+  "max_deflection_mm": 0.1,
+  "min_first_mode_hz": 120.0,
+  "excitation_hz": null,
+  "elapsed_s": 425.15,
+  "resonance_separation_pct": null,
+  "plot_path": "C:\\Users\\RYAN-PERSONAL\\Engineering\\Quadrinator\\fea\\v5_results\\04_lgantry_pahtcf\\calculix_fea_modal.png",
+  "report_path": "C:\\Users\\RYAN-PERSONAL\\Engineering\\Quadrinator\\fea\\v5_results\\04_lgantry_pahtcf\\calculix_fea_report.json"
+}

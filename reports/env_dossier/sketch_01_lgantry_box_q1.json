@@ -1,0 +1,42 @@
+{
+  "sc_path": "C:\\Users\\RYAN-PERSONAL\\Engineering\\Quadrinator\\cad\\parts\\01_lgantry_box_q1.sc",
+  "pass": true,
+  "elapsed_s": 1.44,
+  "summary": {
+    "components_audited": 1,
+    "sketches_audited": 51,
+    "offending_sketches": 0,
+    "bad_fixed_pts": 0,
+    "nonzero_dof_sketches": 0,
+    "custom_planes": 0,
+    "axis_aligned_custom_planes": 0,
+    "compound_custom_planes_allowed": 0,
+    "root_sketches": 0,
+    "visible_dims": 429,
+    "edge_or_local_dims": 135,
+    "origin_dims": 294,
+    "proj_curves": 0
+  },
+  "per_component": {
+    "Q1_LGantry_Box_PACF_V5": {
+      "sketches_total": 51,
+      "sketches_audited": 51,
+      "procedural_sketches_skipped": 0,
+      "custom_planes": 0,
+      "axis_aligned_custom_planes": 0,
+      "bad_fixed_sketches": 0,
+      "bad_fixed_pts": 0,
+      "nonzero_dof_sketches": 0,
+      "bad_status_sketches": 0,
+      "zero_dim_no_proj_sketches": 0,
+      "visible_dims": 429,
+      "edge_or_local_dims": 135,
+      "origin_dims": 294,
+      "proj_curves": 0,
+      "proj_pts": 0
+    }
+  },
+  "offenders": [],
+  "custom_plane_offenders": [],
+  "compound_custom_planes_allowed": []
+}

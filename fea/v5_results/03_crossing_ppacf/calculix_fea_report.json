@@ -1,0 +1,131 @@
+{
+  "n_nodes": 140177,
+  "n_elements": 74558,
+  "element_type": "C3D10",
+  "mesh_size_mm": 2.8,
+  "volume_cm3": 15.123,
+  "mass_g": 18.45,
+  "n_fixed_nodes": 30193,
+  "n_loaded_nodes": 4169,
+  "total_applied_force_N": [
+    15.0,
+    15.0,
+    20.0
+  ],
+  "u_max_mm": 0.09022,
+  "u_max_xyz_mm": [
+    39.9,
+    14.8,
+    56.02
+  ],
+  "u_max_vec_mm": [
+    -0.06975,
+    -0.05285,
+    0.02194
+  ],
+  "vm_max_MPa": 7.3002,
+  "vm_p99_MPa": 2.0564,
+  "z_peel_max_MPa": 1.6783,
+  "z_peel_p99_MPa": 0.1141,
+  "hotspots": [
+    {
+      "vm_MPa": 7.3,
+      "szz_MPa": 0.644,
+      "u_mm": 0.0,
+      "xyz_mm": [
+        37.99,
+        41.03,
+        113.98
+      ]
+    },
+    {
+      "vm_MPa": 1.768,
+      "szz_MPa": -0.062,
+      "u_mm": 0.0058,
+      "xyz_mm": [
+        50.42,
+        22.87,
+        118.5
+      ]
+    },
+    {
+      "vm_MPa": 1.512,
+      "szz_MPa": -0.491,
+      "u_mm": 0.0185,
+      "xyz_mm": [
+        35.6,
+        25.12,
+        114.0
+      ]
+    },
+    {
+      "vm_MPa": 1.248,
+      "szz_MPa": 0.298,
+      "u_mm": 0.0187,
+      "xyz_mm": [
+        24.76,
+        35.93,
+        118.95
+      ]
+    },
+    {
+      "vm_MPa": 1.038,
+      "szz_MPa": -0.004,
+      "u_mm": 0.0037,
+      "xyz_mm": [
+        26.59,
+        51.17,
+        118.95
+      ]
+    }
+  ],
+  "modes": [
+    {
+      "mode": 1,
+      "freq_hz": 399.995
+    },
+    {
+      "mode": 2,
+      "freq_hz": 500.66
+    },
+    {
+      "mode": 3,
+      "freq_hz": 1301.902
+    },
+    {
+      "mode": 4,
+      "freq_hz": 2839.918
+    },
+    {
+      "mode": 5,
+      "freq_hz": 3765.216
+    },
+    {
+      "mode": 6,
+      "freq_hz": 4302.516
+    }
+  ],
+  "first_mode_hz": 399.995,
+  "part_name": "Rev 5.0 Interlocking Lower Crossing (Orthotropic PPA-CF)",
+  "material": {
+    "name": "Bambu PPA-CF FDM (Orthotropic)",
+    "E_xy_MPa": 5500.0,
+    "E_z_MPa": 3200.0,
+    "nu": 0.35,
+    "density_kg_m3": 1220.0,
+    "yield_MPa": 75.0,
+    "interlayer_yield_MPa": 42.0,
+    "orthotropic": true
+  },
+  "safety_factor_p99": 36.472,
+  "safety_factor_peak": 10.274,
+  "safety_factor_z_peel": 368.098,
+  "min_safety_factor": 2.0,
+  "max_deflection_mm": 0.06,
+  "min_first_mode_hz": 180.0,
+  "excitation_hz": null,
+  "elapsed_s": 47.24,
+  "resonance_separation_pct": null,
+  "plot_path": "C:\\Users\\RYAN-PERSONAL\\Engineering\\Quadrinator\\fea\\v5_results\\03_crossing_ppacf\\calculix_fea_modal.png",
+  "report_path": "C:\\Users\\RYAN-PERSONAL\\Engineering\\Quadrinator\\fea\\v5_results\\03_crossing_ppacf\\calculix_fea_report.json"
+}

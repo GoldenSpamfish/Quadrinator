@@ -1,0 +1,14 @@
+{
+  "quad_nominal_hits": 0,
+  "quad_nominal_details": [],
+  "full_4quad_hits": 0,
+  "full_4quad_details": [],
+  "stroke_6corner_hits": {
+    "Z0_Inner_Crossover_(-10,-10)": 0,
+    "Z0_Outer_North_(-10,+128)": 0,
+    "Z0_Outer_East_(+128,-10)": 0,
+    "Z0_Far_Corner_(+128,+128)": 0,
+    "Z200_Inner_Cross_(-10,-10)": 0,
+    "Z200_Far_Corner_(+128,+128)": 0
+  }
+}

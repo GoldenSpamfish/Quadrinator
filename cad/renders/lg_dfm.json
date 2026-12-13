@@ -1,0 +1,2657 @@
+{
+  "target": "C:\\Users\\RYAN-PERSONAL\\Engineering\\Quadrinator\\cad\\parts\\01_lgantry_box_q1.sc",
+  "elapsed_s": 15.02,
+  "overall_status": "FAIL",
+  "total_parts": 1,
+  "parts": [
+    {
+      "body": "Q1_LGantry_Box",
+      "source_file": "01_lgantry_box_q1.sc",
+      "is_gear": false,
+      "status": "FAIL",
+      "elapsed_s": 11.27,
+      "bbox_mm": {
+        "min": [
+          0.6,
+          0.6,
+          72.0
+        ],
+        "max": [
+          241.0,
+          241.0,
+          166.0
+        ]
+      },
+      "counts": {
+        "CRITICAL": 0,
+        "FAIL": 32,
+        "WARN": 1
+      },
+      "defects": [
+        {
+          "check": "Check 2: Structural Thin-Neck",
+          "code": "THIN_STRUCTURAL_NECK",
+          "severity": "FAIL",
+          "subtype": "narrow_pinch_bridge",
+          "axis": "X",
+          "xyz": [
+            35.6,
+            223.76,
+            125.5
+          ],
+          "bridge_thick_mm": 4.0,
+          "axial_span_mm": 6.0,
+          "est_bridge_area_mm2": 24.0,
+          "lobe_areas_mm2": [
+            2158.5,
+            26.0
+          ],
+          "message": "Narrow pinch/corner bridge on X=35.6 mm at (35.6, 223.8, 125.5): wall thickness 4.00 mm across 6.0 mm span (~24.0 mm\u00b2) joining 2158 & 26 mm\u00b2 lobes!"
+        },
+        {
+          "check": "Check 2: Structural Thin-Neck",
+          "code": "THIN_STRUCTURAL_NECK",
+          "severity": "FAIL",
+          "subtype": "narrow_pinch_bridge",
+          "axis": "X",
+          "xyz": [
+            49.6,
+            224.05,
+            126.7
+          ],
+          "bridge_thick_mm": 4.0,
+          "axial_span_mm": 4.0,
+          "est_bridge_area_mm2": 16.0,
+          "lobe_areas_mm2": [
+            2189.0,
+            23.5
+          ],
+          "message": "Narrow pinch/corner bridge on X=49.6 mm at (49.6, 224.1, 126.7): wall thickness 4.00 mm across 4.0 mm span (~16.0 mm\u00b2) joining 2189 & 24 mm\u00b2 lobes!"
+        },
+        {
+          "check": "Check 3: Fillet & Edge Consistency",
+          "code": "INCONSISTENT_PARTIAL_FILLET",
+          "severity": "FAIL",
+          "xyz": [
+            200.0,
+            29.0,
+            72.0
+          ],
+          "fillet_radius_mm": 1.5,
+          "sharp_edge_len_mm": 28.4,
+          "message": "Partial fillet break at (200.0, 29.0, 72.0): R1.5 mm fillet terminates abruptly into unfilleted 28.4 mm sharp 90\u00b0 exterior edge!"
+        },
+        {
+          "check": "Check 3: Fillet & Edge Consistency",
+          "code": "INCONSISTENT_PARTIAL_FILLET",
+          "severity": "FAIL",
+          "xyz": [
+            200.0,
+            29.0,
+            77.8
+          ],
+          "fillet_radius_mm": 1.5,
+          "sharp_edge_len_mm": 22.5,
+          "message": "Partial fillet break at (200.0, 29.0, 77.8): R1.5 mm fillet terminates abruptly into unfilleted 22.5 mm sharp 90\u00b0 exterior edge!"
+        },
+        {
+          "check": "Check 3: Fillet & Edge Consistency",
+          "code": "INCONSISTENT_PARTIAL_FILLET",
+          "severity": "FAIL",
+          "xyz": [
+            29.0,
+            200.0,
+            160.2
+          ],
+          "fillet_radius_mm": 1.5,
+          "sharp_edge_len_mm": 22.5,
+          "message": "Partial fillet break at (29.0, 200.0, 160.2): R1.5 mm fillet terminates abruptly into unfilleted 22.5 mm sharp 90\u00b0 exterior edge!"
+        },
+        {
+          "check": "Check 3: Fillet & Edge Consistency",
+          "code": "INCONSISTENT_PARTIAL_FILLET",
+          "severity": "FAIL",
+          "xyz": [
+            227.0,
+            58.0,
+            75.0
+          ],
+          "fillet_radius_mm": 1.5,
+          "sharp_edge_len_mm": 19.8,
+          "message": "Partial fillet break at (227.0, 58.0, 75.0): R1.5 mm fillet terminates abruptly into unfilleted 19.8 mm sharp 90\u00b0 exterior edge!"
+        },
+        {
+          "check": "Check 3: Fillet & Edge Consistency",
+          "code": "INCONSISTENT_PARTIAL_FILLET",
+          "severity": "FAIL",
+          "xyz": [
+            58.0,
+            227.0,
+            75.0
+          ],
+          "fillet_radius_mm": 1.5,
+          "sharp_edge_len_mm": 19.8,
+          "message": "Partial fillet break at (58.0, 227.0, 75.0): R1.5 mm fillet terminates abruptly into unfilleted 19.8 mm sharp 90\u00b0 exterior edge!"
+        },
+        {
+          "check": "Check 3: Fillet & Edge Consistency",
+          "code": "INCONSISTENT_PARTIAL_FILLET",
+          "severity": "FAIL",
+          "xyz": [
+            216.5,
+            29.5,
+            90.3
+          ],
+          "fillet_radius_mm": 2.2,
+          "sharp_edge_len_mm": 8.6,
+          "message": "Partial fillet break at (216.5, 29.5, 90.3): R2.2 mm fillet terminates abruptly into unfilleted 8.6 mm sharp 90\u00b0 exterior edge!"
+        },
+        {
+          "check": "Check 3: Fillet & Edge Consistency",
+          "code": "INCONSISTENT_PARTIAL_FILLET",
+          "severity": "FAIL",
+          "xyz": [
+            216.5,
+            29.5,
+            81.7
+          ],
+          "fillet_radius_mm": 2.2,
+          "sharp_edge_len_mm": 8.6,
+          "message": "Partial fillet break at (216.5, 29.5, 81.7): R2.2 mm fillet terminates abruptly into unfilleted 8.6 mm sharp 90\u00b0 exterior edge!"
+        },
+        {
+          "check": "Check 3: Fillet & Edge Consistency",
+          "code": "INCONSISTENT_PARTIAL_FILLET",
+          "severity": "FAIL",
+          "xyz": [
+            211.0,
+            29.5,
+            81.7
+          ],
+          "fillet_radius_mm": 2.2,
+          "sharp_edge_len_mm": 8.6,
+          "message": "Partial fillet break at (211.0, 29.5, 81.7): R2.2 mm fillet terminates abruptly into unfilleted 8.6 mm sharp 90\u00b0 exterior edge!"
+        },
+        {
+          "check": "Check 3: Fillet & Edge Consistency",
+          "code": "UNFILLETED_INTERIOR_CORNER",
+          "severity": "FAIL",
+          "xyz": [
+            30.0,
+            227.0,
+            120.25
+          ],
+          "length_mm": 90.5,
+          "groove_deg": 90.0,
+          "message": "Unfilleted concave interior corner (90.5 mm long, 90\u00b0 groove) at (30.0, 227.0, 120.2) \u2014 fillet interior corners FIRST!"
+        },
+        {
+          "check": "Check 3: Fillet & Edge Consistency",
+          "code": "UNFILLETED_INTERIOR_CORNER",
+          "severity": "FAIL",
+          "xyz": [
+            227.0,
+            30.0,
+            120.25
+          ],
+          "length_mm": 90.5,
+          "groove_deg": 90.0,
+          "message": "Unfilleted concave interior corner (90.5 mm long, 90\u00b0 groove) at (227.0, 30.0, 120.2) \u2014 fillet interior corners FIRST!"
+        },
+        {
+          "check": "Check 3: Fillet & Edge Consistency",
+          "code": "UNFILLETED_INTERIOR_CORNER",
+          "severity": "FAIL",
+          "xyz": [
+            209.0,
+            16.3,
+            108.0
+          ],
+          "length_mm": 25.4,
+          "groove_deg": 135.0,
+          "message": "Unfilleted concave interior corner (25.4 mm long, 135\u00b0 groove) at (209.0, 16.3, 108.0) \u2014 fillet interior corners FIRST!"
+        },
+        {
+          "check": "Check 3: Fillet & Edge Consistency",
+          "code": "UNFILLETED_INTERIOR_CORNER",
+          "severity": "FAIL",
+          "xyz": [
+            16.3,
+            209.0,
+            130.0
+          ],
+          "length_mm": 25.4,
+          "groove_deg": 135.0,
+          "message": "Unfilleted concave interior corner (25.4 mm long, 135\u00b0 groove) at (16.3, 209.0, 130.0) \u2014 fillet interior corners FIRST!"
+        },
+        {
+          "check": "Check 3: Fillet & Edge Consistency",
+          "code": "UNFILLETED_INTERIOR_CORNER",
+          "severity": "FAIL",
+          "xyz": [
+            217.0,
+            18.0,
+            94.2
+          ],
+          "length_mm": 23.0,
+          "groove_deg": 90.0,
+          "message": "Unfilleted concave interior corner (23.0 mm long, 90\u00b0 groove) at (217.0, 18.0, 94.2) \u2014 fillet interior corners FIRST!"
+        },
+        {
+          "check": "Check 3: Fillet & Edge Consistency",
+          "code": "UNFILLETED_INTERIOR_CORNER",
+          "severity": "FAIL",
+          "xyz": [
+            217.0,
+            18.0,
+            77.8
+          ],
+          "length_mm": 23.0,
+          "groove_deg": 90.0,
+          "message": "Unfilleted concave interior corner (23.0 mm long, 90\u00b0 groove) at (217.0, 18.0, 77.8) \u2014 fillet interior corners FIRST!"
+        },
+        {
+          "check": "Check 3: Fillet & Edge Consistency",
+          "code": "UNFILLETED_INTERIOR_CORNER",
+          "severity": "FAIL",
+          "xyz": [
+            18.0,
+            217.0,
+            143.8
+          ],
+          "length_mm": 23.0,
+          "groove_deg": 90.0,
+          "message": "Unfilleted concave interior corner (23.0 mm long, 90\u00b0 groove) at (18.0, 217.0, 143.8) \u2014 fillet interior corners FIRST!"
+        },
+        {
+          "check": "Check 3: Fillet & Edge Consistency",
+          "code": "UNFILLETED_INTERIOR_CORNER",
+          "severity": "FAIL",
+          "xyz": [
+            18.0,
+            217.0,
+            160.2
+          ],
+          "length_mm": 23.0,
+          "groove_deg": 90.0,
+          "message": "Unfilleted concave interior corner (23.0 mm long, 90\u00b0 groove) at (18.0, 217.0, 160.2) \u2014 fillet interior corners FIRST!"
+        },
+        {
+          "check": "Check 6: Boolean & Fillet Hygiene",
+          "code": "SLIVER_STEP_ARTIFACT",
+          "severity": "FAIL",
+          "xyz": [
+            209.4,
+            1.65,
+            108.0
+          ],
+          "area_mm2": 1.45,
+          "est_width_mm": 0.48,
+          "message": "Sliver / poke-through step artifact (1.45 mm\u00b2, ~0.48 mm wide, 3.0 mm long) at (209.4, 1.6, 108.0) \u2014 build bracing subtractively or trim flush to outer perimeter!"
+        },
+        {
+          "check": "Check 6: Boolean & Fillet Hygiene",
+          "code": "SLIVER_STEP_ARTIFACT",
+          "severity": "FAIL",
+          "xyz": [
+            1.65,
+            209.4,
+            130.0
+          ],
+          "area_mm2": 1.45,
+          "est_width_mm": 0.48,
+          "message": "Sliver / poke-through step artifact (1.45 mm\u00b2, ~0.48 mm wide, 3.0 mm long) at (1.6, 209.4, 130.0) \u2014 build bracing subtractively or trim flush to outer perimeter!"
+        },
+        {
+          "check": "Check 6: Boolean & Fillet Hygiene",
+          "code": "HOLE_FILLET_COLLISION",
+          "severity": "FAIL",
+          "xyz": [
+            210.0,
+            0.98,
+            85.01
+          ],
+          "hole_diam_mm": 3.6,
+          "message": "Hole/counterbore (\u00d83.6 mm) collides with fillet (direct intersection with fillet blend) at (210.0, 1.0, 85.0) \u2014 keep center >= R_cb + slot_half + R_fillet + 1.5 mm from adjacent walls!"
+        },
+        {
+          "check": "Check 6: Boolean & Fillet Hygiene",
+          "code": "HOLE_FILLET_COLLISION",
+          "severity": "FAIL",
+          "xyz": [
+            0.98,
+            210.0,
+            152.99
+          ],
+          "hole_diam_mm": 3.6,
+          "message": "Hole/counterbore (\u00d83.6 mm) collides with fillet (direct intersection with fillet blend) at (1.0, 210.0, 153.0) \u2014 keep center >= R_cb + slot_half + R_fillet + 1.5 mm from adjacent walls!"
+        },
+        {
+          "check": "Check 6: Boolean & Fillet Hygiene",
+          "code": "HOLE_FILLET_COLLISION",
+          "severity": "FAIL",
+          "xyz": [
+            49.2,
+            227.0,
+            73.75
+          ],
+          "hole_diam_mm": 10.4,
+          "message": "Hole/counterbore (\u00d810.4 mm) collides with fillet (direct intersection with fillet blend) at (49.2, 227.0, 73.8) \u2014 keep center >= R_cb + slot_half + R_fillet + 1.5 mm from adjacent walls!"
+        },
+        {
+          "check": "Check 6: Boolean & Fillet Hygiene",
+          "code": "HOLE_FILLET_COLLISION",
+          "severity": "FAIL",
+          "xyz": [
+            226.75,
+            49.19,
+            72.25
+          ],
+          "hole_diam_mm": 10.4,
+          "message": "Hole/counterbore (\u00d810.4 mm) collides with fillet (direct intersection with fillet blend) at (226.8, 49.2, 72.2) \u2014 keep center >= R_cb + slot_half + R_fillet + 1.5 mm from adjacent walls!"
+        },
+        {
+          "check": "Check 6: Boolean & Fillet Hygiene",
+          "code": "HOLE_FILLET_COLLISION",
+          "severity": "FAIL",
+          "xyz": [
+            2.8,
+            226.89,
+            109.0
+          ],
+          "hole_diam_mm": 3.4,
+          "message": "Hole/counterbore (\u00d83.4 mm) collides with fillet (direct intersection with fillet blend) at (2.8, 226.9, 109.0) \u2014 keep center >= R_cb + slot_half + R_fillet + 1.5 mm from adjacent walls!"
+        },
+        {
+          "check": "Check 6: Boolean & Fillet Hygiene",
+          "code": "HOLE_FILLET_COLLISION",
+          "severity": "FAIL",
+          "xyz": [
+            2.8,
+            226.89,
+            129.0
+          ],
+          "hole_diam_mm": 3.4,
+          "message": "Hole/counterbore (\u00d83.4 mm) collides with fillet (direct intersection with fillet blend) at (2.8, 226.9, 129.0) \u2014 keep center >= R_cb + slot_half + R_fillet + 1.5 mm from adjacent walls!"
+        },
+        {
+          "check": "Check 6: Boolean & Fillet Hygiene",
+          "code": "HOLE_FILLET_COLLISION",
+          "severity": "FAIL",
+          "xyz": [
+            226.89,
+            2.8,
+            109.0
+          ],
+          "hole_diam_mm": 3.4,
+          "message": "Hole/counterbore (\u00d83.4 mm) collides with fillet (direct intersection with fillet blend) at (226.9, 2.8, 109.0) \u2014 keep center >= R_cb + slot_half + R_fillet + 1.5 mm from adjacent walls!"
+        },
+        {
+          "check": "Check 6: Boolean & Fillet Hygiene",
+          "code": "HOLE_FILLET_COLLISION",
+          "severity": "FAIL",
+          "xyz": [
+            226.89,
+            2.8,
+            129.0
+          ],
+          "hole_diam_mm": 3.4,
+          "message": "Hole/counterbore (\u00d83.4 mm) collides with fillet (direct intersection with fillet blend) at (226.9, 2.8, 129.0) \u2014 keep center >= R_cb + slot_half + R_fillet + 1.5 mm from adjacent walls!"
+        },
+        {
+          "check": "Check 6: Boolean & Fillet Hygiene",
+          "code": "DEAD_END_CONCAVE_FILLET",
+          "severity": "FAIL",
+          "xyz": [
+            30.0,
+            227.0,
+            165.5
+          ],
+          "unfilleted_len_mm": 90.5,
+          "message": "Incomplete concave fillet at (30.0, 227.0, 165.5): fillet terminates abruptly at an unfilleted 90.5 mm interior corner \u2014 pre-round 2D bay corners and apply one continuous tangent_chain=True floor fillet!"
+        },
+        {
+          "check": "Check 6: Boolean & Fillet Hygiene",
+          "code": "DEAD_END_CONCAVE_FILLET",
+          "severity": "FAIL",
+          "xyz": [
+            227.0,
+            30.0,
+            165.5
+          ],
+          "unfilleted_len_mm": 90.5,
+          "message": "Incomplete concave fillet at (227.0, 30.0, 165.5): fillet terminates abruptly at an unfilleted 90.5 mm interior corner \u2014 pre-round 2D bay corners and apply one continuous tangent_chain=True floor fillet!"
+        },
+        {
+          "check": "Check 6: Boolean & Fillet Hygiene",
+          "code": "DEAD_END_CONCAVE_FILLET",
+          "severity": "FAIL",
+          "xyz": [
+            209.0,
+            3.6,
+            108.0
+          ],
+          "unfilleted_len_mm": 25.4,
+          "message": "Incomplete concave fillet at (209.0, 3.6, 108.0): fillet terminates abruptly at an unfilleted 25.4 mm interior corner \u2014 pre-round 2D bay corners and apply one continuous tangent_chain=True floor fillet!"
+        },
+        {
+          "check": "Check 6: Boolean & Fillet Hygiene",
+          "code": "DEAD_END_CONCAVE_FILLET",
+          "severity": "FAIL",
+          "xyz": [
+            3.6,
+            209.0,
+            130.0
+          ],
+          "unfilleted_len_mm": 25.4,
+          "message": "Incomplete concave fillet at (3.6, 209.0, 130.0): fillet terminates abruptly at an unfilleted 25.4 mm interior corner \u2014 pre-round 2D bay corners and apply one continuous tangent_chain=True floor fillet!"
+        },
+        {
+          "check": "Check 3: Fillet & Edge Consistency",
+          "code": "SHARP_EXTERIOR_EDGE",
+          "severity": "WARN",
+          "xyz": [
+            241.0,
+            30.0,
+            127.5
+          ],
+          "count": 55,
+          "longest_mm": 77.0,
+          "message": "55 sharp exposed exterior edges (longest 77.0 mm) left unfilleted \u2014 apply a uniform 0.5 mm chamfer or continuous small fillet."
+        }
+      ],
+      "check1_holes": {
+        "holes_checked": 54,
+        "slots_checked": 0,
+        "defects": [],
+        "details": [
+          {
+            "kind": "circular hole/counterbore",
+            "feature": "F52",
+            "diameter_mm": 22.8,
+            "depth_mm": 24.0,
+            "center_xyz": [
+              208.5,
+              194.0,
+              84.0
+            ],
+            "axis": [
+              0.0,
+              0.0,
+              1.0
+            ],
+            "enclosed_pct": 38.9,
+            "min_wall_mm": 0.0,
+            "required_wall_mm": 1.5,
+            "is_direct_tap_m3": false,
+            "deliberate_split": false
+          },
+          {
+            "kind": "circular hole/counterbore",
+            "feature": "F37",
+            "diameter_mm": 3.6,
+            "depth_mm": 5.9,
+            "center_xyz": [
+              208.5,
+              3.55,
+              86.0
+            ],
+            "axis": [
+              0.0,
+              1.0,
+              0.0
+            ],
+            "enclosed_pct": 100.0,
+            "min_wall_mm": 4.5,
+            "required_wall_mm": 1.5,
+            "is_direct_tap_m3": false,
+            "deliberate_split": false
+          },
+          {
+            "kind": "circular hole/counterbore",
+            "feature": "F46",
+            "diameter_mm": 22.8,
+            "depth_mm": 24.0,
+            "center_xyz": [
+              194.0,
+              208.5,
+              154.0
+            ],
+            "axis": [
+              0.0,
+              0.0,
+              1.0
+            ],
+            "enclosed_pct": 38.9,
+            "min_wall_mm": 0.0,
+            "required_wall_mm": 1.5,
+            "is_direct_tap_m3": false,
+            "deliberate_split": false
+          },
+          {
+            "kind": "circular hole/counterbore",
+            "feature": "F31",
+            "diameter_mm": 3.6,
+            "depth_mm": 5.9,
+            "center_xyz": [
+              3.55,
+              208.5,
+              152.0
+            ],
+            "axis": [
+              1.0,
+              0.0,
+              0.0
+            ],
+            "enclosed_pct": 100.0,
+            "min_wall_mm": 4.5,
+            "required_wall_mm": 1.5,
+            "is_direct_tap_m3": false,
+            "deliberate_split": false
+          },
+          {
+            "kind": "circular hole/counterbore",
+            "feature": "F84",
+            "diameter_mm": 10.4,
+            "depth_mm": 94.0,
+            "center_xyz": [
+              44.0,
+              227.0,
+              119.0
+            ],
+            "axis": [
+              0.0,
+              0.0,
+              1.0
+            ],
+            "enclosed_pct": 100.0,
+            "min_wall_mm": 4.5,
+            "required_wall_mm": 1.5,
+            "is_direct_tap_m3": false,
+            "deliberate_split": false
+          },
+          {
+            "kind": "circular hole/counterbore",
+            "feature": "F87",
+            "diameter_mm": 10.4,
+            "depth_mm": 94.0,
+            "center_xyz": [
+              227.0,
+              44.0,
+              119.0
+            ],
+            "axis": [
+              0.0,
+              0.0,
+              1.0
+            ],
+            "enclosed_pct": 100.0,
+            "min_wall_mm": 4.5,
+            "required_wall_mm": 1.5,
+            "is_direct_tap_m3": false,
+            "deliberate_split": false
+          },
+          {
+            "kind": "circular hole/counterbore",
+            "feature": "F90",
+            "diameter_mm": 4.7,
+            "depth_mm": 8.5,
+            "center_xyz": [
+              37.35,
+              220.35,
+              161.75
+            ],
+            "axis": [
+              0.0,
+              0.0,
+              1.0
+            ],
+            "enclosed_pct": 100.0,
+            "min_wall_mm": 1.87,
+            "required_wall_mm": 1.5,
+            "is_direct_tap_m3": false,
+            "deliberate_split": false
+          },
+          {
+            "kind": "circular hole/counterbore",
+            "feature": "F90",
+            "diameter_mm": 4.7,
+            "depth_mm": 8.5,
+            "center_xyz": [
+              37.35,
+              233.65,
+              161.75
+            ],
+            "axis": [
+              0.0,
+              0.0,
+              1.0
+            ],
+            "enclosed_pct": 100.0,
+            "min_wall_mm": 1.91,
+            "required_wall_mm": 1.5,
+            "is_direct_tap_m3": false,
+            "deliberate_split": false
+          },
+          {
+            "kind": "circular hole/counterbore",
+            "feature": "F90",
+            "diameter_mm": 4.7,
+            "depth_mm": 8.5,
+            "center_xyz": [
+              50.65,
+              220.35,
+              161.75
+            ],
+            "axis": [
+              0.0,
+              0.0,
+              1.0
+            ],
+            "enclosed_pct": 100.0,
+            "min_wall_mm": 1.89,
+            "required_wall_mm": 1.5,
+            "is_direct_tap_m3": false,
+            "deliberate_split": false
+          },
+          {
+            "kind": "circular hole/counterbore",
+            "feature": "F90",
+            "diameter_mm": 4.7,
+            "depth_mm": 8.5,
+            "center_xyz": [
+              50.65,
+              233.65,
+              161.75
+            ],
+            "axis": [
+              0.0,
+              0.0,
+              1.0
+            ],
+            "enclosed_pct": 100.0,
+            "min_wall_mm": 1.87,
+            "required_wall_mm": 1.5,
+            "is_direct_tap_m3": false,
+            "deliberate_split": false
+          },
+          {
+            "kind": "circular hole/counterbore",
+            "feature": "F93",
+            "diameter_mm": 4.7,
+            "depth_mm": 8.5,
+            "center_xyz": [
+              220.35,
+              37.35,
+              161.75
+            ],
+            "axis": [
+              0.0,
+              0.0,
+              1.0
+            ],
+            "enclosed_pct": 100.0,
+            "min_wall_mm": 1.87,
+            "required_wall_mm": 1.5,
+            "is_direct_tap_m3": false,
+            "deliberate_split": false
+          },
+          {
+            "kind": "circular hole/counterbore",
+            "feature": "F93",
+            "diameter_mm": 4.7,
+            "depth_mm": 8.5,
+            "center_xyz": [
+              220.35,
+              50.65,
+              161.75
+            ],
+            "axis": [
+              0.0,
+              0.0,
+              1.0
+            ],
+            "enclosed_pct": 100.0,
+            "min_wall_mm": 1.91,
+            "required_wall_mm": 1.5,
+            "is_direct_tap_m3": false,
+            "deliberate_split": false
+          },
+          {
+            "kind": "circular hole/counterbore",
+            "feature": "F93",
+            "diameter_mm": 4.7,
+            "depth_mm": 8.5,
+            "center_xyz": [
+              233.65,
+              37.35,
+              161.75
+            ],
+            "axis": [
+              0.0,
+              0.0,
+              1.0
+            ],
+            "enclosed_pct": 100.0,
+            "min_wall_mm": 1.89,
+            "required_wall_mm": 1.5,
+            "is_direct_tap_m3": false,
+            "deliberate_split": false
+          },
+          {
+            "kind": "circular hole/counterbore",
+            "feature": "F93",
+            "diameter_mm": 4.7,
+            "depth_mm": 8.5,
+            "center_xyz": [
+              233.65,
+              50.65,
+              161.75
+            ],
+            "axis": [
+              0.0,
+              0.0,
+              1.0
+            ],
+            "enclosed_pct": 100.0,
+            "min_wall_mm": 1.89,
+            "required_wall_mm": 1.5,
+            "is_direct_tap_m3": false,
+            "deliberate_split": false
+          },
+          {
+            "kind": "circular hole/counterbore",
+            "feature": "F96",
+            "diameter_mm": 4.7,
+            "depth_mm": 6.0,
+            "center_xyz": [
+              15.0,
+              212.0,
+              88.25
+            ],
+            "axis": [
+              0.0,
+              1.0,
+              0.0
+            ],
+            "enclosed_pct": 100.0,
+            "min_wall_mm": 4.5,
+            "required_wall_mm": 1.5,
+            "is_direct_tap_m3": false,
+            "deliberate_split": false
+          },
+          {
+            "kind": "circular hole/counterbore",
+            "feature": "F96",
+            "diameter_mm": 4.7,
+            "depth_mm": 6.0,
+            "center_xyz": [
+              35.0,
+              212.0,
+              88.25
+            ],
+            "axis": [
+              0.0,
+              1.0,
+              0.0
+            ],
+            "enclosed_pct": 100.0,
+            "min_wall_mm": 4.5,
+            "required_wall_mm": 1.5,
+            "is_direct_tap_m3": false,
+            "deliberate_split": false
+          },
+          {
+            "kind": "circular hole/counterbore",
+            "feature": "F96",
+            "diameter_mm": 4.7,
+            "depth_mm": 6.0,
+            "center_xyz": [
+              55.0,
+              212.0,
+              88.25
+            ],
+            "axis": [
+              0.0,
+              1.0,
+              0.0
+            ],
+            "enclosed_pct": 100.0,
+            "min_wall_mm": 4.5,
+            "required_wall_mm": 1.5,
+            "is_direct_tap_m3": false,
+            "deliberate_split": false
+          },
+          {
+            "kind": "circular hole/counterbore",
+            "feature": "F96",
+            "diameter_mm": 4.7,
+            "depth_mm": 6.0,
+            "center_xyz": [
+              75.0,
+              212.0,
+              88.25
+            ],
+            "axis": [
+              0.0,
+              1.0,
+              0.0
+            ],
+            "enclosed_pct": 100.0,
+            "min_wall_mm": 4.5,
+            "required_wall_mm": 1.5,
+            "is_direct_tap_m3": false,
+            "deliberate_split": false
+          },
+          {
+            "kind": "circular hole/counterbore",
+            "feature": "F96",
+            "diameter_mm": 4.7,
+            "depth_mm": 6.0,
+            "center_xyz": [
+              95.0,
+              212.0,
+              88.25
+            ],
+            "axis": [
+              0.0,
+              1.0,
+              0.0
+            ],
+            "enclosed_pct": 100.0,
+            "min_wall_mm": 4.5,
+            "required_wall_mm": 1.5,
+            "is_direct_tap_m3": false,
+            "deliberate_split": false
+          },
+          {
+            "kind": "circular hole/counterbore",
+            "feature": "F96",
+            "diameter_mm": 4.7,
+            "depth_mm": 6.0,
+            "center_xyz": [
+              115.0,
+              212.0,
+              88.25
+            ],
+            "axis": [
+              0.0,
+              1.0,
+              0.0
+            ],
+            "enclosed_pct": 100.0,
+            "min_wall_mm": 4.5,
+            "required_wall_mm": 1.5,
+            "is_direct_tap_m3": false,
+            "deliberate_split": false
+          },
+          {
+            "kind": "circular hole/counterbore",
+            "feature": "F96",
+            "diameter_mm": 4.7,
+            "depth_mm": 6.0,
+            "center_xyz": [
+              135.0,
+              212.0,
+              88.25
+            ],
+            "axis": [
+              0.0,
+              1.0,
+              0.0
+            ],
+            "enclosed_pct": 100.0,
+            "min_wall_mm": 4.5,
+            "required_wall_mm": 1.5,
+            "is_direct_tap_m3": false,
+            "deliberate_split": false
+          },
+          {
+            "kind": "circular hole/counterbore",
+            "feature": "F96",
+            "diameter_mm": 4.7,
+            "depth_mm": 6.0,
+            "center_xyz": [
+              155.0,
+              212.0,
+              88.25
+            ],
+            "axis": [
+              0.0,
+              1.0,
+              0.0
+            ],
+            "enclosed_pct": 100.0,
+            "min_wall_mm": 4.5,
+            "required_wall_mm": 1.5,
+            "is_direct_tap_m3": false,
+            "deliberate_split": false
+          },
+          {
+            "kind": "circular hole/counterbore",
+            "feature": "F96",
+            "diameter_mm": 4.7,
+            "depth_mm": 6.0,
+            "center_xyz": [
+              175.0,
+              212.0,
+              88.25
+            ],
+            "axis": [
+              0.0,
+              1.0,
+              0.0
+            ],
+            "enclosed_pct": 100.0,
+            "min_wall_mm": 4.5,
+            "required_wall_mm": 1.5,
+            "is_direct_tap_m3": false,
+            "deliberate_split": false
+          },
+          {
+            "kind": "circular hole/counterbore",
+            "feature": "F96",
+            "diameter_mm": 4.7,
+            "depth_mm": 6.0,
+            "center_xyz": [
+              195.0,
+              212.0,
+              88.25
+            ],
+            "axis": [
+              0.0,
+              1.0,
+              0.0
+            ],
+            "enclosed_pct": 100.0,
+            "min_wall_mm": 4.5,
+            "required_wall_mm": 1.5,
+            "is_direct_tap_m3": false,
+            "deliberate_split": false
+          },
+          {
+            "kind": "circular hole/counterbore",
+            "feature": "F99",
+            "diameter_mm": 4.7,
+            "depth_mm": 6.0,
+            "center_xyz": [
+              212.0,
+              15.0,
+              149.75
+            ],
+            "axis": [
+              1.0,
+              0.0,
+              0.0
+            ],
+            "enclosed_pct": 100.0,
+            "min_wall_mm": 4.5,
+            "required_wall_mm": 1.5,
+            "is_direct_tap_m3": false,
+            "deliberate_split": false
+          },
+          {
+            "kind": "circular hole/counterbore",
+            "feature": "F99",
+            "diameter_mm": 4.7,
+            "depth_mm": 6.0,
+            "center_xyz": [
+              212.0,
+              35.0,
+              149.75
+            ],
+            "axis": [
+              1.0,
+              0.0,
+              0.0
+            ],
+            "enclosed_pct": 100.0,
+            "min_wall_mm": 4.5,
+            "required_wall_mm": 1.5,
+            "is_direct_tap_m3": false,
+            "deliberate_split": false
+          },
+          {
+            "kind": "circular hole/counterbore",
+            "feature": "F99",
+            "diameter_mm": 4.7,
+            "depth_mm": 6.0,
+            "center_xyz": [
+              212.0,
+              55.0,
+              149.75
+            ],
+            "axis": [
+              1.0,
+              0.0,
+              0.0
+            ],
+            "enclosed_pct": 100.0,
+            "min_wall_mm": 4.5,
+            "required_wall_mm": 1.5,
+            "is_direct_tap_m3": false,
+            "deliberate_split": false
+          },
+          {
+            "kind": "circular hole/counterbore",
+            "feature": "F99",
+            "diameter_mm": 4.7,
+            "depth_mm": 6.0,
+            "center_xyz": [
+              212.0,
+              75.0,
+              149.75
+            ],
+            "axis": [
+              1.0,
+              0.0,
+              0.0
+            ],
+            "enclosed_pct": 100.0,
+            "min_wall_mm": 4.5,
+            "required_wall_mm": 1.5,
+            "is_direct_tap_m3": false,
+            "deliberate_split": false
+          },
+          {
+            "kind": "circular hole/counterbore",
+            "feature": "F99",
+            "diameter_mm": 4.7,
+            "depth_mm": 6.0,
+            "center_xyz": [
+              212.0,
+              95.0,
+              149.75
+            ],
+            "axis": [
+              1.0,
+              0.0,
+              0.0
+            ],
+            "enclosed_pct": 100.0,
+            "min_wall_mm": 4.5,
+            "required_wall_mm": 1.5,
+            "is_direct_tap_m3": false,
+            "deliberate_split": false
+          },
+          {
+            "kind": "circular hole/counterbore",
+            "feature": "F99",
+            "diameter_mm": 4.7,
+            "depth_mm": 6.0,
+            "center_xyz": [
+              212.0,
+              115.0,
+              149.75
+            ],
+            "axis": [
+              1.0,
+              0.0,
+              0.0
+            ],
+            "enclosed_pct": 100.0,
+            "min_wall_mm": 4.5,
+            "required_wall_mm": 1.5,
+            "is_direct_tap_m3": false,
+            "deliberate_split": false
+          },
+          {
+            "kind": "circular hole/counterbore",
+            "feature": "F99",
+            "diameter_mm": 4.7,
+            "depth_mm": 6.0,
+            "center_xyz": [
+              212.0,
+              135.0,
+              149.75
+            ],
+            "axis": [
+              1.0,
+              0.0,
+              0.0
+            ],
+            "enclosed_pct": 100.0,
+            "min_wall_mm": 4.5,
+            "required_wall_mm": 1.5,
+            "is_direct_tap_m3": false,
+            "deliberate_split": false
+          },
+          {
+            "kind": "circular hole/counterbore",
+            "feature": "F99",
+            "diameter_mm": 4.7,
+            "depth_mm": 6.0,
+            "center_xyz": [
+              212.0,
+              155.0,
+              149.75
+            ],
+            "axis": [
+              1.0,
+              0.0,
+              0.0
+            ],
+            "enclosed_pct": 100.0,
+            "min_wall_mm": 4.5,
+            "required_wall_mm": 1.5,
+            "is_direct_tap_m3": false,
+            "deliberate_split": false
+          },
+          {
+            "kind": "circular hole/counterbore",
+            "feature": "F99",
+            "diameter_mm": 4.7,
+            "depth_mm": 6.0,
+            "center_xyz": [
+              212.0,
+              175.0,
+              149.75
+            ],
+            "axis": [
+              1.0,
+              0.0,
+              0.0
+            ],
+            "enclosed_pct": 100.0,
+            "min_wall_mm": 4.5,
+            "required_wall_mm": 1.5,
+            "is_direct_tap_m3": false,
+            "deliberate_split": false
+          },
+          {
+            "kind": "circular hole/counterbore",
+            "feature": "F99",
+            "diameter_mm": 4.7,
+            "depth_mm": 6.0,
+            "center_xyz": [
+              212.0,
+              195.0,
+              149.75
+            ],
+            "axis": [
+              1.0,
+              0.0,
+              0.0
+            ],
+            "enclosed_pct": 100.0,
+            "min_wall_mm": 4.5,
+            "required_wall_mm": 1.5,
+            "is_direct_tap_m3": false,
+            "deliberate_split": false
+          },
+          {
+            "kind": "circular hole/counterbore",
+            "feature": "F102",
+            "diameter_mm": 3.4,
+            "depth_mm": 7.0,
+            "center_xyz": [
+              4.5,
+              223.5,
+              109.0
+            ],
+            "axis": [
+              0.0,
+              1.0,
+              0.0
+            ],
+            "enclosed_pct": 100.0,
+            "min_wall_mm": 1.84,
+            "required_wall_mm": 1.5,
+            "is_direct_tap_m3": false,
+            "deliberate_split": false
+          },
+          {
+            "kind": "circular hole/counterbore",
+            "feature": "F102",
+            "diameter_mm": 3.4,
+            "depth_mm": 7.0,
+            "center_xyz": [
+              4.5,
+              223.5,
+              129.0
+            ],
+            "axis": [
+              0.0,
+              1.0,
+              0.0
+            ],
+            "enclosed_pct": 100.0,
+            "min_wall_mm": 1.84,
+            "required_wall_mm": 1.5,
+            "is_direct_tap_m3": false,
+            "deliberate_split": false
+          },
+          {
+            "kind": "circular hole/counterbore",
+            "feature": "F102",
+            "diameter_mm": 3.4,
+            "depth_mm": 7.0,
+            "center_xyz": [
+              24.5,
+              223.5,
+              109.0
+            ],
+            "axis": [
+              0.0,
+              1.0,
+              0.0
+            ],
+            "enclosed_pct": 100.0,
+            "min_wall_mm": 4.5,
+            "required_wall_mm": 1.5,
+            "is_direct_tap_m3": false,
+            "deliberate_split": false
+          },
+          {
+            "kind": "circular hole/counterbore",
+            "feature": "F102",
+            "diameter_mm": 3.4,
+            "depth_mm": 7.0,
+            "center_xyz": [
+              24.5,
+              223.5,
+              129.0
+            ],
+            "axis": [
+              0.0,
+              1.0,
+              0.0
+            ],
+            "enclosed_pct": 100.0,
+            "min_wall_mm": 4.5,
+            "required_wall_mm": 1.5,
+            "is_direct_tap_m3": false,
+            "deliberate_split": false
+          },
+          {
+            "kind": "circular hole/counterbore",
+            "feature": "F105",
+            "diameter_mm": 3.4,
+            "depth_mm": 7.0,
+            "center_xyz": [
+              223.5,
+              4.5,
+              109.0
+            ],
+            "axis": [
+              1.0,
+              0.0,
+              -0.0
+            ],
+            "enclosed_pct": 100.0,
+            "min_wall_mm": 1.84,
+            "required_wall_mm": 1.5,
+            "is_direct_tap_m3": false,
+            "deliberate_split": false
+          },
+          {
+            "kind": "circular hole/counterbore",
+            "feature": "F105",
+            "diameter_mm": 3.4,
+            "depth_mm": 7.0,
+            "center_xyz": [
+              223.5,
+              24.5,
+              109.0
+            ],
+            "axis": [
+              1.0,
+              0.0,
+              -0.0
+            ],
+            "enclosed_pct": 100.0,
+            "min_wall_mm": 4.5,
+            "required_wall_mm": 1.5,
+            "is_direct_tap_m3": false,
+            "deliberate_split": false
+          },
+          {
+            "kind": "circular hole/counterbore",
+            "feature": "F105",
+            "diameter_mm": 3.4,
+            "depth_mm": 7.0,
+            "center_xyz": [
+              223.5,
+              24.5,
+              129.0
+            ],
+            "axis": [
+              1.0,
+              0.0,
+              -0.0
+            ],
+            "enclosed_pct": 100.0,
+            "min_wall_mm": 4.5,
+            "required_wall_mm": 1.5,
+            "is_direct_tap_m3": false,
+            "deliberate_split": false
+          },
+          {
+            "kind": "circular hole/counterbore",
+            "feature": "F105",
+            "diameter_mm": 3.4,
+            "depth_mm": 7.0,
+            "center_xyz": [
+              223.5,
+              4.5,
+              129.0
+            ],
+            "axis": [
+              1.0,
+              0.0,
+              -0.0
+            ],
+            "enclosed_pct": 100.0,
+            "min_wall_mm": 1.84,
+            "required_wall_mm": 1.5,
+            "is_direct_tap_m3": false,
+            "deliberate_split": false
+          },
+          {
+            "kind": "circular hole/counterbore",
+            "feature": "F108",
+            "diameter_mm": 4.7,
+            "depth_mm": 7.0,
+            "center_xyz": [
+              178.5,
+              224.0,
+              162.5
+            ],
+            "axis": [
+              0.0,
+              0.0,
+              1.0
+            ],
+            "enclosed_pct": 100.0,
+            "min_wall_mm": 3.5,
+            "required_wall_mm": 1.5,
+            "is_direct_tap_m3": false,
+            "deliberate_split": false
+          },
+          {
+            "kind": "circular hole/counterbore",
+            "feature": "F108",
+            "diameter_mm": 4.7,
+            "depth_mm": 7.0,
+            "center_xyz": [
+              209.5,
+              224.0,
+              162.5
+            ],
+            "axis": [
+              0.0,
+              0.0,
+              1.0
+            ],
+            "enclosed_pct": 100.0,
+            "min_wall_mm": 3.5,
+            "required_wall_mm": 1.5,
+            "is_direct_tap_m3": false,
+            "deliberate_split": false
+          },
+          {
+            "kind": "circular hole/counterbore",
+            "feature": "F108",
+            "diameter_mm": 4.7,
+            "depth_mm": 7.0,
+            "center_xyz": [
+              176.0,
+              213.5,
+              162.5
+            ],
+            "axis": [
+              0.0,
+              0.0,
+              1.0
+            ],
+            "enclosed_pct": 100.0,
+            "min_wall_mm": 2.13,
+            "required_wall_mm": 1.5,
+            "is_direct_tap_m3": false,
+            "deliberate_split": false
+          },
+          {
+            "kind": "circular hole/counterbore",
+            "feature": "F108",
+            "diameter_mm": 4.7,
+            "depth_mm": 7.0,
+            "center_xyz": [
+              212.0,
+              213.5,
+              162.5
+            ],
+            "axis": [
+              0.0,
+              0.0,
+              1.0
+            ],
+            "enclosed_pct": 100.0,
+            "min_wall_mm": 3.5,
+            "required_wall_mm": 1.5,
+            "is_direct_tap_m3": false,
+            "deliberate_split": false
+          },
+          {
+            "kind": "circular hole/counterbore",
+            "feature": "F111",
+            "diameter_mm": 4.7,
+            "depth_mm": 7.0,
+            "center_xyz": [
+              224.0,
+              178.5,
+              75.5
+            ],
+            "axis": [
+              0.0,
+              0.0,
+              1.0
+            ],
+            "enclosed_pct": 100.0,
+            "min_wall_mm": 3.5,
+            "required_wall_mm": 1.5,
+            "is_direct_tap_m3": false,
+            "deliberate_split": false
+          },
+          {
+            "kind": "circular hole/counterbore",
+            "feature": "F111",
+            "diameter_mm": 4.7,
+            "depth_mm": 7.0,
+            "center_xyz": [
+              224.0,
+              209.5,
+              75.5
+            ],
+            "axis": [
+              0.0,
+              0.0,
+              1.0
+            ],
+            "enclosed_pct": 100.0,
+            "min_wall_mm": 3.5,
+            "required_wall_mm": 1.5,
+            "is_direct_tap_m3": false,
+            "deliberate_split": false
+          },
+          {
+            "kind": "circular hole/counterbore",
+            "feature": "F111",
+            "diameter_mm": 4.7,
+            "depth_mm": 7.0,
+            "center_xyz": [
+              213.5,
+              176.0,
+              75.5
+            ],
+            "axis": [
+              0.0,
+              0.0,
+              1.0
+            ],
+            "enclosed_pct": 100.0,
+            "min_wall_mm": 2.13,
+            "required_wall_mm": 1.5,
+            "is_direct_tap_m3": false,
+            "deliberate_split": false
+          },
+          {
+            "kind": "circular hole/counterbore",
+            "feature": "F111",
+            "diameter_mm": 4.7,
+            "depth_mm": 7.0,
+            "center_xyz": [
+              213.5,
+              212.0,
+              75.5
+            ],
+            "axis": [
+              0.0,
+              0.0,
+              1.0
+            ],
+            "enclosed_pct": 100.0,
+            "min_wall_mm": 3.5,
+            "required_wall_mm": 1.5,
+            "is_direct_tap_m3": false,
+            "deliberate_split": false
+          },
+          {
+            "kind": "circular hole/counterbore",
+            "feature": "F114",
+            "diameter_mm": 2.1,
+            "depth_mm": 5.0,
+            "center_xyz": [
+              186.5,
+              211.5,
+              114.0
+            ],
+            "axis": [
+              0.0,
+              1.0,
+              0.0
+            ],
+            "enclosed_pct": 100.0,
+            "min_wall_mm": 3.5,
+            "required_wall_mm": 1.5,
+            "is_direct_tap_m3": false,
+            "deliberate_split": false
+          },
+          {
+            "kind": "circular hole/counterbore",
+            "feature": "F114",
+            "diameter_mm": 2.1,
+            "depth_mm": 5.0,
+            "center_xyz": [
+              193.0,
+              211.5,
+              114.0
+            ],
+            "axis": [
+              0.0,
+              1.0,
+              0.0
+            ],
+            "enclosed_pct": 100.0,
+            "min_wall_mm": 3.5,
+            "required_wall_mm": 1.5,
+            "is_direct_tap_m3": false,
+            "deliberate_split": false
+          },
+          {
+            "kind": "circular hole/counterbore",
+            "feature": "F117",
+            "diameter_mm": 2.1,
+            "depth_mm": 5.0,
+            "center_xyz": [
+              211.5,
+              186.5,
+              124.0
+            ],
+            "axis": [
+              1.0,
+              0.0,
+              -0.0
+            ],
+            "enclosed_pct": 100.0,
+            "min_wall_mm": 3.5,
+            "required_wall_mm": 1.5,
+            "is_direct_tap_m3": false,
+            "deliberate_split": false
+          },
+          {
+            "kind": "circular hole/counterbore",
+            "feature": "F117",
+            "diameter_mm": 2.1,
+            "depth_mm": 5.0,
+            "center_xyz": [
+              211.5,
+              193.0,
+              124.0
+            ],
+            "axis": [
+              1.0,
+              0.0,
+              -0.0
+            ],
+            "enclosed_pct": 100.0,
+            "min_wall_mm": 3.5,
+            "required_wall_mm": 1.5,
+            "is_direct_tap_m3": false,
+            "deliberate_split": false
+          }
+        ]
+      },
+      "check2_thin_necks": {
+        "volume_cm3": 720.36,
+        "defects": [
+          {
+            "check": "Check 2: Structural Thin-Neck",
+            "code": "THIN_STRUCTURAL_NECK",
+            "severity": "FAIL",
+            "subtype": "narrow_pinch_bridge",
+            "axis": "X",
+            "xyz": [
+              35.6,
+              223.76,
+              125.5
+            ],
+            "bridge_thick_mm": 4.0,
+            "axial_span_mm": 6.0,
+            "est_bridge_area_mm2": 24.0,
+            "lobe_areas_mm2": [
+              2158.5,
+              26.0
+            ],
+            "message": "Narrow pinch/corner bridge on X=35.6 mm at (35.6, 223.8, 125.5): wall thickness 4.00 mm across 6.0 mm span (~24.0 mm\u00b2) joining 2158 & 26 mm\u00b2 lobes!"
+          },
+          {
+            "check": "Check 2: Structural Thin-Neck",
+            "code": "THIN_STRUCTURAL_NECK",
+            "severity": "FAIL",
+            "subtype": "narrow_pinch_bridge",
+            "axis": "X",
+            "xyz": [
+              49.6,
+              224.05,
+              126.7
+            ],
+            "bridge_thick_mm": 4.0,
+            "axial_span_mm": 4.0,
+            "est_bridge_area_mm2": 16.0,
+            "lobe_areas_mm2": [
+              2189.0,
+              23.5
+            ],
+            "message": "Narrow pinch/corner bridge on X=49.6 mm at (49.6, 224.1, 126.7): wall thickness 4.00 mm across 4.0 mm span (~16.0 mm\u00b2) joining 2189 & 24 mm\u00b2 lobes!"
+          }
+        ],
+        "axis_min_area_mm2": {
+          "X": 1300.0,
+          "Y": 1300.0,
+          "Z": 7023.2
+        }
+      },
+      "check3_fillets": {
+        "skipped_gear": false,
+        "unfilleted_interior_count": 24,
+        "major_interior_count": 24,
+        "partial_fillet_breaks_count": 22,
+        "chamfer_chain_breaks_count": 0,
+        "pinched_fillet_junctions_count": 0,
+        "sharp_exterior_count": 55,
+        "blend_face_count": 177,
+        "chamfer_face_count": 0,
+        "partial_breaks": [
+          {
+            "xyz": [
+              200.0,
+              29.0,
+              72.0
+            ],
+            "fillet_radius_mm": 1.5,
+            "sharp_edge_len_mm": 28.4,
+            "sharp_edge_mid": [
+              200.0,
+              14.8,
+              72.0
+            ],
+            "sharp_faces": [
+              "F25:side:l5",
+              "F5:start"
+            ]
+          },
+          {
+            "xyz": [
+              200.0,
+              29.0,
+              77.8
+            ],
+            "fillet_radius_mm": 1.5,
+            "sharp_edge_len_mm": 22.5,
+            "sharp_edge_mid": [
+              200.0,
+              17.75,
+              77.8
+            ],
+            "sharp_faces": [
+              "F25:side:l5",
+              "F34:side:l1"
+            ]
+          },
+          {
+            "xyz": [
+              29.0,
+              200.0,
+              160.2
+            ],
+            "fillet_radius_mm": 1.5,
+            "sharp_edge_len_mm": 22.5,
+            "sharp_edge_mid": [
+              17.75,
+              200.0,
+              160.2
+            ],
+            "sharp_faces": [
+              "F22:side:l2",
+              "F28:side:l1"
+            ]
+          },
+          {
+            "xyz": [
+              227.0,
+              58.0,
+              75.0
+            ],
+            "fillet_radius_mm": 1.5,
+            "sharp_edge_len_mm": 19.8,
+            "sharp_edge_mid": [
+              234.0,
+              58.0,
+              82.0
+            ],
+            "sharp_faces": [
+              "F19:side:l3",
+              "F19:top"
+            ]
+          },
+          {
+            "xyz": [
+              58.0,
+              227.0,
+              75.0
+            ],
+            "fillet_radius_mm": 1.5,
+            "sharp_edge_len_mm": 19.8,
+            "sharp_edge_mid": [
+              58.0,
+              234.0,
+              82.0
+            ],
+            "sharp_faces": [
+              "F16:side:l1",
+              "F16:top"
+            ]
+          },
+          {
+            "xyz": [
+              216.5,
+              29.5,
+              90.3
+            ],
+            "fillet_radius_mm": 2.2,
+            "sharp_edge_len_mm": 8.6,
+            "sharp_edge_mid": [
+              216.5,
+              29.5,
+              86.0
+            ],
+            "sharp_faces": [
+              "F34:side:l2",
+              "F43:side:l2"
+            ]
+          },
+          {
+            "xyz": [
+              216.5,
+              29.5,
+              81.7
+            ],
+            "fillet_radius_mm": 2.2,
+            "sharp_edge_len_mm": 8.6,
+            "sharp_edge_mid": [
+              216.5,
+              29.5,
+              86.0
+            ],
+            "sharp_faces": [
+              "F34:side:l2",
+              "F43:side:l2"
+            ]
+          },
+          {
+            "xyz": [
+              211.0,
+              29.5,
+              81.7
+            ],
+            "fillet_radius_mm": 2.2,
+            "sharp_edge_len_mm": 8.6,
+            "sharp_edge_mid": [
+              211.0,
+              29.5,
+              86.0
+            ],
+            "sharp_faces": [
+              "F34:side:l2",
+              "F43:side:l4"
+            ]
+          },
+          {
+            "xyz": [
+              211.0,
+              29.5,
+              90.3
+            ],
+            "fillet_radius_mm": 2.2,
+            "sharp_edge_len_mm": 8.6,
+            "sharp_edge_mid": [
+              211.0,
+              29.5,
+              86.0
+            ],
+            "sharp_faces": [
+              "F34:side:l2",
+              "F43:side:l4"
+            ]
+          },
+          {
+            "xyz": [
+              29.5,
+              216.5,
+              147.7
+            ],
+            "fillet_radius_mm": 2.2,
+            "sharp_edge_len_mm": 8.6,
+            "sharp_edge_mid": [
+              29.5,
+              216.5,
+              152.0
+            ],
+            "sharp_faces": [
+              "F28:side:l2",
+              "F40:side:l2"
+            ]
+          },
+          {
+            "xyz": [
+              29.5,
+              216.5,
+              156.3
+            ],
+            "fillet_radius_mm": 2.2,
+            "sharp_edge_len_mm": 8.6,
+            "sharp_edge_mid": [
+              29.5,
+              216.5,
+              152.0
+            ],
+            "sharp_faces": [
+              "F28:side:l2",
+              "F40:side:l2"
+            ]
+          },
+          {
+            "xyz": [
+              29.5,
+              211.0,
+              156.3
+            ],
+            "fillet_radius_mm": 2.2,
+            "sharp_edge_len_mm": 8.6,
+            "sharp_edge_mid": [
+              29.5,
+              211.0,
+              152.0
+            ],
+            "sharp_faces": [
+              "F28:side:l2",
+              "F40:side:l4"
+            ]
+          },
+          {
+            "xyz": [
+              29.5,
+              211.0,
+              147.7
+            ],
+            "fillet_radius_mm": 2.2,
+            "sharp_edge_len_mm": 8.6,
+            "sharp_edge_mid": [
+              29.5,
+              211.0,
+              152.0
+            ],
+            "sharp_faces": [
+              "F28:side:l2",
+              "F40:side:l4"
+            ]
+          },
+          {
+            "xyz": [
+              210.0,
+              0.6,
+              72.0
+            ],
+            "fillet_radius_mm": 1.5,
+            "sharp_edge_len_mm": 10.0,
+            "sharp_edge_mid": [
+              205.0,
+              0.6,
+              72.0
+            ],
+            "sharp_faces": [
+              "F25:start",
+              "F5:start"
+            ]
+          },
+          {
+            "xyz": [
+              209.0,
+              3.6,
+              108.0
+            ],
+            "fillet_radius_mm": 3.0,
+            "sharp_edge_len_mm": 3.0,
+            "sharp_edge_mid": [
+              209.0,
+              2.1,
+              108.0
+            ],
+            "sharp_faces": [
+              "F25:side:l1",
+              "F25:side:l2"
+            ]
+          },
+          {
+            "xyz": [
+              3.6,
+              209.0,
+              130.0
+            ],
+            "fillet_radius_mm": 3.0,
+            "sharp_edge_len_mm": 3.0,
+            "sharp_edge_mid": [
+              2.1,
+              209.0,
+              130.0
+            ],
+            "sharp_faces": [
+              "F22:side:l1",
+              "F22:side:l5"
+            ]
+          },
+          {
+            "xyz": [
+              227.0,
+              172.0,
+              84.0
+            ],
+            "fillet_radius_mm": 1.5,
+            "sharp_edge_len_mm": 4.2,
+            "sharp_edge_mid": [
+              228.5,
+              172.0,
+              82.5
+            ],
+            "sharp_faces": [
+              "F13:side:l2",
+              "F13:start"
+            ]
+          },
+          {
+            "xyz": [
+              227.0,
+              216.0,
+              84.0
+            ],
+            "fillet_radius_mm": 1.5,
+            "sharp_edge_len_mm": 4.2,
+            "sharp_edge_mid": [
+              228.5,
+              216.0,
+              82.5
+            ],
+            "sharp_faces": [
+              "F13:side:l2",
+              "F13:top"
+            ]
+          },
+          {
+            "xyz": [
+              172.0,
+              227.0,
+              154.0
+            ],
+            "fillet_radius_mm": 1.5,
+            "sharp_edge_len_mm": 4.2,
+            "sharp_edge_mid": [
+              172.0,
+              228.5,
+              155.5
+            ],
+            "sharp_faces": [
+              "F10:side:l2",
+              "F10:start"
+            ]
+          },
+          {
+            "xyz": [
+              216.0,
+              227.0,
+              154.0
+            ],
+            "fillet_radius_mm": 1.5,
+            "sharp_edge_len_mm": 4.2,
+            "sharp_edge_mid": [
+              216.0,
+              228.5,
+              155.5
+            ],
+            "sharp_faces": [
+              "F10:side:l2",
+              "F10:top"
+            ]
+          },
+          {
+            "xyz": [
+              226.5,
+              216.0,
+              72.0
+            ],
+            "fillet_radius_mm": 1.5,
+            "sharp_edge_len_mm": 3.5,
+            "sharp_edge_mid": [
+              228.25,
+              216.0,
+              72.0
+            ],
+            "sharp_faces": [
+              "F13:top",
+              "F5:start"
+            ]
+          },
+          {
+            "xyz": [
+              226.5,
+              172.0,
+              72.0
+            ],
+            "fillet_radius_mm": 1.5,
+            "sharp_edge_len_mm": 3.5,
+            "sharp_edge_mid": [
+              228.25,
+              172.0,
+              72.0
+            ],
+            "sharp_faces": [
+              "F13:start",
+              "F5:start"
+            ]
+          }
+        ],
+        "chamfer_breaks": [],
+        "pinched_junctions": [],
+        "defects": [
+          {
+            "check": "Check 3: Fillet & Edge Consistency",
+            "code": "INCONSISTENT_PARTIAL_FILLET",
+            "severity": "FAIL",
+            "xyz": [
+              200.0,
+              29.0,
+              72.0
+            ],
+            "fillet_radius_mm": 1.5,
+            "sharp_edge_len_mm": 28.4,
+            "message": "Partial fillet break at (200.0, 29.0, 72.0): R1.5 mm fillet terminates abruptly into unfilleted 28.4 mm sharp 90\u00b0 exterior edge!"
+          },
+          {
+            "check": "Check 3: Fillet & Edge Consistency",
+            "code": "INCONSISTENT_PARTIAL_FILLET",
+            "severity": "FAIL",
+            "xyz": [
+              200.0,
+              29.0,
+              77.8
+            ],
+            "fillet_radius_mm": 1.5,
+            "sharp_edge_len_mm": 22.5,
+            "message": "Partial fillet break at (200.0, 29.0, 77.8): R1.5 mm fillet terminates abruptly into unfilleted 22.5 mm sharp 90\u00b0 exterior edge!"
+          },
+          {
+            "check": "Check 3: Fillet & Edge Consistency",
+            "code": "INCONSISTENT_PARTIAL_FILLET",
+            "severity": "FAIL",
+            "xyz": [
+              29.0,
+              200.0,
+              160.2
+            ],
+            "fillet_radius_mm": 1.5,
+            "sharp_edge_len_mm": 22.5,
+            "message": "Partial fillet break at (29.0, 200.0, 160.2): R1.5 mm fillet terminates abruptly into unfilleted 22.5 mm sharp 90\u00b0 exterior edge!"
+          },
+          {
+            "check": "Check 3: Fillet & Edge Consistency",
+            "code": "INCONSISTENT_PARTIAL_FILLET",
+            "severity": "FAIL",
+            "xyz": [
+              227.0,
+              58.0,
+              75.0
+            ],
+            "fillet_radius_mm": 1.5,
+            "sharp_edge_len_mm": 19.8,
+            "message": "Partial fillet break at (227.0, 58.0, 75.0): R1.5 mm fillet terminates abruptly into unfilleted 19.8 mm sharp 90\u00b0 exterior edge!"
+          },
+          {
+            "check": "Check 3: Fillet & Edge Consistency",
+            "code": "INCONSISTENT_PARTIAL_FILLET",
+            "severity": "FAIL",
+            "xyz": [
+              58.0,
+              227.0,
+              75.0
+            ],
+            "fillet_radius_mm": 1.5,
+            "sharp_edge_len_mm": 19.8,
+            "message": "Partial fillet break at (58.0, 227.0, 75.0): R1.5 mm fillet terminates abruptly into unfilleted 19.8 mm sharp 90\u00b0 exterior edge!"
+          },
+          {
+            "check": "Check 3: Fillet & Edge Consistency",
+            "code": "INCONSISTENT_PARTIAL_FILLET",
+            "severity": "FAIL",
+            "xyz": [
+              216.5,
+              29.5,
+              90.3
+            ],
+            "fillet_radius_mm": 2.2,
+            "sharp_edge_len_mm": 8.6,
+            "message": "Partial fillet break at (216.5, 29.5, 90.3): R2.2 mm fillet terminates abruptly into unfilleted 8.6 mm sharp 90\u00b0 exterior edge!"
+          },
+          {
+            "check": "Check 3: Fillet & Edge Consistency",
+            "code": "INCONSISTENT_PARTIAL_FILLET",
+            "severity": "FAIL",
+            "xyz": [
+              216.5,
+              29.5,
+              81.7
+            ],
+            "fillet_radius_mm": 2.2,
+            "sharp_edge_len_mm": 8.6,
+            "message": "Partial fillet break at (216.5, 29.5, 81.7): R2.2 mm fillet terminates abruptly into unfilleted 8.6 mm sharp 90\u00b0 exterior edge!"
+          },
+          {
+            "check": "Check 3: Fillet & Edge Consistency",
+            "code": "INCONSISTENT_PARTIAL_FILLET",
+            "severity": "FAIL",
+            "xyz": [
+              211.0,
+              29.5,
+              81.7
+            ],
+            "fillet_radius_mm": 2.2,
+            "sharp_edge_len_mm": 8.6,
+            "message": "Partial fillet break at (211.0, 29.5, 81.7): R2.2 mm fillet terminates abruptly into unfilleted 8.6 mm sharp 90\u00b0 exterior edge!"
+          },
+          {
+            "check": "Check 3: Fillet & Edge Consistency",
+            "code": "UNFILLETED_INTERIOR_CORNER",
+            "severity": "FAIL",
+            "xyz": [
+              30.0,
+              227.0,
+              120.25
+            ],
+            "length_mm": 90.5,
+            "groove_deg": 90.0,
+            "message": "Unfilleted concave interior corner (90.5 mm long, 90\u00b0 groove) at (30.0, 227.0, 120.2) \u2014 fillet interior corners FIRST!"
+          },
+          {
+            "check": "Check 3: Fillet & Edge Consistency",
+            "code": "UNFILLETED_INTERIOR_CORNER",
+            "severity": "FAIL",
+            "xyz": [
+              227.0,
+              30.0,
+              120.25
+            ],
+            "length_mm": 90.5,
+            "groove_deg": 90.0,
+            "message": "Unfilleted concave interior corner (90.5 mm long, 90\u00b0 groove) at (227.0, 30.0, 120.2) \u2014 fillet interior corners FIRST!"
+          },
+          {
+            "check": "Check 3: Fillet & Edge Consistency",
+            "code": "UNFILLETED_INTERIOR_CORNER",
+            "severity": "FAIL",
+            "xyz": [
+              209.0,
+              16.3,
+              108.0
+            ],
+            "length_mm": 25.4,
+            "groove_deg": 135.0,
+            "message": "Unfilleted concave interior corner (25.4 mm long, 135\u00b0 groove) at (209.0, 16.3, 108.0) \u2014 fillet interior corners FIRST!"
+          },
+          {
+            "check": "Check 3: Fillet & Edge Consistency",
+            "code": "UNFILLETED_INTERIOR_CORNER",
+            "severity": "FAIL",
+            "xyz": [
+              16.3,
+              209.0,
+              130.0
+            ],
+            "length_mm": 25.4,
+            "groove_deg": 135.0,
+            "message": "Unfilleted concave interior corner (25.4 mm long, 135\u00b0 groove) at (16.3, 209.0, 130.0) \u2014 fillet interior corners FIRST!"
+          },
+          {
+            "check": "Check 3: Fillet & Edge Consistency",
+            "code": "UNFILLETED_INTERIOR_CORNER",
+            "severity": "FAIL",
+            "xyz": [
+              217.0,
+              18.0,
+              94.2
+            ],
+            "length_mm": 23.0,
+            "groove_deg": 90.0,
+            "message": "Unfilleted concave interior corner (23.0 mm long, 90\u00b0 groove) at (217.0, 18.0, 94.2) \u2014 fillet interior corners FIRST!"
+          },
+          {
+            "check": "Check 3: Fillet & Edge Consistency",
+            "code": "UNFILLETED_INTERIOR_CORNER",
+            "severity": "FAIL",
+            "xyz": [
+              217.0,
+              18.0,
+              77.8
+            ],
+            "length_mm": 23.0,
+            "groove_deg": 90.0,
+            "message": "Unfilleted concave interior corner (23.0 mm long, 90\u00b0 groove) at (217.0, 18.0, 77.8) \u2014 fillet interior corners FIRST!"
+          },
+          {
+            "check": "Check 3: Fillet & Edge Consistency",
+            "code": "UNFILLETED_INTERIOR_CORNER",
+            "severity": "FAIL",
+            "xyz": [
+              18.0,
+              217.0,
+              143.8
+            ],
+            "length_mm": 23.0,
+            "groove_deg": 90.0,
+            "message": "Unfilleted concave interior corner (23.0 mm long, 90\u00b0 groove) at (18.0, 217.0, 143.8) \u2014 fillet interior corners FIRST!"
+          },
+          {
+            "check": "Check 3: Fillet & Edge Consistency",
+            "code": "UNFILLETED_INTERIOR_CORNER",
+            "severity": "FAIL",
+            "xyz": [
+              18.0,
+              217.0,
+              160.2
+            ],
+            "length_mm": 23.0,
+            "groove_deg": 90.0,
+            "message": "Unfilleted concave interior corner (23.0 mm long, 90\u00b0 groove) at (18.0, 217.0, 160.2) \u2014 fillet interior corners FIRST!"
+          },
+          {
+            "check": "Check 3: Fillet & Edge Consistency",
+            "code": "SHARP_EXTERIOR_EDGE",
+            "severity": "WARN",
+            "xyz": [
+              241.0,
+              30.0,
+              127.5
+            ],
+            "count": 55,
+            "longest_mm": 77.0,
+            "message": "55 sharp exposed exterior edges (longest 77.0 mm) left unfilleted \u2014 apply a uniform 0.5 mm chamfer or continuous small fillet."
+          }
+        ]
+      },
+      "check4_fdm": {
+        "best_orientation": {
+          "orientation": "+Z (inverted)",
+          "bed_normal": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "bed_contact_mm2": 8037.2,
+          "raw_overhang_mm2": 3424.0,
+          "bridged_mm2": 317.4,
+          "unsupported_overhang_mm2": 3106.6,
+          "unsupported_overhang_pct": 2.3,
+          "worst_overhang_xyz": [
+            212.21,
+            16.76,
+            77.8
+          ]
+        },
+        "all_orientations": [
+          {
+            "orientation": "-Z (upright)",
+            "bed_normal": [
+              0.0,
+              0.0,
+              -1.0
+            ],
+            "bed_contact_mm2": 7456.0,
+            "raw_overhang_mm2": 3533.3,
+            "bridged_mm2": 149.5,
+            "unsupported_overhang_mm2": 3383.7,
+            "unsupported_overhang_pct": 2.51,
+            "worst_overhang_xyz": [
+              16.76,
+              212.21,
+              160.2
+            ]
+          },
+          {
+            "orientation": "+Z (inverted)",
+            "bed_normal": [
+              0.0,
+              0.0,
+              1.0
+            ],
+            "bed_contact_mm2": 8037.2,
+            "raw_overhang_mm2": 3424.0,
+            "bridged_mm2": 317.4,
+            "unsupported_overhang_mm2": 3106.6,
+            "unsupported_overhang_pct": 2.3,
+            "worst_overhang_xyz": [
+              212.21,
+              16.76,
+              77.8
+            ]
+          },
+          {
+            "orientation": "-X (front plate down)",
+            "bed_normal": [
+              -1.0,
+              0.0,
+              0.0
+            ],
+            "bed_contact_mm2": 1529.8,
+            "raw_overhang_mm2": 25650.5,
+            "bridged_mm2": 0.0,
+            "unsupported_overhang_mm2": 25650.5,
+            "unsupported_overhang_pct": 19.02,
+            "worst_overhang_xyz": [
+              209.0,
+              78.75,
+              115.85
+            ]
+          },
+          {
+            "orientation": "+X (right side down)",
+            "bed_normal": [
+              1.0,
+              0.0,
+              0.0
+            ],
+            "bed_contact_mm2": 2156.0,
+            "raw_overhang_mm2": 25166.6,
+            "bridged_mm2": 0.0,
+            "unsupported_overhang_mm2": 25166.6,
+            "unsupported_overhang_pct": 18.66,
+            "worst_overhang_xyz": [
+              58.0,
+              236.33,
+              135.27
+            ]
+          },
+          {
+            "orientation": "-Y (front down)",
+            "bed_normal": [
+              0.0,
+              -1.0,
+              0.0
+            ],
+            "bed_contact_mm2": 1528.8,
+            "raw_overhang_mm2": 25702.0,
+            "bridged_mm2": 0.0,
+            "unsupported_overhang_mm2": 25702.0,
+            "unsupported_overhang_pct": 19.06,
+            "worst_overhang_xyz": [
+              55.87,
+              209.0,
+              117.54
+            ]
+          },
+          {
+            "orientation": "+Y (rear down)",
+            "bed_normal": [
+              0.0,
+              1.0,
+              0.0
+            ],
+            "bed_contact_mm2": 2156.0,
+            "raw_overhang_mm2": 25218.6,
+            "bridged_mm2": 0.0,
+            "unsupported_overhang_mm2": 25218.6,
+            "unsupported_overhang_pct": 18.7,
+            "worst_overhang_xyz": [
+              192.11,
+              227.0,
+              131.38
+            ]
+          },
+          {
+            "orientation": "face (+0.71,+0.71,+0.00)",
+            "bed_normal": [
+              0.7071,
+              0.7071,
+              0.0
+            ],
+            "bed_contact_mm2": 714.5,
+            "raw_overhang_mm2": 25009.9,
+            "bridged_mm2": 897.6,
+            "unsupported_overhang_mm2": 24112.3,
+            "unsupported_overhang_pct": 17.88,
+            "worst_overhang_xyz": [
+              241.0,
+              47.93,
+              134.31
+            ]
+          },
+          {
+            "orientation": "face (+0.71,-0.00,-0.71)",
+            "bed_normal": [
+              0.7071,
+              -0.0,
+              -0.7071
+            ],
+            "bed_contact_mm2": 0.0,
+            "raw_overhang_mm2": 11404.1,
+            "bridged_mm2": 0.0,
+            "unsupported_overhang_mm2": 11404.1,
+            "unsupported_overhang_pct": 8.46,
+            "worst_overhang_xyz": [
+              237.55,
+              55.23,
+              85.55
+            ]
+          },
+          {
+            "orientation": "face (+0.00,+0.71,-0.71)",
+            "bed_normal": [
+              0.0,
+              0.7071,
+              -0.7071
+            ],
+            "bed_contact_mm2": 146.7,
+            "raw_overhang_mm2": 11328.5,
+            "bridged_mm2": 195.6,
+            "unsupported_overhang_mm2": 11132.9,
+            "unsupported_overhang_pct": 8.26,
+            "worst_overhang_xyz": [
+              32.95,
+              236.99,
+              84.99
+            ]
+          }
+        ],
+        "defects": []
+      },
+      "check6_hygiene": {
+        "skipped_gear": false,
+        "sliver_count": 2,
+        "hole_fillet_collision_count": 8,
+        "dead_end_concave_count": 4,
+        "defects": [
+          {
+            "check": "Check 6: Boolean & Fillet Hygiene",
+            "code": "SLIVER_STEP_ARTIFACT",
+            "severity": "FAIL",
+            "xyz": [
+              209.4,
+              1.65,
+              108.0
+            ],
+            "area_mm2": 1.45,
+            "est_width_mm": 0.48,
+            "message": "Sliver / poke-through step artifact (1.45 mm\u00b2, ~0.48 mm wide, 3.0 mm long) at (209.4, 1.6, 108.0) \u2014 build bracing subtractively or trim flush to outer perimeter!"
+          },
+          {
+            "check": "Check 6: Boolean & Fillet Hygiene",
+            "code": "SLIVER_STEP_ARTIFACT",
+            "severity": "FAIL",
+            "xyz": [
+              1.65,
+              209.4,
+              130.0
+            ],
+            "area_mm2": 1.45,
+            "est_width_mm": 0.48,
+            "message": "Sliver / poke-through step artifact (1.45 mm\u00b2, ~0.48 mm wide, 3.0 mm long) at (1.6, 209.4, 130.0) \u2014 build bracing subtractively or trim flush to outer perimeter!"
+          },
+          {
+            "check": "Check 6: Boolean & Fillet Hygiene",
+            "code": "HOLE_FILLET_COLLISION",
+            "severity": "FAIL",
+            "xyz": [
+              210.0,
+              0.98,
+              85.01
+            ],
+            "hole_diam_mm": 3.6,
+            "message": "Hole/counterbore (\u00d83.6 mm) collides with fillet (direct intersection with fillet blend) at (210.0, 1.0, 85.0) \u2014 keep center >= R_cb + slot_half + R_fillet + 1.5 mm from adjacent walls!"
+          },
+          {
+            "check": "Check 6: Boolean & Fillet Hygiene",
+            "code": "HOLE_FILLET_COLLISION",
+            "severity": "FAIL",
+            "xyz": [
+              0.98,
+              210.0,
+              152.99
+            ],
+            "hole_diam_mm": 3.6,
+            "message": "Hole/counterbore (\u00d83.6 mm) collides with fillet (direct intersection with fillet blend) at (1.0, 210.0, 153.0) \u2014 keep center >= R_cb + slot_half + R_fillet + 1.5 mm from adjacent walls!"
+          },
+          {
+            "check": "Check 6: Boolean & Fillet Hygiene",
+            "code": "HOLE_FILLET_COLLISION",
+            "severity": "FAIL",
+            "xyz": [
+              49.2,
+              227.0,
+              73.75
+            ],
+            "hole_diam_mm": 10.4,
+            "message": "Hole/counterbore (\u00d810.4 mm) collides with fillet (direct intersection with fillet blend) at (49.2, 227.0, 73.8) \u2014 keep center >= R_cb + slot_half + R_fillet + 1.5 mm from adjacent walls!"
+          },
+          {
+            "check": "Check 6: Boolean & Fillet Hygiene",
+            "code": "HOLE_FILLET_COLLISION",
+            "severity": "FAIL",
+            "xyz": [
+              226.75,
+              49.19,
+              72.25
+            ],
+            "hole_diam_mm": 10.4,
+            "message": "Hole/counterbore (\u00d810.4 mm) collides with fillet (direct intersection with fillet blend) at (226.8, 49.2, 72.2) \u2014 keep center >= R_cb + slot_half + R_fillet + 1.5 mm from adjacent walls!"
+          },
+          {
+            "check": "Check 6: Boolean & Fillet Hygiene",
+            "code": "HOLE_FILLET_COLLISION",
+            "severity": "FAIL",
+            "xyz": [
+              2.8,
+              226.89,
+              109.0
+            ],
+            "hole_diam_mm": 3.4,
+            "message": "Hole/counterbore (\u00d83.4 mm) collides with fillet (direct intersection with fillet blend) at (2.8, 226.9, 109.0) \u2014 keep center >= R_cb + slot_half + R_fillet + 1.5 mm from adjacent walls!"
+          },
+          {
+            "check": "Check 6: Boolean & Fillet Hygiene",
+            "code": "HOLE_FILLET_COLLISION",
+            "severity": "FAIL",
+            "xyz": [
+              2.8,
+              226.89,
+              129.0
+            ],
+            "hole_diam_mm": 3.4,
+            "message": "Hole/counterbore (\u00d83.4 mm) collides with fillet (direct intersection with fillet blend) at (2.8, 226.9, 129.0) \u2014 keep center >= R_cb + slot_half + R_fillet + 1.5 mm from adjacent walls!"
+          },
+          {
+            "check": "Check 6: Boolean & Fillet Hygiene",
+            "code": "HOLE_FILLET_COLLISION",
+            "severity": "FAIL",
+            "xyz": [
+              226.89,
+              2.8,
+              109.0
+            ],
+            "hole_diam_mm": 3.4,
+            "message": "Hole/counterbore (\u00d83.4 mm) collides with fillet (direct intersection with fillet blend) at (226.9, 2.8, 109.0) \u2014 keep center >= R_cb + slot_half + R_fillet + 1.5 mm from adjacent walls!"
+          },
+          {
+            "check": "Check 6: Boolean & Fillet Hygiene",
+            "code": "HOLE_FILLET_COLLISION",
+            "severity": "FAIL",
+            "xyz": [
+              226.89,
+              2.8,
+              129.0
+            ],
+            "hole_diam_mm": 3.4,
+            "message": "Hole/counterbore (\u00d83.4 mm) collides with fillet (direct intersection with fillet blend) at (226.9, 2.8, 129.0) \u2014 keep center >= R_cb + slot_half + R_fillet + 1.5 mm from adjacent walls!"
+          },
+          {
+            "check": "Check 6: Boolean & Fillet Hygiene",
+            "code": "DEAD_END_CONCAVE_FILLET",
+            "severity": "FAIL",
+            "xyz": [
+              30.0,
+              227.0,
+              165.5
+            ],
+            "unfilleted_len_mm": 90.5,
+            "message": "Incomplete concave fillet at (30.0, 227.0, 165.5): fillet terminates abruptly at an unfilleted 90.5 mm interior corner \u2014 pre-round 2D bay corners and apply one continuous tangent_chain=True floor fillet!"
+          },
+          {
+            "check": "Check 6: Boolean & Fillet Hygiene",
+            "code": "DEAD_END_CONCAVE_FILLET",
+            "severity": "FAIL",
+            "xyz": [
+              227.0,
+              30.0,
+              165.5
+            ],
+            "unfilleted_len_mm": 90.5,
+            "message": "Incomplete concave fillet at (227.0, 30.0, 165.5): fillet terminates abruptly at an unfilleted 90.5 mm interior corner \u2014 pre-round 2D bay corners and apply one continuous tangent_chain=True floor fillet!"
+          },
+          {
+            "check": "Check 6: Boolean & Fillet Hygiene",
+            "code": "DEAD_END_CONCAVE_FILLET",
+            "severity": "FAIL",
+            "xyz": [
+              209.0,
+              3.6,
+              108.0
+            ],
+            "unfilleted_len_mm": 25.4,
+            "message": "Incomplete concave fillet at (209.0, 3.6, 108.0): fillet terminates abruptly at an unfilleted 25.4 mm interior corner \u2014 pre-round 2D bay corners and apply one continuous tangent_chain=True floor fillet!"
+          },
+          {
+            "check": "Check 6: Boolean & Fillet Hygiene",
+            "code": "DEAD_END_CONCAVE_FILLET",
+            "severity": "FAIL",
+            "xyz": [
+              3.6,
+              209.0,
+              130.0
+            ],
+            "unfilleted_len_mm": 25.4,
+            "message": "Incomplete concave fillet at (3.6, 209.0, 130.0): fillet terminates abruptly at an unfilleted 25.4 mm interior corner \u2014 pre-round 2D bay corners and apply one continuous tangent_chain=True floor fillet!"
+          }
+        ]
+      },
+      "check5_mating": {
+        "mismatches_count": 0,
+        "defects": []
+      }
+    }
+  ]
+}

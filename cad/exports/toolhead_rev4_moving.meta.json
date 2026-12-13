@@ -1,0 +1,232 @@
+{
+  "model_name": "Quadrinator Rev 4.0 CAD (30\u00b0 Volcano + Dual-Web + CPAP + Crossing)",
+  "design_tilt_deg": 30.0,
+  "meltzone_clock_deg": 45.0,
+  "max_reach_mm": 10.0,
+  "source": "cad/asm_toolhead_detail.sc",
+  "tessellation": "solidcraft-cli native analytical B-Rep chord (0.04-0.12 mm), zero decimation",
+  "tri_count": 37448,
+  "groups": [
+    {
+      "name": "CHC_Volcano_Cone",
+      "rgb": [
+        0.839,
+        0.549,
+        0.345
+      ],
+      "quad_tint": false,
+      "spec": 0.55,
+      "chord_mm": 0.04,
+      "start_vert": 0,
+      "vert_count": 4224
+    },
+    {
+      "name": "CHC_CopperCore",
+      "rgb": [
+        0.722,
+        0.682,
+        0.643
+      ],
+      "quad_tint": false,
+      "spec": 0.45,
+      "chord_mm": 0.1,
+      "start_vert": 4224,
+      "vert_count": 132
+    },
+    {
+      "name": "CHC_CeramicMCH",
+      "rgb": [
+        0.941,
+        0.933,
+        0.91
+      ],
+      "quad_tint": false,
+      "spec": 0.25,
+      "chord_mm": 0.1,
+      "start_vert": 4356,
+      "vert_count": 276
+    },
+    {
+      "name": "CHC_Clip1",
+      "rgb": [
+        0.647,
+        0.675,
+        0.714
+      ],
+      "quad_tint": false,
+      "spec": 0.5,
+      "chord_mm": 0.08,
+      "start_vert": 4632,
+      "vert_count": 1578
+    },
+    {
+      "name": "CHC_Clip2",
+      "rgb": [
+        0.647,
+        0.675,
+        0.714
+      ],
+      "quad_tint": false,
+      "spec": 0.5,
+      "chord_mm": 0.08,
+      "start_vert": 6210,
+      "vert_count": 1578
+    },
+    {
+      "name": "CHC_Clip3",
+      "rgb": [
+        0.647,
+        0.675,
+        0.714
+      ],
+      "quad_tint": false,
+      "spec": 0.5,
+      "chord_mm": 0.08,
+      "start_vert": 7788,
+      "vert_count": 1578
+    },
+    {
+      "name": "CHC_SiliconeSock",
+      "rgb": [
+        0.141,
+        0.58,
+        0.675
+      ],
+      "quad_tint": false,
+      "spec": 0.18,
+      "chord_mm": 0.08,
+      "start_vert": 9366,
+      "vert_count": 1452
+    },
+    {
+      "name": "CHC_Heatbreak",
+      "rgb": [
+        0.839,
+        0.549,
+        0.345
+      ],
+      "quad_tint": false,
+      "spec": 0.55,
+      "chord_mm": 0.06,
+      "start_vert": 10818,
+      "vert_count": 1266
+    },
+    {
+      "name": "CHC_Heatsink",
+      "rgb": [
+        0.8,
+        0.824,
+        0.855
+      ],
+      "quad_tint": false,
+      "spec": 0.55,
+      "chord_mm": 0.08,
+      "start_vert": 12084,
+      "vert_count": 6156
+    },
+    {
+      "name": "CHC_PTFE_Collet",
+      "rgb": [
+        0.839,
+        0.549,
+        0.345
+      ],
+      "quad_tint": false,
+      "spec": 0.45,
+      "chord_mm": 0.08,
+      "start_vert": 18240,
+      "vert_count": 1314
+    },
+    {
+      "name": "TH_SCS_ThermalRing",
+      "rgb": [
+        0.8,
+        0.824,
+        0.855
+      ],
+      "quad_tint": false,
+      "spec": 0.55,
+      "chord_mm": 0.08,
+      "start_vert": 19554,
+      "vert_count": 3432
+    },
+    {
+      "name": "TH_PACF_Saddle",
+      "rgb": [
+        0.259,
+        0.298,
+        0.353
+      ],
+      "quad_tint": false,
+      "spec": 0.18,
+      "chord_mm": 0.1,
+      "start_vert": 22986,
+      "vert_count": 13002
+    },
+    {
+      "name": "TH_CPAP_Duct",
+      "rgb": [
+        0.9,
+        0.388,
+        0.095
+      ],
+      "quad_tint": false,
+      "spec": 0.24,
+      "chord_mm": 0.08,
+      "start_vert": 35988,
+      "vert_count": 24240
+    },
+    {
+      "name": "Fan2510_Frame",
+      "rgb": [
+        0.188,
+        0.204,
+        0.235
+      ],
+      "quad_tint": false,
+      "spec": 0.18,
+      "chord_mm": 0.12,
+      "start_vert": 60228,
+      "vert_count": 6420
+    },
+    {
+      "name": "Fan2510_Hub",
+      "rgb": [
+        0.329,
+        0.353,
+        0.392
+      ],
+      "quad_tint": false,
+      "spec": 0.22,
+      "chord_mm": 0.1,
+      "start_vert": 66648,
+      "vert_count": 1170
+    },
+    {
+      "name": "Crossing_Lower_Deck",
+      "rgb": [
+        0.267,
+        0.306,
+        0.361
+      ],
+      "quad_tint": false,
+      "spec": 0.2,
+      "chord_mm": 0.12,
+      "start_vert": 67818,
+      "vert_count": 22692
+    },
+    {
+      "name": "Crossing_Upper_Deck",
+      "rgb": [
+        0.431,
+        0.478,
+        0.541
+      ],
+      "quad_tint": true,
+      "spec": 0.22,
+      "chord_mm": 0.12,
+      "start_vert": 90510,
+      "vert_count": 21834
+    }
+  ]
+}

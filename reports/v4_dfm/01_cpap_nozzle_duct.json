@@ -1,0 +1,1299 @@
+{
+  "target": "C:\\Users\\RYAN-PERSONAL\\Engineering\\Quadrinator\\cad\\parts\\01_cpap_nozzle_duct.sc",
+  "elapsed_s": 1.72,
+  "overall_status": "FAIL",
+  "total_parts": 1,
+  "parts": [
+    {
+      "body": "TH_CPAP_Duct",
+      "source_file": "01_cpap_nozzle_duct.sc",
+      "is_gear": false,
+      "status": "FAIL",
+      "elapsed_s": 0.72,
+      "bbox_mm": {
+        "min": [
+          -4.5,
+          -26.5,
+          10.5
+        ],
+        "max": [
+          24.69,
+          14.1,
+          56.95
+        ]
+      },
+      "counts": {
+        "CRITICAL": 0,
+        "FAIL": 26,
+        "WARN": 5
+      },
+      "defects": [
+        {
+          "check": "Check 1: Hole/Slot Ligament",
+          "code": "THIN_HOLE_WALL",
+          "severity": "FAIL",
+          "feature": "F34",
+          "xyz": [
+            19.2,
+            -14.95,
+            50.54
+          ],
+          "center_xyz": [
+            19.2,
+            -19.5,
+            51.22
+          ],
+          "diameter_mm": 8.4,
+          "enclosed_pct": 100.0,
+          "min_wall_mm": 0.0,
+          "required_wall_mm": 1.5,
+          "message": "Thin wall around circular hole/counterbore (F34, \u00d88.40 mm): min radial ligament 0.00 mm < 1.5 mm (clearance) at (19.2, -15.0, 50.5)."
+        },
+        {
+          "check": "Check 1: Hole/Slot Ligament",
+          "code": "THIN_HOLE_WALL",
+          "severity": "FAIL",
+          "feature": "F51",
+          "xyz": [
+            4.41,
+            -17.81,
+            53.44
+          ],
+          "center_xyz": [
+            5.5,
+            -14.8,
+            54.7
+          ],
+          "diameter_mm": 3.4,
+          "enclosed_pct": 100.0,
+          "min_wall_mm": 1.48,
+          "required_wall_mm": 1.5,
+          "message": "Thin wall around circular hole/counterbore (F51, \u00d83.40 mm): min radial ligament 1.48 mm < 1.5 mm (clearance) at (4.4, -17.8, 53.4)."
+        },
+        {
+          "check": "Check 1: Hole/Slot Ligament",
+          "code": "THIN_HOLE_WALL",
+          "severity": "FAIL",
+          "feature": "F51",
+          "xyz": [
+            -2.53,
+            -17.82,
+            53.44
+          ],
+          "center_xyz": [
+            -1.5,
+            -15.0,
+            54.7
+          ],
+          "diameter_mm": 3.4,
+          "enclosed_pct": 100.0,
+          "min_wall_mm": 1.27,
+          "required_wall_mm": 1.5,
+          "message": "Thin wall around circular hole/counterbore (F51, \u00d83.40 mm): min radial ligament 1.27 mm < 1.5 mm (clearance) at (-2.5, -17.8, 53.4)."
+        },
+        {
+          "check": "Check 3: Fillet & Edge Consistency",
+          "code": "INCONSISTENT_PARTIAL_FILLET",
+          "severity": "FAIL",
+          "xyz": [
+            14.5,
+            9.26,
+            34.0
+          ],
+          "fillet_radius_mm": 1.5,
+          "sharp_edge_len_mm": 18.5,
+          "message": "Partial fillet break at (14.5, 9.3, 34.0): R1.5 mm fillet terminates abruptly into unfilleted 18.5 mm sharp 90\u00b0 exterior edge!"
+        },
+        {
+          "check": "Check 3: Fillet & Edge Consistency",
+          "code": "INCONSISTENT_PARTIAL_FILLET",
+          "severity": "FAIL",
+          "xyz": [
+            14.5,
+            -9.26,
+            34.0
+          ],
+          "fillet_radius_mm": 1.5,
+          "sharp_edge_len_mm": 18.5,
+          "message": "Partial fillet break at (14.5, -9.3, 34.0): R1.5 mm fillet terminates abruptly into unfilleted 18.5 mm sharp 90\u00b0 exterior edge!"
+        },
+        {
+          "check": "Check 3: Fillet & Edge Consistency",
+          "code": "INCONSISTENT_PARTIAL_FILLET",
+          "severity": "FAIL",
+          "xyz": [
+            14.5,
+            9.2,
+            52.45
+          ],
+          "fillet_radius_mm": 1.5,
+          "sharp_edge_len_mm": 18.4,
+          "message": "Partial fillet break at (14.5, 9.2, 52.5): R1.5 mm fillet terminates abruptly into unfilleted 18.4 mm sharp 90\u00b0 exterior edge!"
+        },
+        {
+          "check": "Check 3: Fillet & Edge Consistency",
+          "code": "INCONSISTENT_PARTIAL_FILLET",
+          "severity": "FAIL",
+          "xyz": [
+            14.5,
+            -9.2,
+            52.45
+          ],
+          "fillet_radius_mm": 1.5,
+          "sharp_edge_len_mm": 18.4,
+          "message": "Partial fillet break at (14.5, -9.2, 52.5): R1.5 mm fillet terminates abruptly into unfilleted 18.4 mm sharp 90\u00b0 exterior edge!"
+        },
+        {
+          "check": "Check 3: Fillet & Edge Consistency",
+          "code": "INCONSISTENT_PARTIAL_FILLET",
+          "severity": "FAIL",
+          "xyz": [
+            24.5,
+            -9.2,
+            52.45
+          ],
+          "fillet_radius_mm": 1.5,
+          "sharp_edge_len_mm": 18.4,
+          "message": "Partial fillet break at (24.5, -9.2, 52.5): R1.5 mm fillet terminates abruptly into unfilleted 18.4 mm sharp 90\u00b0 exterior edge!"
+        },
+        {
+          "check": "Check 3: Fillet & Edge Consistency",
+          "code": "INCONSISTENT_PARTIAL_FILLET",
+          "severity": "FAIL",
+          "xyz": [
+            24.5,
+            9.2,
+            52.45
+          ],
+          "fillet_radius_mm": 1.5,
+          "sharp_edge_len_mm": 18.4,
+          "message": "Partial fillet break at (24.5, 9.2, 52.5): R1.5 mm fillet terminates abruptly into unfilleted 18.4 mm sharp 90\u00b0 exterior edge!"
+        },
+        {
+          "check": "Check 3: Fillet & Edge Consistency",
+          "code": "INCONSISTENT_PARTIAL_FILLET",
+          "severity": "FAIL",
+          "xyz": [
+            24.5,
+            -14.0,
+            52.45
+          ],
+          "fillet_radius_mm": 1.5,
+          "sharp_edge_len_mm": 12.5,
+          "message": "Partial fillet break at (24.5, -14.0, 52.5): R1.5 mm fillet terminates abruptly into unfilleted 12.5 mm sharp 90\u00b0 exterior edge!"
+        },
+        {
+          "check": "Check 3: Fillet & Edge Consistency",
+          "code": "INCONSISTENT_PARTIAL_FILLET",
+          "severity": "FAIL",
+          "xyz": [
+            24.5,
+            14.0,
+            42.66
+          ],
+          "fillet_radius_mm": 1.5,
+          "sharp_edge_len_mm": 8.7,
+          "message": "Partial fillet break at (24.5, 14.0, 42.7): R1.5 mm fillet terminates abruptly into unfilleted 8.7 mm sharp 90\u00b0 exterior edge!"
+        },
+        {
+          "check": "Check 3: Fillet & Edge Consistency",
+          "code": "UNFILLETED_INTERIOR_CORNER",
+          "severity": "FAIL",
+          "xyz": [
+            23.2,
+            -6.1,
+            43.5
+          ],
+          "length_mm": 37.4,
+          "groove_deg": 90.0,
+          "message": "Unfilleted concave interior corner (37.4 mm long, 90\u00b0 groove) at (23.2, -6.1, 43.5) \u2014 fillet interior corners FIRST!"
+        },
+        {
+          "check": "Check 3: Fillet & Edge Consistency",
+          "code": "UNFILLETED_INTERIOR_CORNER",
+          "severity": "FAIL",
+          "xyz": [
+            15.8,
+            0.0,
+            43.5
+          ],
+          "length_mm": 21.0,
+          "groove_deg": 90.0,
+          "message": "Unfilleted concave interior corner (21.0 mm long, 90\u00b0 groove) at (15.8, 0.0, 43.5) \u2014 fillet interior corners FIRST!"
+        },
+        {
+          "check": "Check 3: Fillet & Edge Consistency",
+          "code": "UNFILLETED_INTERIOR_CORNER",
+          "severity": "FAIL",
+          "xyz": [
+            15.8,
+            0.0,
+            51.0
+          ],
+          "length_mm": 20.8,
+          "groove_deg": 90.0,
+          "message": "Unfilleted concave interior corner (20.8 mm long, 90\u00b0 groove) at (15.8, 0.0, 51.0) \u2014 fillet interior corners FIRST!"
+        },
+        {
+          "check": "Check 3: Fillet & Edge Consistency",
+          "code": "UNFILLETED_INTERIOR_CORNER",
+          "severity": "FAIL",
+          "xyz": [
+            23.2,
+            0.0,
+            51.0
+          ],
+          "length_mm": 20.8,
+          "groove_deg": 90.0,
+          "message": "Unfilleted concave interior corner (20.8 mm long, 90\u00b0 groove) at (23.2, 0.0, 51.0) \u2014 fillet interior corners FIRST!"
+        },
+        {
+          "check": "Check 3: Fillet & Edge Consistency",
+          "code": "UNFILLETED_INTERIOR_CORNER",
+          "severity": "FAIL",
+          "xyz": [
+            15.8,
+            -18.82,
+            43.5
+          ],
+          "length_mm": 12.0,
+          "groove_deg": 90.0,
+          "message": "Unfilleted concave interior corner (12.0 mm long, 90\u00b0 groove) at (15.8, -18.8, 43.5) \u2014 fillet interior corners FIRST!"
+        },
+        {
+          "check": "Check 6: Boolean & Fillet Hygiene",
+          "code": "SLIVER_STEP_ARTIFACT",
+          "severity": "FAIL",
+          "xyz": [
+            24.08,
+            14.0,
+            36.69
+          ],
+          "area_mm2": 4.81,
+          "est_width_mm": 0.55,
+          "message": "Sliver / poke-through step artifact (4.81 mm\u00b2, ~0.55 mm wide, 8.8 mm long) at (24.1, 14.0, 36.7) \u2014 build bracing subtractively or trim flush to outer perimeter!"
+        },
+        {
+          "check": "Check 6: Boolean & Fillet Hygiene",
+          "code": "SLIVER_STEP_ARTIFACT",
+          "severity": "FAIL",
+          "xyz": [
+            24.06,
+            -14.0,
+            36.78
+          ],
+          "area_mm2": 4.79,
+          "est_width_mm": 0.59,
+          "message": "Sliver / poke-through step artifact (4.79 mm\u00b2, ~0.59 mm wide, 8.1 mm long) at (24.1, -14.0, 36.8) \u2014 build bracing subtractively or trim flush to outer perimeter!"
+        },
+        {
+          "check": "Check 6: Boolean & Fillet Hygiene",
+          "code": "SLIVER_STEP_ARTIFACT",
+          "severity": "FAIL",
+          "xyz": [
+            15.49,
+            -19.5,
+            50.0
+          ],
+          "area_mm2": 2.68,
+          "est_width_mm": 0.51,
+          "message": "Sliver / poke-through step artifact (2.68 mm\u00b2, ~0.51 mm wide, 5.3 mm long) at (15.5, -19.5, 50.0) \u2014 build bracing subtractively or trim flush to outer perimeter!"
+        },
+        {
+          "check": "Check 6: Boolean & Fillet Hygiene",
+          "code": "DEAD_END_CONCAVE_FILLET",
+          "severity": "FAIL",
+          "xyz": [
+            23.2,
+            12.6,
+            43.5
+          ],
+          "unfilleted_len_mm": 37.4,
+          "message": "Incomplete concave fillet at (23.2, 12.6, 43.5): fillet terminates abruptly at an unfilleted 37.4 mm interior corner \u2014 pre-round 2D bay corners and apply one continuous tangent_chain=True floor fillet!"
+        },
+        {
+          "check": "Check 6: Boolean & Fillet Hygiene",
+          "code": "DEAD_END_CONCAVE_FILLET",
+          "severity": "FAIL",
+          "xyz": [
+            15.8,
+            10.52,
+            43.5
+          ],
+          "unfilleted_len_mm": 21.0,
+          "message": "Incomplete concave fillet at (15.8, 10.5, 43.5): fillet terminates abruptly at an unfilleted 21.0 mm interior corner \u2014 pre-round 2D bay corners and apply one continuous tangent_chain=True floor fillet!"
+        },
+        {
+          "check": "Check 6: Boolean & Fillet Hygiene",
+          "code": "DEAD_END_CONCAVE_FILLET",
+          "severity": "FAIL",
+          "xyz": [
+            15.8,
+            -10.52,
+            43.5
+          ],
+          "unfilleted_len_mm": 21.0,
+          "message": "Incomplete concave fillet at (15.8, -10.5, 43.5): fillet terminates abruptly at an unfilleted 21.0 mm interior corner \u2014 pre-round 2D bay corners and apply one continuous tangent_chain=True floor fillet!"
+        },
+        {
+          "check": "Check 6: Boolean & Fillet Hygiene",
+          "code": "DEAD_END_CONCAVE_FILLET",
+          "severity": "FAIL",
+          "xyz": [
+            15.8,
+            10.4,
+            51.0
+          ],
+          "unfilleted_len_mm": 20.8,
+          "message": "Incomplete concave fillet at (15.8, 10.4, 51.0): fillet terminates abruptly at an unfilleted 20.8 mm interior corner \u2014 pre-round 2D bay corners and apply one continuous tangent_chain=True floor fillet!"
+        },
+        {
+          "check": "Check 6: Boolean & Fillet Hygiene",
+          "code": "DEAD_END_CONCAVE_FILLET",
+          "severity": "FAIL",
+          "xyz": [
+            15.8,
+            -10.4,
+            51.0
+          ],
+          "unfilleted_len_mm": 20.8,
+          "message": "Incomplete concave fillet at (15.8, -10.4, 51.0): fillet terminates abruptly at an unfilleted 20.8 mm interior corner \u2014 pre-round 2D bay corners and apply one continuous tangent_chain=True floor fillet!"
+        },
+        {
+          "check": "Check 6: Boolean & Fillet Hygiene",
+          "code": "DEAD_END_CONCAVE_FILLET",
+          "severity": "FAIL",
+          "xyz": [
+            23.2,
+            -10.4,
+            51.0
+          ],
+          "unfilleted_len_mm": 20.8,
+          "message": "Incomplete concave fillet at (23.2, -10.4, 51.0): fillet terminates abruptly at an unfilleted 20.8 mm interior corner \u2014 pre-round 2D bay corners and apply one continuous tangent_chain=True floor fillet!"
+        },
+        {
+          "check": "Check 6: Boolean & Fillet Hygiene",
+          "code": "DEAD_END_CONCAVE_FILLET",
+          "severity": "FAIL",
+          "xyz": [
+            23.2,
+            10.4,
+            51.0
+          ],
+          "unfilleted_len_mm": 20.8,
+          "message": "Incomplete concave fillet at (23.2, 10.4, 51.0): fillet terminates abruptly at an unfilleted 20.8 mm interior corner \u2014 pre-round 2D bay corners and apply one continuous tangent_chain=True floor fillet!"
+        },
+        {
+          "check": "Check 3: Fillet & Edge Consistency",
+          "code": "UNFILLETED_INTERIOR_CORNER",
+          "severity": "WARN",
+          "xyz": [
+            23.2,
+            -24.8,
+            47.25
+          ],
+          "length_mm": 7.5,
+          "groove_deg": 90.0,
+          "message": "Unfilleted concave interior corner (7.5 mm long, 90\u00b0 groove) at (23.2, -24.8, 47.2) \u2014 fillet interior corners FIRST!"
+        },
+        {
+          "check": "Check 3: Fillet & Edge Consistency",
+          "code": "UNFILLETED_INTERIOR_CORNER",
+          "severity": "WARN",
+          "xyz": [
+            15.8,
+            -24.8,
+            47.25
+          ],
+          "length_mm": 7.5,
+          "groove_deg": 90.0,
+          "message": "Unfilleted concave interior corner (7.5 mm long, 90\u00b0 groove) at (15.8, -24.8, 47.2) \u2014 fillet interior corners FIRST!"
+        },
+        {
+          "check": "Check 3: Fillet & Edge Consistency",
+          "code": "UNFILLETED_INTERIOR_CORNER",
+          "severity": "WARN",
+          "xyz": [
+            19.5,
+            -24.8,
+            51.0
+          ],
+          "length_mm": 7.4,
+          "groove_deg": 90.0,
+          "message": "Unfilleted concave interior corner (7.4 mm long, 90\u00b0 groove) at (19.5, -24.8, 51.0) \u2014 fillet interior corners FIRST!"
+        },
+        {
+          "check": "Check 3: Fillet & Edge Consistency",
+          "code": "SHARP_EXTERIOR_EDGE",
+          "severity": "WARN",
+          "xyz": [
+            24.5,
+            0.0,
+            34.0
+          ],
+          "count": 26,
+          "longest_mm": 28.0,
+          "message": "26 sharp exposed exterior edges (longest 28.0 mm) left unfilleted \u2014 apply a uniform 0.5 mm chamfer or continuous small fillet."
+        },
+        {
+          "check": "Check 4: FDM Printability",
+          "code": "UNSUPPORTED_OVERHANG",
+          "severity": "WARN",
+          "xyz": [
+            16.55,
+            3.84,
+            52.45
+          ],
+          "orientation": "+Z (inverted)",
+          "unsupported_overhang_mm2": 429.7,
+          "unsupported_overhang_pct": 6.63,
+          "bed_contact_mm2": 102.2,
+          "message": "FDM overhangs in best orientation '+Z (inverted)' (bed contact 102 mm\u00b2): 429.7 mm\u00b2 (6.6%) steep >45\u00b0 unsupported overhang area."
+        }
+      ],
+      "check1_holes": {
+        "holes_checked": 3,
+        "slots_checked": 0,
+        "defects": [
+          {
+            "check": "Check 1: Hole/Slot Ligament",
+            "code": "THIN_HOLE_WALL",
+            "severity": "FAIL",
+            "feature": "F34",
+            "xyz": [
+              19.2,
+              -14.95,
+              50.54
+            ],
+            "center_xyz": [
+              19.2,
+              -19.5,
+              51.22
+            ],
+            "diameter_mm": 8.4,
+            "enclosed_pct": 100.0,
+            "min_wall_mm": 0.0,
+            "required_wall_mm": 1.5,
+            "message": "Thin wall around circular hole/counterbore (F34, \u00d88.40 mm): min radial ligament 0.00 mm < 1.5 mm (clearance) at (19.2, -15.0, 50.5)."
+          },
+          {
+            "check": "Check 1: Hole/Slot Ligament",
+            "code": "THIN_HOLE_WALL",
+            "severity": "FAIL",
+            "feature": "F51",
+            "xyz": [
+              4.41,
+              -17.81,
+              53.44
+            ],
+            "center_xyz": [
+              5.5,
+              -14.8,
+              54.7
+            ],
+            "diameter_mm": 3.4,
+            "enclosed_pct": 100.0,
+            "min_wall_mm": 1.48,
+            "required_wall_mm": 1.5,
+            "message": "Thin wall around circular hole/counterbore (F51, \u00d83.40 mm): min radial ligament 1.48 mm < 1.5 mm (clearance) at (4.4, -17.8, 53.4)."
+          },
+          {
+            "check": "Check 1: Hole/Slot Ligament",
+            "code": "THIN_HOLE_WALL",
+            "severity": "FAIL",
+            "feature": "F51",
+            "xyz": [
+              -2.53,
+              -17.82,
+              53.44
+            ],
+            "center_xyz": [
+              -1.5,
+              -15.0,
+              54.7
+            ],
+            "diameter_mm": 3.4,
+            "enclosed_pct": 100.0,
+            "min_wall_mm": 1.27,
+            "required_wall_mm": 1.5,
+            "message": "Thin wall around circular hole/counterbore (F51, \u00d83.40 mm): min radial ligament 1.27 mm < 1.5 mm (clearance) at (-2.5, -17.8, 53.4)."
+          }
+        ],
+        "details": [
+          {
+            "kind": "circular hole/counterbore",
+            "feature": "F34",
+            "diameter_mm": 8.4,
+            "depth_mm": 2.45,
+            "center_xyz": [
+              19.2,
+              -19.5,
+              51.22
+            ],
+            "axis": [
+              0.0,
+              0.0,
+              1.0
+            ],
+            "enclosed_pct": 100.0,
+            "min_wall_mm": 0.0,
+            "required_wall_mm": 1.5,
+            "is_direct_tap_m3": false,
+            "deliberate_split": false
+          },
+          {
+            "kind": "circular hole/counterbore",
+            "feature": "F51",
+            "diameter_mm": 3.4,
+            "depth_mm": 4.5,
+            "center_xyz": [
+              5.5,
+              -14.8,
+              54.7
+            ],
+            "axis": [
+              -0.0,
+              0.0,
+              1.0
+            ],
+            "enclosed_pct": 100.0,
+            "min_wall_mm": 1.48,
+            "required_wall_mm": 1.5,
+            "is_direct_tap_m3": false,
+            "deliberate_split": false
+          },
+          {
+            "kind": "circular hole/counterbore",
+            "feature": "F51",
+            "diameter_mm": 3.4,
+            "depth_mm": 4.5,
+            "center_xyz": [
+              -1.5,
+              -15.0,
+              54.7
+            ],
+            "axis": [
+              -0.0,
+              0.0,
+              1.0
+            ],
+            "enclosed_pct": 100.0,
+            "min_wall_mm": 1.27,
+            "required_wall_mm": 1.5,
+            "is_direct_tap_m3": false,
+            "deliberate_split": false
+          }
+        ]
+      },
+      "check2_thin_necks": {
+        "volume_cm3": 5.58,
+        "defects": [],
+        "axis_min_area_mm2": {
+          "X": 20.2,
+          "Y": 40.0,
+          "Z": 30.5
+        }
+      },
+      "check3_fillets": {
+        "skipped_gear": false,
+        "unfilleted_interior_count": 15,
+        "major_interior_count": 9,
+        "partial_fillet_breaks_count": 10,
+        "chamfer_chain_breaks_count": 0,
+        "pinched_fillet_junctions_count": 0,
+        "sharp_exterior_count": 26,
+        "blend_face_count": 15,
+        "chamfer_face_count": 0,
+        "partial_breaks": [
+          {
+            "xyz": [
+              14.5,
+              9.26,
+              34.0
+            ],
+            "fillet_radius_mm": 1.5,
+            "sharp_edge_len_mm": 18.5,
+            "sharp_edge_mid": [
+              14.5,
+              -0.0,
+              34.0
+            ],
+            "sharp_faces": [
+              "F19:side:l4",
+              "F19:start"
+            ]
+          },
+          {
+            "xyz": [
+              14.5,
+              -9.26,
+              34.0
+            ],
+            "fillet_radius_mm": 1.5,
+            "sharp_edge_len_mm": 18.5,
+            "sharp_edge_mid": [
+              14.5,
+              -0.0,
+              34.0
+            ],
+            "sharp_faces": [
+              "F19:side:l4",
+              "F19:start"
+            ]
+          },
+          {
+            "xyz": [
+              14.5,
+              9.2,
+              52.45
+            ],
+            "fillet_radius_mm": 1.5,
+            "sharp_edge_len_mm": 18.4,
+            "sharp_edge_mid": [
+              14.5,
+              -0.0,
+              52.45
+            ],
+            "sharp_faces": [
+              "F19:side:l4",
+              "F19:top"
+            ]
+          },
+          {
+            "xyz": [
+              14.5,
+              -9.2,
+              52.45
+            ],
+            "fillet_radius_mm": 1.5,
+            "sharp_edge_len_mm": 18.4,
+            "sharp_edge_mid": [
+              14.5,
+              -0.0,
+              52.45
+            ],
+            "sharp_faces": [
+              "F19:side:l4",
+              "F19:top"
+            ]
+          },
+          {
+            "xyz": [
+              24.5,
+              -9.2,
+              52.45
+            ],
+            "fillet_radius_mm": 1.5,
+            "sharp_edge_len_mm": 18.4,
+            "sharp_edge_mid": [
+              24.5,
+              -0.0,
+              52.45
+            ],
+            "sharp_faces": [
+              "F19:side:l2",
+              "F19:top"
+            ]
+          },
+          {
+            "xyz": [
+              24.5,
+              9.2,
+              52.45
+            ],
+            "fillet_radius_mm": 1.5,
+            "sharp_edge_len_mm": 18.4,
+            "sharp_edge_mid": [
+              24.5,
+              -0.0,
+              52.45
+            ],
+            "sharp_faces": [
+              "F19:side:l2",
+              "F19:top"
+            ]
+          },
+          {
+            "xyz": [
+              24.5,
+              -14.0,
+              52.45
+            ],
+            "fillet_radius_mm": 1.5,
+            "sharp_edge_len_mm": 12.5,
+            "sharp_edge_mid": [
+              24.5,
+              -20.25,
+              52.45
+            ],
+            "sharp_faces": [
+              "F19:side:l2",
+              "F22:top"
+            ]
+          },
+          {
+            "xyz": [
+              24.5,
+              14.0,
+              42.66
+            ],
+            "fillet_radius_mm": 1.5,
+            "sharp_edge_len_mm": 8.7,
+            "sharp_edge_mid": [
+              24.5,
+              14.0,
+              38.33
+            ],
+            "sharp_faces": [
+              "F19:side:l2",
+              "F19:side:l3"
+            ]
+          },
+          {
+            "xyz": [
+              24.5,
+              -14.0,
+              42.0
+            ],
+            "fillet_radius_mm": 1.5,
+            "sharp_edge_len_mm": 8.0,
+            "sharp_edge_mid": [
+              24.5,
+              -14.0,
+              38.0
+            ],
+            "sharp_faces": [
+              "F19:side:l1",
+              "F19:side:l2"
+            ]
+          },
+          {
+            "xyz": [
+              14.5,
+              -13.6,
+              52.45
+            ],
+            "fillet_radius_mm": 1.5,
+            "sharp_edge_len_mm": 5.5,
+            "sharp_edge_mid": [
+              11.75,
+              -13.6,
+              52.45
+            ],
+            "sharp_faces": [
+              "F25:start",
+              "F28:side:l1"
+            ]
+          }
+        ],
+        "chamfer_breaks": [],
+        "pinched_junctions": [],
+        "defects": [
+          {
+            "check": "Check 3: Fillet & Edge Consistency",
+            "code": "INCONSISTENT_PARTIAL_FILLET",
+            "severity": "FAIL",
+            "xyz": [
+              14.5,
+              9.26,
+              34.0
+            ],
+            "fillet_radius_mm": 1.5,
+            "sharp_edge_len_mm": 18.5,
+            "message": "Partial fillet break at (14.5, 9.3, 34.0): R1.5 mm fillet terminates abruptly into unfilleted 18.5 mm sharp 90\u00b0 exterior edge!"
+          },
+          {
+            "check": "Check 3: Fillet & Edge Consistency",
+            "code": "INCONSISTENT_PARTIAL_FILLET",
+            "severity": "FAIL",
+            "xyz": [
+              14.5,
+              -9.26,
+              34.0
+            ],
+            "fillet_radius_mm": 1.5,
+            "sharp_edge_len_mm": 18.5,
+            "message": "Partial fillet break at (14.5, -9.3, 34.0): R1.5 mm fillet terminates abruptly into unfilleted 18.5 mm sharp 90\u00b0 exterior edge!"
+          },
+          {
+            "check": "Check 3: Fillet & Edge Consistency",
+            "code": "INCONSISTENT_PARTIAL_FILLET",
+            "severity": "FAIL",
+            "xyz": [
+              14.5,
+              9.2,
+              52.45
+            ],
+            "fillet_radius_mm": 1.5,
+            "sharp_edge_len_mm": 18.4,
+            "message": "Partial fillet break at (14.5, 9.2, 52.5): R1.5 mm fillet terminates abruptly into unfilleted 18.4 mm sharp 90\u00b0 exterior edge!"
+          },
+          {
+            "check": "Check 3: Fillet & Edge Consistency",
+            "code": "INCONSISTENT_PARTIAL_FILLET",
+            "severity": "FAIL",
+            "xyz": [
+              14.5,
+              -9.2,
+              52.45
+            ],
+            "fillet_radius_mm": 1.5,
+            "sharp_edge_len_mm": 18.4,
+            "message": "Partial fillet break at (14.5, -9.2, 52.5): R1.5 mm fillet terminates abruptly into unfilleted 18.4 mm sharp 90\u00b0 exterior edge!"
+          },
+          {
+            "check": "Check 3: Fillet & Edge Consistency",
+            "code": "INCONSISTENT_PARTIAL_FILLET",
+            "severity": "FAIL",
+            "xyz": [
+              24.5,
+              -9.2,
+              52.45
+            ],
+            "fillet_radius_mm": 1.5,
+            "sharp_edge_len_mm": 18.4,
+            "message": "Partial fillet break at (24.5, -9.2, 52.5): R1.5 mm fillet terminates abruptly into unfilleted 18.4 mm sharp 90\u00b0 exterior edge!"
+          },
+          {
+            "check": "Check 3: Fillet & Edge Consistency",
+            "code": "INCONSISTENT_PARTIAL_FILLET",
+            "severity": "FAIL",
+            "xyz": [
+              24.5,
+              9.2,
+              52.45
+            ],
+            "fillet_radius_mm": 1.5,
+            "sharp_edge_len_mm": 18.4,
+            "message": "Partial fillet break at (24.5, 9.2, 52.5): R1.5 mm fillet terminates abruptly into unfilleted 18.4 mm sharp 90\u00b0 exterior edge!"
+          },
+          {
+            "check": "Check 3: Fillet & Edge Consistency",
+            "code": "INCONSISTENT_PARTIAL_FILLET",
+            "severity": "FAIL",
+            "xyz": [
+              24.5,
+              -14.0,
+              52.45
+            ],
+            "fillet_radius_mm": 1.5,
+            "sharp_edge_len_mm": 12.5,
+            "message": "Partial fillet break at (24.5, -14.0, 52.5): R1.5 mm fillet terminates abruptly into unfilleted 12.5 mm sharp 90\u00b0 exterior edge!"
+          },
+          {
+            "check": "Check 3: Fillet & Edge Consistency",
+            "code": "INCONSISTENT_PARTIAL_FILLET",
+            "severity": "FAIL",
+            "xyz": [
+              24.5,
+              14.0,
+              42.66
+            ],
+            "fillet_radius_mm": 1.5,
+            "sharp_edge_len_mm": 8.7,
+            "message": "Partial fillet break at (24.5, 14.0, 42.7): R1.5 mm fillet terminates abruptly into unfilleted 8.7 mm sharp 90\u00b0 exterior edge!"
+          },
+          {
+            "check": "Check 3: Fillet & Edge Consistency",
+            "code": "UNFILLETED_INTERIOR_CORNER",
+            "severity": "FAIL",
+            "xyz": [
+              23.2,
+              -6.1,
+              43.5
+            ],
+            "length_mm": 37.4,
+            "groove_deg": 90.0,
+            "message": "Unfilleted concave interior corner (37.4 mm long, 90\u00b0 groove) at (23.2, -6.1, 43.5) \u2014 fillet interior corners FIRST!"
+          },
+          {
+            "check": "Check 3: Fillet & Edge Consistency",
+            "code": "UNFILLETED_INTERIOR_CORNER",
+            "severity": "FAIL",
+            "xyz": [
+              15.8,
+              0.0,
+              43.5
+            ],
+            "length_mm": 21.0,
+            "groove_deg": 90.0,
+            "message": "Unfilleted concave interior corner (21.0 mm long, 90\u00b0 groove) at (15.8, 0.0, 43.5) \u2014 fillet interior corners FIRST!"
+          },
+          {
+            "check": "Check 3: Fillet & Edge Consistency",
+            "code": "UNFILLETED_INTERIOR_CORNER",
+            "severity": "FAIL",
+            "xyz": [
+              15.8,
+              0.0,
+              51.0
+            ],
+            "length_mm": 20.8,
+            "groove_deg": 90.0,
+            "message": "Unfilleted concave interior corner (20.8 mm long, 90\u00b0 groove) at (15.8, 0.0, 51.0) \u2014 fillet interior corners FIRST!"
+          },
+          {
+            "check": "Check 3: Fillet & Edge Consistency",
+            "code": "UNFILLETED_INTERIOR_CORNER",
+            "severity": "FAIL",
+            "xyz": [
+              23.2,
+              0.0,
+              51.0
+            ],
+            "length_mm": 20.8,
+            "groove_deg": 90.0,
+            "message": "Unfilleted concave interior corner (20.8 mm long, 90\u00b0 groove) at (23.2, 0.0, 51.0) \u2014 fillet interior corners FIRST!"
+          },
+          {
+            "check": "Check 3: Fillet & Edge Consistency",
+            "code": "UNFILLETED_INTERIOR_CORNER",
+            "severity": "FAIL",
+            "xyz": [
+              15.8,
+              -18.82,
+              43.5
+            ],
+            "length_mm": 12.0,
+            "groove_deg": 90.0,
+            "message": "Unfilleted concave interior corner (12.0 mm long, 90\u00b0 groove) at (15.8, -18.8, 43.5) \u2014 fillet interior corners FIRST!"
+          },
+          {
+            "check": "Check 3: Fillet & Edge Consistency",
+            "code": "UNFILLETED_INTERIOR_CORNER",
+            "severity": "WARN",
+            "xyz": [
+              23.2,
+              -24.8,
+              47.25
+            ],
+            "length_mm": 7.5,
+            "groove_deg": 90.0,
+            "message": "Unfilleted concave interior corner (7.5 mm long, 90\u00b0 groove) at (23.2, -24.8, 47.2) \u2014 fillet interior corners FIRST!"
+          },
+          {
+            "check": "Check 3: Fillet & Edge Consistency",
+            "code": "UNFILLETED_INTERIOR_CORNER",
+            "severity": "WARN",
+            "xyz": [
+              15.8,
+              -24.8,
+              47.25
+            ],
+            "length_mm": 7.5,
+            "groove_deg": 90.0,
+            "message": "Unfilleted concave interior corner (7.5 mm long, 90\u00b0 groove) at (15.8, -24.8, 47.2) \u2014 fillet interior corners FIRST!"
+          },
+          {
+            "check": "Check 3: Fillet & Edge Consistency",
+            "code": "UNFILLETED_INTERIOR_CORNER",
+            "severity": "WARN",
+            "xyz": [
+              19.5,
+              -24.8,
+              51.0
+            ],
+            "length_mm": 7.4,
+            "groove_deg": 90.0,
+            "message": "Unfilleted concave interior corner (7.4 mm long, 90\u00b0 groove) at (19.5, -24.8, 51.0) \u2014 fillet interior corners FIRST!"
+          },
+          {
+            "check": "Check 3: Fillet & Edge Consistency",
+            "code": "SHARP_EXTERIOR_EDGE",
+            "severity": "WARN",
+            "xyz": [
+              24.5,
+              0.0,
+              34.0
+            ],
+            "count": 26,
+            "longest_mm": 28.0,
+            "message": "26 sharp exposed exterior edges (longest 28.0 mm) left unfilleted \u2014 apply a uniform 0.5 mm chamfer or continuous small fillet."
+          }
+        ]
+      },
+      "check4_fdm": {
+        "best_orientation": {
+          "orientation": "+Z (inverted)",
+          "bed_normal": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "bed_contact_mm2": 102.2,
+          "raw_overhang_mm2": 592.4,
+          "bridged_mm2": 162.7,
+          "unsupported_overhang_mm2": 429.7,
+          "unsupported_overhang_pct": 6.63,
+          "worst_overhang_xyz": [
+            16.55,
+            3.84,
+            52.45
+          ]
+        },
+        "all_orientations": [
+          {
+            "orientation": "-Z (upright)",
+            "bed_normal": [
+              0.0,
+              0.0,
+              -1.0
+            ],
+            "bed_contact_mm2": 16.0,
+            "raw_overhang_mm2": 646.2,
+            "bridged_mm2": 0.0,
+            "unsupported_overhang_mm2": 646.2,
+            "unsupported_overhang_pct": 9.98,
+            "worst_overhang_xyz": [
+              18.03,
+              -21.75,
+              42.0
+            ]
+          },
+          {
+            "orientation": "+Z (inverted)",
+            "bed_normal": [
+              0.0,
+              0.0,
+              1.0
+            ],
+            "bed_contact_mm2": 102.2,
+            "raw_overhang_mm2": 592.4,
+            "bridged_mm2": 162.7,
+            "unsupported_overhang_mm2": 429.7,
+            "unsupported_overhang_pct": 6.63,
+            "worst_overhang_xyz": [
+              16.55,
+              3.84,
+              52.45
+            ]
+          },
+          {
+            "orientation": "-X (front plate down)",
+            "bed_normal": [
+              -1.0,
+              0.0,
+              0.0
+            ],
+            "bed_contact_mm2": 32.8,
+            "raw_overhang_mm2": 1368.3,
+            "bridged_mm2": 168.9,
+            "unsupported_overhang_mm2": 1199.4,
+            "unsupported_overhang_pct": 18.52,
+            "worst_overhang_xyz": [
+              14.5,
+              0.4,
+              37.71
+            ]
+          },
+          {
+            "orientation": "+X (right side down)",
+            "bed_normal": [
+              1.0,
+              0.0,
+              0.0
+            ],
+            "bed_contact_mm2": 648.6,
+            "raw_overhang_mm2": 763.6,
+            "bridged_mm2": 234.9,
+            "unsupported_overhang_mm2": 528.7,
+            "unsupported_overhang_pct": 8.16,
+            "worst_overhang_xyz": [
+              15.8,
+              -3.06,
+              44.44
+            ]
+          },
+          {
+            "orientation": "-Y (front down)",
+            "bed_normal": [
+              0.0,
+              -1.0,
+              0.0
+            ],
+            "bed_contact_mm2": 104.5,
+            "raw_overhang_mm2": 1049.1,
+            "bridged_mm2": 246.8,
+            "unsupported_overhang_mm2": 802.3,
+            "unsupported_overhang_pct": 12.39,
+            "worst_overhang_xyz": [
+              11.37,
+              -13.6,
+              53.98
+            ]
+          },
+          {
+            "orientation": "+Y (rear down)",
+            "bed_normal": [
+              0.0,
+              1.0,
+              0.0
+            ],
+            "bed_contact_mm2": 343.7,
+            "raw_overhang_mm2": 788.7,
+            "bridged_mm2": 269.9,
+            "unsupported_overhang_mm2": 518.8,
+            "unsupported_overhang_pct": 8.01,
+            "worst_overhang_xyz": [
+              21.97,
+              -24.8,
+              44.75
+            ]
+          }
+        ],
+        "defects": [
+          {
+            "check": "Check 4: FDM Printability",
+            "code": "UNSUPPORTED_OVERHANG",
+            "severity": "WARN",
+            "xyz": [
+              16.55,
+              3.84,
+              52.45
+            ],
+            "orientation": "+Z (inverted)",
+            "unsupported_overhang_mm2": 429.7,
+            "unsupported_overhang_pct": 6.63,
+            "bed_contact_mm2": 102.2,
+            "message": "FDM overhangs in best orientation '+Z (inverted)' (bed contact 102 mm\u00b2): 429.7 mm\u00b2 (6.6%) steep >45\u00b0 unsupported overhang area."
+          }
+        ]
+      },
+      "check6_hygiene": {
+        "skipped_gear": false,
+        "sliver_count": 3,
+        "hole_fillet_collision_count": 0,
+        "dead_end_concave_count": 7,
+        "defects": [
+          {
+            "check": "Check 6: Boolean & Fillet Hygiene",
+            "code": "SLIVER_STEP_ARTIFACT",
+            "severity": "FAIL",
+            "xyz": [
+              24.08,
+              14.0,
+              36.69
+            ],
+            "area_mm2": 4.81,
+            "est_width_mm": 0.55,
+            "message": "Sliver / poke-through step artifact (4.81 mm\u00b2, ~0.55 mm wide, 8.8 mm long) at (24.1, 14.0, 36.7) \u2014 build bracing subtractively or trim flush to outer perimeter!"
+          },
+          {
+            "check": "Check 6: Boolean & Fillet Hygiene",
+            "code": "SLIVER_STEP_ARTIFACT",
+            "severity": "FAIL",
+            "xyz": [
+              24.06,
+              -14.0,
+              36.78
+            ],
+            "area_mm2": 4.79,
+            "est_width_mm": 0.59,
+            "message": "Sliver / poke-through step artifact (4.79 mm\u00b2, ~0.59 mm wide, 8.1 mm long) at (24.1, -14.0, 36.8) \u2014 build bracing subtractively or trim flush to outer perimeter!"
+          },
+          {
+            "check": "Check 6: Boolean & Fillet Hygiene",
+            "code": "SLIVER_STEP_ARTIFACT",
+            "severity": "FAIL",
+            "xyz": [
+              15.49,
+              -19.5,
+              50.0
+            ],
+            "area_mm2": 2.68,
+            "est_width_mm": 0.51,
+            "message": "Sliver / poke-through step artifact (2.68 mm\u00b2, ~0.51 mm wide, 5.3 mm long) at (15.5, -19.5, 50.0) \u2014 build bracing subtractively or trim flush to outer perimeter!"
+          },
+          {
+            "check": "Check 6: Boolean & Fillet Hygiene",
+            "code": "DEAD_END_CONCAVE_FILLET",
+            "severity": "FAIL",
+            "xyz": [
+              23.2,
+              12.6,
+              43.5
+            ],
+            "unfilleted_len_mm": 37.4,
+            "message": "Incomplete concave fillet at (23.2, 12.6, 43.5): fillet terminates abruptly at an unfilleted 37.4 mm interior corner \u2014 pre-round 2D bay corners and apply one continuous tangent_chain=True floor fillet!"
+          },
+          {
+            "check": "Check 6: Boolean & Fillet Hygiene",
+            "code": "DEAD_END_CONCAVE_FILLET",
+            "severity": "FAIL",
+            "xyz": [
+              15.8,
+              10.52,
+              43.5
+            ],
+            "unfilleted_len_mm": 21.0,
+            "message": "Incomplete concave fillet at (15.8, 10.5, 43.5): fillet terminates abruptly at an unfilleted 21.0 mm interior corner \u2014 pre-round 2D bay corners and apply one continuous tangent_chain=True floor fillet!"
+          },
+          {
+            "check": "Check 6: Boolean & Fillet Hygiene",
+            "code": "DEAD_END_CONCAVE_FILLET",
+            "severity": "FAIL",
+            "xyz": [
+              15.8,
+              -10.52,
+              43.5
+            ],
+            "unfilleted_len_mm": 21.0,
+            "message": "Incomplete concave fillet at (15.8, -10.5, 43.5): fillet terminates abruptly at an unfilleted 21.0 mm interior corner \u2014 pre-round 2D bay corners and apply one continuous tangent_chain=True floor fillet!"
+          },
+          {
+            "check": "Check 6: Boolean & Fillet Hygiene",
+            "code": "DEAD_END_CONCAVE_FILLET",
+            "severity": "FAIL",
+            "xyz": [
+              15.8,
+              10.4,
+              51.0
+            ],
+            "unfilleted_len_mm": 20.8,
+            "message": "Incomplete concave fillet at (15.8, 10.4, 51.0): fillet terminates abruptly at an unfilleted 20.8 mm interior corner \u2014 pre-round 2D bay corners and apply one continuous tangent_chain=True floor fillet!"
+          },
+          {
+            "check": "Check 6: Boolean & Fillet Hygiene",
+            "code": "DEAD_END_CONCAVE_FILLET",
+            "severity": "FAIL",
+            "xyz": [
+              15.8,
+              -10.4,
+              51.0
+            ],
+            "unfilleted_len_mm": 20.8,
+            "message": "Incomplete concave fillet at (15.8, -10.4, 51.0): fillet terminates abruptly at an unfilleted 20.8 mm interior corner \u2014 pre-round 2D bay corners and apply one continuous tangent_chain=True floor fillet!"
+          },
+          {
+            "check": "Check 6: Boolean & Fillet Hygiene",
+            "code": "DEAD_END_CONCAVE_FILLET",
+            "severity": "FAIL",
+            "xyz": [
+              23.2,
+              -10.4,
+              51.0
+            ],
+            "unfilleted_len_mm": 20.8,
+            "message": "Incomplete concave fillet at (23.2, -10.4, 51.0): fillet terminates abruptly at an unfilleted 20.8 mm interior corner \u2014 pre-round 2D bay corners and apply one continuous tangent_chain=True floor fillet!"
+          },
+          {
+            "check": "Check 6: Boolean & Fillet Hygiene",
+            "code": "DEAD_END_CONCAVE_FILLET",
+            "severity": "FAIL",
+            "xyz": [
+              23.2,
+              10.4,
+              51.0
+            ],
+            "unfilleted_len_mm": 20.8,
+            "message": "Incomplete concave fillet at (23.2, 10.4, 51.0): fillet terminates abruptly at an unfilleted 20.8 mm interior corner \u2014 pre-round 2D bay corners and apply one continuous tangent_chain=True floor fillet!"
+          }
+        ]
+      },
+      "check5_mating": {
+        "mismatches_count": 0,
+        "defects": []
+      }
+    }
+  ]
+}

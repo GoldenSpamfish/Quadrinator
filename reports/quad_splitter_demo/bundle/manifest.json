@@ -1,0 +1,1327 @@
+{
+  "schema": "quadrinator.quad_bundle.v1",
+  "summary": {
+    "layer_count": 6,
+    "bed_center_mm": [
+      128.0,
+      128.0
+    ],
+    "stagger_delta_mm": 1.5,
+    "overlap_mm": 0.3,
+    "flow_fade": true,
+    "wipe_mm": 1.0,
+    "protect_internal_bridges": true,
+    "protect_overhangs": true,
+    "input_e_mode": "M83 (relative)",
+    "arcs_linearized": 1,
+    "input_total_e_mm": 81.8633,
+    "output_total_e_mm": 81.8633,
+    "e_delta_mm": -0.0,
+    "e_delta_pct": -0.0,
+    "seam_cuts_total": 55,
+    "bridges_protected_total": 6,
+    "internal_bridges_protected_total": 6,
+    "overhangs_protected_total": 1,
+    "bridge_assignments_by_quad": {
+      "Q1": 5,
+      "Q2": 5,
+      "Q3": 1,
+      "Q4": 1
+    },
+    "yield_counts_by_reason": {
+      "SEAM_STAGGER": 49,
+      "INTERNAL_BRIDGE": 6,
+      "BRIDGE": 6,
+      "OVERHANG_WALL": 1
+    },
+    "max_intrusion_mm_by_quad": {
+      "Q1": 12.0,
+      "Q2": 12.0,
+      "Q3": 4.0,
+      "Q4": 4.0
+    },
+    "quadrant_max_reach_limit_mm": 5.0,
+    "reach_violation_count": 10,
+    "reach_violations_sample": [
+      {
+        "layer": 3,
+        "quad": "Q1",
+        "reason": "INTERNAL_BRIDGE",
+        "feature_type": "Internal bridge",
+        "intrusion_mm": 12.0,
+        "limit_mm": 5.0
+      },
+      {
+        "layer": 3,
+        "quad": "Q1",
+        "reason": "INTERNAL_BRIDGE",
+        "feature_type": "Internal bridge",
+        "intrusion_mm": 12.0,
+        "limit_mm": 5.0
+      },
+      {
+        "layer": 3,
+        "quad": "Q1",
+        "reason": "INTERNAL_BRIDGE",
+        "feature_type": "Internal bridge",
+        "intrusion_mm": 12.0,
+        "limit_mm": 5.0
+      },
+      {
+        "layer": 3,
+        "quad": "Q2",
+        "reason": "INTERNAL_BRIDGE",
+        "feature_type": "Internal bridge",
+        "intrusion_mm": 12.0,
+        "limit_mm": 5.0
+      },
+      {
+        "layer": 3,
+        "quad": "Q2",
+        "reason": "INTERNAL_BRIDGE",
+        "feature_type": "Internal bridge",
+        "intrusion_mm": 12.0,
+        "limit_mm": 5.0
+      },
+      {
+        "layer": 3,
+        "quad": "Q2",
+        "reason": "INTERNAL_BRIDGE",
+        "feature_type": "Internal bridge",
+        "intrusion_mm": 12.0,
+        "limit_mm": 5.0
+      },
+      {
+        "layer": 4,
+        "quad": "Q1",
+        "reason": "BRIDGE",
+        "feature_type": "Bridge",
+        "intrusion_mm": 7.0,
+        "limit_mm": 5.0
+      },
+      {
+        "layer": 4,
+        "quad": "Q1",
+        "reason": "BRIDGE",
+        "feature_type": "Bridge",
+        "intrusion_mm": 7.0,
+        "limit_mm": 5.0
+      },
+      {
+        "layer": 4,
+        "quad": "Q2",
+        "reason": "BRIDGE",
+        "feature_type": "Bridge",
+        "intrusion_mm": 7.0,
+        "limit_mm": 5.0
+      },
+      {
+        "layer": 4,
+        "quad": "Q2",
+        "reason": "BRIDGE",
+        "feature_type": "Bridge",
+        "intrusion_mm": 7.0,
+        "limit_mm": 5.0
+      }
+    ],
+    "quad_paths_count": {
+      "Q1": 27,
+      "Q2": 26,
+      "Q3": 24,
+      "Q4": 23
+    },
+    "quad_e_mm": {
+      "Q1": 21.718,
+      "Q2": 21.572,
+      "Q3": 19.772,
+      "Q4": 18.801
+    },
+    "est_single_nozzle_orig_s": 28.7,
+    "est_single_nozzle_sim_s": 39.08,
+    "est_quad_parallel_s": 14.51,
+    "est_yield_wait_s": 2.08,
+    "est_parallel_speedup_x": 1.98,
+    "est_quad_times_s": {
+      "Q1": 10.81,
+      "Q2": 10.47,
+      "Q3": 9.12,
+      "Q4": 8.04
+    },
+    "detected_motion": {
+      "retract_mm": 0.8,
+      "retract_speed_mm_s": 30.0,
+      "z_hop_mm": 0.4,
+      "travel_speed_mm_s": 300.0
+    }
+  },
+  "layers": [
+    {
+      "layer": 0,
+      "z_mm": 0.2,
+      "x_split_mm": 129.5,
+      "y_split_mm": 129.5,
+      "seam_cuts": 15,
+      "bridges_protected": 0,
+      "internal_bridges_protected": 0,
+      "overhangs_protected": 0,
+      "quad_path_counts": {
+        "Q1": 5,
+        "Q2": 5,
+        "Q3": 6,
+        "Q4": 6
+      },
+      "yield_events": [
+        {
+          "layer": 0,
+          "owner": "Q4",
+          "neighbors": [
+            "Q1"
+          ],
+          "axis": "Y",
+          "max_intrusion_mm": 1.65,
+          "reason": "SEAM_STAGGER",
+          "feature_type": "Outer wall",
+          "bbox": [
+            129.35,
+            116.0,
+            158.0,
+            129.65
+          ]
+        },
+        {
+          "layer": 0,
+          "owner": "Q2",
+          "neighbors": [
+            "Q1"
+          ],
+          "axis": "X",
+          "max_intrusion_mm": 1.639,
+          "reason": "SEAM_STAGGER",
+          "feature_type": "Outer wall",
+          "bbox": [
+            98.0,
+            129.35,
+            129.639,
+            144.0
+          ]
+        },
+        {
+          "layer": 0,
+          "owner": "Q3",
+          "neighbors": [
+            "Q2",
+            "Q4"
+          ],
+          "axis": "XY",
+          "max_intrusion_mm": 1.65,
+          "reason": "SEAM_STAGGER",
+          "feature_type": "Outer wall",
+          "bbox": [
+            98.0,
+            116.0,
+            129.65,
+            129.65
+          ]
+        },
+        {
+          "layer": 0,
+          "owner": "Q4",
+          "neighbors": [
+            "Q1"
+          ],
+          "axis": "Y",
+          "max_intrusion_mm": 1.65,
+          "reason": "SEAM_STAGGER",
+          "feature_type": "Inner wall",
+          "bbox": [
+            129.35,
+            116.45,
+            157.55,
+            129.65
+          ]
+        },
+        {
+          "layer": 0,
+          "owner": "Q3",
+          "neighbors": [
+            "Q2",
+            "Q4"
+          ],
+          "axis": "XY",
+          "max_intrusion_mm": 1.65,
+          "reason": "SEAM_STAGGER",
+          "feature_type": "Inner wall",
+          "bbox": [
+            98.45,
+            116.45,
+            129.65,
+            129.65
+          ]
+        },
+        {
+          "layer": 0,
+          "owner": "Q2",
+          "neighbors": [
+            "Q1"
+          ],
+          "axis": "X",
+          "max_intrusion_mm": 1.65,
+          "reason": "SEAM_STAGGER",
+          "feature_type": "Inner wall",
+          "bbox": [
+            98.45,
+            129.35,
+            129.65,
+            139.55
+          ]
+        },
+        {
+          "layer": 0,
+          "owner": "Q3",
+          "neighbors": [
+            "Q4"
+          ],
+          "axis": "X",
+          "max_intrusion_mm": 1.65,
+          "reason": "SEAM_STAGGER",
+          "feature_type": "Bottom surface",
+          "bbox": [
+            99.2,
+            120.5,
+            129.65,
+            120.5
+          ]
+        },
+        {
+          "layer": 0,
+          "owner": "Q3",
+          "neighbors": [
+            "Q4"
+          ],
+          "axis": "X",
+          "max_intrusion_mm": 1.65,
+          "reason": "SEAM_STAGGER",
+          "feature_type": "Bottom surface",
+          "bbox": [
+            99.2,
+            123.0,
+            129.65,
+            123.0
+          ]
+        },
+        {
+          "layer": 0,
+          "owner": "Q3",
+          "neighbors": [
+            "Q4"
+          ],
+          "axis": "X",
+          "max_intrusion_mm": 1.65,
+          "reason": "SEAM_STAGGER",
+          "feature_type": "Bottom surface",
+          "bbox": [
+            99.2,
+            125.5,
+            129.65,
+            125.5
+          ]
+        },
+        {
+          "layer": 0,
+          "owner": "Q3",
+          "neighbors": [
+            "Q1"
+          ],
+          "axis": "X",
+          "max_intrusion_mm": 1.65,
+          "reason": "SEAM_STAGGER",
+          "feature_type": "Bottom surface",
+          "bbox": [
+            99.2,
+            128.0,
+            129.65,
+            128.0
+          ]
+        },
+        {
+          "layer": 0,
+          "owner": "Q2",
+          "neighbors": [
+            "Q1"
+          ],
+          "axis": "X",
+          "max_intrusion_mm": 1.65,
+          "reason": "SEAM_STAGGER",
+          "feature_type": "Bottom surface",
+          "bbox": [
+            99.2,
+            130.5,
+            129.65,
+            130.5
+          ]
+        },
+        {
+          "layer": 0,
+          "owner": "Q2",
+          "neighbors": [
+            "Q1"
+          ],
+          "axis": "X",
+          "max_intrusion_mm": 1.65,
+          "reason": "SEAM_STAGGER",
+          "feature_type": "Bottom surface",
+          "bbox": [
+            99.2,
+            133.0,
+            129.65,
+            133.0
+          ]
+        },
+        {
+          "layer": 0,
+          "owner": "Q2",
+          "neighbors": [
+            "Q1"
+          ],
+          "axis": "X",
+          "max_intrusion_mm": 1.65,
+          "reason": "SEAM_STAGGER",
+          "feature_type": "Bottom surface",
+          "bbox": [
+            99.2,
+            135.5,
+            129.65,
+            135.5
+          ]
+        }
+      ]
+    },
+    {
+      "layer": 1,
+      "z_mm": 0.4,
+      "x_split_mm": 126.5,
+      "y_split_mm": 126.5,
+      "seam_cuts": 15,
+      "bridges_protected": 0,
+      "internal_bridges_protected": 0,
+      "overhangs_protected": 0,
+      "quad_path_counts": {
+        "Q1": 7,
+        "Q2": 6,
+        "Q3": 6,
+        "Q4": 7
+      },
+      "yield_events": [
+        {
+          "layer": 1,
+          "owner": "Q1",
+          "neighbors": [
+            "Q2",
+            "Q4"
+          ],
+          "axis": "XY",
+          "max_intrusion_mm": 1.65,
+          "reason": "SEAM_STAGGER",
+          "feature_type": "Outer wall",
+          "bbox": [
+            126.35,
+            126.35,
+            158.0,
+            140.0
+          ]
+        },
+        {
+          "layer": 1,
+          "owner": "Q4",
+          "neighbors": [
+            "Q3"
+          ],
+          "axis": "X",
+          "max_intrusion_mm": 1.65,
+          "reason": "SEAM_STAGGER",
+          "feature_type": "Outer wall",
+          "bbox": [
+            126.35,
+            116.0,
+            158.0,
+            126.65
+          ]
+        },
+        {
+          "layer": 1,
+          "owner": "Q2",
+          "neighbors": [
+            "Q3"
+          ],
+          "axis": "Y",
+          "max_intrusion_mm": 1.65,
+          "reason": "SEAM_STAGGER",
+          "feature_type": "Outer wall",
+          "bbox": [
+            98.0,
+            126.35,
+            126.65,
+            140.0
+          ]
+        },
+        {
+          "layer": 1,
+          "owner": "Q2",
+          "neighbors": [
+            "Q3"
+          ],
+          "axis": "Y",
+          "max_intrusion_mm": 1.65,
+          "reason": "SEAM_STAGGER",
+          "feature_type": "Internal solid infill",
+          "bbox": [
+            108.0,
+            126.35,
+            108.0,
+            139.0
+          ]
+        },
+        {
+          "layer": 1,
+          "owner": "Q2",
+          "neighbors": [
+            "Q3"
+          ],
+          "axis": "Y",
+          "max_intrusion_mm": 1.65,
+          "reason": "SEAM_STAGGER",
+          "feature_type": "Internal solid infill",
+          "bbox": [
+            112.0,
+            126.35,
+            112.0,
+            139.0
+          ]
+        },
+        {
+          "layer": 1,
+          "owner": "Q2",
+          "neighbors": [
+            "Q3"
+          ],
+          "axis": "Y",
+          "max_intrusion_mm": 1.65,
+          "reason": "SEAM_STAGGER",
+          "feature_type": "Internal solid infill",
+          "bbox": [
+            116.0,
+            126.35,
+            116.0,
+            139.0
+          ]
+        },
+        {
+          "layer": 1,
+          "owner": "Q2",
+          "neighbors": [
+            "Q3"
+          ],
+          "axis": "Y",
+          "max_intrusion_mm": 1.65,
+          "reason": "SEAM_STAGGER",
+          "feature_type": "Internal solid infill",
+          "bbox": [
+            120.0,
+            126.35,
+            120.0,
+            139.0
+          ]
+        },
+        {
+          "layer": 1,
+          "owner": "Q2",
+          "neighbors": [
+            "Q3"
+          ],
+          "axis": "Y",
+          "max_intrusion_mm": 1.65,
+          "reason": "SEAM_STAGGER",
+          "feature_type": "Internal solid infill",
+          "bbox": [
+            124.0,
+            126.35,
+            124.0,
+            139.0
+          ]
+        },
+        {
+          "layer": 1,
+          "owner": "Q1",
+          "neighbors": [
+            "Q4"
+          ],
+          "axis": "Y",
+          "max_intrusion_mm": 1.65,
+          "reason": "SEAM_STAGGER",
+          "feature_type": "Internal solid infill",
+          "bbox": [
+            128.0,
+            126.35,
+            128.0,
+            139.0
+          ]
+        },
+        {
+          "layer": 1,
+          "owner": "Q1",
+          "neighbors": [
+            "Q4"
+          ],
+          "axis": "Y",
+          "max_intrusion_mm": 1.65,
+          "reason": "SEAM_STAGGER",
+          "feature_type": "Internal solid infill",
+          "bbox": [
+            132.0,
+            126.35,
+            132.0,
+            139.0
+          ]
+        },
+        {
+          "layer": 1,
+          "owner": "Q1",
+          "neighbors": [
+            "Q4"
+          ],
+          "axis": "Y",
+          "max_intrusion_mm": 1.65,
+          "reason": "SEAM_STAGGER",
+          "feature_type": "Internal solid infill",
+          "bbox": [
+            136.0,
+            126.35,
+            136.0,
+            139.0
+          ]
+        },
+        {
+          "layer": 1,
+          "owner": "Q1",
+          "neighbors": [
+            "Q4"
+          ],
+          "axis": "Y",
+          "max_intrusion_mm": 1.65,
+          "reason": "SEAM_STAGGER",
+          "feature_type": "Internal solid infill",
+          "bbox": [
+            140.0,
+            126.35,
+            140.0,
+            139.0
+          ]
+        },
+        {
+          "layer": 1,
+          "owner": "Q1",
+          "neighbors": [
+            "Q4"
+          ],
+          "axis": "Y",
+          "max_intrusion_mm": 1.65,
+          "reason": "SEAM_STAGGER",
+          "feature_type": "Internal solid infill",
+          "bbox": [
+            144.0,
+            126.35,
+            144.0,
+            139.0
+          ]
+        },
+        {
+          "layer": 1,
+          "owner": "Q1",
+          "neighbors": [
+            "Q4"
+          ],
+          "axis": "Y",
+          "max_intrusion_mm": 1.65,
+          "reason": "SEAM_STAGGER",
+          "feature_type": "Internal solid infill",
+          "bbox": [
+            148.0,
+            126.35,
+            148.0,
+            139.0
+          ]
+        }
+      ]
+    },
+    {
+      "layer": 2,
+      "z_mm": 0.6,
+      "x_split_mm": 129.5,
+      "y_split_mm": 129.5,
+      "seam_cuts": 12,
+      "bridges_protected": 0,
+      "internal_bridges_protected": 0,
+      "overhangs_protected": 0,
+      "quad_path_counts": {
+        "Q1": 4,
+        "Q2": 5,
+        "Q3": 6,
+        "Q4": 5
+      },
+      "yield_events": [
+        {
+          "layer": 2,
+          "owner": "Q4",
+          "neighbors": [
+            "Q1"
+          ],
+          "axis": "Y",
+          "max_intrusion_mm": 1.65,
+          "reason": "SEAM_STAGGER",
+          "feature_type": "Outer wall",
+          "bbox": [
+            129.35,
+            116.0,
+            158.0,
+            129.65
+          ]
+        },
+        {
+          "layer": 2,
+          "owner": "Q3",
+          "neighbors": [
+            "Q2",
+            "Q4"
+          ],
+          "axis": "XY",
+          "max_intrusion_mm": 1.65,
+          "reason": "SEAM_STAGGER",
+          "feature_type": "Outer wall",
+          "bbox": [
+            98.0,
+            116.0,
+            129.65,
+            129.65
+          ]
+        },
+        {
+          "layer": 2,
+          "owner": "Q2",
+          "neighbors": [
+            "Q1"
+          ],
+          "axis": "X",
+          "max_intrusion_mm": 1.65,
+          "reason": "SEAM_STAGGER",
+          "feature_type": "Outer wall",
+          "bbox": [
+            98.0,
+            129.35,
+            129.65,
+            140.0
+          ]
+        },
+        {
+          "layer": 2,
+          "owner": "Q3",
+          "neighbors": [
+            "Q2"
+          ],
+          "axis": "Y",
+          "max_intrusion_mm": 1.65,
+          "reason": "SEAM_STAGGER",
+          "feature_type": "Sparse infill",
+          "bbox": [
+            112.0,
+            117.0,
+            112.0,
+            129.65
+          ]
+        },
+        {
+          "layer": 2,
+          "owner": "Q3",
+          "neighbors": [
+            "Q2"
+          ],
+          "axis": "Y",
+          "max_intrusion_mm": 1.65,
+          "reason": "SEAM_STAGGER",
+          "feature_type": "Sparse infill",
+          "bbox": [
+            120.0,
+            117.0,
+            120.0,
+            129.65
+          ]
+        },
+        {
+          "layer": 2,
+          "owner": "Q3",
+          "neighbors": [
+            "Q1"
+          ],
+          "axis": "Y",
+          "max_intrusion_mm": 1.65,
+          "reason": "SEAM_STAGGER",
+          "feature_type": "Sparse infill",
+          "bbox": [
+            128.0,
+            117.0,
+            128.0,
+            129.65
+          ]
+        },
+        {
+          "layer": 2,
+          "owner": "Q4",
+          "neighbors": [
+            "Q1"
+          ],
+          "axis": "Y",
+          "max_intrusion_mm": 1.65,
+          "reason": "SEAM_STAGGER",
+          "feature_type": "Sparse infill",
+          "bbox": [
+            136.0,
+            117.0,
+            136.0,
+            129.65
+          ]
+        },
+        {
+          "layer": 2,
+          "owner": "Q4",
+          "neighbors": [
+            "Q1"
+          ],
+          "axis": "Y",
+          "max_intrusion_mm": 1.65,
+          "reason": "SEAM_STAGGER",
+          "feature_type": "Sparse infill",
+          "bbox": [
+            144.0,
+            117.0,
+            144.0,
+            129.65
+          ]
+        },
+        {
+          "layer": 2,
+          "owner": "Q3",
+          "neighbors": [
+            "Q4"
+          ],
+          "axis": "X",
+          "max_intrusion_mm": 1.65,
+          "reason": "SEAM_STAGGER",
+          "feature_type": "Sparse infill",
+          "bbox": [
+            99.0,
+            122.0,
+            129.65,
+            122.0
+          ]
+        },
+        {
+          "layer": 2,
+          "owner": "Q3",
+          "neighbors": [
+            "Q1"
+          ],
+          "axis": "X",
+          "max_intrusion_mm": 1.65,
+          "reason": "SEAM_STAGGER",
+          "feature_type": "Sparse infill",
+          "bbox": [
+            99.0,
+            128.0,
+            129.65,
+            128.0
+          ]
+        },
+        {
+          "layer": 2,
+          "owner": "Q2",
+          "neighbors": [
+            "Q1"
+          ],
+          "axis": "X",
+          "max_intrusion_mm": 1.65,
+          "reason": "SEAM_STAGGER",
+          "feature_type": "Sparse infill",
+          "bbox": [
+            99.0,
+            134.0,
+            129.65,
+            134.0
+          ]
+        }
+      ]
+    },
+    {
+      "layer": 3,
+      "z_mm": 0.8,
+      "x_split_mm": 126.5,
+      "y_split_mm": 126.5,
+      "seam_cuts": 4,
+      "bridges_protected": 0,
+      "internal_bridges_protected": 6,
+      "overhangs_protected": 0,
+      "quad_path_counts": {
+        "Q1": 4,
+        "Q2": 4,
+        "Q3": 1,
+        "Q4": 1
+      },
+      "yield_events": [
+        {
+          "layer": 3,
+          "owner": "Q1",
+          "neighbors": [
+            "Q2",
+            "Q4"
+          ],
+          "axis": "XY",
+          "max_intrusion_mm": 1.65,
+          "reason": "SEAM_STAGGER",
+          "feature_type": "Outer wall",
+          "bbox": [
+            126.35,
+            126.35,
+            158.0,
+            140.0
+          ]
+        },
+        {
+          "layer": 3,
+          "owner": "Q4",
+          "neighbors": [
+            "Q3"
+          ],
+          "axis": "X",
+          "max_intrusion_mm": 1.65,
+          "reason": "SEAM_STAGGER",
+          "feature_type": "Outer wall",
+          "bbox": [
+            126.35,
+            116.0,
+            158.0,
+            126.65
+          ]
+        },
+        {
+          "layer": 3,
+          "owner": "Q2",
+          "neighbors": [
+            "Q3"
+          ],
+          "axis": "Y",
+          "max_intrusion_mm": 1.65,
+          "reason": "SEAM_STAGGER",
+          "feature_type": "Outer wall",
+          "bbox": [
+            98.0,
+            126.35,
+            126.65,
+            140.0
+          ]
+        },
+        {
+          "layer": 3,
+          "owner": "Q1",
+          "neighbors": [
+            "Q2"
+          ],
+          "axis": "X",
+          "max_intrusion_mm": 12.0,
+          "reason": "INTERNAL_BRIDGE",
+          "feature_type": "Internal bridge",
+          "bbox": [
+            116.0,
+            130.0,
+            140.0,
+            130.5
+          ]
+        },
+        {
+          "layer": 3,
+          "owner": "Q2",
+          "neighbors": [
+            "Q1"
+          ],
+          "axis": "X",
+          "max_intrusion_mm": 12.0,
+          "reason": "INTERNAL_BRIDGE",
+          "feature_type": "Internal bridge",
+          "bbox": [
+            116.0,
+            130.5,
+            140.0,
+            131.0
+          ]
+        },
+        {
+          "layer": 3,
+          "owner": "Q1",
+          "neighbors": [
+            "Q2"
+          ],
+          "axis": "X",
+          "max_intrusion_mm": 12.0,
+          "reason": "INTERNAL_BRIDGE",
+          "feature_type": "Internal bridge",
+          "bbox": [
+            116.0,
+            131.0,
+            140.0,
+            131.5
+          ]
+        },
+        {
+          "layer": 3,
+          "owner": "Q2",
+          "neighbors": [
+            "Q1"
+          ],
+          "axis": "X",
+          "max_intrusion_mm": 12.0,
+          "reason": "INTERNAL_BRIDGE",
+          "feature_type": "Internal bridge",
+          "bbox": [
+            116.0,
+            131.5,
+            140.0,
+            132.0
+          ]
+        },
+        {
+          "layer": 3,
+          "owner": "Q1",
+          "neighbors": [
+            "Q2"
+          ],
+          "axis": "X",
+          "max_intrusion_mm": 12.0,
+          "reason": "INTERNAL_BRIDGE",
+          "feature_type": "Internal bridge",
+          "bbox": [
+            116.0,
+            132.0,
+            140.0,
+            132.5
+          ]
+        },
+        {
+          "layer": 3,
+          "owner": "Q2",
+          "neighbors": [
+            "Q1"
+          ],
+          "axis": "X",
+          "max_intrusion_mm": 12.0,
+          "reason": "INTERNAL_BRIDGE",
+          "feature_type": "Internal bridge",
+          "bbox": [
+            116.0,
+            132.5,
+            140.0,
+            132.5
+          ]
+        }
+      ]
+    },
+    {
+      "layer": 4,
+      "z_mm": 1.0,
+      "x_split_mm": 129.5,
+      "y_split_mm": 129.5,
+      "seam_cuts": 4,
+      "bridges_protected": 6,
+      "internal_bridges_protected": 0,
+      "overhangs_protected": 1,
+      "quad_path_counts": {
+        "Q1": 3,
+        "Q2": 3,
+        "Q3": 3,
+        "Q4": 2
+      },
+      "yield_events": [
+        {
+          "layer": 4,
+          "owner": "Q4",
+          "neighbors": [
+            "Q1"
+          ],
+          "axis": "Y",
+          "max_intrusion_mm": 1.65,
+          "reason": "SEAM_STAGGER",
+          "feature_type": "Outer wall",
+          "bbox": [
+            129.35,
+            116.0,
+            158.0,
+            129.65
+          ]
+        },
+        {
+          "layer": 4,
+          "owner": "Q3",
+          "neighbors": [
+            "Q2",
+            "Q4"
+          ],
+          "axis": "XY",
+          "max_intrusion_mm": 1.65,
+          "reason": "SEAM_STAGGER",
+          "feature_type": "Outer wall",
+          "bbox": [
+            98.0,
+            116.0,
+            129.65,
+            129.65
+          ]
+        },
+        {
+          "layer": 4,
+          "owner": "Q2",
+          "neighbors": [
+            "Q1"
+          ],
+          "axis": "X",
+          "max_intrusion_mm": 1.65,
+          "reason": "SEAM_STAGGER",
+          "feature_type": "Outer wall",
+          "bbox": [
+            98.0,
+            129.35,
+            129.65,
+            140.0
+          ]
+        },
+        {
+          "layer": 4,
+          "owner": "Q3",
+          "neighbors": [
+            "Q4"
+          ],
+          "axis": "X",
+          "max_intrusion_mm": 4.0,
+          "reason": "OVERHANG_WALL",
+          "feature_type": "Overhang wall",
+          "bbox": [
+            124.0,
+            123.0,
+            132.0,
+            124.0
+          ]
+        },
+        {
+          "layer": 4,
+          "owner": "Q1",
+          "neighbors": [
+            "Q2"
+          ],
+          "axis": "X",
+          "max_intrusion_mm": 7.0,
+          "reason": "BRIDGE",
+          "feature_type": "Bridge",
+          "bbox": [
+            121.0,
+            131.0,
+            135.0,
+            131.45
+          ]
+        },
+        {
+          "layer": 4,
+          "owner": "Q2",
+          "neighbors": [
+            "Q1"
+          ],
+          "axis": "X",
+          "max_intrusion_mm": 7.0,
+          "reason": "BRIDGE",
+          "feature_type": "Bridge",
+          "bbox": [
+            121.0,
+            131.45,
+            135.0,
+            131.9
+          ]
+        },
+        {
+          "layer": 4,
+          "owner": "Q1",
+          "neighbors": [
+            "Q2"
+          ],
+          "axis": "X",
+          "max_intrusion_mm": 7.0,
+          "reason": "BRIDGE",
+          "feature_type": "Bridge",
+          "bbox": [
+            121.0,
+            131.9,
+            135.0,
+            132.35
+          ]
+        },
+        {
+          "layer": 4,
+          "owner": "Q2",
+          "neighbors": [
+            "Q1"
+          ],
+          "axis": "X",
+          "max_intrusion_mm": 7.0,
+          "reason": "BRIDGE",
+          "feature_type": "Bridge",
+          "bbox": [
+            121.0,
+            132.35,
+            135.0,
+            132.35
+          ]
+        },
+        {
+          "layer": 4,
+          "owner": "Q3",
+          "neighbors": [
+            "Q4"
+          ],
+          "axis": "X",
+          "max_intrusion_mm": 4.0,
+          "reason": "BRIDGE",
+          "feature_type": "Bridge",
+          "bbox": [
+            124.0,
+            121.0,
+            132.0,
+            121.0
+          ]
+        },
+        {
+          "layer": 4,
+          "owner": "Q4",
+          "neighbors": [
+            "Q3"
+          ],
+          "axis": "X",
+          "max_intrusion_mm": 4.0,
+          "reason": "BRIDGE",
+          "feature_type": "Bridge",
+          "bbox": [
+            124.0,
+            120.55,
+            132.0,
+            120.55
+          ]
+        }
+      ]
+    },
+    {
+      "layer": 5,
+      "z_mm": 1.2,
+      "x_split_mm": 126.5,
+      "y_split_mm": 126.5,
+      "seam_cuts": 5,
+      "bridges_protected": 0,
+      "internal_bridges_protected": 0,
+      "overhangs_protected": 0,
+      "quad_path_counts": {
+        "Q1": 4,
+        "Q2": 3,
+        "Q3": 2,
+        "Q4": 2
+      },
+      "yield_events": [
+        {
+          "layer": 5,
+          "owner": "Q4",
+          "neighbors": [
+            "Q3"
+          ],
+          "axis": "X",
+          "max_intrusion_mm": 1.65,
+          "reason": "SEAM_STAGGER",
+          "feature_type": "Top surface",
+          "bbox": [
+            126.35,
+            122.0,
+            157.0,
+            122.0
+          ]
+        },
+        {
+          "layer": 5,
+          "owner": "Q4",
+          "neighbors": [
+            "Q3"
+          ],
+          "axis": "X",
+          "max_intrusion_mm": 1.65,
+          "reason": "SEAM_STAGGER",
+          "feature_type": "Top surface",
+          "bbox": [
+            126.35,
+            125.0,
+            157.0,
+            125.0
+          ]
+        },
+        {
+          "layer": 5,
+          "owner": "Q1",
+          "neighbors": [
+            "Q2"
+          ],
+          "axis": "X",
+          "max_intrusion_mm": 1.65,
+          "reason": "SEAM_STAGGER",
+          "feature_type": "Top surface",
+          "bbox": [
+            126.35,
+            128.0,
+            157.0,
+            128.0
+          ]
+        },
+        {
+          "layer": 5,
+          "owner": "Q1",
+          "neighbors": [
+            "Q2"
+          ],
+          "axis": "X",
+          "max_intrusion_mm": 1.65,
+          "reason": "SEAM_STAGGER",
+          "feature_type": "Top surface",
+          "bbox": [
+            126.35,
+            131.0,
+            157.0,
+            131.0
+          ]
+        },
+        {
+          "layer": 5,
+          "owner": "Q1",
+          "neighbors": [
+            "Q2"
+          ],
+          "axis": "X",
+          "max_intrusion_mm": 1.65,
+          "reason": "SEAM_STAGGER",
+          "feature_type": "Top surface",
+          "bbox": [
+            126.35,
+            134.0,
+            157.0,
+            134.0
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="720" viewBox="0 0 960 720">
+<rect width="100%" height="100%" fill="#121212"/>
+<rect x="0" y="0" width="960" height="38" fill="#222222"/>
+<line x1="0" y1="38" x2="960" y2="38" stroke="#333333" stroke-width="1"/>
+<text x="14" y="24" fill="#e4e4e4" font-family="Segoe UI, sans-serif" font-size="13" font-weight="600">Quadrinator Layer 4 (Z=1.00 mm) — Split=(129.50, 129.50) | Cuts=4 | Bridges=6+0</text>
+<line x1="480.00" y1="38" x2="480.00" y2="720" stroke="#4a4a4a" stroke-dasharray="2,4" stroke-width="1"/>
+<line x1="0" y1="374.40" x2="960" y2="374.40" stroke="#4a4a4a" stroke-dasharray="2,4" stroke-width="1"/>
+<line x1="497.58" y1="38" x2="497.58" y2="720" stroke="#f26c1d" stroke-dasharray="6,4" stroke-width="1.4"/>
+<line x1="0" y1="356.82" x2="960" y2="356.82" stroke="#f26c1d" stroke-dasharray="6,4" stroke-width="1.4"/>
+<polyline fill="none" stroke="#f26c1d" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" opacity="0.88" points="495.82,233.78 497.58,233.78 784.69,233.78 831.56,233.78 831.56,356.82 831.56,358.58"/>
+<polyline fill="none" stroke="#2ec4b6" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" opacity="0.88" points="128.44,358.58 128.44,356.82 128.44,233.78 497.58,233.78 499.34,233.78"/>
+<polyline fill="none" stroke="#e6b800" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" opacity="0.88" points="499.34,515.02 497.58,515.02 128.44,515.02 128.44,356.82 128.44,355.06"/>
+<polyline fill="none" stroke="#a78bfa" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" opacity="0.88" points="831.56,355.06 831.56,356.82 831.56,515.02 497.58,515.02 495.82,515.02"/>
+<polyline fill="none" stroke="#ffffff" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round" opacity="0.7" points="397.97,339.24 562.03,339.24 562.03,333.97"/>
+<polyline fill="none" stroke="#f26c1d" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" points="397.97,339.24 562.03,339.24 562.03,333.97"/>
+<polyline fill="none" stroke="#ffffff" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round" opacity="0.7" points="397.97,328.70 562.03,328.70 562.03,323.42"/>
+<polyline fill="none" stroke="#f26c1d" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" points="397.97,328.70 562.03,328.70 562.03,323.42"/>
+<polyline fill="none" stroke="#ffffff" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round" opacity="0.7" points="562.03,333.97 397.97,333.97 397.97,328.70"/>
+<polyline fill="none" stroke="#2ec4b6" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" points="562.03,333.97 397.97,333.97 397.97,328.70"/>
+<polyline fill="none" stroke="#ffffff" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round" opacity="0.7" points="562.03,323.42 397.97,323.42"/>
+<polyline fill="none" stroke="#2ec4b6" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" points="562.03,323.42 397.97,323.42"/>
+<polyline fill="none" stroke="#ffffff" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round" opacity="0.7" points="433.12,432.99 480.00,421.28 526.88,432.99"/>
+<polyline fill="none" stroke="#e6b800" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" points="433.12,432.99 480.00,421.28 526.88,432.99"/>
+<polyline fill="none" stroke="#ffffff" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round" opacity="0.7" points="433.12,456.43 526.88,456.43"/>
+<polyline fill="none" stroke="#e6b800" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" points="433.12,456.43 526.88,456.43"/>
+<polyline fill="none" stroke="#ffffff" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round" opacity="0.7" points="433.12,461.70 526.88,461.70"/>
+<polyline fill="none" stroke="#a78bfa" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" points="433.12,461.70 526.88,461.70"/>
+<circle cx="831.56" cy="356.82" r="2.6" fill="#ffffff" stroke="#121212" stroke-width="0.9"/>
+<circle cx="497.58" cy="515.02" r="2.6" fill="#ffffff" stroke="#121212" stroke-width="0.9"/>
+<circle cx="128.44" cy="356.82" r="2.6" fill="#ffffff" stroke="#121212" stroke-width="0.9"/>
+<circle cx="497.58" cy="233.78" r="2.6" fill="#ffffff" stroke="#121212" stroke-width="0.9"/>
+</svg>

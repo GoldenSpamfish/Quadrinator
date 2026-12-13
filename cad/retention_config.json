@@ -1,0 +1,180 @@
+{
+  "description": "Quadrinator Rev 5.1 6-DOF Structural Retention Config. ALL 52 structural printed, sheet-metal & mounted COTS bodies are bolted by 151 real modeled Bolt_*/Pin_* SHCS fasteners; declared_joints covers ONLY genuine COTS kinematic linear guides, jaw-coupled leadscrew threads, and threaded PC4-M6 brass coupler.",
+  "ground_bodies": [
+    "Q1_Frame_Base"
+  ],
+  "keyed_or_captured_bodies": [
+    "Q1_IdlerX_Bear",
+    "Q1_IdlerY_Bear"
+  ],
+  "fastener_prefixes": [
+    "Bolt_",
+    "Screw_",
+    "Pin_"
+  ],
+  "insert_prefixes": [
+    "Insert_"
+  ],
+  "ignore_prefixes": [
+    "Wire_",
+    "Belt_",
+    "CHC_PTFE_Tube",
+    "CHC_Cu_Sleeve",
+    "CHC_CopperCore",
+    "CHC_CeramicMCH",
+    "CHC_Clip",
+    "CHC_SiliconeSock",
+    "CHC_Wire",
+    "CHC_Heatbreak",
+    "CHC_PTFE_Collet",
+    "CHC_Collet_Clip",
+    "CHC_Volcano_Nozzle",
+    "Fan_Rotor",
+    "Fan_HubSticker",
+    "MGN9C_Cap",
+    "MGN9C_Wiper",
+    "MGN9H_Cap",
+    "MGN9H_Wiper",
+    "MGN12H_Cap",
+    "MGN12H_Wiper",
+    "NEMA17_RearCap",
+    "NEMA17_Stator",
+    "NEMA17_JST_Housing",
+    "GT2_20T_Pulley",
+    "GT2_Grub",
+    "OMRON_D2F_Switch: Imported2",
+    "OMRON_D2F_Switch: Imported3",
+    "OMRON_D2F_Switch: Imported4",
+    "OMRON_D2F_Switch: Imported5",
+    "QuadMCU_Pad",
+    "MCU_"
+  ],
+  "declared_joints": [
+    {
+      "a": "Q1_BowdenExtBody",
+      "b": "Q1_Bowden_PTFEBoss",
+      "mechanism": "factory_thread",
+      "detail": "Brass PC4-M6 pneumatic Bowden coupler threaded into M6 bore of Q1_BowdenExtBody."
+    },
+    {
+      "a": "MGN12_Rail",
+      "b": "MGN12H_SteelCore",
+      "mechanism": "factory_seal",
+      "detail": "HIWIN MGN12H recirculating ball-bearing carriage captured on Gothic-arch rail raceways (Z-axis North)."
+    },
+    {
+      "a": "MGN12_Rail (2)",
+      "b": "MGN12H_SteelCore (2)",
+      "mechanism": "factory_seal",
+      "detail": "HIWIN MGN12H recirculating ball-bearing carriage captured on Gothic-arch rail raceways (Z-axis East)."
+    },
+    {
+      "a": "MGN12_Rail (3)",
+      "b": "MGN12H_SteelCore (3)",
+      "mechanism": "factory_seal",
+      "detail": "HIWIN MGN12H recirculating ball-bearing carriage captured on Gothic-arch rail raceways (Z-axis NE 45-deg)."
+    },
+    {
+      "a": "MGN9_Rail_H",
+      "b": "MGN9H_SteelCore",
+      "mechanism": "factory_seal",
+      "detail": "HIWIN MGN9H recirculating ball-bearing carriage captured on Gothic-arch rail raceways (North X-axis)."
+    },
+    {
+      "a": "MGN9_Rail_H (2)",
+      "b": "MGN9H_SteelCore (2)",
+      "mechanism": "factory_seal",
+      "detail": "HIWIN MGN9H recirculating ball-bearing carriage captured on Gothic-arch rail raceways (East Y-axis)."
+    },
+    {
+      "a": "MGN9_Rail_C",
+      "b": "MGN9C_SteelCore",
+      "mechanism": "factory_seal",
+      "detail": "HIWIN MGN9C recirculating ball-bearing crossing carriage captured on Lower-Y cantilever rail."
+    },
+    {
+      "a": "MGN9_Rail_C (2)",
+      "b": "MGN9C_SteelCore (2)",
+      "mechanism": "factory_seal",
+      "detail": "HIWIN MGN9C recirculating ball-bearing crossing carriage captured on Upper-X cantilever rail."
+    },
+    {
+      "a": "NEMA17_FrontCap",
+      "b": "NEMA17_Shaft",
+      "mechanism": "factory_seal",
+      "detail": "StepperOnline NEMA-17 Motor_X internal rotor bearings."
+    },
+    {
+      "a": "NEMA17_FrontCap (2)",
+      "b": "NEMA17_Shaft (2)",
+      "mechanism": "factory_seal",
+      "detail": "StepperOnline NEMA-17 Motor_Y internal rotor bearings."
+    },
+    {
+      "a": "NEMA17_FrontCap (3)",
+      "b": "NEMA17_Shaft (3)",
+      "mechanism": "factory_seal",
+      "detail": "StepperOnline NEMA-17 Motor_Z_N internal rotor bearings."
+    },
+    {
+      "a": "NEMA17_FrontCap (4)",
+      "b": "NEMA17_Shaft (4)",
+      "mechanism": "factory_seal",
+      "detail": "StepperOnline NEMA-17 Motor_Z_E internal rotor bearings."
+    },
+    {
+      "a": "NEMA17_FrontCap (5)",
+      "b": "NEMA17_Shaft (5)",
+      "mechanism": "factory_seal",
+      "detail": "StepperOnline NEMA-17 Motor_E internal rotor bearings."
+    },
+    {
+      "a": "NEMA17_Shaft (3)",
+      "b": "Q1_JawCoupler_N",
+      "mechanism": "factory_thread",
+      "detail": "5x8 mm aluminum jaw coupler set-screw clamped onto Motor_Z_N D-flat shaft."
+    },
+    {
+      "a": "Q1_JawCoupler_N",
+      "b": "Q1_JawSpider_N",
+      "mechanism": "factory_seal",
+      "detail": "98A polyurethane elastomer spider nested between jaw coupler hubs."
+    },
+    {
+      "a": "Q1_JawCoupler_N",
+      "b": "Q1_Leadscrew_N",
+      "mechanism": "factory_thread",
+      "detail": "5x8 mm aluminum jaw coupler set-screw clamped onto T8x8 North Z-leadscrew."
+    },
+    {
+      "a": "Q1_Leadscrew_N",
+      "b": "Q1_POMNut_N",
+      "mechanism": "factory_thread",
+      "detail": "T8x8 trapezoidal 4-start leadscrew thread engagement inside flanged POM anti-backlash nut."
+    },
+    {
+      "a": "NEMA17_Shaft (4)",
+      "b": "Q1_JawCoupler_E",
+      "mechanism": "factory_thread",
+      "detail": "5x8 mm aluminum jaw coupler set-screw clamped onto Motor_Z_E D-flat shaft."
+    },
+    {
+      "a": "Q1_JawCoupler_E",
+      "b": "Q1_JawSpider_E",
+      "mechanism": "factory_seal",
+      "detail": "98A polyurethane elastomer spider nested between jaw coupler hubs."
+    },
+    {
+      "a": "Q1_JawCoupler_E",
+      "b": "Q1_Leadscrew_E",
+      "mechanism": "factory_thread",
+      "detail": "5x8 mm aluminum jaw coupler set-screw clamped onto T8x8 East Z-leadscrew."
+    },
+    {
+      "a": "Q1_Leadscrew_E",
+      "b": "Q1_POMNut_E",
+      "mechanism": "factory_thread",
+      "detail": "T8x8 trapezoidal 4-start leadscrew thread engagement inside flanged POM anti-backlash nut."
+    }
+  ]
+}

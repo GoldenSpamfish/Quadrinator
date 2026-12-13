@@ -1,0 +1,1123 @@
+{
+  "target": "C:\\Users\\RYAN-PERSONAL\\Engineering\\Quadrinator\\cad\\parts\\01_toolhead_saddle_pacf.sc",
+  "elapsed_s": 1.72,
+  "overall_status": "FAIL",
+  "total_parts": 1,
+  "parts": [
+    {
+      "body": "TH_PACF_Saddle",
+      "source_file": "01_toolhead_saddle_pacf.sc",
+      "is_gear": false,
+      "status": "FAIL",
+      "elapsed_s": 0.89,
+      "bbox_mm": {
+        "min": [
+          -20.52,
+          -17.8,
+          57.0
+        ],
+        "max": [
+          14.5,
+          13.6,
+          102.71
+        ]
+      },
+      "counts": {
+        "CRITICAL": 0,
+        "FAIL": 12,
+        "WARN": 7
+      },
+      "defects": [
+        {
+          "check": "Check 1: Hole/Slot Ligament",
+          "code": "THIN_HOLE_WALL",
+          "severity": "FAIL",
+          "feature": "F29",
+          "xyz": [
+            -4.14,
+            4.93,
+            78.22
+          ],
+          "center_xyz": [
+            0.0,
+            0.0,
+            79.45
+          ],
+          "diameter_mm": 10.4,
+          "enclosed_pct": 100.0,
+          "min_wall_mm": 1.2,
+          "required_wall_mm": 1.5,
+          "message": "Thin wall around circular hole/counterbore (F29, \u00d810.40 mm): min radial ligament 1.20 mm < 1.5 mm (clearance) at (-4.1, 4.9, 78.2)."
+        },
+        {
+          "check": "Check 1: Hole/Slot Ligament",
+          "code": "THIN_HOLE_WALL",
+          "severity": "FAIL",
+          "feature": "F44",
+          "xyz": [
+            4.97,
+            -17.8,
+            57.99
+          ],
+          "center_xyz": [
+            5.5,
+            -14.8,
+            59.25
+          ],
+          "diameter_mm": 4.7,
+          "enclosed_pct": 100.0,
+          "min_wall_mm": 0.66,
+          "required_wall_mm": 1.5,
+          "message": "Thin wall around circular hole/counterbore (F44, \u00d84.70 mm): min radial ligament 0.66 mm < 1.5 mm (clearance) at (5.0, -17.8, 58.0)."
+        },
+        {
+          "check": "Check 1: Hole/Slot Ligament",
+          "code": "THIN_HOLE_WALL",
+          "severity": "FAIL",
+          "feature": "F44",
+          "xyz": [
+            -4.5,
+            -14.47,
+            57.99
+          ],
+          "center_xyz": [
+            -1.5,
+            -15.0,
+            59.25
+          ],
+          "diameter_mm": 4.7,
+          "enclosed_pct": 100.0,
+          "min_wall_mm": 0.66,
+          "required_wall_mm": 1.5,
+          "message": "Thin wall around circular hole/counterbore (F44, \u00d84.70 mm): min radial ligament 0.66 mm < 1.5 mm (clearance) at (-4.5, -14.5, 58.0)."
+        },
+        {
+          "check": "Check 1: Hole/Slot Ligament",
+          "code": "THIN_HOLE_WALL",
+          "severity": "FAIL",
+          "feature": "F32",
+          "xyz": [
+            4.17,
+            -3.09,
+            78.22
+          ],
+          "center_xyz": [
+            5.66,
+            -5.66,
+            79.45
+          ],
+          "diameter_mm": 3.4,
+          "enclosed_pct": 100.0,
+          "min_wall_mm": 1.23,
+          "required_wall_mm": 1.5,
+          "message": "Thin wall around circular hole/counterbore (F32, \u00d83.40 mm): min radial ligament 1.23 mm < 1.5 mm (clearance) at (4.2, -3.1, 78.2)."
+        },
+        {
+          "check": "Check 1: Hole/Slot Ligament",
+          "code": "THIN_HOLE_WALL",
+          "severity": "FAIL",
+          "feature": "F32",
+          "xyz": [
+            -3.09,
+            -4.17,
+            78.22
+          ],
+          "center_xyz": [
+            -5.66,
+            -5.66,
+            79.45
+          ],
+          "diameter_mm": 3.4,
+          "enclosed_pct": 100.0,
+          "min_wall_mm": 1.23,
+          "required_wall_mm": 1.5,
+          "message": "Thin wall around circular hole/counterbore (F32, \u00d83.40 mm): min radial ligament 1.23 mm < 1.5 mm (clearance) at (-3.1, -4.2, 78.2)."
+        },
+        {
+          "check": "Check 1: Hole/Slot Ligament",
+          "code": "THIN_HOLE_WALL",
+          "severity": "FAIL",
+          "feature": "F32",
+          "xyz": [
+            -4.17,
+            3.09,
+            78.22
+          ],
+          "center_xyz": [
+            -5.66,
+            5.66,
+            79.45
+          ],
+          "diameter_mm": 3.4,
+          "enclosed_pct": 100.0,
+          "min_wall_mm": 1.23,
+          "required_wall_mm": 1.5,
+          "message": "Thin wall around circular hole/counterbore (F32, \u00d83.40 mm): min radial ligament 1.23 mm < 1.5 mm (clearance) at (-4.2, 3.1, 78.2)."
+        },
+        {
+          "check": "Check 1: Hole/Slot Ligament",
+          "code": "THIN_HOLE_WALL",
+          "severity": "FAIL",
+          "feature": "F32",
+          "xyz": [
+            3.09,
+            4.17,
+            78.22
+          ],
+          "center_xyz": [
+            5.66,
+            5.66,
+            79.45
+          ],
+          "diameter_mm": 3.4,
+          "enclosed_pct": 100.0,
+          "min_wall_mm": 1.23,
+          "required_wall_mm": 1.5,
+          "message": "Thin wall around circular hole/counterbore (F32, \u00d83.40 mm): min radial ligament 1.23 mm < 1.5 mm (clearance) at (3.1, 4.2, 78.2)."
+        },
+        {
+          "check": "Check 1: Hole/Slot Ligament",
+          "code": "THIN_HOLE_WALL",
+          "severity": "FAIL",
+          "feature": "F38",
+          "xyz": [
+            12.16,
+            -10.91,
+            56.99
+          ],
+          "center_xyz": [
+            13.0,
+            -10.0,
+            59.5
+          ],
+          "diameter_mm": 2.8,
+          "enclosed_pct": 100.0,
+          "min_wall_mm": 1.23,
+          "required_wall_mm": 2.2,
+          "message": "Thin wall around circular hole/counterbore (F38, \u00d82.80 mm): min radial ligament 1.23 mm < 2.2 mm (direct-tap M3) at (12.2, -10.9, 57.0)."
+        },
+        {
+          "check": "Check 1: Hole/Slot Ligament",
+          "code": "THIN_HOLE_WALL",
+          "severity": "FAIL",
+          "feature": "F38",
+          "xyz": [
+            12.16,
+            9.38,
+            76.0
+          ],
+          "center_xyz": [
+            13.0,
+            10.0,
+            79.5
+          ],
+          "diameter_mm": 2.8,
+          "enclosed_pct": 100.0,
+          "min_wall_mm": 2.13,
+          "required_wall_mm": 2.2,
+          "message": "Thin wall around circular hole/counterbore (F38, \u00d82.80 mm): min radial ligament 2.13 mm < 2.2 mm (direct-tap M3) at (12.2, 9.4, 76.0)."
+        },
+        {
+          "check": "Check 3: Fillet & Edge Consistency",
+          "code": "UNFILLETED_INTERIOR_CORNER",
+          "severity": "FAIL",
+          "xyz": [
+            -1.46,
+            8.55,
+            81.65
+          ],
+          "length_mm": 23.5,
+          "groove_deg": 90.0,
+          "message": "Unfilleted concave interior corner (23.5 mm long, 90\u00b0 groove) at (-1.5, 8.6, 81.7) \u2014 fillet interior corners FIRST!"
+        },
+        {
+          "check": "Check 3: Fillet & Edge Consistency",
+          "code": "UNFILLETED_INTERIOR_CORNER",
+          "severity": "FAIL",
+          "xyz": [
+            -1.46,
+            -8.55,
+            81.65
+          ],
+          "length_mm": 23.5,
+          "groove_deg": 90.0,
+          "message": "Unfilleted concave interior corner (23.5 mm long, 90\u00b0 groove) at (-1.5, -8.6, 81.7) \u2014 fillet interior corners FIRST!"
+        },
+        {
+          "check": "Check 6: Boolean & Fillet Hygiene",
+          "code": "SLIVER_STEP_ARTIFACT",
+          "severity": "FAIL",
+          "xyz": [
+            4.0,
+            -13.25,
+            69.3
+          ],
+          "area_mm2": 8.19,
+          "est_width_mm": 0.71,
+          "message": "Sliver / poke-through step artifact (8.19 mm\u00b2, ~0.71 mm wide, 11.6 mm long) at (4.0, -13.2, 69.3) \u2014 build bracing subtractively or trim flush to outer perimeter!"
+        },
+        {
+          "check": "Check 3: Fillet & Edge Consistency",
+          "code": "UNFILLETED_INTERIOR_CORNER",
+          "severity": "WARN",
+          "xyz": [
+            9.0,
+            -13.6,
+            60.25
+          ],
+          "length_mm": 6.5,
+          "groove_deg": 90.0,
+          "message": "Unfilleted concave interior corner (6.5 mm long, 90\u00b0 groove) at (9.0, -13.6, 60.2) \u2014 fillet interior corners FIRST!"
+        },
+        {
+          "check": "Check 3: Fillet & Edge Consistency",
+          "code": "UNFILLETED_INTERIOR_CORNER",
+          "severity": "WARN",
+          "xyz": [
+            11.2,
+            -11.09,
+            75.1
+          ],
+          "length_mm": 5.0,
+          "groove_deg": 90.0,
+          "message": "Unfilleted concave interior corner (5.0 mm long, 90\u00b0 groove) at (11.2, -11.1, 75.1) \u2014 fillet interior corners FIRST!"
+        },
+        {
+          "check": "Check 3: Fillet & Edge Consistency",
+          "code": "UNFILLETED_INTERIOR_CORNER",
+          "severity": "WARN",
+          "xyz": [
+            6.5,
+            -13.6,
+            63.5
+          ],
+          "length_mm": 5.0,
+          "groove_deg": 90.0,
+          "message": "Unfilleted concave interior corner (5.0 mm long, 90\u00b0 groove) at (6.5, -13.6, 63.5) \u2014 fillet interior corners FIRST!"
+        },
+        {
+          "check": "Check 3: Fillet & Edge Consistency",
+          "code": "UNFILLETED_INTERIOR_CORNER",
+          "severity": "WARN",
+          "xyz": [
+            -13.2,
+            8.55,
+            79.45
+          ],
+          "length_mm": 4.4,
+          "groove_deg": 90.0,
+          "message": "Unfilleted concave interior corner (4.4 mm long, 90\u00b0 groove) at (-13.2, 8.6, 79.4) \u2014 fillet interior corners FIRST!"
+        },
+        {
+          "check": "Check 3: Fillet & Edge Consistency",
+          "code": "UNFILLETED_INTERIOR_CORNER",
+          "severity": "WARN",
+          "xyz": [
+            -13.2,
+            -8.55,
+            79.45
+          ],
+          "length_mm": 4.4,
+          "groove_deg": 90.0,
+          "message": "Unfilleted concave interior corner (4.4 mm long, 90\u00b0 groove) at (-13.2, -8.6, 79.4) \u2014 fillet interior corners FIRST!"
+        },
+        {
+          "check": "Check 3: Fillet & Edge Consistency",
+          "code": "SHARP_EXTERIOR_EDGE",
+          "severity": "WARN",
+          "xyz": [
+            0.39,
+            11.65,
+            92.18
+          ],
+          "count": 48,
+          "longest_mm": 28.9,
+          "message": "48 sharp exposed exterior edges (longest 28.9 mm) left unfilleted \u2014 apply a uniform 0.5 mm chamfer or continuous small fillet."
+        },
+        {
+          "check": "Check 4: FDM Printability",
+          "code": "UNSUPPORTED_OVERHANG",
+          "severity": "WARN",
+          "xyz": [
+            -10.9,
+            9.62,
+            77.25
+          ],
+          "orientation": "-Z (upright)",
+          "unsupported_overhang_mm2": 560.2,
+          "unsupported_overhang_pct": 8.13,
+          "bed_contact_mm2": 243.8,
+          "message": "FDM overhangs in best orientation '-Z (upright)' (bed contact 244 mm\u00b2): 560.2 mm\u00b2 (8.1%) steep >45\u00b0 unsupported overhang area."
+        }
+      ],
+      "check1_holes": {
+        "holes_checked": 12,
+        "slots_checked": 0,
+        "defects": [
+          {
+            "check": "Check 1: Hole/Slot Ligament",
+            "code": "THIN_HOLE_WALL",
+            "severity": "FAIL",
+            "feature": "F29",
+            "xyz": [
+              -4.14,
+              4.93,
+              78.22
+            ],
+            "center_xyz": [
+              0.0,
+              0.0,
+              79.45
+            ],
+            "diameter_mm": 10.4,
+            "enclosed_pct": 100.0,
+            "min_wall_mm": 1.2,
+            "required_wall_mm": 1.5,
+            "message": "Thin wall around circular hole/counterbore (F29, \u00d810.40 mm): min radial ligament 1.20 mm < 1.5 mm (clearance) at (-4.1, 4.9, 78.2)."
+          },
+          {
+            "check": "Check 1: Hole/Slot Ligament",
+            "code": "THIN_HOLE_WALL",
+            "severity": "FAIL",
+            "feature": "F44",
+            "xyz": [
+              4.97,
+              -17.8,
+              57.99
+            ],
+            "center_xyz": [
+              5.5,
+              -14.8,
+              59.25
+            ],
+            "diameter_mm": 4.7,
+            "enclosed_pct": 100.0,
+            "min_wall_mm": 0.66,
+            "required_wall_mm": 1.5,
+            "message": "Thin wall around circular hole/counterbore (F44, \u00d84.70 mm): min radial ligament 0.66 mm < 1.5 mm (clearance) at (5.0, -17.8, 58.0)."
+          },
+          {
+            "check": "Check 1: Hole/Slot Ligament",
+            "code": "THIN_HOLE_WALL",
+            "severity": "FAIL",
+            "feature": "F44",
+            "xyz": [
+              -4.5,
+              -14.47,
+              57.99
+            ],
+            "center_xyz": [
+              -1.5,
+              -15.0,
+              59.25
+            ],
+            "diameter_mm": 4.7,
+            "enclosed_pct": 100.0,
+            "min_wall_mm": 0.66,
+            "required_wall_mm": 1.5,
+            "message": "Thin wall around circular hole/counterbore (F44, \u00d84.70 mm): min radial ligament 0.66 mm < 1.5 mm (clearance) at (-4.5, -14.5, 58.0)."
+          },
+          {
+            "check": "Check 1: Hole/Slot Ligament",
+            "code": "THIN_HOLE_WALL",
+            "severity": "FAIL",
+            "feature": "F32",
+            "xyz": [
+              4.17,
+              -3.09,
+              78.22
+            ],
+            "center_xyz": [
+              5.66,
+              -5.66,
+              79.45
+            ],
+            "diameter_mm": 3.4,
+            "enclosed_pct": 100.0,
+            "min_wall_mm": 1.23,
+            "required_wall_mm": 1.5,
+            "message": "Thin wall around circular hole/counterbore (F32, \u00d83.40 mm): min radial ligament 1.23 mm < 1.5 mm (clearance) at (4.2, -3.1, 78.2)."
+          },
+          {
+            "check": "Check 1: Hole/Slot Ligament",
+            "code": "THIN_HOLE_WALL",
+            "severity": "FAIL",
+            "feature": "F32",
+            "xyz": [
+              -3.09,
+              -4.17,
+              78.22
+            ],
+            "center_xyz": [
+              -5.66,
+              -5.66,
+              79.45
+            ],
+            "diameter_mm": 3.4,
+            "enclosed_pct": 100.0,
+            "min_wall_mm": 1.23,
+            "required_wall_mm": 1.5,
+            "message": "Thin wall around circular hole/counterbore (F32, \u00d83.40 mm): min radial ligament 1.23 mm < 1.5 mm (clearance) at (-3.1, -4.2, 78.2)."
+          },
+          {
+            "check": "Check 1: Hole/Slot Ligament",
+            "code": "THIN_HOLE_WALL",
+            "severity": "FAIL",
+            "feature": "F32",
+            "xyz": [
+              -4.17,
+              3.09,
+              78.22
+            ],
+            "center_xyz": [
+              -5.66,
+              5.66,
+              79.45
+            ],
+            "diameter_mm": 3.4,
+            "enclosed_pct": 100.0,
+            "min_wall_mm": 1.23,
+            "required_wall_mm": 1.5,
+            "message": "Thin wall around circular hole/counterbore (F32, \u00d83.40 mm): min radial ligament 1.23 mm < 1.5 mm (clearance) at (-4.2, 3.1, 78.2)."
+          },
+          {
+            "check": "Check 1: Hole/Slot Ligament",
+            "code": "THIN_HOLE_WALL",
+            "severity": "FAIL",
+            "feature": "F32",
+            "xyz": [
+              3.09,
+              4.17,
+              78.22
+            ],
+            "center_xyz": [
+              5.66,
+              5.66,
+              79.45
+            ],
+            "diameter_mm": 3.4,
+            "enclosed_pct": 100.0,
+            "min_wall_mm": 1.23,
+            "required_wall_mm": 1.5,
+            "message": "Thin wall around circular hole/counterbore (F32, \u00d83.40 mm): min radial ligament 1.23 mm < 1.5 mm (clearance) at (3.1, 4.2, 78.2)."
+          },
+          {
+            "check": "Check 1: Hole/Slot Ligament",
+            "code": "THIN_HOLE_WALL",
+            "severity": "FAIL",
+            "feature": "F38",
+            "xyz": [
+              12.16,
+              -10.91,
+              56.99
+            ],
+            "center_xyz": [
+              13.0,
+              -10.0,
+              59.5
+            ],
+            "diameter_mm": 2.8,
+            "enclosed_pct": 100.0,
+            "min_wall_mm": 1.23,
+            "required_wall_mm": 2.2,
+            "message": "Thin wall around circular hole/counterbore (F38, \u00d82.80 mm): min radial ligament 1.23 mm < 2.2 mm (direct-tap M3) at (12.2, -10.9, 57.0)."
+          },
+          {
+            "check": "Check 1: Hole/Slot Ligament",
+            "code": "THIN_HOLE_WALL",
+            "severity": "FAIL",
+            "feature": "F38",
+            "xyz": [
+              12.16,
+              9.38,
+              76.0
+            ],
+            "center_xyz": [
+              13.0,
+              10.0,
+              79.5
+            ],
+            "diameter_mm": 2.8,
+            "enclosed_pct": 100.0,
+            "min_wall_mm": 2.13,
+            "required_wall_mm": 2.2,
+            "message": "Thin wall around circular hole/counterbore (F38, \u00d82.80 mm): min radial ligament 2.13 mm < 2.2 mm (direct-tap M3) at (12.2, 9.4, 76.0)."
+          }
+        ],
+        "details": [
+          {
+            "kind": "circular hole/counterbore",
+            "feature": "F26",
+            "diameter_mm": 22.5,
+            "depth_mm": 18.1,
+            "center_xyz": [
+              0.0,
+              0.0,
+              66.05
+            ],
+            "axis": [
+              0.0,
+              0.0,
+              1.0
+            ],
+            "enclosed_pct": 72.2,
+            "min_wall_mm": 0.0,
+            "required_wall_mm": 1.5,
+            "is_direct_tap_m3": false,
+            "deliberate_split": false
+          },
+          {
+            "kind": "circular hole/counterbore",
+            "feature": "F32",
+            "diameter_mm": 3.4,
+            "depth_mm": 4.4,
+            "center_xyz": [
+              5.66,
+              -5.66,
+              79.45
+            ],
+            "axis": [
+              0.0,
+              0.0,
+              1.0
+            ],
+            "enclosed_pct": 100.0,
+            "min_wall_mm": 1.23,
+            "required_wall_mm": 1.5,
+            "is_direct_tap_m3": false,
+            "deliberate_split": false
+          },
+          {
+            "kind": "circular hole/counterbore",
+            "feature": "F32",
+            "diameter_mm": 3.4,
+            "depth_mm": 4.4,
+            "center_xyz": [
+              -5.66,
+              -5.66,
+              79.45
+            ],
+            "axis": [
+              0.0,
+              0.0,
+              1.0
+            ],
+            "enclosed_pct": 100.0,
+            "min_wall_mm": 1.23,
+            "required_wall_mm": 1.5,
+            "is_direct_tap_m3": false,
+            "deliberate_split": false
+          },
+          {
+            "kind": "circular hole/counterbore",
+            "feature": "F32",
+            "diameter_mm": 3.4,
+            "depth_mm": 4.4,
+            "center_xyz": [
+              -5.66,
+              5.66,
+              79.45
+            ],
+            "axis": [
+              0.0,
+              0.0,
+              1.0
+            ],
+            "enclosed_pct": 100.0,
+            "min_wall_mm": 1.23,
+            "required_wall_mm": 1.5,
+            "is_direct_tap_m3": false,
+            "deliberate_split": false
+          },
+          {
+            "kind": "circular hole/counterbore",
+            "feature": "F32",
+            "diameter_mm": 3.4,
+            "depth_mm": 4.4,
+            "center_xyz": [
+              5.66,
+              5.66,
+              79.45
+            ],
+            "axis": [
+              0.0,
+              0.0,
+              1.0
+            ],
+            "enclosed_pct": 100.0,
+            "min_wall_mm": 1.23,
+            "required_wall_mm": 1.5,
+            "is_direct_tap_m3": false,
+            "deliberate_split": false
+          },
+          {
+            "kind": "circular hole/counterbore",
+            "feature": "F29",
+            "diameter_mm": 10.4,
+            "depth_mm": 4.4,
+            "center_xyz": [
+              0.0,
+              0.0,
+              79.45
+            ],
+            "axis": [
+              0.0,
+              0.0,
+              1.0
+            ],
+            "enclosed_pct": 100.0,
+            "min_wall_mm": 1.2,
+            "required_wall_mm": 1.5,
+            "is_direct_tap_m3": false,
+            "deliberate_split": false
+          },
+          {
+            "kind": "circular hole/counterbore",
+            "feature": "F38",
+            "diameter_mm": 2.8,
+            "depth_mm": 3.0,
+            "center_xyz": [
+              13.0,
+              -10.0,
+              59.5
+            ],
+            "axis": [
+              1.0,
+              0.0,
+              0.0
+            ],
+            "enclosed_pct": 100.0,
+            "min_wall_mm": 1.23,
+            "required_wall_mm": 2.2,
+            "is_direct_tap_m3": true,
+            "deliberate_split": false
+          },
+          {
+            "kind": "circular hole/counterbore",
+            "feature": "F38",
+            "diameter_mm": 2.8,
+            "depth_mm": 3.0,
+            "center_xyz": [
+              13.0,
+              10.0,
+              79.5
+            ],
+            "axis": [
+              1.0,
+              0.0,
+              0.0
+            ],
+            "enclosed_pct": 100.0,
+            "min_wall_mm": 2.13,
+            "required_wall_mm": 2.2,
+            "is_direct_tap_m3": true,
+            "deliberate_split": false
+          },
+          {
+            "kind": "circular hole/counterbore",
+            "feature": "F38",
+            "diameter_mm": 2.8,
+            "depth_mm": 3.0,
+            "center_xyz": [
+              13.0,
+              -10.0,
+              79.5
+            ],
+            "axis": [
+              1.0,
+              0.0,
+              0.0
+            ],
+            "enclosed_pct": 100.0,
+            "min_wall_mm": 2.33,
+            "required_wall_mm": 2.2,
+            "is_direct_tap_m3": true,
+            "deliberate_split": false
+          },
+          {
+            "kind": "circular hole/counterbore",
+            "feature": "F35",
+            "diameter_mm": 20.5,
+            "depth_mm": 5.5,
+            "center_xyz": [
+              11.75,
+              -0.0,
+              69.5
+            ],
+            "axis": [
+              1.0,
+              -0.0,
+              0.0
+            ],
+            "enclosed_pct": 75.0,
+            "min_wall_mm": 0.0,
+            "required_wall_mm": 1.5,
+            "is_direct_tap_m3": false,
+            "deliberate_split": false
+          },
+          {
+            "kind": "circular hole/counterbore",
+            "feature": "F44",
+            "diameter_mm": 4.7,
+            "depth_mm": 4.5,
+            "center_xyz": [
+              5.5,
+              -14.8,
+              59.25
+            ],
+            "axis": [
+              0.0,
+              0.0,
+              1.0
+            ],
+            "enclosed_pct": 100.0,
+            "min_wall_mm": 0.66,
+            "required_wall_mm": 1.5,
+            "is_direct_tap_m3": false,
+            "deliberate_split": false
+          },
+          {
+            "kind": "circular hole/counterbore",
+            "feature": "F44",
+            "diameter_mm": 4.7,
+            "depth_mm": 4.5,
+            "center_xyz": [
+              -1.5,
+              -15.0,
+              59.25
+            ],
+            "axis": [
+              0.0,
+              0.0,
+              1.0
+            ],
+            "enclosed_pct": 100.0,
+            "min_wall_mm": 0.66,
+            "required_wall_mm": 1.5,
+            "is_direct_tap_m3": false,
+            "deliberate_split": false
+          }
+        ]
+      },
+      "check2_thin_necks": {
+        "volume_cm3": 7.89,
+        "defects": [],
+        "axis_min_area_mm2": {
+          "X": 66.5,
+          "Y": 55.0,
+          "Z": 48.0
+        }
+      },
+      "check3_fillets": {
+        "skipped_gear": false,
+        "unfilleted_interior_count": 7,
+        "major_interior_count": 3,
+        "partial_fillet_breaks_count": 0,
+        "chamfer_chain_breaks_count": 0,
+        "pinched_fillet_junctions_count": 0,
+        "sharp_exterior_count": 48,
+        "blend_face_count": 0,
+        "chamfer_face_count": 0,
+        "partial_breaks": [],
+        "chamfer_breaks": [],
+        "pinched_junctions": [],
+        "defects": [
+          {
+            "check": "Check 3: Fillet & Edge Consistency",
+            "code": "UNFILLETED_INTERIOR_CORNER",
+            "severity": "FAIL",
+            "xyz": [
+              -1.46,
+              8.55,
+              81.65
+            ],
+            "length_mm": 23.5,
+            "groove_deg": 90.0,
+            "message": "Unfilleted concave interior corner (23.5 mm long, 90\u00b0 groove) at (-1.5, 8.6, 81.7) \u2014 fillet interior corners FIRST!"
+          },
+          {
+            "check": "Check 3: Fillet & Edge Consistency",
+            "code": "UNFILLETED_INTERIOR_CORNER",
+            "severity": "FAIL",
+            "xyz": [
+              -1.46,
+              -8.55,
+              81.65
+            ],
+            "length_mm": 23.5,
+            "groove_deg": 90.0,
+            "message": "Unfilleted concave interior corner (23.5 mm long, 90\u00b0 groove) at (-1.5, -8.6, 81.7) \u2014 fillet interior corners FIRST!"
+          },
+          {
+            "check": "Check 3: Fillet & Edge Consistency",
+            "code": "UNFILLETED_INTERIOR_CORNER",
+            "severity": "WARN",
+            "xyz": [
+              9.0,
+              -13.6,
+              60.25
+            ],
+            "length_mm": 6.5,
+            "groove_deg": 90.0,
+            "message": "Unfilleted concave interior corner (6.5 mm long, 90\u00b0 groove) at (9.0, -13.6, 60.2) \u2014 fillet interior corners FIRST!"
+          },
+          {
+            "check": "Check 3: Fillet & Edge Consistency",
+            "code": "UNFILLETED_INTERIOR_CORNER",
+            "severity": "WARN",
+            "xyz": [
+              11.2,
+              -11.09,
+              75.1
+            ],
+            "length_mm": 5.0,
+            "groove_deg": 90.0,
+            "message": "Unfilleted concave interior corner (5.0 mm long, 90\u00b0 groove) at (11.2, -11.1, 75.1) \u2014 fillet interior corners FIRST!"
+          },
+          {
+            "check": "Check 3: Fillet & Edge Consistency",
+            "code": "UNFILLETED_INTERIOR_CORNER",
+            "severity": "WARN",
+            "xyz": [
+              6.5,
+              -13.6,
+              63.5
+            ],
+            "length_mm": 5.0,
+            "groove_deg": 90.0,
+            "message": "Unfilleted concave interior corner (5.0 mm long, 90\u00b0 groove) at (6.5, -13.6, 63.5) \u2014 fillet interior corners FIRST!"
+          },
+          {
+            "check": "Check 3: Fillet & Edge Consistency",
+            "code": "UNFILLETED_INTERIOR_CORNER",
+            "severity": "WARN",
+            "xyz": [
+              -13.2,
+              8.55,
+              79.45
+            ],
+            "length_mm": 4.4,
+            "groove_deg": 90.0,
+            "message": "Unfilleted concave interior corner (4.4 mm long, 90\u00b0 groove) at (-13.2, 8.6, 79.4) \u2014 fillet interior corners FIRST!"
+          },
+          {
+            "check": "Check 3: Fillet & Edge Consistency",
+            "code": "UNFILLETED_INTERIOR_CORNER",
+            "severity": "WARN",
+            "xyz": [
+              -13.2,
+              -8.55,
+              79.45
+            ],
+            "length_mm": 4.4,
+            "groove_deg": 90.0,
+            "message": "Unfilleted concave interior corner (4.4 mm long, 90\u00b0 groove) at (-13.2, -8.6, 79.4) \u2014 fillet interior corners FIRST!"
+          },
+          {
+            "check": "Check 3: Fillet & Edge Consistency",
+            "code": "SHARP_EXTERIOR_EDGE",
+            "severity": "WARN",
+            "xyz": [
+              0.39,
+              11.65,
+              92.18
+            ],
+            "count": 48,
+            "longest_mm": 28.9,
+            "message": "48 sharp exposed exterior edges (longest 28.9 mm) left unfilleted \u2014 apply a uniform 0.5 mm chamfer or continuous small fillet."
+          }
+        ]
+      },
+      "check4_fdm": {
+        "best_orientation": {
+          "orientation": "-Z (upright)",
+          "bed_normal": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "bed_contact_mm2": 243.8,
+          "raw_overhang_mm2": 576.3,
+          "bridged_mm2": 16.1,
+          "unsupported_overhang_mm2": 560.2,
+          "unsupported_overhang_pct": 8.13,
+          "worst_overhang_xyz": [
+            -10.9,
+            9.62,
+            77.25
+          ]
+        },
+        "all_orientations": [
+          {
+            "orientation": "-Z (upright)",
+            "bed_normal": [
+              0.0,
+              0.0,
+              -1.0
+            ],
+            "bed_contact_mm2": 243.8,
+            "raw_overhang_mm2": 576.3,
+            "bridged_mm2": 16.1,
+            "unsupported_overhang_mm2": 560.2,
+            "unsupported_overhang_pct": 8.13,
+            "worst_overhang_xyz": [
+              -10.9,
+              9.62,
+              77.25
+            ]
+          },
+          {
+            "orientation": "+Z (inverted)",
+            "bed_normal": [
+              0.0,
+              0.0,
+              1.0
+            ],
+            "bed_contact_mm2": 0.0,
+            "raw_overhang_mm2": 750.9,
+            "bridged_mm2": 0.0,
+            "unsupported_overhang_mm2": 750.9,
+            "unsupported_overhang_pct": 10.89,
+            "worst_overhang_xyz": [
+              -13.17,
+              -9.58,
+              100.59
+            ]
+          },
+          {
+            "orientation": "-X (front plate down)",
+            "bed_normal": [
+              -1.0,
+              0.0,
+              0.0
+            ],
+            "bed_contact_mm2": 0.0,
+            "raw_overhang_mm2": 896.1,
+            "bridged_mm2": 0.0,
+            "unsupported_overhang_mm2": 896.1,
+            "unsupported_overhang_pct": 13.0,
+            "worst_overhang_xyz": [
+              -13.2,
+              2.14,
+              80.18
+            ]
+          },
+          {
+            "orientation": "+X (right side down)",
+            "bed_normal": [
+              1.0,
+              0.0,
+              0.0
+            ],
+            "bed_contact_mm2": 271.1,
+            "raw_overhang_mm2": 756.2,
+            "bridged_mm2": 118.4,
+            "unsupported_overhang_mm2": 637.8,
+            "unsupported_overhang_pct": 9.25,
+            "worst_overhang_xyz": [
+              9.0,
+              -15.7,
+              62.15
+            ]
+          },
+          {
+            "orientation": "-Y (front down)",
+            "bed_normal": [
+              0.0,
+              -1.0,
+              0.0
+            ],
+            "bed_contact_mm2": 87.8,
+            "raw_overhang_mm2": 1617.5,
+            "bridged_mm2": 0.0,
+            "unsupported_overhang_mm2": 1617.5,
+            "unsupported_overhang_pct": 23.46,
+            "worst_overhang_xyz": [
+              -13.37,
+              8.55,
+              94.3
+            ]
+          },
+          {
+            "orientation": "+Y (rear down)",
+            "bed_normal": [
+              0.0,
+              1.0,
+              0.0
+            ],
+            "bed_contact_mm2": 112.6,
+            "raw_overhang_mm2": 1555.9,
+            "bridged_mm2": 0.0,
+            "unsupported_overhang_mm2": 1555.9,
+            "unsupported_overhang_pct": 22.57,
+            "worst_overhang_xyz": [
+              -10.52,
+              11.65,
+              96.91
+            ]
+          },
+          {
+            "orientation": "face (+0.73,-0.00,+0.68)",
+            "bed_normal": [
+              0.7292,
+              -0.0,
+              0.6843
+            ],
+            "bed_contact_mm2": 0.0,
+            "raw_overhang_mm2": 716.9,
+            "bridged_mm2": 0.0,
+            "unsupported_overhang_mm2": 716.9,
+            "unsupported_overhang_pct": 10.4,
+            "worst_overhang_xyz": [
+              9.0,
+              -15.7,
+              62.15
+            ]
+          }
+        ],
+        "defects": [
+          {
+            "check": "Check 4: FDM Printability",
+            "code": "UNSUPPORTED_OVERHANG",
+            "severity": "WARN",
+            "xyz": [
+              -10.9,
+              9.62,
+              77.25
+            ],
+            "orientation": "-Z (upright)",
+            "unsupported_overhang_mm2": 560.2,
+            "unsupported_overhang_pct": 8.13,
+            "bed_contact_mm2": 243.8,
+            "message": "FDM overhangs in best orientation '-Z (upright)' (bed contact 244 mm\u00b2): 560.2 mm\u00b2 (8.1%) steep >45\u00b0 unsupported overhang area."
+          }
+        ]
+      },
+      "check6_hygiene": {
+        "skipped_gear": false,
+        "sliver_count": 1,
+        "hole_fillet_collision_count": 0,
+        "dead_end_concave_count": 0,
+        "defects": [
+          {
+            "check": "Check 6: Boolean & Fillet Hygiene",
+            "code": "SLIVER_STEP_ARTIFACT",
+            "severity": "FAIL",
+            "xyz": [
+              4.0,
+              -13.25,
+              69.3
+            ],
+            "area_mm2": 8.19,
+            "est_width_mm": 0.71,
+            "message": "Sliver / poke-through step artifact (8.19 mm\u00b2, ~0.71 mm wide, 11.6 mm long) at (4.0, -13.2, 69.3) \u2014 build bracing subtractively or trim flush to outer perimeter!"
+          }
+        ]
+      },
+      "check5_mating": {
+        "mismatches_count": 0,
+        "defects": []
+      }
+    }
+  ]
+}

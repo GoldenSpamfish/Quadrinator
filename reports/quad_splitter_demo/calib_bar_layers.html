@@ -1,0 +1,572 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Quadrinator Layer Inspector — sample_p1s_calib_bar.gcode</title>
+<style>
+  :root {
+    --bg: #121212;
+    --panel: #1a1a1a;
+    --header: #222222;
+    --border: #333333;
+    --text: #e4e4e4;
+    --muted: #9a9a9a;
+    --accent: #f26c1d;
+    --q1: #f26c1d;
+    --q2: #2ec4b6;
+    --q3: #e6b800;
+    --q4: #a78bfa;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+    font-size: 12.5px;
+    display: flex;
+    flex-direction: column;
+    height: 100vh;
+    overflow: hidden;
+  }
+  header {
+    background: var(--header);
+    border-bottom: 1px solid var(--border);
+    padding: 7px 12px;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    flex-wrap: wrap;
+  }
+  .brand {
+    font-weight: 600;
+    letter-spacing: 0.3px;
+    color: var(--text);
+    border-left: 3px solid var(--accent);
+    padding-left: 8px;
+  }
+  .mono { font-family: Consolas, "Courier New", monospace; }
+  .controls {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+  select, button {
+    background: var(--panel);
+    color: var(--text);
+    border: 1px solid var(--border);
+    border-radius: 2px;
+    padding: 4px 8px;
+    font-size: 12px;
+    cursor: pointer;
+  }
+  select:focus, button:focus { outline: none; border-color: var(--accent); }
+  button.primary {
+    background: #d95a11;
+    border-color: var(--accent);
+    color: #fff;
+    font-weight: 600;
+  }
+  button:hover { border-color: var(--accent); }
+  label.chk {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    color: var(--muted);
+    cursor: pointer;
+    user-select: none;
+  }
+  label.chk input { accent-color: var(--accent); margin: 0; }
+  main {
+    flex: 1;
+    display: grid;
+    grid-template-columns: 1fr 290px;
+    min-height: 0;
+  }
+  #canvas-wrap {
+    position: relative;
+    background: var(--bg);
+    overflow: hidden;
+  }
+  canvas {
+    display: block;
+    width: 100%;
+    height: 100%;
+    cursor: grab;
+  }
+  canvas:active { cursor: grabbing; }
+  aside {
+    background: var(--panel);
+    border-left: 1px solid var(--border);
+    padding: 10px 12px;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .section {
+    border: 1px solid var(--border);
+    border-radius: 2px;
+    background: #161616;
+  }
+  .section-hdr {
+    background: var(--header);
+    border-bottom: 1px solid var(--border);
+    padding: 5px 8px;
+    font-weight: 600;
+    font-size: 11.5px;
+    text-transform: uppercase;
+    letter-spacing: 0.4px;
+    color: var(--muted);
+  }
+  .section-body { padding: 7px 8px; }
+  .kv {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 3px 8px;
+    line-height: 1.45;
+  }
+  .kv .k { color: var(--muted); }
+  .kv .v { font-family: Consolas, monospace; text-align: right; }
+  .legend-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 2px 0;
+  }
+  .swatch {
+    display: inline-block;
+    width: 12px;
+    height: 3px;
+    margin-right: 6px;
+    vertical-align: middle;
+  }
+  .badge {
+    display: inline-block;
+    padding: 1px 5px;
+    border-radius: 2px;
+    font-family: Consolas, monospace;
+    font-size: 11px;
+    border: 1px solid var(--border);
+  }
+  .badge.ok { border-color: #2ec4b6; color: #2ec4b6; }
+  .badge.warn { border-color: var(--accent); color: var(--accent); }
+  #hover-bar {
+    background: var(--header);
+    border-top: 1px solid var(--border);
+    padding: 5px 12px;
+    font-family: Consolas, monospace;
+    font-size: 11.5px;
+    color: var(--muted);
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+  }
+</style>
+</head>
+<body>
+<header>
+  <div class="brand">QUADRINATOR LAYER INSPECTOR</div>
+  <div class="controls">
+    <span style="color:var(--muted)">Layer:</span>
+    <select id="layerSel"></select>
+    <button id="btnPrev" title="Previous plotted layer">&lt;</button>
+    <button id="btnNext" title="Next plotted layer">&gt;</button>
+    <button id="btnFit">Fit Part</button>
+    <button id="btnSeam" class="primary">Zoom Seam</button>
+    <label class="chk"><input type="checkbox" id="chkBridges" checked />Emphasize Bridges</label>
+    <label class="chk"><input type="checkbox" id="chkCuts" checked />Seam Cuts</label>
+    <label class="chk"><input type="checkbox" id="chkTravels" />Travels</label>
+    <label class="chk"><input type="checkbox" id="chkPrevSeam" checked />Prev Stagger</label>
+    <label class="chk"><input type="checkbox" id="chkReach" checked />±Reach Corridor</label>
+  </div>
+</header>
+<main>
+  <div id="canvas-wrap"><canvas id="cv"></canvas></div>
+  <aside>
+    <div class="section">
+      <div class="section-hdr">Quadrant Legend</div>
+      <div class="section-body">
+        <div class="legend-row"><span><span class="swatch" style="background:var(--q1)"></span>Q1 (+X, +Y NE)</span><span class="mono" id="cntQ1">0</span></div>
+        <div class="legend-row"><span><span class="swatch" style="background:var(--q2)"></span>Q2 (-X, +Y NW)</span><span class="mono" id="cntQ2">0</span></div>
+        <div class="legend-row"><span><span class="swatch" style="background:var(--q3)"></span>Q3 (-X, -Y SW)</span><span class="mono" id="cntQ3">0</span></div>
+        <div class="legend-row"><span><span class="swatch" style="background:var(--q4)"></span>Q4 (+X, -Y SE)</span><span class="mono" id="cntQ4">0</span></div>
+        <div style="margin-top:6px;padding-top:5px;border-top:1px solid var(--border);color:var(--muted);font-size:11.5px;">
+          <div><span class="swatch" style="background:#ffffff;height:4px"></span>Thick halo = Intact Bridge / Protected</div>
+          <div><span class="swatch" style="background:var(--accent);height:2px"></span>Dashed = Active staggered split</div>
+          <div><span class="swatch" style="background:#555555;height:1px"></span>Dotted = Nominal (cx, cy) &amp; prev split</div>
+        </div>
+      </div>
+    </div>
+    <div class="section">
+      <div class="section-hdr">Active Layer Metrics</div>
+      <div class="section-body kv" id="layerMetrics"></div>
+    </div>
+    <div class="section">
+      <div class="section-hdr">Job Summary</div>
+      <div class="section-body kv" id="jobMetrics"></div>
+    </div>
+    <div class="section">
+      <div class="section-hdr">Hovered Path</div>
+      <div class="section-body kv" id="hoverMetrics">
+        <span class="k">Status</span><span class="v">Move cursor over path</span>
+      </div>
+    </div>
+  </aside>
+</main>
+<div id="hover-bar">
+  <span id="cursorCoord">X: —  Y: —  |  u: —  v: —</span>
+  <span>Wheel = Zoom · Drag = Pan · Click Seam button to inspect brick-wall lap</span>
+</div>
+
+<script>
+const DATA = {"source":"sample_p1s_calib_bar.gcode","cx":128.0,"cy":128.0,"delta_mm":1.5,"overlap_mm":0.3,"flow_fade":true,"max_reach_mm":5.0,"colors":{"1":"#f26c1d","2":"#2ec4b6","3":"#e6b800","4":"#a78bfa"},"stats":{"layer_count":6,"bed_center_mm":[128.0,128.0],"stagger_delta_mm":1.5,"overlap_mm":0.3,"flow_fade":true,"wipe_mm":1.0,"protect_internal_bridges":true,"protect_overhangs":true,"input_e_mode":"M83 (relative)","arcs_linearized":1,"input_total_e_mm":81.8633,"output_total_e_mm":81.8633,"e_delta_mm":-0.0,"e_delta_pct":-0.0,"seam_cuts_total":55,"bridges_protected_total":6,"internal_bridges_protected_total":6,"overhangs_protected_total":1,"bridge_assignments_by_quad":{"Q1":5,"Q2":5,"Q3":1,"Q4":1},"yield_counts_by_reason":{"SEAM_STAGGER":49,"INTERNAL_BRIDGE":6,"BRIDGE":6,"OVERHANG_WALL":1},"max_intrusion_mm_by_quad":{"Q1":12.0,"Q2":12.0,"Q3":4.0,"Q4":4.0},"quadrant_max_reach_limit_mm":5.0,"reach_violation_count":10,"reach_violations_sample":[{"layer":3,"quad":"Q1","reason":"INTERNAL_BRIDGE","feature_type":"Internal bridge","intrusion_mm":12.0,"limit_mm":5.0},{"layer":3,"quad":"Q1","reason":"INTERNAL_BRIDGE","feature_type":"Internal bridge","intrusion_mm":12.0,"limit_mm":5.0},{"layer":3,"quad":"Q1","reason":"INTERNAL_BRIDGE","feature_type":"Internal bridge","intrusion_mm":12.0,"limit_mm":5.0},{"layer":3,"quad":"Q2","reason":"INTERNAL_BRIDGE","feature_type":"Internal bridge","intrusion_mm":12.0,"limit_mm":5.0},{"layer":3,"quad":"Q2","reason":"INTERNAL_BRIDGE","feature_type":"Internal bridge","intrusion_mm":12.0,"limit_mm":5.0},{"layer":3,"quad":"Q2","reason":"INTERNAL_BRIDGE","feature_type":"Internal bridge","intrusion_mm":12.0,"limit_mm":5.0},{"layer":4,"quad":"Q1","reason":"BRIDGE","feature_type":"Bridge","intrusion_mm":7.0,"limit_mm":5.0},{"layer":4,"quad":"Q1","reason":"BRIDGE","feature_type":"Bridge","intrusion_mm":7.0,"limit_mm":5.0},{"layer":4,"quad":"Q2","reason":"BRIDGE","feature_type":"Bridge","intrusion_mm":7.0,"limit_mm":5.0},{"layer":4,"quad":"Q2","reason":"BRIDGE","feature_type":"Bridge","intrusion_mm":7.0,"limit_mm":5.0}],"quad_paths_count":{"Q1":27,"Q2":26,"Q3":24,"Q4":23},"quad_e_mm":{"Q1":21.718,"Q2":21.572,"Q3":19.772,"Q4":18.801},"est_single_nozzle_orig_s":28.7,"est_single_nozzle_sim_s":39.08,"est_quad_parallel_s":14.51,"est_yield_wait_s":2.08,"est_parallel_speedup_x":1.98,"est_quad_times_s":{"Q1":10.81,"Q2":10.47,"Q3":9.12,"Q4":8.04},"detected_motion":{"retract_mm":0.8,"retract_speed_mm_s":30.0,"z_hop_mm":0.4,"travel_speed_mm_s":300.0}},"layers":[{"layer":0,"z":0.2,"x_split":129.5,"y_split":129.5,"dx_stagger":1.5,"dy_stagger":1.5,"prev_x_split":null,"prev_y_split":null,"seam_cuts":15,"bridges_protected":0,"internal_bridges_protected":0,"overhangs_protected":0,"cut_points":[[158.0,129.5,"Y"],[129.5,143.704,"X"],[98.0,129.5,"Y"],[129.5,116.0,"X"],[157.55,129.5,"Y"],[129.5,116.45,"X"],[98.45,129.5,"Y"],[129.5,139.55,"X"],[129.5,120.5,"X"],[129.5,123.0,"X"],[129.5,125.5,"X"],[129.5,128.0,"X"],[129.5,130.5,"X"],[129.5,133.0,"X"],[129.5,135.5,"X"]],"bbox":[98.0,116.0,158.0,144.0],"paths":[{"q":1,"type":"Outer wall","protected":false,"reason":"","yield_neighbors":[],"yield_reason":"","intrusion_mm":0.0,"start_cut":true,"end_cut":true,"e_mm":1.3693,"len_mm":41.543,"pts":[[158.0,129.35],[158.0,129.425],[158.0,129.5],[158.0,129.575],[158.0,129.65],[158.0,140.0],[132.0,140.0],[131.985,140.349],[131.939,140.695],[131.864,141.035],[131.759,141.368],[131.625,141.69],[131.464,142.0],[131.277,142.294],[131.064,142.571],[130.828,142.828],[130.571,143.064],[130.294,143.277],[130.0,143.464],[129.69,143.625],[129.639,143.647],[129.569,143.675],[129.5,143.704],[129.431,143.733],[129.368,143.759],[129.361,143.761]]},{"q":1,"type":"Inner wall","protected":false,"reason":"","yield_neighbors":[],"yield_reason":"","intrusion_mm":0.0,"start_cut":true,"end_cut":true,"e_mm":1.2649,"len_mm":38.4,"pts":[[129.35,139.55],[129.425,139.55],[129.5,139.55],[129.575,139.55],[129.65,139.55],[153.55,139.55],[157.55,139.55],[157.55,129.65],[157.55,129.575],[157.55,129.5],[157.55,129.425],[157.55,129.35]]},{"q":1,"type":"Bottom surface","protected":false,"reason":"","yield_neighbors":[],"yield_reason":"","intrusion_mm":0.0,"start_cut":true,"end_cut":false,"e_mm":0.9064,"len_mm":27.45,"pts":[[129.35,130.5],[129.425,130.5],[129.5,130.5],[129.575,130.5],[129.65,130.5],[156.8,130.5]]},{"q":1,"type":"Bottom surface","protected":false,"reason":"","yield_neighbors":[],"yield_reason":"","intrusion_mm":0.0,"start_cut":true,"end_cut":false,"e_mm":0.9064,"len_mm":27.45,"pts":[[129.35,133.0],[129.425,133.0],[129.5,133.0],[129.575,133.0],[129.65,133.0],[156.8,133.0]]},{"q":1,"type":"Bottom surface","protected":false,"reason":"","yield_neighbors":[],"yield_reason":"","intrusion_mm":0.0,"start_cut":true,"end_cut":false,"e_mm":0.9064,"len_mm":27.45,"pts":[[129.35,135.5],[129.425,135.5],[129.5,135.5],[129.575,135.5],[129.65,135.5],[156.8,135.5]]},{"q":2,"type":"Outer wall","protected":false,"reason":"","yield_neighbors":[1],"yield_reason":"SEAM_STAGGER","intrusion_mm":1.639,"start_cut":true,"end_cut":true,"e_mm":1.4715,"len_mm":44.62,"pts":[[129.639,143.647],[129.569,143.675],[129.5,143.704],[129.431,143.733],[129.368,143.759],[129.361,143.761],[129.035,143.864],[128.695,143.939],[128.349,143.985],[128.0,144.0],[127.651,143.985],[127.305,143.939],[126.965,143.864],[126.632,143.759],[126.31,143.625],[126.0,143.464],[125.706,143.277],[125.429,143.064],[125.172,142.828],[124.936,142.571],[124.723,142.294],[124.536,142.0],[124.375,141.69],[124.241,141.368],[124.136,141.035],[124.061,140.695],[124.015,140.349],[124.0,140.0],[98.0,140.0],[98.0,129.65],[98.0,129.575],[98.0,129.5],[98.0,129.425],[98.0,129.35]]},{"q":2,"type":"Inner wall","protected":false,"reason":"","yield_neighbors":[1],"yield_reason":"SEAM_STAGGER","intrusion_mm":1.65,"start_cut":true,"end_cut":true,"e_mm":1.3645,"len_mm":41.4,"pts":[[98.45,129.35],[98.45,129.425],[98.45,129.5],[98.45,129.575],[98.45,129.65],[98.45,139.55],[129.35,139.55],[129.425,139.55],[129.5,139.55],[129.575,139.55],[129.65,139.55]]},{"q":2,"type":"Bottom surface","protected":false,"reason":"","yield_neighbors":[1],"yield_reason":"SEAM_STAGGER","intrusion_mm":1.65,"start_cut":false,"end_cut":true,"e_mm":1.006,"len_mm":30.45,"pts":[[99.2,130.5],[129.35,130.5],[129.425,130.5],[129.5,130.5],[129.575,130.5],[129.65,130.5]]},{"q":2,"type":"Bottom surface","protected":false,"reason":"","yield_neighbors":[1],"yield_reason":"SEAM_STAGGER","intrusion_mm":1.65,"start_cut":false,"end_cut":true,"e_mm":1.006,"len_mm":30.45,"pts":[[99.2,133.0],[129.35,133.0],[129.425,133.0],[129.5,133.0],[129.575,133.0],[129.65,133.0]]},{"q":2,"type":"Bottom surface","protected":false,"reason":"","yield_neighbors":[1],"yield_reason":"SEAM_STAGGER","intrusion_mm":1.65,"start_cut":false,"end_cut":true,"e_mm":1.006,"len_mm":30.45,"pts":[[99.2,135.5],[129.35,135.5],[129.425,135.5],[129.5,135.5],[129.575,135.5],[129.65,135.5]]},{"q":3,"type":"Outer wall","protected":false,"reason":"","yield_neighbors":[2,4],"yield_reason":"SEAM_STAGGER","intrusion_mm":1.65,"start_cut":true,"end_cut":true,"e_mm":1.494,"len_mm":45.3,"pts":[[98.0,129.65],[98.0,129.575],[98.0,129.5],[98.0,129.425],[98.0,129.35],[98.0,116.0],[129.35,116.0],[129.425,116.0],[129.5,116.0],[129.575,116.0],[129.65,116.0]]},{"q":3,"type":"Inner wall","protected":false,"reason":"","yield_neighbors":[2,4],"yield_reason":"SEAM_STAGGER","intrusion_mm":1.65,"start_cut":true,"end_cut":true,"e_mm":1.4641,"len_mm":44.4,"pts":[[129.65,116.45],[129.575,116.45],[129.5,116.45],[129.425,116.45],[129.35,116.45],[98.45,116.45],[98.45,129.35],[98.45,129.425],[98.45,129.5],[98.45,129.575],[98.45,129.65]]},{"q":3,"type":"Bottom surface","protected":false,"reason":"","yield_neighbors":[4],"yield_reason":"SEAM_STAGGER","intrusion_mm":1.65,"start_cut":false,"end_cut":true,"e_mm":1.006,"len_mm":30.45,"pts":[[99.2,120.5],[129.35,120.5],[129.425,120.5],[129.5,120.5],[129.575,120.5],[129.65,120.5]]},{"q":3,"type":"Bottom surface","protected":false,"reason":"","yield_neighbors":[4],"yield_reason":"SEAM_STAGGER","intrusion_mm":1.65,"start_cut":false,"end_cut":true,"e_mm":1.006,"len_mm":30.45,"pts":[[99.2,123.0],[129.35,123.0],[129.425,123.0],[129.5,123.0],[129.575,123.0],[129.65,123.0]]},{"q":3,"type":"Bottom surface","protected":false,"reason":"","yield_neighbors":[4],"yield_reason":"SEAM_STAGGER","intrusion_mm":1.65,"start_cut":false,"end_cut":true,"e_mm":1.006,"len_mm":30.45,"pts":[[99.2,125.5],[129.35,125.5],[129.425,125.5],[129.5,125.5],[129.575,125.5],[129.65,125.5]]},{"q":3,"type":"Bottom surface","protected":false,"reason":"","yield_neighbors":[1],"yield_reason":"SEAM_STAGGER","intrusion_mm":1.65,"start_cut":false,"end_cut":true,"e_mm":1.006,"len_mm":30.45,"pts":[[99.2,128.0],[129.35,128.0],[129.425,128.0],[129.5,128.0],[129.575,128.0],[129.65,128.0]]},{"q":4,"type":"Outer wall","protected":false,"reason":"","yield_neighbors":[1],"yield_reason":"SEAM_STAGGER","intrusion_mm":1.65,"start_cut":true,"end_cut":true,"e_mm":1.3944,"len_mm":42.3,"pts":[[129.35,116.0],[129.425,116.0],[129.5,116.0],[129.575,116.0],[129.65,116.0],[158.0,116.0],[158.0,129.35],[158.0,129.425],[158.0,129.5],[158.0,129.575],[158.0,129.65]]},{"q":4,"type":"Inner wall","protected":false,"reason":"","yield_neighbors":[1],"yield_reason":"SEAM_STAGGER","intrusion_mm":1.65,"start_cut":true,"end_cut":true,"e_mm":1.3645,"len_mm":41.4,"pts":[[157.55,129.65],[157.55,129.575],[157.55,129.5],[157.55,129.425],[157.55,129.35],[157.55,116.45],[129.65,116.45],[129.575,116.45],[129.5,116.45],[129.425,116.45],[129.35,116.45]]},{"q":4,"type":"Bottom surface","protected":false,"reason":"","yield_neighbors":[],"yield_reason":"","intrusion_mm":0.0,"start_cut":true,"end_cut":false,"e_mm":0.9064,"len_mm":27.45,"pts":[[129.35,120.5],[129.425,120.5],[129.5,120.5],[129.575,120.5],[129.65,120.5],[156.8,120.5]]},{"q":4,"type":"Bottom surface","protected":false,"reason":"","yield_neighbors":[],"yield_reason":"","intrusion_mm":0.0,"start_cut":true,"end_cut":false,"e_mm":0.9064,"len_mm":27.45,"pts":[[129.35,123.0],[129.425,123.0],[129.5,123.0],[129.575,123.0],[129.65,123.0],[156.8,123.0]]},{"q":4,"type":"Bottom surface","protected":false,"reason":"","yield_neighbors":[],"yield_reason":"","intrusion_mm":0.0,"start_cut":true,"end_cut":false,"e_mm":0.9064,"len_mm":27.45,"pts":[[129.35,125.5],[129.425,125.5],[129.5,125.5],[129.575,125.5],[129.65,125.5],[156.8,125.5]]},{"q":4,"type":"Bottom surface","protected":false,"reason":"","yield_neighbors":[],"yield_reason":"","intrusion_mm":0.0,"start_cut":true,"end_cut":false,"e_mm":0.9064,"len_mm":27.45,"pts":[[129.35,128.0],[129.425,128.0],[129.5,128.0],[129.575,128.0],[129.65,128.0],[156.8,128.0]]}]},{"layer":1,"z":0.4,"x_split":126.5,"y_split":126.5,"dx_stagger":-1.5,"dy_stagger":-1.5,"prev_x_split":129.5,"prev_y_split":129.5,"seam_cuts":15,"bridges_protected":0,"internal_bridges_protected":0,"overhangs_protected":0,"cut_points":[[158.0,126.5,"Y"],[126.5,116.0,"X"],[98.0,126.5,"Y"],[126.5,140.0,"X"],[108.0,126.5,"Y"],[112.0,126.5,"Y"],[116.0,126.5,"Y"],[120.0,126.5,"Y"],[124.0,126.5,"Y"],[128.0,126.5,"Y"],[132.0,126.5,"Y"],[136.0,126.5,"Y"],[140.0,126.5,"Y"],[144.0,126.5,"Y"],[148.0,126.5,"Y"]],"bbox":[98.0,116.0,158.0,140.0],"paths":[{"q":1,"type":"Outer wall","protected":false,"reason":"","yield_neighbors":[2,4],"yield_reason":"SEAM_STAGGER","intrusion_mm":1.65,"start_cut":true,"end_cut":true,"e_mm":1.494,"len_mm":45.3,"pts":[[126.35,140.0],[126.425,140.0],[126.5,140.0],[126.575,140.0],[126.65,140.0],[154.0,140.0],[158.0,140.0],[158.0,126.65],[158.0,126.575],[158.0,126.5],[158.0,126.425],[158.0,126.35]]},{"q":1,"type":"Internal solid infill","protected":false,"reason":"","yield_neighbors":[4],"yield_reason":"SEAM_STAGGER","intrusion_mm":1.65,"start_cut":true,"end_cut":false,"e_mm":0.415,"len_mm":12.65,"pts":[[128.0,126.35],[128.0,126.425],[128.0,126.5],[128.0,126.575],[128.0,126.65],[128.0,139.0]]},{"q":1,"type":"Internal solid infill","protected":false,"reason":"","yield_neighbors":[4],"yield_reason":"SEAM_STAGGER","intrusion_mm":1.65,"start_cut":true,"end_cut":false,"e_mm":0.415,"len_mm":12.65,"pts":[[132.0,126.35],[132.0,126.425],[132.0,126.5],[132.0,126.575],[132.0,126.65],[132.0,139.0]]},{"q":1,"type":"Internal solid infill","protected":false,"reason":"","yield_neighbors":[4],"yield_reason":"SEAM_STAGGER","intrusion_mm":1.65,"start_cut":true,"end_cut":false,"e_mm":0.415,"len_mm":12.65,"pts":[[136.0,126.35],[136.0,126.425],[136.0,126.5],[136.0,126.575],[136.0,126.65],[136.0,139.0]]},{"q":1,"type":"Internal solid infill","protected":false,"reason":"","yield_neighbors":[4],"yield_reason":"SEAM_STAGGER","intrusion_mm":1.65,"start_cut":true,"end_cut":false,"e_mm":0.415,"len_mm":12.65,"pts":[[140.0,126.35],[140.0,126.425],[140.0,126.5],[140.0,126.575],[140.0,126.65],[140.0,139.0]]},{"q":1,"type":"Internal solid infill","protected":false,"reason":"","yield_neighbors":[4],"yield_reason":"SEAM_STAGGER","intrusion_mm":1.65,"start_cut":true,"end_cut":false,"e_mm":0.415,"len_mm":12.65,"pts":[[144.0,126.35],[144.0,126.425],[144.0,126.5],[144.0,126.575],[144.0,126.65],[144.0,139.0]]},{"q":1,"type":"Internal solid infill","protected":false,"reason":"","yield_neighbors":[4],"yield_reason":"SEAM_STAGGER","intrusion_mm":1.65,"start_cut":true,"end_cut":false,"e_mm":0.415,"len_mm":12.65,"pts":[[148.0,126.35],[148.0,126.425],[148.0,126.5],[148.0,126.575],[148.0,126.65],[148.0,139.0]]},{"q":2,"type":"Outer wall","protected":false,"reason":"","yield_neighbors":[3],"yield_reason":"SEAM_STAGGER","intrusion_mm":1.65,"start_cut":true,"end_cut":true,"e_mm":1.3944,"len_mm":42.3,"pts":[[98.0,126.35],[98.0,126.425],[98.0,126.5],[98.0,126.575],[98.0,126.65],[98.0,140.0],[126.35,140.0],[126.425,140.0],[126.5,140.0],[126.575,140.0],[126.65,140.0]]},{"q":2,"type":"Internal solid infill","protected":false,"reason":"","yield_neighbors":[3],"yield_reason":"SEAM_STAGGER","intrusion_mm":1.65,"start_cut":true,"end_cut":false,"e_mm":0.415,"len_mm":12.65,"pts":[[108.0,126.35],[108.0,126.425],[108.0,126.5],[108.0,126.575],[108.0,126.65],[108.0,139.0]]},{"q":2,"type":"Internal solid infill","protected":false,"reason":"","yield_neighbors":[3],"yield_reason":"SEAM_STAGGER","intrusion_mm":1.65,"start_cut":true,"end_cut":false,"e_mm":0.415,"len_mm":12.65,"pts":[[112.0,126.35],[112.0,126.425],[112.0,126.5],[112.0,126.575],[112.0,126.65],[112.0,139.0]]},{"q":2,"type":"Internal solid infill","protected":false,"reason":"","yield_neighbors":[3],"yield_reason":"SEAM_STAGGER","intrusion_mm":1.65,"start_cut":true,"end_cut":false,"e_mm":0.415,"len_mm":12.65,"pts":[[116.0,126.35],[116.0,126.425],[116.0,126.5],[116.0,126.575],[116.0,126.65],[116.0,139.0]]},{"q":2,"type":"Internal solid infill","protected":false,"reason":"","yield_neighbors":[3],"yield_reason":"SEAM_STAGGER","intrusion_mm":1.65,"start_cut":true,"end_cut":false,"e_mm":0.415,"len_mm":12.65,"pts":[[120.0,126.35],[120.0,126.425],[120.0,126.5],[120.0,126.575],[120.0,126.65],[120.0,139.0]]},{"q":2,"type":"Internal solid infill","protected":false,"reason":"","yield_neighbors":[3],"yield_reason":"SEAM_STAGGER","intrusion_mm":1.65,"start_cut":true,"end_cut":false,"e_mm":0.415,"len_mm":12.65,"pts":[[124.0,126.35],[124.0,126.425],[124.0,126.5],[124.0,126.575],[124.0,126.65],[124.0,139.0]]},{"q":3,"type":"Outer wall","protected":false,"reason":"","yield_neighbors":[],"yield_reason":"","intrusion_mm":0.0,"start_cut":true,"end_cut":true,"e_mm":1.2948,"len_mm":39.3,"pts":[[126.65,116.0],[126.575,116.0],[126.5,116.0],[126.425,116.0],[126.35,116.0],[98.0,116.0],[98.0,126.35],[98.0,126.425],[98.0,126.5],[98.0,126.575],[98.0,126.65]]},{"q":3,"type":"Internal solid infill","protected":false,"reason":"","yield_neighbors":[],"yield_reason":"","intrusion_mm":0.0,"start_cut":false,"end_cut":true,"e_mm":0.3154,"len_mm":9.65,"pts":[[108.0,117.0],[108.0,126.35],[108.0,126.425],[108.0,126.5],[108.0,126.575],[108.0,126.65]]},{"q":3,"type":"Internal solid infill","protected":false,"reason":"","yield_neighbors":[],"yield_reason":"","intrusion_mm":0.0,"start_cut":false,"end_cut":true,"e_mm":0.3154,"len_mm":9.65,"pts":[[112.0,117.0],[112.0,126.35],[112.0,126.425],[112.0,126.5],[112.0,126.575],[112.0,126.65]]},{"q":3,"type":"Internal solid infill","protected":false,"reason":"","yield_neighbors":[],"yield_reason":"","intrusion_mm":0.0,"start_cut":false,"end_cut":true,"e_mm":0.3154,"len_mm":9.65,"pts":[[116.0,117.0],[116.0,126.35],[116.0,126.425],[116.0,126.5],[116.0,126.575],[116.0,126.65]]},{"q":3,"type":"Internal solid infill","protected":false,"reason":"","yield_neighbors":[],"yield_reason":"","intrusion_mm":0.0,"start_cut":false,"end_cut":true,"e_mm":0.3154,"len_mm":9.65,"pts":[[120.0,117.0],[120.0,126.35],[120.0,126.425],[120.0,126.5],[120.0,126.575],[120.0,126.65]]},{"q":3,"type":"Internal solid infill","protected":false,"reason":"","yield_neighbors":[],"yield_reason":"","intrusion_mm":0.0,"start_cut":false,"end_cut":true,"e_mm":0.3154,"len_mm":9.65,"pts":[[124.0,117.0],[124.0,126.35],[124.0,126.425],[124.0,126.5],[124.0,126.575],[124.0,126.65]]},{"q":4,"type":"Outer wall","protected":false,"reason":"","yield_neighbors":[3],"yield_reason":"SEAM_STAGGER","intrusion_mm":1.65,"start_cut":true,"end_cut":true,"e_mm":1.3944,"len_mm":42.3,"pts":[[158.0,126.65],[158.0,126.575],[158.0,126.5],[158.0,126.425],[158.0,126.35],[158.0,116.0],[126.65,116.0],[126.575,116.0],[126.5,116.0],[126.425,116.0],[126.35,116.0]]},{"q":4,"type":"Internal solid infill","protected":false,"reason":"","yield_neighbors":[],"yield_reason":"","intrusion_mm":0.0,"start_cut":false,"end_cut":true,"e_mm":0.3154,"len_mm":9.65,"pts":[[128.0,117.0],[128.0,126.35],[128.0,126.425],[128.0,126.5],[128.0,126.575],[128.0,126.65]]},{"q":4,"type":"Internal solid infill","protected":false,"reason":"","yield_neighbors":[],"yield_reason":"","intrusion_mm":0.0,"start_cut":false,"end_cut":true,"e_mm":0.3154,"len_mm":9.65,"pts":[[132.0,117.0],[132.0,126.35],[132.0,126.425],[132.0,126.5],[132.0,126.575],[132.0,126.65]]},{"q":4,"type":"Internal solid infill","protected":false,"reason":"","yield_neighbors":[],"yield_reason":"","intrusion_mm":0.0,"start_cut":false,"end_cut":true,"e_mm":0.3154,"len_mm":9.65,"pts":[[136.0,117.0],[136.0,126.35],[136.0,126.425],[136.0,126.5],[136.0,126.575],[136.0,126.65]]},{"q":4,"type":"Internal solid infill","protected":false,"reason":"","yield_neighbors":[],"yield_reason":"","intrusion_mm":0.0,"start_cut":false,"end_cut":true,"e_mm":0.3154,"len_mm":9.65,"pts":[[140.0,117.0],[140.0,126.35],[140.0,126.425],[140.0,126.5],[140.0,126.575],[140.0,126.65]]},{"q":4,"type":"Internal solid infill","protected":false,"reason":"","yield_neighbors":[],"yield_reason":"","intrusion_mm":0.0,"start_cut":false,"end_cut":true,"e_mm":0.3154,"len_mm":9.65,"pts":[[144.0,117.0],[144.0,126.35],[144.0,126.425],[144.0,126.5],[144.0,126.575],[144.0,126.65]]},{"q":4,"type":"Internal solid infill","protected":false,"reason":"","yield_neighbors":[],"yield_reason":"","intrusion_mm":0.0,"start_cut":false,"end_cut":true,"e_mm":0.3154,"len_mm":9.65,"pts":[[148.0,117.0],[148.0,126.35],[148.0,126.425],[148.0,126.5],[148.0,126.575],[148.0,126.65]]}]},{"layer":3,"z":0.8,"x_split":126.5,"y_split":126.5,"dx_stagger":-1.5,"dy_stagger":-1.5,"prev_x_split":129.5,"prev_y_split":129.5,"seam_cuts":4,"bridges_protected":0,"internal_bridges_protected":6,"overhangs_protected":0,"cut_points":[[158.0,126.5,"Y"],[126.5,116.0,"X"],[98.0,126.5,"Y"],[126.5,140.0,"X"]],"bbox":[98.0,116.0,158.0,140.0],"paths":[{"q":1,"type":"Outer wall","protected":false,"reason":"","yield_neighbors":[2,4],"yield_reason":"SEAM_STAGGER","intrusion_mm":1.65,"start_cut":true,"end_cut":true,"e_mm":1.494,"len_mm":45.3,"pts":[[126.35,140.0],[126.425,140.0],[126.5,140.0],[126.575,140.0],[126.65,140.0],[154.0,140.0],[158.0,140.0],[158.0,126.65],[158.0,126.575],[158.0,126.5],[158.0,126.425],[158.0,126.35]]},{"q":1,"type":"Internal bridge","protected":true,"reason":"INTERNAL_BRIDGE","yield_neighbors":[2],"yield_reason":"INTERNAL_BRIDGE","intrusion_mm":12.0,"start_cut":false,"end_cut":false,"e_mm":0.8134,"len_mm":24.5,"pts":[[116.0,130.0],[140.0,130.0],[140.0,130.5]]},{"q":1,"type":"Internal bridge","protected":true,"reason":"INTERNAL_BRIDGE","yield_neighbors":[2],"yield_reason":"INTERNAL_BRIDGE","intrusion_mm":12.0,"start_cut":false,"end_cut":false,"e_mm":0.8134,"len_mm":24.5,"pts":[[116.0,131.0],[140.0,131.0],[140.0,131.5]]},{"q":1,"type":"Internal bridge","protected":true,"reason":"INTERNAL_BRIDGE","yield_neighbors":[2],"yield_reason":"INTERNAL_BRIDGE","intrusion_mm":12.0,"start_cut":false,"end_cut":false,"e_mm":0.8134,"len_mm":24.5,"pts":[[116.0,132.0],[140.0,132.0],[140.0,132.5]]},{"q":2,"type":"Outer wall","protected":false,"reason":"","yield_neighbors":[3],"yield_reason":"SEAM_STAGGER","intrusion_mm":1.65,"start_cut":true,"end_cut":true,"e_mm":1.3944,"len_mm":42.3,"pts":[[98.0,126.35],[98.0,126.425],[98.0,126.5],[98.0,126.575],[98.0,126.65],[98.0,140.0],[126.35,140.0],[126.425,140.0],[126.5,140.0],[126.575,140.0],[126.65,140.0]]},{"q":2,"type":"Internal bridge","protected":true,"reason":"INTERNAL_BRIDGE","yield_neighbors":[1],"yield_reason":"INTERNAL_BRIDGE","intrusion_mm":12.0,"start_cut":false,"end_cut":false,"e_mm":0.8134,"len_mm":24.5,"pts":[[140.0,130.5],[116.0,130.5],[116.0,131.0]]},{"q":2,"type":"Internal bridge","protected":true,"reason":"INTERNAL_BRIDGE","yield_neighbors":[1],"yield_reason":"INTERNAL_BRIDGE","intrusion_mm":12.0,"start_cut":false,"end_cut":false,"e_mm":0.8134,"len_mm":24.5,"pts":[[140.0,131.5],[116.0,131.5],[116.0,132.0]]},{"q":2,"type":"Internal bridge","protected":true,"reason":"INTERNAL_BRIDGE","yield_neighbors":[1],"yield_reason":"INTERNAL_BRIDGE","intrusion_mm":12.0,"start_cut":false,"end_cut":false,"e_mm":0.7968,"len_mm":24.0,"pts":[[140.0,132.5],[116.0,132.5]]},{"q":3,"type":"Outer wall","protected":false,"reason":"","yield_neighbors":[],"yield_reason":"","intrusion_mm":0.0,"start_cut":true,"end_cut":true,"e_mm":1.2948,"len_mm":39.3,"pts":[[126.65,116.0],[126.575,116.0],[126.5,116.0],[126.425,116.0],[126.35,116.0],[98.0,116.0],[98.0,126.35],[98.0,126.425],[98.0,126.5],[98.0,126.575],[98.0,126.65]]},{"q":4,"type":"Outer wall","protected":false,"reason":"","yield_neighbors":[3],"yield_reason":"SEAM_STAGGER","intrusion_mm":1.65,"start_cut":true,"end_cut":true,"e_mm":1.3944,"len_mm":42.3,"pts":[[158.0,126.65],[158.0,126.575],[158.0,126.5],[158.0,126.425],[158.0,126.35],[158.0,116.0],[126.65,116.0],[126.575,116.0],[126.5,116.0],[126.425,116.0],[126.35,116.0]]}]},{"layer":4,"z":1.0,"x_split":129.5,"y_split":129.5,"dx_stagger":1.5,"dy_stagger":1.5,"prev_x_split":126.5,"prev_y_split":126.5,"seam_cuts":4,"bridges_protected":6,"internal_bridges_protected":0,"overhangs_protected":1,"cut_points":[[158.0,129.5,"Y"],[129.5,116.0,"X"],[98.0,129.5,"Y"],[129.5,140.0,"X"]],"bbox":[98.0,116.0,158.0,140.0],"paths":[{"q":1,"type":"Outer wall","protected":false,"reason":"","yield_neighbors":[],"yield_reason":"","intrusion_mm":0.0,"start_cut":true,"end_cut":true,"e_mm":1.2948,"len_mm":39.3,"pts":[[129.35,140.0],[129.425,140.0],[129.5,140.0],[129.575,140.0],[129.65,140.0],[154.0,140.0],[158.0,140.0],[158.0,129.65],[158.0,129.575],[158.0,129.5],[158.0,129.425],[158.0,129.35]]},{"q":1,"type":"Bridge","protected":true,"reason":"BRIDGE","yield_neighbors":[2],"yield_reason":"BRIDGE","intrusion_mm":7.0,"start_cut":false,"end_cut":false,"e_mm":0.4797,"len_mm":14.45,"pts":[[121.0,131.0],[135.0,131.0],[135.0,131.45]]},{"q":1,"type":"Bridge","protected":true,"reason":"BRIDGE","yield_neighbors":[2],"yield_reason":"BRIDGE","intrusion_mm":7.0,"start_cut":false,"end_cut":false,"e_mm":0.4797,"len_mm":14.45,"pts":[[121.0,131.9],[135.0,131.9],[135.0,132.35]]},{"q":2,"type":"Outer wall","protected":false,"reason":"","yield_neighbors":[1],"yield_reason":"SEAM_STAGGER","intrusion_mm":1.65,"start_cut":true,"end_cut":true,"e_mm":1.3944,"len_mm":42.3,"pts":[[98.0,129.35],[98.0,129.425],[98.0,129.5],[98.0,129.575],[98.0,129.65],[98.0,140.0],[129.35,140.0],[129.425,140.0],[129.5,140.0],[129.575,140.0],[129.65,140.0]]},{"q":2,"type":"Bridge","protected":true,"reason":"BRIDGE","yield_neighbors":[1],"yield_reason":"BRIDGE","intrusion_mm":7.0,"start_cut":false,"end_cut":false,"e_mm":0.4797,"len_mm":14.45,"pts":[[135.0,131.45],[121.0,131.45],[121.0,131.9]]},{"q":2,"type":"Bridge","protected":true,"reason":"BRIDGE","yield_neighbors":[1],"yield_reason":"BRIDGE","intrusion_mm":7.0,"start_cut":false,"end_cut":false,"e_mm":0.4648,"len_mm":14.0,"pts":[[135.0,132.35],[121.0,132.35]]},{"q":3,"type":"Outer wall","protected":false,"reason":"","yield_neighbors":[2,4],"yield_reason":"SEAM_STAGGER","intrusion_mm":1.65,"start_cut":true,"end_cut":true,"e_mm":1.494,"len_mm":45.3,"pts":[[129.65,116.0],[129.575,116.0],[129.5,116.0],[129.425,116.0],[129.35,116.0],[98.0,116.0],[98.0,129.35],[98.0,129.425],[98.0,129.5],[98.0,129.575],[98.0,129.65]]},{"q":3,"type":"Overhang wall","protected":true,"reason":"OVERHANG_WALL","yield_neighbors":[4],"yield_reason":"OVERHANG_WALL","intrusion_mm":4.0,"start_cut":false,"end_cut":false,"e_mm":0.2738,"len_mm":8.246,"pts":[[124.0,123.0],[128.0,124.0],[132.0,123.0]]},{"q":3,"type":"Bridge","protected":true,"reason":"BRIDGE","yield_neighbors":[4],"yield_reason":"BRIDGE","intrusion_mm":4.0,"start_cut":false,"end_cut":false,"e_mm":0.2656,"len_mm":8.0,"pts":[[124.0,121.0],[132.0,121.0]]},{"q":4,"type":"Outer wall","protected":false,"reason":"","yield_neighbors":[1],"yield_reason":"SEAM_STAGGER","intrusion_mm":1.65,"start_cut":true,"end_cut":true,"e_mm":1.3944,"len_mm":42.3,"pts":[[158.0,129.65],[158.0,129.575],[158.0,129.5],[158.0,129.425],[158.0,129.35],[158.0,116.0],[129.65,116.0],[129.575,116.0],[129.5,116.0],[129.425,116.0],[129.35,116.0]]},{"q":4,"type":"Bridge","protected":true,"reason":"BRIDGE","yield_neighbors":[3],"yield_reason":"BRIDGE","intrusion_mm":4.0,"start_cut":false,"end_cut":false,"e_mm":0.2656,"len_mm":8.0,"pts":[[124.0,120.55],[132.0,120.55]]}]}]};
+const cv = document.getElementById('cv');
+const ctx = cv.getContext('2d');
+const sel = document.getElementById('layerSel');
+
+let curIdx = 0;
+let cam = { x: DATA.cx, y: DATA.cy, scale: 6.0 };
+let dragging = false, lastMouse = null;
+let hoveredPath = null;
+
+DATA.layers.forEach((l, i) => {
+  const opt = document.createElement('option');
+  opt.value = i;
+  opt.textContent = `L${l.layer} (Z=${l.z.toFixed(2)}mm, Δ=${l.dx_stagger >= 0 ? '+' : ''}${l.dx_stagger.toFixed(2)}, B=${l.bridges_protected}+${l.internal_bridges_protected})`;
+  sel.appendChild(opt);
+});
+
+function resize() {
+  const r = cv.parentElement.getBoundingClientRect();
+  const dpr = window.devicePixelRatio || 1;
+  cv.width = Math.max(1, Math.floor(r.width * dpr));
+  cv.height = Math.max(1, Math.floor(r.height * dpr));
+  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  draw();
+}
+
+function w2s(wx, wy) {
+  const w = cv.clientWidth, h = cv.clientHeight;
+  return [w * 0.5 + (wx - cam.x) * cam.scale, h * 0.5 - (wy - cam.y) * cam.scale];
+}
+function s2w(sx, sy) {
+  const w = cv.clientWidth, h = cv.clientHeight;
+  return [cam.x + (sx - w * 0.5) / cam.scale, cam.y - (sy - h * 0.5) / cam.scale];
+}
+
+function fitLayer() {
+  const l = DATA.layers[curIdx];
+  const [x0, y0, x1, y1] = l.bbox;
+  const pad = Math.max(6, (x1 - x0) * 0.12, (y1 - y0) * 0.12);
+  const bw = Math.max(10, (x1 - x0) + 2 * pad);
+  const bh = Math.max(10, (y1 - y0) + 2 * pad);
+  cam.x = 0.5 * (x0 + x1);
+  cam.y = 0.5 * (y0 + y1);
+  cam.scale = Math.min(cv.clientWidth / bw, cv.clientHeight / bh);
+  draw();
+}
+
+function zoomSeam() {
+  const span = Math.max(16, DATA.delta_mm * 8, DATA.max_reach_mm * 3.5);
+  cam.x = DATA.cx;
+  cam.y = DATA.cy;
+  cam.scale = Math.min(cv.clientWidth / span, cv.clientHeight / span);
+  draw();
+}
+
+function renderSidebar() {
+  const l = DATA.layers[curIdx];
+  const qCounts = {1:0, 2:0, 3:0, 4:0};
+  l.paths.forEach(p => qCounts[p.q]++);
+  [1,2,3,4].forEach(q => document.getElementById('cntQ'+q).textContent = `${qCounts[q]} paths`);
+
+  document.getElementById('layerMetrics').innerHTML = `
+    <span class="k">Layer / Z</span><span class="v">L${l.layer} / ${l.z.toFixed(2)} mm</span>
+    <span class="k">X / Y Split</span><span class="v">${l.x_split.toFixed(2)} / ${l.y_split.toFixed(2)}</span>
+    <span class="k">Stagger Δ</span><span class="v">${l.dx_stagger >= 0 ? '+' : ''}${l.dx_stagger.toFixed(2)} mm</span>
+    <span class="k">Seam Cuts</span><span class="v">${l.seam_cuts}</span>
+    <span class="k">Bridges Intact</span><span class="v">${l.bridges_protected}</span>
+    <span class="k">Int. Bridges Intact</span><span class="v">${l.internal_bridges_protected}</span>
+    <span class="k">Overhangs Intact</span><span class="v">${l.overhangs_protected}</span>
+  `;
+
+  const st = DATA.stats;
+  const reachCls = st.reach_violation_count === 0 ? 'ok' : 'warn';
+  const reachTxt = st.reach_violation_count === 0 ? 'PASS' : `WARN (${st.reach_violation_count})`;
+  document.getElementById('jobMetrics').innerHTML = `
+    <span class="k">Total Layers</span><span class="v">${st.layer_count}</span>
+    <span class="k">Overlap / Fade</span><span class="v">${DATA.overlap_mm.toFixed(2)}mm / ${DATA.flow_fade ? 'ON' : 'OFF'}</span>
+    <span class="k">E Delta</span><span class="v">${st.e_delta_pct >= 0 ? '+' : ''}${st.e_delta_pct.toFixed(2)}%</span>
+    <span class="k">Est. Parallel</span><span class="v">${st.est_quad_parallel_s.toFixed(1)} s (${st.est_parallel_speedup_x.toFixed(2)}x)</span>
+    <span class="k">Est. P1S Sim</span><span class="v">${st.est_single_nozzle_sim_s.toFixed(1)} s</span>
+    <span class="k">Reach ≤${DATA.max_reach_mm}mm</span><span class="v"><span class="badge ${reachCls}">${reachTxt}</span></span>
+  `;
+}
+
+function draw() {
+  const w = cv.clientWidth, h = cv.clientHeight;
+  ctx.clearRect(0, 0, w, h);
+  ctx.fillStyle = '#121212';
+  ctx.fillRect(0, 0, w, h);
+
+  const l = DATA.layers[curIdx];
+  const [vx0, vy1] = s2w(0, 0);
+  const [vx1, vy0] = s2w(w, h);
+
+  // Subtle 5mm / 10mm grid
+  const step = cam.scale > 14 ? 1 : (cam.scale > 5 ? 5 : 10);
+  ctx.strokeStyle = '#1b1b1b';
+  ctx.lineWidth = 1;
+  ctx.beginPath();
+  for (let gx = Math.floor(vx0 / step) * step; gx <= vx1; gx += step) {
+    const [sx] = w2s(gx, 0);
+    ctx.moveTo(sx, 0); ctx.lineTo(sx, h);
+  }
+  for (let gy = Math.floor(vy0 / step) * step; gy <= vy1; gy += step) {
+    const [, sy] = w2s(0, gy);
+    ctx.moveTo(0, sy); ctx.lineTo(w, sy);
+  }
+  ctx.stroke();
+
+  // ±Max Reach Corridor around nominal center
+  if (document.getElementById('chkReach').checked) {
+    const r = DATA.max_reach_mm;
+    const [rx0, ry1] = w2s(DATA.cx - r, DATA.cy + r);
+    const [rx1, ry0] = w2s(DATA.cx + r, DATA.cy - r);
+    ctx.fillStyle = 'rgba(242, 108, 29, 0.04)';
+    ctx.fillRect(rx0, 0, rx1 - rx0, h);
+    ctx.fillRect(0, ry1, w, ry0 - ry1);
+    ctx.strokeStyle = 'rgba(242, 108, 29, 0.25)';
+    ctx.setLineDash([2, 4]);
+    ctx.beginPath();
+    ctx.moveTo(rx0, 0); ctx.lineTo(rx0, h);
+    ctx.moveTo(rx1, 0); ctx.lineTo(rx1, h);
+    ctx.moveTo(0, ry0); ctx.lineTo(w, ry0);
+    ctx.moveTo(0, ry1); ctx.lineTo(w, ry1);
+    ctx.stroke();
+    ctx.setLineDash([]);
+  }
+
+  // Nominal bed center lines x=cx, y=cy
+  const [ncx, ncy] = w2s(DATA.cx, DATA.cy);
+  ctx.strokeStyle = '#4a4a4a';
+  ctx.lineWidth = 1;
+  ctx.setLineDash([2, 4]);
+  ctx.beginPath();
+  ctx.moveTo(ncx, 0); ctx.lineTo(ncx, h);
+  ctx.moveTo(0, ncy); ctx.lineTo(w, ncy);
+  ctx.stroke();
+  ctx.setLineDash([]);
+
+  // Previous layer stagger split lines (ghost)
+  if (document.getElementById('chkPrevSeam').checked && l.prev_x_split !== null) {
+    const [px, py] = w2s(l.prev_x_split, l.prev_y_split);
+    ctx.strokeStyle = 'rgba(180, 180, 180, 0.28)';
+    ctx.lineWidth = 1;
+    ctx.setLineDash([4, 4]);
+    ctx.beginPath();
+    ctx.moveTo(px, 0); ctx.lineTo(px, h);
+    ctx.moveTo(0, py); ctx.lineTo(w, py);
+    ctx.stroke();
+    ctx.setLineDash([]);
+  }
+
+  // Active staggered split lines
+  const [asx, asy] = w2s(l.x_split, l.y_split);
+  ctx.strokeStyle = '#f26c1d';
+  ctx.lineWidth = 1.4;
+  ctx.setLineDash([6, 4]);
+  ctx.beginPath();
+  ctx.moveTo(asx, 0); ctx.lineTo(asx, h);
+  ctx.moveTo(0, asy); ctx.lineTo(w, asy);
+  ctx.stroke();
+  ctx.setLineDash([]);
+
+  // Optional intra-quadrant travel lines
+  if (document.getElementById('chkTravels').checked) {
+    const lastByQ = {};
+    ctx.lineWidth = 0.8;
+    ctx.setLineDash([2, 3]);
+    ctx.strokeStyle = 'rgba(200,200,200,0.22)';
+    ctx.beginPath();
+    for (const p of l.paths) {
+      if (lastByQ[p.q]) {
+        const [x0, y0] = w2s(lastByQ[p.q][0], lastByQ[p.q][1]);
+        const [x1, y1] = w2s(p.pts[0][0], p.pts[0][1]);
+        ctx.moveTo(x0, y0); ctx.lineTo(x1, y1);
+      }
+      lastByQ[p.q] = p.pts[p.pts.length - 1];
+    }
+    ctx.stroke();
+    ctx.setLineDash([]);
+  }
+
+  const emphBridges = document.getElementById('chkBridges').checked;
+  const baseLW = Math.max(1.1, Math.min(4.5, cam.scale * 0.28));
+
+  // Pass 1: Normal extrusions
+  for (const p of l.paths) {
+    if (p.protected && emphBridges) continue;
+    ctx.strokeStyle = DATA.colors[p.q];
+    ctx.globalAlpha = (p === hoveredPath) ? 1.0 : 0.84;
+    ctx.lineWidth = (p === hoveredPath) ? baseLW * 2.0 : baseLW;
+    ctx.lineCap = 'round';
+    ctx.lineJoin = 'round';
+    ctx.beginPath();
+    p.pts.forEach((pt, idx) => {
+      const [sx, sy] = w2s(pt[0], pt[1]);
+      if (idx === 0) ctx.moveTo(sx, sy); else ctx.lineTo(sx, sy);
+    });
+    ctx.stroke();
+  }
+  ctx.globalAlpha = 1.0;
+
+  // Pass 2: Protected intact bridges / internal bridges / overhangs with white halo + anchor dots
+  if (emphBridges) {
+    for (const p of l.paths) {
+      if (!p.protected) continue;
+      // Halo
+      ctx.strokeStyle = 'rgba(255, 255, 255, 0.72)';
+      ctx.lineWidth = baseLW * 2.5;
+      ctx.lineCap = 'round';
+      ctx.lineJoin = 'round';
+      ctx.beginPath();
+      p.pts.forEach((pt, idx) => {
+        const [sx, sy] = w2s(pt[0], pt[1]);
+        if (idx === 0) ctx.moveTo(sx, sy); else ctx.lineTo(sx, sy);
+      });
+      ctx.stroke();
+
+      // Core owner quadrant color
+      ctx.strokeStyle = DATA.colors[p.q];
+      ctx.lineWidth = baseLW * 1.4;
+      ctx.stroke();
+
+      // Anchor endpoint markers
+      const p0 = p.pts[0], p1 = p.pts[p.pts.length - 1];
+      for (const ep of [p0, p1]) {
+        const [ex, ey] = w2s(ep[0], ep[1]);
+        ctx.fillStyle = '#ffffff';
+        ctx.beginPath();
+        ctx.arc(ex, ey, Math.max(2.2, baseLW * 0.8), 0, Math.PI * 2);
+        ctx.fill();
+      }
+    }
+  }
+
+  // Seam cut ticks
+  if (document.getElementById('chkCuts').checked) {
+    ctx.fillStyle = '#ffffff';
+    ctx.strokeStyle = '#121212';
+    ctx.lineWidth = 1;
+    for (const [cxp, cyp] of l.cut_points) {
+      const [sx, sy] = w2s(cxp, cyp);
+      ctx.beginPath();
+      ctx.arc(sx, sy, 2.5, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.stroke();
+    }
+  }
+
+  // Labels on active split axes
+  ctx.fillStyle = '#f26c1d';
+  ctx.font = '11px Consolas, monospace';
+  ctx.fillText(`X_SPLIT=${l.x_split.toFixed(2)} (Δ${l.dx_stagger>=0?'+':''}${l.dx_stagger.toFixed(2)})`, asx + 6, 16);
+  ctx.fillText(`Y_SPLIT=${l.y_split.toFixed(2)} (Δ${l.dy_stagger>=0?'+':''}${l.dy_stagger.toFixed(2)})`, 8, asy - 6);
+}
+
+function pointSegDist(px, py, x0, y0, x1, y1) {
+  const dx = x1 - x0, dy = y1 - y0;
+  const l2 = dx * dx + dy * dy;
+  if (l2 < 1e-12) return Math.hypot(px - x0, py - y0);
+  const t = Math.max(0, Math.min(1, ((px - x0) * dx + (py - y0) * dy) / l2));
+  return Math.hypot(px - (x0 + t * dx), py - (y0 + t * dy));
+}
+
+function findHovered(wx, wy) {
+  const l = DATA.layers[curIdx];
+  let best = null, bestD = 8.0 / cam.scale;
+  for (const p of l.paths) {
+    for (let i = 0; i < p.pts.length - 1; i++) {
+      const d = pointSegDist(wx, wy, p.pts[i][0], p.pts[i][1], p.pts[i+1][0], p.pts[i+1][1]);
+      if (d < bestD) { bestD = d; best = p; }
+    }
+  }
+  return best;
+}
+
+cv.addEventListener('wheel', e => {
+  e.preventDefault();
+  const r = cv.getBoundingClientRect();
+  const mx = e.clientX - r.left, my = e.clientY - r.top;
+  const [wx, wy] = s2w(mx, my);
+  const factor = e.deltaY < 0 ? 1.18 : 1 / 1.18;
+  cam.scale = Math.max(0.5, Math.min(180, cam.scale * factor));
+  const [nx, ny] = s2w(mx, my);
+  cam.x += wx - nx;
+  cam.y += wy - ny;
+  draw();
+}, { passive: false });
+
+cv.addEventListener('mousedown', e => { dragging = true; lastMouse = [e.clientX, e.clientY]; });
+window.addEventListener('mouseup', () => { dragging = false; });
+window.addEventListener('mousemove', e => {
+  const r = cv.getBoundingClientRect();
+  const mx = e.clientX - r.left, my = e.clientY - r.top;
+  if (dragging && lastMouse) {
+    cam.x -= (e.clientX - lastMouse[0]) / cam.scale;
+    cam.y += (e.clientY - lastMouse[1]) / cam.scale;
+    lastMouse = [e.clientX, e.clientY];
+    draw();
+    return;
+  }
+  if (mx >= 0 && my >= 0 && mx <= r.width && my <= r.height) {
+    const [wx, wy] = s2w(mx, my);
+    document.getElementById('cursorCoord').textContent =
+      `X: ${wx.toFixed(2)} mm  Y: ${wy.toFixed(2)} mm  |  u: ${(wx - DATA.cx).toFixed(2)}  v: ${(wy - DATA.cy).toFixed(2)}`;
+    const hp = findHovered(wx, wy);
+    if (hp !== hoveredPath) {
+      hoveredPath = hp;
+      const hm = document.getElementById('hoverMetrics');
+      if (hp) {
+        const nb = hp.yield_neighbors.length ? hp.yield_neighbors.map(n => 'Q'+n).join(',') : 'None';
+        hm.innerHTML = `
+          <span class="k">Quadrant</span><span class="v" style="color:${DATA.colors[hp.q]}">Q${hp.q}</span>
+          <span class="k">Feature</span><span class="v">${hp.type}</span>
+          <span class="k">Protected</span><span class="v">${hp.protected ? hp.reason : 'No (split)'}</span>
+          <span class="k">Yield</span><span class="v">${nb} (${hp.intrusion_mm.toFixed(2)}mm)</span>
+          <span class="k">Length / E</span><span class="v">${hp.len_mm.toFixed(2)}mm / ${hp.e_mm.toFixed(4)}</span>
+        `;
+      } else {
+        hm.innerHTML = `<span class="k">Status</span><span class="v">Move cursor over path</span>`;
+      }
+      draw();
+    }
+  }
+});
+
+sel.addEventListener('change', () => { curIdx = parseInt(sel.value, 10); renderSidebar(); draw(); });
+document.getElementById('btnPrev').addEventListener('click', () => {
+  curIdx = (curIdx - 1 + DATA.layers.length) % DATA.layers.length;
+  sel.value = curIdx; renderSidebar(); draw();
+});
+document.getElementById('btnNext').addEventListener('click', () => {
+  curIdx = (curIdx + 1) % DATA.layers.length;
+  sel.value = curIdx; renderSidebar(); draw();
+});
+document.getElementById('btnFit').addEventListener('click', fitLayer);
+document.getElementById('btnSeam').addEventListener('click', zoomSeam);
+['chkBridges','chkCuts','chkTravels','chkPrevSeam','chkReach'].forEach(id =>
+  document.getElementById(id).addEventListener('change', draw)
+);
+window.addEventListener('resize', resize);
+
+renderSidebar();
+resize();
+fitLayer();
+</script>
+</body>
+</html>

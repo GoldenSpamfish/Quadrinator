@@ -1,0 +1,318 @@
+{
+  "sc_path": "cad\\asm_toolhead_detail.sc",
+  "pass": false,
+  "elapsed_s": 3.23,
+  "counts": {
+    "total_bodies": 33,
+    "structural_bodies": 33,
+    "grounded_structural": 1,
+    "detached_structural": 32,
+    "detached_islands": 32,
+    "fasteners_audited": 0,
+    "inserts_audited": 0,
+    "bolted_edges": 0,
+    "declared_edges": 0,
+    "critical": 32,
+    "fail": 0,
+    "warn": 0
+  },
+  "detached_islands": [
+    [
+      "CHC_Cu_Sleeve"
+    ],
+    [
+      "CHC_CopperCore"
+    ],
+    [
+      "CHC_CeramicMCH"
+    ],
+    [
+      "CHC_Clip1"
+    ],
+    [
+      "CHC_Clip2"
+    ],
+    [
+      "CHC_Clip3"
+    ],
+    [
+      "CHC_SiliconeSock"
+    ],
+    [
+      "CHC_WireLeadA_Stub"
+    ],
+    [
+      "CHC_WireLeadB_Stub"
+    ],
+    [
+      "CHC_WireZipCollar"
+    ],
+    [
+      "CHC_Heatbreak_Ti"
+    ],
+    [
+      "CHC_Heatbreak_Cu"
+    ],
+    [
+      "CHC_Heatsink"
+    ],
+    [
+      "CHC_Bolt0"
+    ],
+    [
+      "CHC_Bolt1"
+    ],
+    [
+      "CHC_Bolt2"
+    ],
+    [
+      "CHC_Bolt3"
+    ],
+    [
+      "CHC_PTFE_Collet"
+    ],
+    [
+      "CHC_Collet_Clip"
+    ],
+    [
+      "TH_SCS_ThermalRing"
+    ],
+    [
+      "TH_PACF_Saddle"
+    ],
+    [
+      "TH_CPAP_Duct"
+    ],
+    [
+      "Fan_Housing"
+    ],
+    [
+      "Fan_Rotor"
+    ],
+    [
+      "Fan_HubSticker"
+    ],
+    [
+      "Crossing_Lower_Deck"
+    ],
+    [
+      "Crossing_Upper_Deck"
+    ],
+    [
+      "Crossing_M3_Bolt0"
+    ],
+    [
+      "Crossing_M3_Bolt1"
+    ],
+    [
+      "Crossing_M3_Bolt2"
+    ],
+    [
+      "Crossing_M3_Bolt3"
+    ],
+    [
+      "CHC_PTFE_Tube"
+    ]
+  ],
+  "findings": [
+    {
+      "severity": "CRITICAL",
+      "code": "DETACHED_ISLAND",
+      "body": "CHC_Cu_Sleeve",
+      "message": "Detached floating sub-assembly (1 body(s) with ZERO load path to ground): ['CHC_Cu_Sleeve']"
+    },
+    {
+      "severity": "CRITICAL",
+      "code": "DETACHED_ISLAND",
+      "body": "CHC_CopperCore",
+      "message": "Detached floating sub-assembly (1 body(s) with ZERO load path to ground): ['CHC_CopperCore']"
+    },
+    {
+      "severity": "CRITICAL",
+      "code": "DETACHED_ISLAND",
+      "body": "CHC_CeramicMCH",
+      "message": "Detached floating sub-assembly (1 body(s) with ZERO load path to ground): ['CHC_CeramicMCH']"
+    },
+    {
+      "severity": "CRITICAL",
+      "code": "DETACHED_ISLAND",
+      "body": "CHC_Clip1",
+      "message": "Detached floating sub-assembly (1 body(s) with ZERO load path to ground): ['CHC_Clip1']"
+    },
+    {
+      "severity": "CRITICAL",
+      "code": "DETACHED_ISLAND",
+      "body": "CHC_Clip2",
+      "message": "Detached floating sub-assembly (1 body(s) with ZERO load path to ground): ['CHC_Clip2']"
+    },
+    {
+      "severity": "CRITICAL",
+      "code": "DETACHED_ISLAND",
+      "body": "CHC_Clip3",
+      "message": "Detached floating sub-assembly (1 body(s) with ZERO load path to ground): ['CHC_Clip3']"
+    },
+    {
+      "severity": "CRITICAL",
+      "code": "DETACHED_ISLAND",
+      "body": "CHC_SiliconeSock",
+      "message": "Detached floating sub-assembly (1 body(s) with ZERO load path to ground): ['CHC_SiliconeSock']"
+    },
+    {
+      "severity": "CRITICAL",
+      "code": "DETACHED_ISLAND",
+      "body": "CHC_WireLeadA_Stub",
+      "message": "Detached floating sub-assembly (1 body(s) with ZERO load path to ground): ['CHC_WireLeadA_Stub']"
+    },
+    {
+      "severity": "CRITICAL",
+      "code": "DETACHED_ISLAND",
+      "body": "CHC_WireLeadB_Stub",
+      "message": "Detached floating sub-assembly (1 body(s) with ZERO load path to ground): ['CHC_WireLeadB_Stub']"
+    },
+    {
+      "severity": "CRITICAL",
+      "code": "DETACHED_ISLAND",
+      "body": "CHC_WireZipCollar",
+      "message": "Detached floating sub-assembly (1 body(s) with ZERO load path to ground): ['CHC_WireZipCollar']"
+    },
+    {
+      "severity": "CRITICAL",
+      "code": "DETACHED_ISLAND",
+      "body": "CHC_Heatbreak_Ti",
+      "message": "Detached floating sub-assembly (1 body(s) with ZERO load path to ground): ['CHC_Heatbreak_Ti']"
+    },
+    {
+      "severity": "CRITICAL",
+      "code": "DETACHED_ISLAND",
+      "body": "CHC_Heatbreak_Cu",
+      "message": "Detached floating sub-assembly (1 body(s) with ZERO load path to ground): ['CHC_Heatbreak_Cu']"
+    },
+    {
+      "severity": "CRITICAL",
+      "code": "DETACHED_ISLAND",
+      "body": "CHC_Heatsink",
+      "message": "Detached floating sub-assembly (1 body(s) with ZERO load path to ground): ['CHC_Heatsink']"
+    },
+    {
+      "severity": "CRITICAL",
+      "code": "DETACHED_ISLAND",
+      "body": "CHC_Bolt0",
+      "message": "Detached floating sub-assembly (1 body(s) with ZERO load path to ground): ['CHC_Bolt0']"
+    },
+    {
+      "severity": "CRITICAL",
+      "code": "DETACHED_ISLAND",
+      "body": "CHC_Bolt1",
+      "message": "Detached floating sub-assembly (1 body(s) with ZERO load path to ground): ['CHC_Bolt1']"
+    },
+    {
+      "severity": "CRITICAL",
+      "code": "DETACHED_ISLAND",
+      "body": "CHC_Bolt2",
+      "message": "Detached floating sub-assembly (1 body(s) with ZERO load path to ground): ['CHC_Bolt2']"
+    },
+    {
+      "severity": "CRITICAL",
+      "code": "DETACHED_ISLAND",
+      "body": "CHC_Bolt3",
+      "message": "Detached floating sub-assembly (1 body(s) with ZERO load path to ground): ['CHC_Bolt3']"
+    },
+    {
+      "severity": "CRITICAL",
+      "code": "DETACHED_ISLAND",
+      "body": "CHC_PTFE_Collet",
+      "message": "Detached floating sub-assembly (1 body(s) with ZERO load path to ground): ['CHC_PTFE_Collet']"
+    },
+    {
+      "severity": "CRITICAL",
+      "code": "DETACHED_ISLAND",
+      "body": "CHC_Collet_Clip",
+      "message": "Detached floating sub-assembly (1 body(s) with ZERO load path to ground): ['CHC_Collet_Clip']"
+    },
+    {
+      "severity": "CRITICAL",
+      "code": "DETACHED_ISLAND",
+      "body": "TH_SCS_ThermalRing",
+      "message": "Detached floating sub-assembly (1 body(s) with ZERO load path to ground): ['TH_SCS_ThermalRing']"
+    },
+    {
+      "severity": "CRITICAL",
+      "code": "DETACHED_ISLAND",
+      "body": "TH_PACF_Saddle",
+      "message": "Detached floating sub-assembly (1 body(s) with ZERO load path to ground): ['TH_PACF_Saddle']"
+    },
+    {
+      "severity": "CRITICAL",
+      "code": "DETACHED_ISLAND",
+      "body": "TH_CPAP_Duct",
+      "message": "Detached floating sub-assembly (1 body(s) with ZERO load path to ground): ['TH_CPAP_Duct']"
+    },
+    {
+      "severity": "CRITICAL",
+      "code": "DETACHED_ISLAND",
+      "body": "Fan_Housing",
+      "message": "Detached floating sub-assembly (1 body(s) with ZERO load path to ground): ['Fan_Housing']"
+    },
+    {
+      "severity": "CRITICAL",
+      "code": "DETACHED_ISLAND",
+      "body": "Fan_Rotor",
+      "message": "Detached floating sub-assembly (1 body(s) with ZERO load path to ground): ['Fan_Rotor']"
+    },
+    {
+      "severity": "CRITICAL",
+      "code": "DETACHED_ISLAND",
+      "body": "Fan_HubSticker",
+      "message": "Detached floating sub-assembly (1 body(s) with ZERO load path to ground): ['Fan_HubSticker']"
+    },
+    {
+      "severity": "CRITICAL",
+      "code": "DETACHED_ISLAND",
+      "body": "Crossing_Lower_Deck",
+      "message": "Detached floating sub-assembly (1 body(s) with ZERO load path to ground): ['Crossing_Lower_Deck']"
+    },
+    {
+      "severity": "CRITICAL",
+      "code": "DETACHED_ISLAND",
+      "body": "Crossing_Upper_Deck",
+      "message": "Detached floating sub-assembly (1 body(s) with ZERO load path to ground): ['Crossing_Upper_Deck']"
+    },
+    {
+      "severity": "CRITICAL",
+      "code": "DETACHED_ISLAND",
+      "body": "Crossing_M3_Bolt0",
+      "message": "Detached floating sub-assembly (1 body(s) with ZERO load path to ground): ['Crossing_M3_Bolt0']"
+    },
+    {
+      "severity": "CRITICAL",
+      "code": "DETACHED_ISLAND",
+      "body": "Crossing_M3_Bolt1",
+      "message": "Detached floating sub-assembly (1 body(s) with ZERO load path to ground): ['Crossing_M3_Bolt1']"
+    },
+    {
+      "severity": "CRITICAL",
+      "code": "DETACHED_ISLAND",
+      "body": "Crossing_M3_Bolt2",
+      "message": "Detached floating sub-assembly (1 body(s) with ZERO load path to ground): ['Crossing_M3_Bolt2']"
+    },
+    {
+      "severity": "CRITICAL",
+      "code": "DETACHED_ISLAND",
+      "body": "Crossing_M3_Bolt3",
+      "message": "Detached floating sub-assembly (1 body(s) with ZERO load path to ground): ['Crossing_M3_Bolt3']"
+    },
+    {
+      "severity": "CRITICAL",
+      "code": "DETACHED_ISLAND",
+      "body": "CHC_PTFE_Tube",
+      "message": "Detached floating sub-assembly (1 body(s) with ZERO load path to ground): ['CHC_PTFE_Tube']"
+    }
+  ],
+  "load_paths": [
+    {
+      "body": "CHC_Volcano_Nozzle",
+      "depth": 0,
+      "via": "GROUND"
+    }
+  ]
+}

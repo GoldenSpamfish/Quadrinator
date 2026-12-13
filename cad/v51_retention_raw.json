@@ -1,0 +1,1859 @@
+{
+  "sc_path": "cad\\asm_quad_corner_module.sc",
+  "pass": false,
+  "elapsed_s": 76.74,
+  "counts": {
+    "total_bodies": 337,
+    "structural_bodies": 168,
+    "grounded_structural": 13,
+    "detached_structural": 155,
+    "detached_islands": 120,
+    "fasteners_audited": 151,
+    "inserts_audited": 0,
+    "bolted_edges": 51,
+    "declared_edges": 0,
+    "critical": 120,
+    "fail": 8,
+    "warn": 97
+  },
+  "detached_islands": [
+    [
+      "Q1_Bowden_PTFEBoss"
+    ],
+    [
+      "Belt_Tensioner_Body",
+      "Belt_Tensioner_Body (2)",
+      "MGN12H_SteelCore",
+      "MGN12H_SteelCore (2)",
+      "MGN12H_SteelCore (3)",
+      "MGN9_Rail_H",
+      "MGN9_Rail_H (2)",
+      "NEMA17_FrontCap",
+      "NEMA17_FrontCap (2)",
+      "OMRON_D2F_Switch: Imported1",
+      "OMRON_D2F_Switch: Imported1 (2)",
+      "Q1_IdlerX_Bear",
+      "Q1_IdlerY_Bear",
+      "Q1_LGantry_Box",
+      "Q1_POMNut_E",
+      "Q1_POMNut_N",
+      "Q1_SCS_CornerFlexTab",
+      "SCS_MotorShim",
+      "SCS_MotorShim (2)"
+    ],
+    [
+      "CHC_Heatsink",
+      "Crossing_Lower_Deck",
+      "Crossing_Upper_Deck",
+      "Fan_Housing",
+      "MGN9C_SteelCore",
+      "MGN9C_SteelCore (2)",
+      "TH_CPAP_Duct",
+      "TH_SCS_ThermalRing"
+    ],
+    [
+      "CHC_PTFE_Tube"
+    ],
+    [
+      "MGN9H_SteelCore",
+      "MGN9_Rail_C",
+      "Q1_BeltClamp_X",
+      "SCS_Root_Bracket",
+      "SCS_ZTruss_Beam",
+      "ZTruss_RootPlug"
+    ],
+    [
+      "MGN9H_SteelCore (2)",
+      "MGN9_Rail_C (2)",
+      "Q1_BeltClamp_Y",
+      "SCS_Root_Bracket (2)",
+      "SCS_ZTruss_Beam (2)",
+      "ZTruss_RootPlug (2)"
+    ],
+    [
+      "Belt_X_Loop"
+    ],
+    [
+      "Belt_Y_Loop"
+    ],
+    [
+      "Q1_JawCoupler_N"
+    ],
+    [
+      "Q1_JawSpider_N"
+    ],
+    [
+      "Q1_Leadscrew_N"
+    ],
+    [
+      "Q1_JawCoupler_E"
+    ],
+    [
+      "Q1_JawSpider_E"
+    ],
+    [
+      "Q1_Leadscrew_E"
+    ],
+    [
+      "CHC_Volcano_Nozzle"
+    ],
+    [
+      "CHC_Cu_Sleeve"
+    ],
+    [
+      "CHC_CopperCore"
+    ],
+    [
+      "CHC_CeramicMCH"
+    ],
+    [
+      "CHC_Clip1"
+    ],
+    [
+      "CHC_Clip2"
+    ],
+    [
+      "CHC_Clip3"
+    ],
+    [
+      "CHC_SiliconeSock"
+    ],
+    [
+      "CHC_WireLeadA_Stub"
+    ],
+    [
+      "CHC_WireLeadB_Stub"
+    ],
+    [
+      "CHC_WireZipCollar"
+    ],
+    [
+      "CHC_Heatbreak_Ti"
+    ],
+    [
+      "CHC_Heatbreak_Cu"
+    ],
+    [
+      "CHC_PTFE_Collet"
+    ],
+    [
+      "CHC_Collet_Clip"
+    ],
+    [
+      "Fan_Rotor"
+    ],
+    [
+      "Fan_HubSticker"
+    ],
+    [
+      "MGN9C_CapL"
+    ],
+    [
+      "MGN9C_CapR"
+    ],
+    [
+      "MGN9C_WiperL"
+    ],
+    [
+      "MGN9C_WiperR"
+    ],
+    [
+      "MGN9C_CapL (2)"
+    ],
+    [
+      "MGN9C_CapR (2)"
+    ],
+    [
+      "MGN9C_WiperL (2)"
+    ],
+    [
+      "MGN9C_WiperR (2)"
+    ],
+    [
+      "MGN9H_CapL"
+    ],
+    [
+      "MGN9H_CapR"
+    ],
+    [
+      "MGN9H_WiperL"
+    ],
+    [
+      "MGN9H_WiperR"
+    ],
+    [
+      "MGN9H_CapL (2)"
+    ],
+    [
+      "MGN9H_CapR (2)"
+    ],
+    [
+      "MGN9H_WiperL (2)"
+    ],
+    [
+      "MGN9H_WiperR (2)"
+    ],
+    [
+      "MGN12H_CapB"
+    ],
+    [
+      "MGN12H_CapT"
+    ],
+    [
+      "MGN12H_WiperB"
+    ],
+    [
+      "MGN12H_WiperT"
+    ],
+    [
+      "MGN12H_CapB (2)"
+    ],
+    [
+      "MGN12H_CapT (2)"
+    ],
+    [
+      "MGN12H_WiperB (2)"
+    ],
+    [
+      "MGN12H_WiperT (2)"
+    ],
+    [
+      "MGN12H_CapB (3)"
+    ],
+    [
+      "MGN12H_CapT (3)"
+    ],
+    [
+      "MGN12H_WiperB (3)"
+    ],
+    [
+      "MGN12H_WiperT (3)"
+    ],
+    [
+      "NEMA17_RearCap"
+    ],
+    [
+      "NEMA17_Stator"
+    ],
+    [
+      "NEMA17_JST_Housing"
+    ],
+    [
+      "NEMA17_Shaft"
+    ],
+    [
+      "GT2_20T_Pulley"
+    ],
+    [
+      "GT2_Grub1"
+    ],
+    [
+      "GT2_Grub2"
+    ],
+    [
+      "NEMA17_RearCap (2)"
+    ],
+    [
+      "NEMA17_Stator (2)"
+    ],
+    [
+      "NEMA17_JST_Housing (2)"
+    ],
+    [
+      "NEMA17_Shaft (2)"
+    ],
+    [
+      "GT2_20T_Pulley (2)"
+    ],
+    [
+      "GT2_Grub1 (2)"
+    ],
+    [
+      "GT2_Grub2 (2)"
+    ],
+    [
+      "NEMA17_RearCap (3)"
+    ],
+    [
+      "NEMA17_Stator (3)"
+    ],
+    [
+      "NEMA17_JST_Housing (3)"
+    ],
+    [
+      "NEMA17_Shaft (3)"
+    ],
+    [
+      "NEMA17_RearCap (4)"
+    ],
+    [
+      "NEMA17_Stator (4)"
+    ],
+    [
+      "NEMA17_JST_Housing (4)"
+    ],
+    [
+      "NEMA17_Shaft (4)"
+    ],
+    [
+      "NEMA17_RearCap (5)"
+    ],
+    [
+      "NEMA17_Stator (5)"
+    ],
+    [
+      "NEMA17_JST_Housing (5)"
+    ],
+    [
+      "NEMA17_Shaft (5)"
+    ],
+    [
+      "OMRON_D2F_Switch: Imported2"
+    ],
+    [
+      "OMRON_D2F_Switch: Imported3"
+    ],
+    [
+      "OMRON_D2F_Switch: Imported4"
+    ],
+    [
+      "OMRON_D2F_Switch: Imported5"
+    ],
+    [
+      "OMRON_D2F_Switch: Imported2 (2)"
+    ],
+    [
+      "OMRON_D2F_Switch: Imported3 (2)"
+    ],
+    [
+      "OMRON_D2F_Switch: Imported4 (2)"
+    ],
+    [
+      "OMRON_D2F_Switch: Imported5 (2)"
+    ],
+    [
+      "QuadMCU_Pad1"
+    ],
+    [
+      "QuadMCU_Pad1 (2)"
+    ],
+    [
+      "QuadMCU_Pad1 (3)"
+    ],
+    [
+      "QuadMCU_Pad1 (4)"
+    ],
+    [
+      "MCU_TMC5160_X_PCB"
+    ],
+    [
+      "MCU_TMC5160_X_HS"
+    ],
+    [
+      "MCU_TMC5160_Y_PCB"
+    ],
+    [
+      "MCU_TMC5160_Y_HS"
+    ],
+    [
+      "MCU_TMC2209_Z1_HS"
+    ],
+    [
+      "MCU_TMC2209_Z2_HS"
+    ],
+    [
+      "MCU_TMC2209_E_HS"
+    ],
+    [
+      "MCU_Term48V"
+    ],
+    [
+      "MCU_Term48V_Met1"
+    ],
+    [
+      "MCU_Term48V_Met1 (2)"
+    ],
+    [
+      "MCU_Term24V"
+    ],
+    [
+      "MCU_USB_C"
+    ],
+    [
+      "MCU_JST_Hdrs"
+    ],
+    [
+      "MCU_JST_Hdrs (2)"
+    ],
+    [
+      "MCU_JST_Hdrs (3)"
+    ],
+    [
+      "MCU_JST_Hdrs (4)"
+    ],
+    [
+      "MCU_JST_Hdrs (5)"
+    ],
+    [
+      "MCU_STM32_IC"
+    ],
+    [
+      "MCU_Cap1"
+    ],
+    [
+      "MCU_Cap1 (2)"
+    ],
+    [
+      "MCU_Cap1 (3)"
+    ],
+    [
+      "Fan_Rotor (2)"
+    ],
+    [
+      "Fan_HubSticker (2)"
+    ]
+  ],
+  "findings": [
+    {
+      "severity": "FAIL",
+      "code": "ORPHAN_FASTENER",
+      "body": "Bolt_LGMGN12E_2",
+      "message": "Fastener `Bolt_LGMGN12E_2` only engages 1 structural body (['Q1_LGantry_Box']) \u2014 does NOT join two parts!"
+    },
+    {
+      "severity": "FAIL",
+      "code": "ORPHAN_FASTENER",
+      "body": "Bolt_LGMGN12E_3",
+      "message": "Fastener `Bolt_LGMGN12E_3` only engages 1 structural body (['Q1_LGantry_Box']) \u2014 does NOT join two parts!"
+    },
+    {
+      "severity": "CRITICAL",
+      "code": "DETACHED_ISLAND",
+      "body": "Q1_Bowden_PTFEBoss",
+      "message": "Detached floating sub-assembly (1 body(s) with ZERO load path to ground): ['Q1_Bowden_PTFEBoss']"
+    },
+    {
+      "severity": "CRITICAL",
+      "code": "DETACHED_ISLAND",
+      "body": "Q1_LGantry_Box",
+      "message": "Detached floating sub-assembly (19 body(s) with ZERO load path to ground): ['Q1_LGantry_Box', 'Belt_Tensioner_Body', 'Belt_Tensioner_Body (2)', 'MGN12H_SteelCore', 'MGN12H_SteelCore (2)', 'MGN9_Rail_H', 'MGN9_Rail_H (2)', 'NEMA17_FrontCap', 'NEMA17_FrontCap (2)', 'OMRON_D2F_Switch: Imported1', 'OMRON_D2F_Switch: Imported1 (2)', 'Q1_POMNut_E', 'Q1_POMNut_N', 'Q1_SCS_CornerFlexTab', 'SCS_MotorShim', 'SCS_MotorShim (2)', 'Q1_IdlerX_Bear', 'Q1_IdlerY_Bear', 'MGN12H_SteelCore (3)']"
+    },
+    {
+      "severity": "CRITICAL",
+      "code": "DETACHED_ISLAND",
+      "body": "TH_CPAP_Duct",
+      "message": "Detached floating sub-assembly (8 body(s) with ZERO load path to ground): ['TH_CPAP_Duct', 'Crossing_Lower_Deck', 'Crossing_Upper_Deck', 'Fan_Housing', 'MGN9C_SteelCore', 'TH_SCS_ThermalRing', 'MGN9C_SteelCore (2)', 'CHC_Heatsink']"
+    },
+    {
+      "severity": "CRITICAL",
+      "code": "DETACHED_ISLAND",
+      "body": "CHC_PTFE_Tube",
+      "message": "Detached floating sub-assembly (1 body(s) with ZERO load path to ground): ['CHC_PTFE_Tube']"
+    },
+    {
+      "severity": "CRITICAL",
+      "code": "DETACHED_ISLAND",
+      "body": "ZTruss_RootPlug",
+      "message": "Detached floating sub-assembly (6 body(s) with ZERO load path to ground): ['ZTruss_RootPlug', 'SCS_Root_Bracket', 'SCS_ZTruss_Beam', 'MGN9H_SteelCore', 'Q1_BeltClamp_X', 'MGN9_Rail_C']"
+    },
+    {
+      "severity": "CRITICAL",
+      "code": "DETACHED_ISLAND",
+      "body": "ZTruss_RootPlug (2)",
+      "message": "Detached floating sub-assembly (6 body(s) with ZERO load path to ground): ['ZTruss_RootPlug (2)', 'SCS_Root_Bracket (2)', 'SCS_ZTruss_Beam (2)', 'MGN9H_SteelCore (2)', 'Q1_BeltClamp_Y', 'MGN9_Rail_C (2)']"
+    },
+    {
+      "severity": "CRITICAL",
+      "code": "DETACHED_ISLAND",
+      "body": "Belt_X_Loop",
+      "message": "Detached floating sub-assembly (1 body(s) with ZERO load path to ground): ['Belt_X_Loop']"
+    },
+    {
+      "severity": "CRITICAL",
+      "code": "DETACHED_ISLAND",
+      "body": "Belt_Y_Loop",
+      "message": "Detached floating sub-assembly (1 body(s) with ZERO load path to ground): ['Belt_Y_Loop']"
+    },
+    {
+      "severity": "CRITICAL",
+      "code": "DETACHED_ISLAND",
+      "body": "Q1_JawCoupler_N",
+      "message": "Detached floating sub-assembly (1 body(s) with ZERO load path to ground): ['Q1_JawCoupler_N']"
+    },
+    {
+      "severity": "CRITICAL",
+      "code": "DETACHED_ISLAND",
+      "body": "Q1_JawSpider_N",
+      "message": "Detached floating sub-assembly (1 body(s) with ZERO load path to ground): ['Q1_JawSpider_N']"
+    },
+    {
+      "severity": "CRITICAL",
+      "code": "DETACHED_ISLAND",
+      "body": "Q1_Leadscrew_N",
+      "message": "Detached floating sub-assembly (1 body(s) with ZERO load path to ground): ['Q1_Leadscrew_N']"
+    },
+    {
+      "severity": "CRITICAL",
+      "code": "DETACHED_ISLAND",
+      "body": "Q1_JawCoupler_E",
+      "message": "Detached floating sub-assembly (1 body(s) with ZERO load path to ground): ['Q1_JawCoupler_E']"
+    },
+    {
+      "severity": "CRITICAL",
+      "code": "DETACHED_ISLAND",
+      "body": "Q1_JawSpider_E",
+      "message": "Detached floating sub-assembly (1 body(s) with ZERO load path to ground): ['Q1_JawSpider_E']"
+    },
+    {
+      "severity": "CRITICAL",
+      "code": "DETACHED_ISLAND",
+      "body": "Q1_Leadscrew_E",
+      "message": "Detached floating sub-assembly (1 body(s) with ZERO load path to ground): ['Q1_Leadscrew_E']"
+    },
+    {
+      "severity": "CRITICAL",
+      "code": "DETACHED_ISLAND",
+      "body": "CHC_Volcano_Nozzle",
+      "message": "Detached floating sub-assembly (1 body(s) with ZERO load path to ground): ['CHC_Volcano_Nozzle']"
+    },
+    {
+      "severity": "CRITICAL",
+      "code": "DETACHED_ISLAND",
+      "body": "CHC_Cu_Sleeve",
+      "message": "Detached floating sub-assembly (1 body(s) with ZERO load path to ground): ['CHC_Cu_Sleeve']"
+    },
+    {
+      "severity": "CRITICAL",
+      "code": "DETACHED_ISLAND",
+      "body": "CHC_CopperCore",
+      "message": "Detached floating sub-assembly (1 body(s) with ZERO load path to ground): ['CHC_CopperCore']"
+    },
+    {
+      "severity": "CRITICAL",
+      "code": "DETACHED_ISLAND",
+      "body": "CHC_CeramicMCH",
+      "message": "Detached floating sub-assembly (1 body(s) with ZERO load path to ground): ['CHC_CeramicMCH']"
+    },
+    {
+      "severity": "CRITICAL",
+      "code": "DETACHED_ISLAND",
+      "body": "CHC_Clip1",
+      "message": "Detached floating sub-assembly (1 body(s) with ZERO load path to ground): ['CHC_Clip1']"
+    },
+    {
+      "severity": "CRITICAL",
+      "code": "DETACHED_ISLAND",
+      "body": "CHC_Clip2",
+      "message": "Detached floating sub-assembly (1 body(s) with ZERO load path to ground): ['CHC_Clip2']"
+    },
+    {
+      "severity": "CRITICAL",
+      "code": "DETACHED_ISLAND",
+      "body": "CHC_Clip3",
+      "message": "Detached floating sub-assembly (1 body(s) with ZERO load path to ground): ['CHC_Clip3']"
+    },
+    {
+      "severity": "CRITICAL",
+      "code": "DETACHED_ISLAND",
+      "body": "CHC_SiliconeSock",
+      "message": "Detached floating sub-assembly (1 body(s) with ZERO load path to ground): ['CHC_SiliconeSock']"
+    },
+    {
+      "severity": "CRITICAL",
+      "code": "DETACHED_ISLAND",
+      "body": "CHC_WireLeadA_Stub",
+      "message": "Detached floating sub-assembly (1 body(s) with ZERO load path to ground): ['CHC_WireLeadA_Stub']"
+    },
+    {
+      "severity": "CRITICAL",
+      "code": "DETACHED_ISLAND",
+      "body": "CHC_WireLeadB_Stub",
+      "message": "Detached floating sub-assembly (1 body(s) with ZERO load path to ground): ['CHC_WireLeadB_Stub']"
+    },
+    {
+      "severity": "CRITICAL",
+      "code": "DETACHED_ISLAND",
+      "body": "CHC_WireZipCollar",
+      "message": "Detached floating sub-assembly (1 body(s) with ZERO load path to ground): ['CHC_WireZipCollar']"
+    },
+    {
+      "severity": "CRITICAL",
+      "code": "DETACHED_ISLAND",
+      "body": "CHC_Heatbreak_Ti",
+      "message": "Detached floating sub-assembly (1 body(s) with ZERO load path to ground): ['CHC_Heatbreak_Ti']"
+    },
+    {
+      "severity": "CRITICAL",
+      "code": "DETACHED_ISLAND",
+      "body": "CHC_Heatbreak_Cu",
+      "message": "Detached floating sub-assembly (1 body(s) with ZERO load path to ground): ['CHC_Heatbreak_Cu']"
+    },
+    {
+      "severity": "CRITICAL",
+      "code": "DETACHED_ISLAND",
+      "body": "CHC_PTFE_Collet",
+      "message": "Detached floating sub-assembly (1 body(s) with ZERO load path to ground): ['CHC_PTFE_Collet']"
+    },
+    {
+      "severity": "CRITICAL",
+      "code": "DETACHED_ISLAND",
+      "body": "CHC_Collet_Clip",
+      "message": "Detached floating sub-assembly (1 body(s) with ZERO load path to ground): ['CHC_Collet_Clip']"
+    },
+    {
+      "severity": "CRITICAL",
+      "code": "DETACHED_ISLAND",
+      "body": "Fan_Rotor",
+      "message": "Detached floating sub-assembly (1 body(s) with ZERO load path to ground): ['Fan_Rotor']"
+    },
+    {
+      "severity": "CRITICAL",
+      "code": "DETACHED_ISLAND",
+      "body": "Fan_HubSticker",
+      "message": "Detached floating sub-assembly (1 body(s) with ZERO load path to ground): ['Fan_HubSticker']"
+    },
+    {
+      "severity": "CRITICAL",
+      "code": "DETACHED_ISLAND",
+      "body": "MGN9C_CapL",
+      "message": "Detached floating sub-assembly (1 body(s) with ZERO load path to ground): ['MGN9C_CapL']"
+    },
+    {
+      "severity": "CRITICAL",
+      "code": "DETACHED_ISLAND",
+      "body": "MGN9C_CapR",
+      "message": "Detached floating sub-assembly (1 body(s) with ZERO load path to ground): ['MGN9C_CapR']"
+    },
+    {
+      "severity": "CRITICAL",
+      "code": "DETACHED_ISLAND",
+      "body": "MGN9C_WiperL",
+      "message": "Detached floating sub-assembly (1 body(s) with ZERO load path to ground): ['MGN9C_WiperL']"
+    },
+    {
+      "severity": "CRITICAL",
+      "code": "DETACHED_ISLAND",
+      "body": "MGN9C_WiperR",
+      "message": "Detached floating sub-assembly (1 body(s) with ZERO load path to ground): ['MGN9C_WiperR']"
+    },
+    {
+      "severity": "CRITICAL",
+      "code": "DETACHED_ISLAND",
+      "body": "MGN9C_CapL (2)",
+      "message": "Detached floating sub-assembly (1 body(s) with ZERO load path to ground): ['MGN9C_CapL (2)']"
+    },
+    {
+      "severity": "CRITICAL",
+      "code": "DETACHED_ISLAND",
+      "body": "MGN9C_CapR (2)",
+      "message": "Detached floating sub-assembly (1 body(s) with ZERO load path to ground): ['MGN9C_CapR (2)']"
+    },
+    {
+      "severity": "CRITICAL",
+      "code": "DETACHED_ISLAND",
+      "body": "MGN9C_WiperL (2)",
+      "message": "Detached floating sub-assembly (1 body(s) with ZERO load path to ground): ['MGN9C_WiperL (2)']"
+    },
+    {
+      "severity": "CRITICAL",
+      "code": "DETACHED_ISLAND",
+      "body": "MGN9C_WiperR (2)",
+      "message": "Detached floating sub-assembly (1 body(s) with ZERO load path to ground): ['MGN9C_WiperR (2)']"
+    },
+    {
+      "severity": "CRITICAL",
+      "code": "DETACHED_ISLAND",
+      "body": "MGN9H_CapL",
+      "message": "Detached floating sub-assembly (1 body(s) with ZERO load path to ground): ['MGN9H_CapL']"
+    },
+    {
+      "severity": "CRITICAL",
+      "code": "DETACHED_ISLAND",
+      "body": "MGN9H_CapR",
+      "message": "Detached floating sub-assembly (1 body(s) with ZERO load path to ground): ['MGN9H_CapR']"
+    },
+    {
+      "severity": "CRITICAL",
+      "code": "DETACHED_ISLAND",
+      "body": "MGN9H_WiperL",
+      "message": "Detached floating sub-assembly (1 body(s) with ZERO load path to ground): ['MGN9H_WiperL']"
+    },
+    {
+      "severity": "CRITICAL",
+      "code": "DETACHED_ISLAND",
+      "body": "MGN9H_WiperR",
+      "message": "Detached floating sub-assembly (1 body(s) with ZERO load path to ground): ['MGN9H_WiperR']"
+    },
+    {
+      "severity": "CRITICAL",
+      "code": "DETACHED_ISLAND",
+      "body": "MGN9H_CapL (2)",
+      "message": "Detached floating sub-assembly (1 body(s) with ZERO load path to ground): ['MGN9H_CapL (2)']"
+    },
+    {
+      "severity": "CRITICAL",
+      "code": "DETACHED_ISLAND",
+      "body": "MGN9H_CapR (2)",
+      "message": "Detached floating sub-assembly (1 body(s) with ZERO load path to ground): ['MGN9H_CapR (2)']"
+    },
+    {
+      "severity": "CRITICAL",
+      "code": "DETACHED_ISLAND",
+      "body": "MGN9H_WiperL (2)",
+      "message": "Detached floating sub-assembly (1 body(s) with ZERO load path to ground): ['MGN9H_WiperL (2)']"
+    },
+    {
+      "severity": "CRITICAL",
+      "code": "DETACHED_ISLAND",
+      "body": "MGN9H_WiperR (2)",
+      "message": "Detached floating sub-assembly (1 body(s) with ZERO load path to ground): ['MGN9H_WiperR (2)']"
+    },
+    {
+      "severity": "CRITICAL",
+      "code": "DETACHED_ISLAND",
+      "body": "MGN12H_CapB",
+      "message": "Detached floating sub-assembly (1 body(s) with ZERO load path to ground): ['MGN12H_CapB']"
+    },
+    {
+      "severity": "CRITICAL",
+      "code": "DETACHED_ISLAND",
+      "body": "MGN12H_CapT",
+      "message": "Detached floating sub-assembly (1 body(s) with ZERO load path to ground): ['MGN12H_CapT']"
+    },
+    {
+      "severity": "CRITICAL",
+      "code": "DETACHED_ISLAND",
+      "body": "MGN12H_WiperB",
+      "message": "Detached floating sub-assembly (1 body(s) with ZERO load path to ground): ['MGN12H_WiperB']"
+    },
+    {
+      "severity": "CRITICAL",
+      "code": "DETACHED_ISLAND",
+      "body": "MGN12H_WiperT",
+      "message": "Detached floating sub-assembly (1 body(s) with ZERO load path to ground): ['MGN12H_WiperT']"
+    },
+    {
+      "severity": "CRITICAL",
+      "code": "DETACHED_ISLAND",
+      "body": "MGN12H_CapB (2)",
+      "message": "Detached floating sub-assembly (1 body(s) with ZERO load path to ground): ['MGN12H_CapB (2)']"
+    },
+    {
+      "severity": "CRITICAL",
+      "code": "DETACHED_ISLAND",
+      "body": "MGN12H_CapT (2)",
+      "message": "Detached floating sub-assembly (1 body(s) with ZERO load path to ground): ['MGN12H_CapT (2)']"
+    },
+    {
+      "severity": "CRITICAL",
+      "code": "DETACHED_ISLAND",
+      "body": "MGN12H_WiperB (2)",
+      "message": "Detached floating sub-assembly (1 body(s) with ZERO load path to ground): ['MGN12H_WiperB (2)']"
+    },
+    {
+      "severity": "CRITICAL",
+      "code": "DETACHED_ISLAND",
+      "body": "MGN12H_WiperT (2)",
+      "message": "Detached floating sub-assembly (1 body(s) with ZERO load path to ground): ['MGN12H_WiperT (2)']"
+    },
+    {
+      "severity": "CRITICAL",
+      "code": "DETACHED_ISLAND",
+      "body": "MGN12H_CapB (3)",
+      "message": "Detached floating sub-assembly (1 body(s) with ZERO load path to ground): ['MGN12H_CapB (3)']"
+    },
+    {
+      "severity": "CRITICAL",
+      "code": "DETACHED_ISLAND",
+      "body": "MGN12H_CapT (3)",
+      "message": "Detached floating sub-assembly (1 body(s) with ZERO load path to ground): ['MGN12H_CapT (3)']"
+    },
+    {
+      "severity": "CRITICAL",
+      "code": "DETACHED_ISLAND",
+      "body": "MGN12H_WiperB (3)",
+      "message": "Detached floating sub-assembly (1 body(s) with ZERO load path to ground): ['MGN12H_WiperB (3)']"
+    },
+    {
+      "severity": "CRITICAL",
+      "code": "DETACHED_ISLAND",
+      "body": "MGN12H_WiperT (3)",
+      "message": "Detached floating sub-assembly (1 body(s) with ZERO load path to ground): ['MGN12H_WiperT (3)']"
+    },
+    {
+      "severity": "CRITICAL",
+      "code": "DETACHED_ISLAND",
+      "body": "NEMA17_RearCap",
+      "message": "Detached floating sub-assembly (1 body(s) with ZERO load path to ground): ['NEMA17_RearCap']"
+    },
+    {
+      "severity": "CRITICAL",
+      "code": "DETACHED_ISLAND",
+      "body": "NEMA17_Stator",
+      "message": "Detached floating sub-assembly (1 body(s) with ZERO load path to ground): ['NEMA17_Stator']"
+    },
+    {
+      "severity": "CRITICAL",
+      "code": "DETACHED_ISLAND",
+      "body": "NEMA17_JST_Housing",
+      "message": "Detached floating sub-assembly (1 body(s) with ZERO load path to ground): ['NEMA17_JST_Housing']"
+    },
+    {
+      "severity": "CRITICAL",
+      "code": "DETACHED_ISLAND",
+      "body": "NEMA17_Shaft",
+      "message": "Detached floating sub-assembly (1 body(s) with ZERO load path to ground): ['NEMA17_Shaft']"
+    },
+    {
+      "severity": "CRITICAL",
+      "code": "DETACHED_ISLAND",
+      "body": "GT2_20T_Pulley",
+      "message": "Detached floating sub-assembly (1 body(s) with ZERO load path to ground): ['GT2_20T_Pulley']"
+    },
+    {
+      "severity": "CRITICAL",
+      "code": "DETACHED_ISLAND",
+      "body": "GT2_Grub1",
+      "message": "Detached floating sub-assembly (1 body(s) with ZERO load path to ground): ['GT2_Grub1']"
+    },
+    {
+      "severity": "CRITICAL",
+      "code": "DETACHED_ISLAND",
+      "body": "GT2_Grub2",
+      "message": "Detached floating sub-assembly (1 body(s) with ZERO load path to ground): ['GT2_Grub2']"
+    },
+    {
+      "severity": "CRITICAL",
+      "code": "DETACHED_ISLAND",
+      "body": "NEMA17_RearCap (2)",
+      "message": "Detached floating sub-assembly (1 body(s) with ZERO load path to ground): ['NEMA17_RearCap (2)']"
+    },
+    {
+      "severity": "CRITICAL",
+      "code": "DETACHED_ISLAND",
+      "body": "NEMA17_Stator (2)",
+      "message": "Detached floating sub-assembly (1 body(s) with ZERO load path to ground): ['NEMA17_Stator (2)']"
+    },
+    {
+      "severity": "CRITICAL",
+      "code": "DETACHED_ISLAND",
+      "body": "NEMA17_JST_Housing (2)",
+      "message": "Detached floating sub-assembly (1 body(s) with ZERO load path to ground): ['NEMA17_JST_Housing (2)']"
+    },
+    {
+      "severity": "CRITICAL",
+      "code": "DETACHED_ISLAND",
+      "body": "NEMA17_Shaft (2)",
+      "message": "Detached floating sub-assembly (1 body(s) with ZERO load path to ground): ['NEMA17_Shaft (2)']"
+    },
+    {
+      "severity": "CRITICAL",
+      "code": "DETACHED_ISLAND",
+      "body": "GT2_20T_Pulley (2)",
+      "message": "Detached floating sub-assembly (1 body(s) with ZERO load path to ground): ['GT2_20T_Pulley (2)']"
+    },
+    {
+      "severity": "CRITICAL",
+      "code": "DETACHED_ISLAND",
+      "body": "GT2_Grub1 (2)",
+      "message": "Detached floating sub-assembly (1 body(s) with ZERO load path to ground): ['GT2_Grub1 (2)']"
+    },
+    {
+      "severity": "CRITICAL",
+      "code": "DETACHED_ISLAND",
+      "body": "GT2_Grub2 (2)",
+      "message": "Detached floating sub-assembly (1 body(s) with ZERO load path to ground): ['GT2_Grub2 (2)']"
+    },
+    {
+      "severity": "CRITICAL",
+      "code": "DETACHED_ISLAND",
+      "body": "NEMA17_RearCap (3)",
+      "message": "Detached floating sub-assembly (1 body(s) with ZERO load path to ground): ['NEMA17_RearCap (3)']"
+    },
+    {
+      "severity": "CRITICAL",
+      "code": "DETACHED_ISLAND",
+      "body": "NEMA17_Stator (3)",
+      "message": "Detached floating sub-assembly (1 body(s) with ZERO load path to ground): ['NEMA17_Stator (3)']"
+    },
+    {
+      "severity": "CRITICAL",
+      "code": "DETACHED_ISLAND",
+      "body": "NEMA17_JST_Housing (3)",
+      "message": "Detached floating sub-assembly (1 body(s) with ZERO load path to ground): ['NEMA17_JST_Housing (3)']"
+    },
+    {
+      "severity": "CRITICAL",
+      "code": "DETACHED_ISLAND",
+      "body": "NEMA17_Shaft (3)",
+      "message": "Detached floating sub-assembly (1 body(s) with ZERO load path to ground): ['NEMA17_Shaft (3)']"
+    },
+    {
+      "severity": "CRITICAL",
+      "code": "DETACHED_ISLAND",
+      "body": "NEMA17_RearCap (4)",
+      "message": "Detached floating sub-assembly (1 body(s) with ZERO load path to ground): ['NEMA17_RearCap (4)']"
+    },
+    {
+      "severity": "CRITICAL",
+      "code": "DETACHED_ISLAND",
+      "body": "NEMA17_Stator (4)",
+      "message": "Detached floating sub-assembly (1 body(s) with ZERO load path to ground): ['NEMA17_Stator (4)']"
+    },
+    {
+      "severity": "CRITICAL",
+      "code": "DETACHED_ISLAND",
+      "body": "NEMA17_JST_Housing (4)",
+      "message": "Detached floating sub-assembly (1 body(s) with ZERO load path to ground): ['NEMA17_JST_Housing (4)']"
+    },
+    {
+      "severity": "CRITICAL",
+      "code": "DETACHED_ISLAND",
+      "body": "NEMA17_Shaft (4)",
+      "message": "Detached floating sub-assembly (1 body(s) with ZERO load path to ground): ['NEMA17_Shaft (4)']"
+    },
+    {
+      "severity": "CRITICAL",
+      "code": "DETACHED_ISLAND",
+      "body": "NEMA17_RearCap (5)",
+      "message": "Detached floating sub-assembly (1 body(s) with ZERO load path to ground): ['NEMA17_RearCap (5)']"
+    },
+    {
+      "severity": "CRITICAL",
+      "code": "DETACHED_ISLAND",
+      "body": "NEMA17_Stator (5)",
+      "message": "Detached floating sub-assembly (1 body(s) with ZERO load path to ground): ['NEMA17_Stator (5)']"
+    },
+    {
+      "severity": "CRITICAL",
+      "code": "DETACHED_ISLAND",
+      "body": "NEMA17_JST_Housing (5)",
+      "message": "Detached floating sub-assembly (1 body(s) with ZERO load path to ground): ['NEMA17_JST_Housing (5)']"
+    },
+    {
+      "severity": "CRITICAL",
+      "code": "DETACHED_ISLAND",
+      "body": "NEMA17_Shaft (5)",
+      "message": "Detached floating sub-assembly (1 body(s) with ZERO load path to ground): ['NEMA17_Shaft (5)']"
+    },
+    {
+      "severity": "CRITICAL",
+      "code": "DETACHED_ISLAND",
+      "body": "OMRON_D2F_Switch: Imported2",
+      "message": "Detached floating sub-assembly (1 body(s) with ZERO load path to ground): ['OMRON_D2F_Switch: Imported2']"
+    },
+    {
+      "severity": "CRITICAL",
+      "code": "DETACHED_ISLAND",
+      "body": "OMRON_D2F_Switch: Imported3",
+      "message": "Detached floating sub-assembly (1 body(s) with ZERO load path to ground): ['OMRON_D2F_Switch: Imported3']"
+    },
+    {
+      "severity": "CRITICAL",
+      "code": "DETACHED_ISLAND",
+      "body": "OMRON_D2F_Switch: Imported4",
+      "message": "Detached floating sub-assembly (1 body(s) with ZERO load path to ground): ['OMRON_D2F_Switch: Imported4']"
+    },
+    {
+      "severity": "CRITICAL",
+      "code": "DETACHED_ISLAND",
+      "body": "OMRON_D2F_Switch: Imported5",
+      "message": "Detached floating sub-assembly (1 body(s) with ZERO load path to ground): ['OMRON_D2F_Switch: Imported5']"
+    },
+    {
+      "severity": "CRITICAL",
+      "code": "DETACHED_ISLAND",
+      "body": "OMRON_D2F_Switch: Imported2 (2)",
+      "message": "Detached floating sub-assembly (1 body(s) with ZERO load path to ground): ['OMRON_D2F_Switch: Imported2 (2)']"
+    },
+    {
+      "severity": "CRITICAL",
+      "code": "DETACHED_ISLAND",
+      "body": "OMRON_D2F_Switch: Imported3 (2)",
+      "message": "Detached floating sub-assembly (1 body(s) with ZERO load path to ground): ['OMRON_D2F_Switch: Imported3 (2)']"
+    },
+    {
+      "severity": "CRITICAL",
+      "code": "DETACHED_ISLAND",
+      "body": "OMRON_D2F_Switch: Imported4 (2)",
+      "message": "Detached floating sub-assembly (1 body(s) with ZERO load path to ground): ['OMRON_D2F_Switch: Imported4 (2)']"
+    },
+    {
+      "severity": "CRITICAL",
+      "code": "DETACHED_ISLAND",
+      "body": "OMRON_D2F_Switch: Imported5 (2)",
+      "message": "Detached floating sub-assembly (1 body(s) with ZERO load path to ground): ['OMRON_D2F_Switch: Imported5 (2)']"
+    },
+    {
+      "severity": "CRITICAL",
+      "code": "DETACHED_ISLAND",
+      "body": "QuadMCU_Pad1",
+      "message": "Detached floating sub-assembly (1 body(s) with ZERO load path to ground): ['QuadMCU_Pad1']"
+    },
+    {
+      "severity": "CRITICAL",
+      "code": "DETACHED_ISLAND",
+      "body": "QuadMCU_Pad1 (2)",
+      "message": "Detached floating sub-assembly (1 body(s) with ZERO load path to ground): ['QuadMCU_Pad1 (2)']"
+    },
+    {
+      "severity": "CRITICAL",
+      "code": "DETACHED_ISLAND",
+      "body": "QuadMCU_Pad1 (3)",
+      "message": "Detached floating sub-assembly (1 body(s) with ZERO load path to ground): ['QuadMCU_Pad1 (3)']"
+    },
+    {
+      "severity": "CRITICAL",
+      "code": "DETACHED_ISLAND",
+      "body": "QuadMCU_Pad1 (4)",
+      "message": "Detached floating sub-assembly (1 body(s) with ZERO load path to ground): ['QuadMCU_Pad1 (4)']"
+    },
+    {
+      "severity": "CRITICAL",
+      "code": "DETACHED_ISLAND",
+      "body": "MCU_TMC5160_X_PCB",
+      "message": "Detached floating sub-assembly (1 body(s) with ZERO load path to ground): ['MCU_TMC5160_X_PCB']"
+    },
+    {
+      "severity": "CRITICAL",
+      "code": "DETACHED_ISLAND",
+      "body": "MCU_TMC5160_X_HS",
+      "message": "Detached floating sub-assembly (1 body(s) with ZERO load path to ground): ['MCU_TMC5160_X_HS']"
+    },
+    {
+      "severity": "CRITICAL",
+      "code": "DETACHED_ISLAND",
+      "body": "MCU_TMC5160_Y_PCB",
+      "message": "Detached floating sub-assembly (1 body(s) with ZERO load path to ground): ['MCU_TMC5160_Y_PCB']"
+    },
+    {
+      "severity": "CRITICAL",
+      "code": "DETACHED_ISLAND",
+      "body": "MCU_TMC5160_Y_HS",
+      "message": "Detached floating sub-assembly (1 body(s) with ZERO load path to ground): ['MCU_TMC5160_Y_HS']"
+    },
+    {
+      "severity": "CRITICAL",
+      "code": "DETACHED_ISLAND",
+      "body": "MCU_TMC2209_Z1_HS",
+      "message": "Detached floating sub-assembly (1 body(s) with ZERO load path to ground): ['MCU_TMC2209_Z1_HS']"
+    },
+    {
+      "severity": "CRITICAL",
+      "code": "DETACHED_ISLAND",
+      "body": "MCU_TMC2209_Z2_HS",
+      "message": "Detached floating sub-assembly (1 body(s) with ZERO load path to ground): ['MCU_TMC2209_Z2_HS']"
+    },
+    {
+      "severity": "CRITICAL",
+      "code": "DETACHED_ISLAND",
+      "body": "MCU_TMC2209_E_HS",
+      "message": "Detached floating sub-assembly (1 body(s) with ZERO load path to ground): ['MCU_TMC2209_E_HS']"
+    },
+    {
+      "severity": "CRITICAL",
+      "code": "DETACHED_ISLAND",
+      "body": "MCU_Term48V",
+      "message": "Detached floating sub-assembly (1 body(s) with ZERO load path to ground): ['MCU_Term48V']"
+    },
+    {
+      "severity": "CRITICAL",
+      "code": "DETACHED_ISLAND",
+      "body": "MCU_Term48V_Met1",
+      "message": "Detached floating sub-assembly (1 body(s) with ZERO load path to ground): ['MCU_Term48V_Met1']"
+    },
+    {
+      "severity": "CRITICAL",
+      "code": "DETACHED_ISLAND",
+      "body": "MCU_Term48V_Met1 (2)",
+      "message": "Detached floating sub-assembly (1 body(s) with ZERO load path to ground): ['MCU_Term48V_Met1 (2)']"
+    },
+    {
+      "severity": "CRITICAL",
+      "code": "DETACHED_ISLAND",
+      "body": "MCU_Term24V",
+      "message": "Detached floating sub-assembly (1 body(s) with ZERO load path to ground): ['MCU_Term24V']"
+    },
+    {
+      "severity": "CRITICAL",
+      "code": "DETACHED_ISLAND",
+      "body": "MCU_USB_C",
+      "message": "Detached floating sub-assembly (1 body(s) with ZERO load path to ground): ['MCU_USB_C']"
+    },
+    {
+      "severity": "CRITICAL",
+      "code": "DETACHED_ISLAND",
+      "body": "MCU_JST_Hdrs",
+      "message": "Detached floating sub-assembly (1 body(s) with ZERO load path to ground): ['MCU_JST_Hdrs']"
+    },
+    {
+      "severity": "CRITICAL",
+      "code": "DETACHED_ISLAND",
+      "body": "MCU_JST_Hdrs (2)",
+      "message": "Detached floating sub-assembly (1 body(s) with ZERO load path to ground): ['MCU_JST_Hdrs (2)']"
+    },
+    {
+      "severity": "CRITICAL",
+      "code": "DETACHED_ISLAND",
+      "body": "MCU_JST_Hdrs (3)",
+      "message": "Detached floating sub-assembly (1 body(s) with ZERO load path to ground): ['MCU_JST_Hdrs (3)']"
+    },
+    {
+      "severity": "CRITICAL",
+      "code": "DETACHED_ISLAND",
+      "body": "MCU_JST_Hdrs (4)",
+      "message": "Detached floating sub-assembly (1 body(s) with ZERO load path to ground): ['MCU_JST_Hdrs (4)']"
+    },
+    {
+      "severity": "CRITICAL",
+      "code": "DETACHED_ISLAND",
+      "body": "MCU_JST_Hdrs (5)",
+      "message": "Detached floating sub-assembly (1 body(s) with ZERO load path to ground): ['MCU_JST_Hdrs (5)']"
+    },
+    {
+      "severity": "CRITICAL",
+      "code": "DETACHED_ISLAND",
+      "body": "MCU_STM32_IC",
+      "message": "Detached floating sub-assembly (1 body(s) with ZERO load path to ground): ['MCU_STM32_IC']"
+    },
+    {
+      "severity": "CRITICAL",
+      "code": "DETACHED_ISLAND",
+      "body": "MCU_Cap1",
+      "message": "Detached floating sub-assembly (1 body(s) with ZERO load path to ground): ['MCU_Cap1']"
+    },
+    {
+      "severity": "CRITICAL",
+      "code": "DETACHED_ISLAND",
+      "body": "MCU_Cap1 (2)",
+      "message": "Detached floating sub-assembly (1 body(s) with ZERO load path to ground): ['MCU_Cap1 (2)']"
+    },
+    {
+      "severity": "CRITICAL",
+      "code": "DETACHED_ISLAND",
+      "body": "MCU_Cap1 (3)",
+      "message": "Detached floating sub-assembly (1 body(s) with ZERO load path to ground): ['MCU_Cap1 (3)']"
+    },
+    {
+      "severity": "CRITICAL",
+      "code": "DETACHED_ISLAND",
+      "body": "Fan_Rotor (2)",
+      "message": "Detached floating sub-assembly (1 body(s) with ZERO load path to ground): ['Fan_Rotor (2)']"
+    },
+    {
+      "severity": "CRITICAL",
+      "code": "DETACHED_ISLAND",
+      "body": "Fan_HubSticker (2)",
+      "message": "Detached floating sub-assembly (1 body(s) with ZERO load path to ground): ['Fan_HubSticker (2)']"
+    },
+    {
+      "severity": "FAIL",
+      "code": "TRAPPED_FASTENER_NO_TOOL_ACCESS",
+      "body": "Bolt_BaseTower_0",
+      "message": "Fastener `Bolt_BaseTower_0` is TRAPPED: own joint body `Q1_Frame_Base` blocks hex-driver/insertion path at 12.9 mm (< 40 mm)!"
+    },
+    {
+      "severity": "FAIL",
+      "code": "TRAPPED_FASTENER_NO_TOOL_ACCESS",
+      "body": "Bolt_BaseTower_1",
+      "message": "Fastener `Bolt_BaseTower_1` is TRAPPED: own joint body `Q1_Frame_Base` blocks hex-driver/insertion path at 13.0 mm (< 40 mm)!"
+    },
+    {
+      "severity": "FAIL",
+      "code": "TRAPPED_FASTENER_NO_TOOL_ACCESS",
+      "body": "Bolt_BaseTower_2",
+      "message": "Fastener `Bolt_BaseTower_2` is TRAPPED: own joint body `Q1_Frame_Base` blocks hex-driver/insertion path at 13.0 mm (< 40 mm)!"
+    },
+    {
+      "severity": "FAIL",
+      "code": "TRAPPED_FASTENER_NO_TOOL_ACCESS",
+      "body": "Bolt_BowdenBase_2",
+      "message": "Fastener `Bolt_BowdenBase_2` is TRAPPED: own joint body `Q1_BowdenExtBody` blocks hex-driver/insertion path at 1.8 mm (< 40 mm)!"
+    },
+    {
+      "severity": "FAIL",
+      "code": "TRAPPED_FASTENER_NO_TOOL_ACCESS",
+      "body": "Bolt_MotX_1",
+      "message": "Fastener `Bolt_MotX_1` is TRAPPED: own joint body `Q1_LGantry_Box` blocks hex-driver/insertion path at 6.5 mm (< 40 mm)!"
+    },
+    {
+      "severity": "FAIL",
+      "code": "TRAPPED_FASTENER_NO_TOOL_ACCESS",
+      "body": "Bolt_MotY_3",
+      "message": "Fastener `Bolt_MotY_3` is TRAPPED: own joint body `Q1_LGantry_Box` blocks hex-driver/insertion path at 6.5 mm (< 40 mm)!"
+    },
+    {
+      "severity": "WARN",
+      "code": "PARTIAL_FASTENER_SEAT",
+      "body": "Pin_IdlerX",
+      "message": "Fastener `Pin_IdlerX` head bearing ring only 0% supported (0/12 probes) at (14.0, 205.5, 73.3) \u2014 check counterbore breach or edge overhang!"
+    },
+    {
+      "severity": "WARN",
+      "code": "PARTIAL_FASTENER_SEAT",
+      "body": "Pin_IdlerY",
+      "message": "Fastener `Pin_IdlerY` head bearing ring only 0% supported (0/12 probes) at (205.5, 14.0, 180.3) \u2014 check counterbore breach or edge overhang!"
+    },
+    {
+      "severity": "WARN",
+      "code": "PARTIAL_FASTENER_SEAT",
+      "body": "Bolt_BowdenBase_2",
+      "message": "Fastener `Bolt_BowdenBase_2` head bearing ring only 58% supported (7/12 probes) at (256.0, 226.0, 391.1) \u2014 check counterbore breach or edge overhang!"
+    },
+    {
+      "severity": "WARN",
+      "code": "PARTIAL_FASTENER_SEAT",
+      "body": "Bolt_MotX_0",
+      "message": "Fastener `Bolt_MotX_0` head bearing ring only 58% supported (7/12 probes) at (178.5, 190.0, 61.6) \u2014 check counterbore breach or edge overhang!"
+    },
+    {
+      "severity": "WARN",
+      "code": "PARTIAL_FASTENER_SEAT",
+      "body": "Bolt_MotY_0",
+      "message": "Fastener `Bolt_MotY_0` head bearing ring only 58% supported (7/12 probes) at (190.0, 178.5, 176.4) \u2014 check counterbore breach or edge overhang!"
+    },
+    {
+      "severity": "WARN",
+      "code": "PARTIAL_FASTENER_SEAT",
+      "body": "Bolt_MotX_1",
+      "message": "Fastener `Bolt_MotX_1` head bearing ring only 58% supported (7/12 probes) at (209.5, 190.0, 61.6) \u2014 check counterbore breach or edge overhang!"
+    },
+    {
+      "severity": "WARN",
+      "code": "PARTIAL_FASTENER_SEAT",
+      "body": "Bolt_MotY_3",
+      "message": "Fastener `Bolt_MotY_3` head bearing ring only 58% supported (7/12 probes) at (190.0, 209.5, 176.4) \u2014 check counterbore breach or edge overhang!"
+    },
+    {
+      "severity": "WARN",
+      "code": "UNUSED_ORPHAN_HOLE",
+      "body": "Q1_Frame_Base",
+      "message": "Unoccupied concave bore \u00d88.3mm (len 4.2mm) on `Q1_Frame_Base` at (255.5, 2.1, -40.0) \u2014 no screw, insert, cable, COTS part, or declared function!"
+    },
+    {
+      "severity": "WARN",
+      "code": "UNUSED_ORPHAN_HOLE",
+      "body": "Q1_Frame_Base",
+      "message": "Unoccupied concave bore \u00d84.4mm (len 3.0mm) on `Q1_Frame_Base` at (224.0, 224.0, -77.5) \u2014 no screw, insert, cable, COTS part, or declared function!"
+    },
+    {
+      "severity": "WARN",
+      "code": "UNUSED_ORPHAN_HOLE",
+      "body": "Q1_Frame_Base",
+      "message": "Unoccupied concave bore \u00d86.9mm (len 9.5mm) on `Q1_Frame_Base` at (8.0, 141.0, -33.2) \u2014 no screw, insert, cable, COTS part, or declared function!"
+    },
+    {
+      "severity": "WARN",
+      "code": "UNUSED_ORPHAN_HOLE",
+      "body": "Q1_Frame_Base",
+      "message": "Unoccupied concave bore \u00d85.6mm (len 6.0mm) on `Q1_Frame_Base` at (132.0, 153.0, -79.0) \u2014 no screw, insert, cable, COTS part, or declared function!"
+    },
+    {
+      "severity": "WARN",
+      "code": "UNUSED_ORPHAN_HOLE",
+      "body": "Q1_Frame_Base",
+      "message": "Unoccupied concave bore \u00d85.4mm (len 14.0mm) on `Q1_Frame_Base` at (7.0, 255.5, -60.0) \u2014 no screw, insert, cable, COTS part, or declared function!"
+    },
+    {
+      "severity": "WARN",
+      "code": "UNUSED_ORPHAN_HOLE",
+      "body": "Q1_Frame_Base",
+      "message": "Unoccupied concave bore \u00d85.4mm (len 14.0mm) on `Q1_Frame_Base` at (7.0, 255.5, -20.0) \u2014 no screw, insert, cable, COTS part, or declared function!"
+    },
+    {
+      "severity": "WARN",
+      "code": "UNUSED_ORPHAN_HOLE",
+      "body": "Q1_Frame_Base",
+      "message": "Unoccupied concave bore \u00d85.4mm (len 14.0mm) on `Q1_Frame_Base` at (7.0, 255.5, 22.0) \u2014 no screw, insert, cable, COTS part, or declared function!"
+    },
+    {
+      "severity": "WARN",
+      "code": "UNUSED_ORPHAN_HOLE",
+      "body": "Q1_Frame_Base",
+      "message": "Unoccupied concave bore \u00d85.4mm (len 14.0mm) on `Q1_Frame_Base` at (255.5, 7.0, -60.0) \u2014 no screw, insert, cable, COTS part, or declared function!"
+    },
+    {
+      "severity": "WARN",
+      "code": "UNUSED_ORPHAN_HOLE",
+      "body": "Q1_Frame_Base",
+      "message": "Unoccupied concave bore \u00d85.4mm (len 14.0mm) on `Q1_Frame_Base` at (255.5, 7.0, -20.0) \u2014 no screw, insert, cable, COTS part, or declared function!"
+    },
+    {
+      "severity": "WARN",
+      "code": "UNUSED_ORPHAN_HOLE",
+      "body": "Q1_Frame_Base",
+      "message": "Unoccupied concave bore \u00d85.4mm (len 14.0mm) on `Q1_Frame_Base` at (255.5, 7.0, 22.0) \u2014 no screw, insert, cable, COTS part, or declared function!"
+    },
+    {
+      "severity": "WARN",
+      "code": "UNUSED_ORPHAN_HOLE",
+      "body": "Q1_Corner_Tower",
+      "message": "Unoccupied concave bore \u00d84.7mm (len 6.5mm) on `Q1_Corner_Tower` at (14.0, 248.2, 362.5) \u2014 no screw, insert, cable, COTS part, or declared function!"
+    },
+    {
+      "severity": "WARN",
+      "code": "UNUSED_ORPHAN_HOLE",
+      "body": "Q1_Corner_Tower",
+      "message": "Unoccupied concave bore \u00d84.7mm (len 6.5mm) on `Q1_Corner_Tower` at (14.0, 248.2, 312.5) \u2014 no screw, insert, cable, COTS part, or declared function!"
+    },
+    {
+      "severity": "WARN",
+      "code": "UNUSED_ORPHAN_HOLE",
+      "body": "Q1_Corner_Tower",
+      "message": "Unoccupied concave bore \u00d84.7mm (len 6.5mm) on `Q1_Corner_Tower` at (14.0, 248.2, 262.5) \u2014 no screw, insert, cable, COTS part, or declared function!"
+    },
+    {
+      "severity": "WARN",
+      "code": "UNUSED_ORPHAN_HOLE",
+      "body": "Q1_Corner_Tower",
+      "message": "Unoccupied concave bore \u00d84.7mm (len 6.5mm) on `Q1_Corner_Tower` at (14.0, 248.2, 212.5) \u2014 no screw, insert, cable, COTS part, or declared function!"
+    },
+    {
+      "severity": "WARN",
+      "code": "UNUSED_ORPHAN_HOLE",
+      "body": "Q1_Corner_Tower",
+      "message": "Unoccupied concave bore \u00d84.7mm (len 6.5mm) on `Q1_Corner_Tower` at (14.0, 248.2, 162.5) \u2014 no screw, insert, cable, COTS part, or declared function!"
+    },
+    {
+      "severity": "WARN",
+      "code": "UNUSED_ORPHAN_HOLE",
+      "body": "Q1_Corner_Tower",
+      "message": "Unoccupied concave bore \u00d84.7mm (len 6.5mm) on `Q1_Corner_Tower` at (14.0, 248.2, 112.5) \u2014 no screw, insert, cable, COTS part, or declared function!"
+    },
+    {
+      "severity": "WARN",
+      "code": "UNUSED_ORPHAN_HOLE",
+      "body": "Q1_Corner_Tower",
+      "message": "Unoccupied concave bore \u00d84.7mm (len 6.5mm) on `Q1_Corner_Tower` at (248.3, 14.0, 362.5) \u2014 no screw, insert, cable, COTS part, or declared function!"
+    },
+    {
+      "severity": "WARN",
+      "code": "UNUSED_ORPHAN_HOLE",
+      "body": "Q1_Corner_Tower",
+      "message": "Unoccupied concave bore \u00d84.7mm (len 6.5mm) on `Q1_Corner_Tower` at (248.2, 14.0, 312.5) \u2014 no screw, insert, cable, COTS part, or declared function!"
+    },
+    {
+      "severity": "WARN",
+      "code": "UNUSED_ORPHAN_HOLE",
+      "body": "Q1_Corner_Tower",
+      "message": "Unoccupied concave bore \u00d84.7mm (len 6.5mm) on `Q1_Corner_Tower` at (248.2, 14.0, 262.5) \u2014 no screw, insert, cable, COTS part, or declared function!"
+    },
+    {
+      "severity": "WARN",
+      "code": "UNUSED_ORPHAN_HOLE",
+      "body": "Q1_Corner_Tower",
+      "message": "Unoccupied concave bore \u00d84.7mm (len 6.5mm) on `Q1_Corner_Tower` at (248.2, 14.0, 212.5) \u2014 no screw, insert, cable, COTS part, or declared function!"
+    },
+    {
+      "severity": "WARN",
+      "code": "UNUSED_ORPHAN_HOLE",
+      "body": "Q1_Corner_Tower",
+      "message": "Unoccupied concave bore \u00d84.7mm (len 6.5mm) on `Q1_Corner_Tower` at (248.3, 14.0, 162.5) \u2014 no screw, insert, cable, COTS part, or declared function!"
+    },
+    {
+      "severity": "WARN",
+      "code": "UNUSED_ORPHAN_HOLE",
+      "body": "Q1_Corner_Tower",
+      "message": "Unoccupied concave bore \u00d84.7mm (len 6.5mm) on `Q1_Corner_Tower` at (248.2, 14.0, 112.5) \u2014 no screw, insert, cable, COTS part, or declared function!"
+    },
+    {
+      "severity": "WARN",
+      "code": "UNUSED_ORPHAN_HOLE",
+      "body": "Q1_Corner_Tower",
+      "message": "Unoccupied concave bore \u00d86.9mm (len 10.0mm) on `Q1_Corner_Tower` at (261.0, 28.0, 374.0) \u2014 no screw, insert, cable, COTS part, or declared function!"
+    },
+    {
+      "severity": "WARN",
+      "code": "UNUSED_ORPHAN_HOLE",
+      "body": "Q1_Corner_Tower",
+      "message": "Unoccupied concave bore \u00d86.9mm (len 10.0mm) on `Q1_Corner_Tower` at (261.0, 10.0, 374.0) \u2014 no screw, insert, cable, COTS part, or declared function!"
+    },
+    {
+      "severity": "WARN",
+      "code": "UNUSED_ORPHAN_HOLE",
+      "body": "Q1_Corner_Tower",
+      "message": "Unoccupied concave bore \u00d85.4mm (len 16.0mm) on `Q1_Corner_Tower` at (258.5, 8.0, 340.0) \u2014 no screw, insert, cable, COTS part, or declared function!"
+    },
+    {
+      "severity": "WARN",
+      "code": "UNUSED_ORPHAN_HOLE",
+      "body": "Q1_Corner_Tower",
+      "message": "Unoccupied concave bore \u00d85.4mm (len 16.0mm) on `Q1_Corner_Tower` at (258.5, 8.0, 265.0) \u2014 no screw, insert, cable, COTS part, or declared function!"
+    },
+    {
+      "severity": "WARN",
+      "code": "UNUSED_ORPHAN_HOLE",
+      "body": "Q1_Corner_Tower",
+      "message": "Unoccupied concave bore \u00d85.4mm (len 16.0mm) on `Q1_Corner_Tower` at (258.5, 8.0, 190.0) \u2014 no screw, insert, cable, COTS part, or declared function!"
+    },
+    {
+      "severity": "WARN",
+      "code": "UNUSED_ORPHAN_HOLE",
+      "body": "Q1_Corner_Tower",
+      "message": "Unoccupied concave bore \u00d85.4mm (len 16.0mm) on `Q1_Corner_Tower` at (258.5, 8.0, 115.0) \u2014 no screw, insert, cable, COTS part, or declared function!"
+    },
+    {
+      "severity": "WARN",
+      "code": "UNUSED_ORPHAN_HOLE",
+      "body": "Q1_Corner_Tower",
+      "message": "Unoccupied concave bore \u00d88.3mm (len 4.2mm) on `Q1_Corner_Tower` at (255.5, 2.1, 230.0) \u2014 no screw, insert, cable, COTS part, or declared function!"
+    },
+    {
+      "severity": "WARN",
+      "code": "UNUSED_ORPHAN_HOLE",
+      "body": "Q1_BowdenExtBody",
+      "message": "Unoccupied concave bore \u00d86.2mm (len 6.0mm) on `Q1_BowdenExtBody` at (241.0, 223.0, 441.0) \u2014 no screw, insert, cable, COTS part, or declared function!"
+    },
+    {
+      "severity": "WARN",
+      "code": "UNUSED_ORPHAN_HOLE",
+      "body": "Q1_Bowden_PTFEBoss",
+      "message": "Unoccupied concave bore \u00d84.3mm (len 9.0mm) on `Q1_Bowden_PTFEBoss` at (241.0, 216.5, 441.0) \u2014 no screw, insert, cable, COTS part, or declared function!"
+    },
+    {
+      "severity": "WARN",
+      "code": "UNUSED_ORPHAN_HOLE",
+      "body": "Q1_LGantry_Box",
+      "message": "Unoccupied concave bore \u00d84.7mm (len 5.8mm) on `Q1_LGantry_Box` at (211.9, 35.0, 149.8) \u2014 no screw, insert, cable, COTS part, or declared function!"
+    },
+    {
+      "severity": "WARN",
+      "code": "UNUSED_ORPHAN_HOLE",
+      "body": "TH_CPAP_Duct",
+      "message": "Unoccupied concave bore \u00d811.4mm (len 3.8mm) on `TH_CPAP_Duct` at (47.4, 17.9, 56.3) \u2014 no screw, insert, cable, COTS part, or declared function!"
+    },
+    {
+      "severity": "WARN",
+      "code": "UNUSED_ORPHAN_HOLE",
+      "body": "Crossing_Lower_Deck",
+      "message": "Unoccupied concave bore \u00d87.6mm (len 4.9mm) on `Crossing_Lower_Deck` at (30.2, 30.2, 89.4) \u2014 no screw, insert, cable, COTS part, or declared function!"
+    },
+    {
+      "severity": "WARN",
+      "code": "UNUSED_ORPHAN_HOLE",
+      "body": "Crossing_Lower_Deck",
+      "message": "Unoccupied concave bore \u00d814.2mm (len 2.5mm) on `Crossing_Lower_Deck` at (47.7, 18.2, 57.0) \u2014 no screw, insert, cable, COTS part, or declared function!"
+    },
+    {
+      "severity": "WARN",
+      "code": "UNUSED_ORPHAN_HOLE",
+      "body": "Crossing_Lower_Deck",
+      "message": "Unoccupied concave bore \u00d811.4mm (len 9.1mm) on `Crossing_Lower_Deck` at (49.8, 20.4, 62.2) \u2014 no screw, insert, cable, COTS part, or declared function!"
+    },
+    {
+      "severity": "WARN",
+      "code": "UNUSED_ORPHAN_HOLE",
+      "body": "Crossing_Upper_Deck",
+      "message": "Unoccupied concave bore \u00d812.0mm (len 23.0mm) on `Crossing_Upper_Deck` at (37.0, 10.5, 130.5) \u2014 no screw, insert, cable, COTS part, or declared function!"
+    },
+    {
+      "severity": "WARN",
+      "code": "UNUSED_ORPHAN_HOLE",
+      "body": "Crossing_Upper_Deck",
+      "message": "Unoccupied concave bore \u00d87.6mm (len 4.9mm) on `Crossing_Upper_Deck` at (36.4, 36.4, 121.5) \u2014 no screw, insert, cable, COTS part, or declared function!"
+    },
+    {
+      "severity": "WARN",
+      "code": "UNUSED_ORPHAN_HOLE",
+      "body": "SCS_Frame_TiePlate",
+      "message": "Unoccupied concave bore \u00d85.4mm (len 3.2mm) on `SCS_Frame_TiePlate` at (-28.0, 267.7, 374.0) \u2014 no screw, insert, cable, COTS part, or declared function!"
+    },
+    {
+      "severity": "WARN",
+      "code": "UNUSED_ORPHAN_HOLE",
+      "body": "SCS_Frame_TiePlate",
+      "message": "Unoccupied concave bore \u00d85.4mm (len 3.2mm) on `SCS_Frame_TiePlate` at (-10.0, 267.7, 374.0) \u2014 no screw, insert, cable, COTS part, or declared function!"
+    },
+    {
+      "severity": "WARN",
+      "code": "UNUSED_ORPHAN_HOLE",
+      "body": "Belt_X_Loop",
+      "message": "Unoccupied concave bore \u00d812.5mm (len 6.0mm) on `Belt_X_Loop` at (194.0, 205.5, 65.5) \u2014 no screw, insert, cable, COTS part, or declared function!"
+    },
+    {
+      "severity": "WARN",
+      "code": "UNUSED_ORPHAN_HOLE",
+      "body": "Q1_JawCoupler_N",
+      "message": "Unoccupied concave bore \u00d85.1mm (len 13.5mm) on `Q1_JawCoupler_N` at (44.0, 221.0, -17.2) \u2014 no screw, insert, cable, COTS part, or declared function!"
+    },
+    {
+      "severity": "WARN",
+      "code": "UNUSED_ORPHAN_HOLE",
+      "body": "Q1_JawCoupler_N",
+      "message": "Unoccupied concave bore \u00d88.1mm (len 11.5mm) on `Q1_JawCoupler_N` at (44.0, 221.0, -4.8) \u2014 no screw, insert, cable, COTS part, or declared function!"
+    },
+    {
+      "severity": "WARN",
+      "code": "UNUSED_ORPHAN_HOLE",
+      "body": "Q1_JawSpider_N",
+      "message": "Unoccupied concave bore \u00d88.4mm (len 6.0mm) on `Q1_JawSpider_N` at (44.0, 221.0, -11.5) \u2014 no screw, insert, cable, COTS part, or declared function!"
+    },
+    {
+      "severity": "WARN",
+      "code": "UNUSED_ORPHAN_HOLE",
+      "body": "Q1_JawCoupler_E",
+      "message": "Unoccupied concave bore \u00d85.2mm (len 13.5mm) on `Q1_JawCoupler_E` at (221.0, 44.0, -17.3) \u2014 no screw, insert, cable, COTS part, or declared function!"
+    },
+    {
+      "severity": "WARN",
+      "code": "UNUSED_ORPHAN_HOLE",
+      "body": "Q1_JawCoupler_E",
+      "message": "Unoccupied concave bore \u00d88.1mm (len 11.5mm) on `Q1_JawCoupler_E` at (221.0, 44.0, -4.7) \u2014 no screw, insert, cable, COTS part, or declared function!"
+    },
+    {
+      "severity": "WARN",
+      "code": "UNUSED_ORPHAN_HOLE",
+      "body": "Q1_JawSpider_E",
+      "message": "Unoccupied concave bore \u00d88.4mm (len 6.0mm) on `Q1_JawSpider_E` at (221.0, 44.0, -11.5) \u2014 no screw, insert, cable, COTS part, or declared function!"
+    },
+    {
+      "severity": "WARN",
+      "code": "UNUSED_ORPHAN_HOLE",
+      "body": "CHC_Cu_Sleeve",
+      "message": "Unoccupied concave bore \u00d85.9mm (len 5.2mm) on `CHC_Cu_Sleeve` at (5.8, 5.8, 29.6) \u2014 no screw, insert, cable, COTS part, or declared function!"
+    },
+    {
+      "severity": "WARN",
+      "code": "UNUSED_ORPHAN_HOLE",
+      "body": "CHC_Heatsink",
+      "message": "Unoccupied concave bore \u00d84.2mm (len 15.7mm) on `CHC_Heatsink` at (25.8, 25.8, 78.6) \u2014 no screw, insert, cable, COTS part, or declared function!"
+    },
+    {
+      "severity": "WARN",
+      "code": "UNUSED_ORPHAN_HOLE",
+      "body": "CHC_PTFE_Collet",
+      "message": "Unoccupied concave bore \u00d84.2mm (len 4.0mm) on `CHC_PTFE_Collet` at (31.6, 31.6, 92.8) \u2014 no screw, insert, cable, COTS part, or declared function!"
+    },
+    {
+      "severity": "WARN",
+      "code": "UNUSED_ORPHAN_HOLE",
+      "body": "MGN9_Rail_C",
+      "message": "Unoccupied concave bore \u00d83.5mm (len 3.0mm) on `MGN9_Rail_C` at (51.0, 34.0, 105.5) \u2014 no screw, insert, cable, COTS part, or declared function!"
+    },
+    {
+      "severity": "WARN",
+      "code": "UNUSED_ORPHAN_HOLE",
+      "body": "MGN9_Rail_C",
+      "message": "Unoccupied concave bore \u00d86.0mm (len 3.5mm) on `MGN9_Rail_C` at (51.0, 34.0, 108.7) \u2014 no screw, insert, cable, COTS part, or declared function!"
+    },
+    {
+      "severity": "WARN",
+      "code": "UNUSED_ORPHAN_HOLE",
+      "body": "MGN9_Rail_H (2)",
+      "message": "Unoccupied concave bore \u00d83.5mm (len 3.0mm) on `MGN9_Rail_H (2)` at (207.5, 35.0, 149.8) \u2014 no screw, insert, cable, COTS part, or declared function!"
+    },
+    {
+      "severity": "WARN",
+      "code": "UNUSED_ORPHAN_HOLE",
+      "body": "MGN9_Rail_H (2)",
+      "message": "Unoccupied concave bore \u00d86.0mm (len 3.5mm) on `MGN9_Rail_H (2)` at (204.2, 35.0, 149.8) \u2014 no screw, insert, cable, COTS part, or declared function!"
+    },
+    {
+      "severity": "WARN",
+      "code": "UNUSED_ORPHAN_HOLE",
+      "body": "MGN12_Rail",
+      "message": "Unoccupied concave bore \u00d83.5mm (len 3.5mm) on `MGN12_Rail` at (14.0, 243.2, 112.5) \u2014 no screw, insert, cable, COTS part, or declared function!"
+    },
+    {
+      "severity": "WARN",
+      "code": "UNUSED_ORPHAN_HOLE",
+      "body": "MGN12_Rail",
+      "message": "Unoccupied concave bore \u00d83.5mm (len 3.5mm) on `MGN12_Rail` at (14.0, 243.2, 162.5) \u2014 no screw, insert, cable, COTS part, or declared function!"
+    },
+    {
+      "severity": "WARN",
+      "code": "UNUSED_ORPHAN_HOLE",
+      "body": "MGN12_Rail",
+      "message": "Unoccupied concave bore \u00d83.5mm (len 3.5mm) on `MGN12_Rail` at (14.0, 243.2, 212.5) \u2014 no screw, insert, cable, COTS part, or declared function!"
+    },
+    {
+      "severity": "WARN",
+      "code": "UNUSED_ORPHAN_HOLE",
+      "body": "MGN12_Rail",
+      "message": "Unoccupied concave bore \u00d83.5mm (len 3.5mm) on `MGN12_Rail` at (14.0, 243.2, 262.5) \u2014 no screw, insert, cable, COTS part, or declared function!"
+    },
+    {
+      "severity": "WARN",
+      "code": "UNUSED_ORPHAN_HOLE",
+      "body": "MGN12_Rail",
+      "message": "Unoccupied concave bore \u00d83.5mm (len 3.5mm) on `MGN12_Rail` at (14.0, 243.2, 312.5) \u2014 no screw, insert, cable, COTS part, or declared function!"
+    },
+    {
+      "severity": "WARN",
+      "code": "UNUSED_ORPHAN_HOLE",
+      "body": "MGN12_Rail",
+      "message": "Unoccupied concave bore \u00d83.5mm (len 3.5mm) on `MGN12_Rail` at (14.0, 243.2, 362.5) \u2014 no screw, insert, cable, COTS part, or declared function!"
+    },
+    {
+      "severity": "WARN",
+      "code": "UNUSED_ORPHAN_HOLE",
+      "body": "MGN12_Rail",
+      "message": "Unoccupied concave bore \u00d86.0mm (len 4.5mm) on `MGN12_Rail` at (14.0, 239.3, 112.5) \u2014 no screw, insert, cable, COTS part, or declared function!"
+    },
+    {
+      "severity": "WARN",
+      "code": "UNUSED_ORPHAN_HOLE",
+      "body": "MGN12_Rail",
+      "message": "Unoccupied concave bore \u00d86.0mm (len 4.5mm) on `MGN12_Rail` at (14.0, 239.2, 162.5) \u2014 no screw, insert, cable, COTS part, or declared function!"
+    },
+    {
+      "severity": "WARN",
+      "code": "UNUSED_ORPHAN_HOLE",
+      "body": "MGN12_Rail",
+      "message": "Unoccupied concave bore \u00d86.0mm (len 4.5mm) on `MGN12_Rail` at (14.0, 239.3, 212.5) \u2014 no screw, insert, cable, COTS part, or declared function!"
+    },
+    {
+      "severity": "WARN",
+      "code": "UNUSED_ORPHAN_HOLE",
+      "body": "MGN12_Rail",
+      "message": "Unoccupied concave bore \u00d86.0mm (len 4.5mm) on `MGN12_Rail` at (14.0, 239.3, 262.5) \u2014 no screw, insert, cable, COTS part, or declared function!"
+    },
+    {
+      "severity": "WARN",
+      "code": "UNUSED_ORPHAN_HOLE",
+      "body": "MGN12_Rail",
+      "message": "Unoccupied concave bore \u00d86.0mm (len 4.5mm) on `MGN12_Rail` at (14.0, 239.2, 312.5) \u2014 no screw, insert, cable, COTS part, or declared function!"
+    },
+    {
+      "severity": "WARN",
+      "code": "UNUSED_ORPHAN_HOLE",
+      "body": "MGN12_Rail",
+      "message": "Unoccupied concave bore \u00d86.0mm (len 4.5mm) on `MGN12_Rail` at (14.0, 239.2, 362.5) \u2014 no screw, insert, cable, COTS part, or declared function!"
+    },
+    {
+      "severity": "WARN",
+      "code": "UNUSED_ORPHAN_HOLE",
+      "body": "MGN12_Rail (2)",
+      "message": "Unoccupied concave bore \u00d83.5mm (len 3.5mm) on `MGN12_Rail (2)` at (243.2, 14.0, 112.5) \u2014 no screw, insert, cable, COTS part, or declared function!"
+    },
+    {
+      "severity": "WARN",
+      "code": "UNUSED_ORPHAN_HOLE",
+      "body": "MGN12_Rail (2)",
+      "message": "Unoccupied concave bore \u00d83.5mm (len 3.5mm) on `MGN12_Rail (2)` at (243.2, 14.0, 162.5) \u2014 no screw, insert, cable, COTS part, or declared function!"
+    },
+    {
+      "severity": "WARN",
+      "code": "UNUSED_ORPHAN_HOLE",
+      "body": "MGN12_Rail (2)",
+      "message": "Unoccupied concave bore \u00d83.5mm (len 3.5mm) on `MGN12_Rail (2)` at (243.2, 14.0, 212.5) \u2014 no screw, insert, cable, COTS part, or declared function!"
+    },
+    {
+      "severity": "WARN",
+      "code": "UNUSED_ORPHAN_HOLE",
+      "body": "MGN12_Rail (2)",
+      "message": "Unoccupied concave bore \u00d83.5mm (len 3.5mm) on `MGN12_Rail (2)` at (243.2, 14.0, 262.5) \u2014 no screw, insert, cable, COTS part, or declared function!"
+    },
+    {
+      "severity": "WARN",
+      "code": "UNUSED_ORPHAN_HOLE",
+      "body": "MGN12_Rail (2)",
+      "message": "Unoccupied concave bore \u00d83.5mm (len 3.5mm) on `MGN12_Rail (2)` at (243.2, 14.0, 312.5) \u2014 no screw, insert, cable, COTS part, or declared function!"
+    },
+    {
+      "severity": "WARN",
+      "code": "UNUSED_ORPHAN_HOLE",
+      "body": "MGN12_Rail (2)",
+      "message": "Unoccupied concave bore \u00d83.5mm (len 3.5mm) on `MGN12_Rail (2)` at (243.2, 14.0, 362.5) \u2014 no screw, insert, cable, COTS part, or declared function!"
+    },
+    {
+      "severity": "WARN",
+      "code": "UNUSED_ORPHAN_HOLE",
+      "body": "MGN12_Rail (2)",
+      "message": "Unoccupied concave bore \u00d86.0mm (len 4.5mm) on `MGN12_Rail (2)` at (239.3, 14.0, 112.5) \u2014 no screw, insert, cable, COTS part, or declared function!"
+    },
+    {
+      "severity": "WARN",
+      "code": "UNUSED_ORPHAN_HOLE",
+      "body": "MGN12_Rail (2)",
+      "message": "Unoccupied concave bore \u00d86.0mm (len 4.5mm) on `MGN12_Rail (2)` at (239.2, 14.0, 162.5) \u2014 no screw, insert, cable, COTS part, or declared function!"
+    },
+    {
+      "severity": "WARN",
+      "code": "UNUSED_ORPHAN_HOLE",
+      "body": "MGN12_Rail (2)",
+      "message": "Unoccupied concave bore \u00d86.0mm (len 4.5mm) on `MGN12_Rail (2)` at (239.2, 14.0, 212.5) \u2014 no screw, insert, cable, COTS part, or declared function!"
+    },
+    {
+      "severity": "WARN",
+      "code": "UNUSED_ORPHAN_HOLE",
+      "body": "MGN12_Rail (2)",
+      "message": "Unoccupied concave bore \u00d86.0mm (len 4.5mm) on `MGN12_Rail (2)` at (239.3, 14.0, 262.5) \u2014 no screw, insert, cable, COTS part, or declared function!"
+    },
+    {
+      "severity": "WARN",
+      "code": "UNUSED_ORPHAN_HOLE",
+      "body": "MGN12_Rail (2)",
+      "message": "Unoccupied concave bore \u00d86.0mm (len 4.5mm) on `MGN12_Rail (2)` at (239.2, 14.0, 312.5) \u2014 no screw, insert, cable, COTS part, or declared function!"
+    },
+    {
+      "severity": "WARN",
+      "code": "UNUSED_ORPHAN_HOLE",
+      "body": "MGN12_Rail (2)",
+      "message": "Unoccupied concave bore \u00d86.0mm (len 4.5mm) on `MGN12_Rail (2)` at (239.2, 14.0, 362.5) \u2014 no screw, insert, cable, COTS part, or declared function!"
+    },
+    {
+      "severity": "WARN",
+      "code": "UNUSED_ORPHAN_HOLE",
+      "body": "NEMA17_FrontCap",
+      "message": "Unoccupied concave bore \u00d87.2mm (len 4.0mm) on `NEMA17_FrontCap` at (194.0, 205.5, 53.0) \u2014 no screw, insert, cable, COTS part, or declared function!"
+    },
+    {
+      "severity": "WARN",
+      "code": "UNUSED_ORPHAN_HOLE",
+      "body": "GT2_20T_Pulley",
+      "message": "Unoccupied concave bore \u00d85.2mm (len 12.5mm) on `GT2_20T_Pulley` at (194.0, 205.5, 67.3) \u2014 no screw, insert, cable, COTS part, or declared function!"
+    },
+    {
+      "severity": "WARN",
+      "code": "UNUSED_ORPHAN_HOLE",
+      "body": "NEMA17_FrontCap (3)",
+      "message": "Unoccupied concave bore \u00d87.2mm (len 4.0mm) on `NEMA17_FrontCap (3)` at (44.0, 221.0, -35.0) \u2014 no screw, insert, cable, COTS part, or declared function!"
+    },
+    {
+      "severity": "WARN",
+      "code": "UNUSED_ORPHAN_HOLE",
+      "body": "NEMA17_FrontCap (4)",
+      "message": "Unoccupied concave bore \u00d87.2mm (len 4.0mm) on `NEMA17_FrontCap (4)` at (221.0, 44.0, -35.0) \u2014 no screw, insert, cable, COTS part, or declared function!"
+    },
+    {
+      "severity": "WARN",
+      "code": "UNUSED_ORPHAN_HOLE",
+      "body": "NEMA17_FrontCap (5)",
+      "message": "Unoccupied concave bore \u00d87.2mm (len 4.0mm) on `NEMA17_FrontCap (5)` at (241.0, 226.1, 413.0) \u2014 no screw, insert, cable, COTS part, or declared function!"
+    },
+    {
+      "severity": "WARN",
+      "code": "UNUSED_ORPHAN_HOLE",
+      "body": "MCU_Term48V",
+      "message": "Unoccupied concave bore \u00d84.2mm (len 3.9mm) on `MCU_Term48V` at (173.0, 246.5, -64.5) \u2014 no screw, insert, cable, COTS part, or declared function!"
+    },
+    {
+      "severity": "WARN",
+      "code": "UNUSED_ORPHAN_HOLE",
+      "body": "MCU_Term48V",
+      "message": "Unoccupied concave bore \u00d84.2mm (len 3.9mm) on `MCU_Term48V` at (165.0, 246.5, -64.5) \u2014 no screw, insert, cable, COTS part, or declared function!"
+    },
+    {
+      "severity": "WARN",
+      "code": "UNUSED_ORPHAN_HOLE",
+      "body": "MCU_Term24V",
+      "message": "Unoccupied concave bore \u00d84.0mm (len 3.9mm) on `MCU_Term24V` at (153.0, 246.5, -64.5) \u2014 no screw, insert, cable, COTS part, or declared function!"
+    },
+    {
+      "severity": "WARN",
+      "code": "UNUSED_ORPHAN_HOLE",
+      "body": "MCU_Term24V",
+      "message": "Unoccupied concave bore \u00d84.0mm (len 3.9mm) on `MCU_Term24V` at (145.4, 246.5, -64.5) \u2014 no screw, insert, cable, COTS part, or declared function!"
+    },
+    {
+      "severity": "WARN",
+      "code": "UNUSED_ORPHAN_HOLE",
+      "body": "MCU_Term24V",
+      "message": "Unoccupied concave bore \u00d84.0mm (len 3.9mm) on `MCU_Term24V` at (137.8, 246.5, -64.5) \u2014 no screw, insert, cable, COTS part, or declared function!"
+    },
+    {
+      "severity": "WARN",
+      "code": "UNUSED_ORPHAN_HOLE",
+      "body": "MCU_Term24V",
+      "message": "Unoccupied concave bore \u00d84.0mm (len 3.9mm) on `MCU_Term24V` at (130.2, 246.5, -64.5) \u2014 no screw, insert, cable, COTS part, or declared function!"
+    },
+    {
+      "severity": "WARN",
+      "code": "UNUSED_ORPHAN_HOLE",
+      "body": "MCU_Term24V",
+      "message": "Unoccupied concave bore \u00d84.0mm (len 3.9mm) on `MCU_Term24V` at (122.6, 246.5, -64.5) \u2014 no screw, insert, cable, COTS part, or declared function!"
+    }
+  ],
+  "load_paths": [
+    {
+      "body": "Q1_Frame_Base",
+      "depth": 0,
+      "via": "GROUND"
+    },
+    {
+      "body": "NEMA17_FrontCap (3)",
+      "depth": 1,
+      "parent": "Q1_Frame_Base",
+      "kind": "BOLTED",
+      "detail": "4x screw(s): Bolt_ZMotN_0, Bolt_ZMotN_1, Bolt_ZMotN_2, Bolt_ZMotN_3"
+    },
+    {
+      "body": "NEMA17_FrontCap (4)",
+      "depth": 1,
+      "parent": "Q1_Frame_Base",
+      "kind": "BOLTED",
+      "detail": "4x screw(s): Bolt_ZMotE_0, Bolt_ZMotE_1, Bolt_ZMotE_2, Bolt_ZMotE_3"
+    },
+    {
+      "body": "Q1_Corner_Tower",
+      "depth": 1,
+      "parent": "Q1_Frame_Base",
+      "kind": "BOLTED",
+      "detail": "3x screw(s): Bolt_BaseTower_0, Bolt_BaseTower_1, Bolt_BaseTower_2"
+    },
+    {
+      "body": "Q1_ElecDoor_Bezel",
+      "depth": 1,
+      "parent": "Q1_Frame_Base",
+      "kind": "BOLTED",
+      "detail": "2x screw(s): Bolt_DoorThumb_L, Bolt_DoorThumb_R"
+    },
+    {
+      "body": "QuadMCU_PCB",
+      "depth": 1,
+      "parent": "Q1_Frame_Base",
+      "kind": "BOLTED",
+      "detail": "4x screw(s): Bolt_MCU_0, Bolt_MCU_1, Bolt_MCU_2, Bolt_MCU_3"
+    },
+    {
+      "body": "Fan_Housing (2)",
+      "depth": 2,
+      "parent": "Q1_ElecDoor_Bezel",
+      "kind": "BOLTED",
+      "detail": "4x screw(s): Bolt_Fan4010_0, Bolt_Fan4010_1, Bolt_Fan4010_2, Bolt_Fan4010_3"
+    },
+    {
+      "body": "MGN12_Rail",
+      "depth": 2,
+      "parent": "Q1_Corner_Tower",
+      "kind": "BOLTED",
+      "detail": "6x screw(s): Bolt_MGN12N_0, Bolt_MGN12N_1, Bolt_MGN12N_2, Bolt_MGN12N_3..."
+    },
+    {
+      "body": "MGN12_Rail (2)",
+      "depth": 2,
+      "parent": "Q1_Corner_Tower",
+      "kind": "BOLTED",
+      "detail": "6x screw(s): Bolt_MGN12E_0, Bolt_MGN12E_1, Bolt_MGN12E_2, Bolt_MGN12E_3..."
+    },
+    {
+      "body": "MGN12_Rail (3)",
+      "depth": 2,
+      "parent": "Q1_Corner_Tower",
+      "kind": "BOLTED",
+      "detail": "6x screw(s): Bolt_MGN12NE_0, Bolt_MGN12NE_1, Bolt_MGN12NE_2, Bolt_MGN12NE_3..."
+    },
+    {
+      "body": "Q1_BowdenExtBody",
+      "depth": 2,
+      "parent": "Q1_Corner_Tower",
+      "kind": "BOLTED",
+      "detail": "4x screw(s): Bolt_BowdenBase_0, Bolt_BowdenBase_1, Bolt_BowdenBase_2, Bolt_BowdenBase_3"
+    },
+    {
+      "body": "SCS_Frame_TiePlate",
+      "depth": 2,
+      "parent": "Q1_Corner_Tower",
+      "kind": "BOLTED",
+      "detail": "2x screw(s): Bolt_TiePlateN_0, Bolt_TiePlateN_1"
+    },
+    {
+      "body": "NEMA17_FrontCap (5)",
+      "depth": 3,
+      "parent": "Q1_BowdenExtBody",
+      "kind": "BOLTED",
+      "detail": "4x screw(s): Bolt_BowdenMot_0, Bolt_BowdenMot_1, Bolt_BowdenMot_2, Bolt_BowdenMot_3"
+    }
+  ]
+}

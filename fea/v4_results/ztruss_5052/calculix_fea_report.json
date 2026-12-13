@@ -1,0 +1,131 @@
+{
+  "n_nodes": 39663,
+  "n_elements": 19224,
+  "element_type": "C3D10",
+  "mesh_size_mm": 3.5,
+  "volume_cm3": 14.534,
+  "mass_g": 38.95,
+  "n_fixed_nodes": 6940,
+  "n_loaded_nodes": 3350,
+  "total_applied_force_N": [
+    15.0,
+    0.0,
+    -5.0
+  ],
+  "u_max_mm": 0.34168,
+  "u_max_xyz_mm": [
+    46.5,
+    4.0,
+    102.0
+  ],
+  "u_max_vec_mm": [
+    0.31264,
+    -0.02518,
+    0.13553
+  ],
+  "vm_max_MPa": 32.8642,
+  "vm_p99_MPa": 16.1522,
+  "z_peel_max_MPa": 9.0441,
+  "z_peel_p99_MPa": 2.9869,
+  "hotspots": [
+    {
+      "vm_MPa": 32.864,
+      "szz_MPa": 3.182,
+      "u_mm": 0.009,
+      "xyz_mm": [
+        49.31,
+        171.35,
+        103.5
+      ]
+    },
+    {
+      "vm_MPa": 29.301,
+      "szz_MPa": 2.027,
+      "u_mm": 0.0263,
+      "xyz_mm": [
+        49.31,
+        151.35,
+        102.5
+      ]
+    },
+    {
+      "vm_MPa": 26.602,
+      "szz_MPa": 9.044,
+      "u_mm": 0.0001,
+      "xyz_mm": [
+        46.5,
+        195.75,
+        104.0
+      ]
+    },
+    {
+      "vm_MPa": 24.803,
+      "szz_MPa": 1.903,
+      "u_mm": 0.0526,
+      "xyz_mm": [
+        49.34,
+        131.24,
+        102.17
+      ]
+    },
+    {
+      "vm_MPa": 20.063,
+      "szz_MPa": 2.036,
+      "u_mm": 0.0859,
+      "xyz_mm": [
+        49.31,
+        111.65,
+        102.5
+      ]
+    }
+  ],
+  "modes": [
+    {
+      "mode": 1,
+      "freq_hz": 255.45
+    },
+    {
+      "mode": 2,
+      "freq_hz": 506.139
+    },
+    {
+      "mode": 3,
+      "freq_hz": 697.307
+    },
+    {
+      "mode": 4,
+      "freq_hz": 1241.533
+    },
+    {
+      "mode": 5,
+      "freq_hz": 1269.012
+    },
+    {
+      "mode": 6,
+      "freq_hz": 1763.173
+    }
+  ],
+  "first_mode_hz": 255.45,
+  "part_name": "Q1_SCS_ZTruss_5052H32 (2.0 mm Bent Al)",
+  "material": {
+    "name": "Aluminum 5052-H32 (SendCutSend 2.0 mm)",
+    "E_xy_MPa": 70300.0,
+    "E_z_MPa": 70300.0,
+    "nu": 0.33,
+    "density_kg_m3": 2680.0,
+    "yield_MPa": 193.0,
+    "interlayer_yield_MPa": 193.0,
+    "orthotropic": false
+  },
+  "safety_factor_p99": 11.949,
+  "safety_factor_peak": 5.873,
+  "safety_factor_z_peel": 64.615,
+  "min_safety_factor": 2.0,
+  "max_deflection_mm": 0.15,
+  "min_first_mode_hz": 125.0,
+  "excitation_hz": null,
+  "elapsed_s": 11.6,
+  "resonance_separation_pct": null,
+  "plot_path": "C:\\Users\\RYAN-PERSONAL\\Engineering\\Quadrinator\\fea\\v4_results\\ztruss_5052\\calculix_fea_modal.png",
+  "report_path": "C:\\Users\\RYAN-PERSONAL\\Engineering\\Quadrinator\\fea\\v4_results\\ztruss_5052\\calculix_fea_report.json"
+}

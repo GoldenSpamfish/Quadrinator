@@ -1,0 +1,13 @@
+=== Quadrinator 4-Quadrant G-code Split Summary ===
+Layers: 240 | Input E-mode: M83 (relative) | Arcs linearized: 12231
+Center: (128.0, 128.0) mm | Stagger: ±1.50 mm | Overlap: 0.30 mm | Flow-fade: True | Wipe: 1.00 mm
+Filament E: input=4182.144 mm -> output=4270.090 mm (delta +87.9465 mm / +2.10%)
+Seam cuts: 5756 | Intact Bridges: 77 | Internal Bridges: 0 | Overhangs: 29
+3-Tier Bridge Reach (smart/wave-pier): L-1 rib-anchored=152 | Wave-pier splits=23 (410 pier paths) | Midair-stitch=0
+Bridge assignments: Q1=84, Q2=118, Q3=112, Q4=110
+Yield events: {'SEAM_STAGGER': 5014, 'RIB_ANCHORED_BRIDGE': 164, 'BRIDGE': 65, 'WAVE_PIER': 349, 'OVERHANG_WALL': 10, 'RIB_ANCHORED_OVERHANG_WALL': 2, 'WAVE_PIER_BRIDGE': 46}
+Max seam intrusion: Q1=4.83 mm, Q2=5.00 mm, Q3=5.00 mm, Q4=4.99 mm (limit 5.0 mm -> PASS)
+Est. time (single-head orig): 2238.9 s (37.31 min)
+Est. time (P1S single-nozzle-sim): 3155.9 s (52.60 min)
+Est. time (4-quad parallel): 1307.1 s (21.79 min) -> 1.71x speedup (yield wait 35.5 s)
+Per-quad work time: Q1=788.8s | Q2=626.9s | Q3=860.9s | Q4=884.6s

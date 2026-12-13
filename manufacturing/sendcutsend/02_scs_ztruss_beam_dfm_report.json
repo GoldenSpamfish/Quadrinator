@@ -1,0 +1,427 @@
+{
+  "verdict": "PASS",
+  "sendcutsend_order_ready": true,
+  "counts": {
+    "CRIT": 0,
+    "FAIL": 0,
+    "WARN": 0,
+    "PASS": 9
+  },
+  "step_file": "C:\\Users\\RYAN-PERSONAL\\Engineering\\Quadrinator\\manufacturing\\sendcutsend\\02_scs_ztruss_beam_5052_0080in.step",
+  "dxf_file": null,
+  "material": "5052 Aluminum",
+  "thickness_in": 0.08,
+  "thickness_mm": 2.032,
+  "sendcutsend_spec": {
+    "k_factor": 0.48,
+    "bend_deduction_90_in": 0.116,
+    "bend_deduction_90_mm": 2.946,
+    "effective_bend_radius_in": 0.038,
+    "effective_bend_radius_mm": 0.965,
+    "die_width_in": 0.472,
+    "die_width_mm": 11.989,
+    "half_die_width_mm": 5.994,
+    "min_formed_flange_90_in": 0.313,
+    "min_formed_flange_90_mm": 7.95,
+    "min_flat_flange_90_mm": 6.477
+  },
+  "flat_pattern_mm": {
+    "width": 29.784,
+    "length": 191.803
+  },
+  "flat_pattern_in": {
+    "width": 1.1726,
+    "length": 7.5513
+  },
+  "bends": [
+    {
+      "id": 0,
+      "angle_deg": 90.0,
+      "r_in_mm": 0.965,
+      "r_out_mm": 2.997,
+      "length_mm": 189.932,
+      "base_flange_ratio": 2.12
+    },
+    {
+      "id": 1,
+      "angle_deg": 90.0,
+      "r_in_mm": 0.965,
+      "r_out_mm": 2.997,
+      "length_mm": 191.803,
+      "base_flange_ratio": 2.02
+    }
+  ],
+  "flanges": [
+    {
+      "flange_id": 0,
+      "max_formed_mm": 28.926,
+      "min_formed_along_bend_mm": 15.063,
+      "min_flat_from_bendline_mm": 13.59
+    },
+    {
+      "flange_id": 2,
+      "max_formed_mm": 13.676,
+      "min_formed_along_bend_mm": 8.562,
+      "min_flat_from_bendline_mm": 7.089
+    },
+    {
+      "flange_id": 0,
+      "max_formed_mm": 28.995,
+      "min_formed_along_bend_mm": 15.031,
+      "min_flat_from_bendline_mm": 13.558
+    },
+    {
+      "flange_id": 1,
+      "max_formed_mm": 14.332,
+      "min_formed_along_bend_mm": 14.332,
+      "min_flat_from_bendline_mm": 12.859
+    }
+  ],
+  "holes": [
+    {
+      "id": 0,
+      "flange_id": 1,
+      "diameter_mm": 2.6,
+      "diameter_in": 0.1024,
+      "height_mm": 2.032,
+      "tap_spec": null,
+      "tap_major_mm": null,
+      "pct_thickness": 128.0,
+      "flat_dist_to_bend_center_mm": 8.059,
+      "flat_dist_to_bend_edge_mm": 6.759,
+      "min_edge_center_mm": 4.8,
+      "min_web_mm": 3.5,
+      "min_web_xT": 1.72
+    },
+    {
+      "id": 1,
+      "flange_id": 1,
+      "diameter_mm": 2.6,
+      "diameter_in": 0.1024,
+      "height_mm": 2.032,
+      "tap_spec": null,
+      "tap_major_mm": null,
+      "pct_thickness": 128.0,
+      "flat_dist_to_bend_center_mm": 8.059,
+      "flat_dist_to_bend_edge_mm": 6.759,
+      "min_edge_center_mm": 4.8,
+      "min_web_mm": 3.5,
+      "min_web_xT": 1.72
+    },
+    {
+      "id": 2,
+      "flange_id": 1,
+      "diameter_mm": 2.6,
+      "diameter_in": 0.1024,
+      "height_mm": 2.032,
+      "tap_spec": null,
+      "tap_major_mm": null,
+      "pct_thickness": 128.0,
+      "flat_dist_to_bend_center_mm": 8.059,
+      "flat_dist_to_bend_edge_mm": 6.759,
+      "min_edge_center_mm": 4.8,
+      "min_web_mm": 3.5,
+      "min_web_xT": 1.72
+    },
+    {
+      "id": 3,
+      "flange_id": 1,
+      "diameter_mm": 2.6,
+      "diameter_in": 0.1024,
+      "height_mm": 2.032,
+      "tap_spec": null,
+      "tap_major_mm": null,
+      "pct_thickness": 128.0,
+      "flat_dist_to_bend_center_mm": 8.059,
+      "flat_dist_to_bend_edge_mm": 6.759,
+      "min_edge_center_mm": 4.8,
+      "min_web_mm": 3.5,
+      "min_web_xT": 1.72
+    },
+    {
+      "id": 4,
+      "flange_id": 1,
+      "diameter_mm": 2.6,
+      "diameter_in": 0.1024,
+      "height_mm": 2.032,
+      "tap_spec": null,
+      "tap_major_mm": null,
+      "pct_thickness": 128.0,
+      "flat_dist_to_bend_center_mm": 8.059,
+      "flat_dist_to_bend_edge_mm": 6.759,
+      "min_edge_center_mm": 4.8,
+      "min_web_mm": 3.5,
+      "min_web_xT": 1.72
+    },
+    {
+      "id": 5,
+      "flange_id": 1,
+      "diameter_mm": 2.6,
+      "diameter_in": 0.1024,
+      "height_mm": 2.032,
+      "tap_spec": null,
+      "tap_major_mm": null,
+      "pct_thickness": 128.0,
+      "flat_dist_to_bend_center_mm": 8.059,
+      "flat_dist_to_bend_edge_mm": 6.759,
+      "min_edge_center_mm": 4.8,
+      "min_web_mm": 3.5,
+      "min_web_xT": 1.72
+    },
+    {
+      "id": 6,
+      "flange_id": 1,
+      "diameter_mm": 2.6,
+      "diameter_in": 0.1024,
+      "height_mm": 2.032,
+      "tap_spec": null,
+      "tap_major_mm": null,
+      "pct_thickness": 128.0,
+      "flat_dist_to_bend_center_mm": 8.059,
+      "flat_dist_to_bend_edge_mm": 6.759,
+      "min_edge_center_mm": 4.8,
+      "min_web_mm": 3.5,
+      "min_web_xT": 1.72
+    },
+    {
+      "id": 7,
+      "flange_id": 1,
+      "diameter_mm": 2.6,
+      "diameter_in": 0.1024,
+      "height_mm": 2.032,
+      "tap_spec": null,
+      "tap_major_mm": null,
+      "pct_thickness": 128.0,
+      "flat_dist_to_bend_center_mm": 8.059,
+      "flat_dist_to_bend_edge_mm": 6.759,
+      "min_edge_center_mm": 4.8,
+      "min_web_mm": 3.5,
+      "min_web_xT": 1.72
+    },
+    {
+      "id": 8,
+      "flange_id": 1,
+      "diameter_mm": 2.6,
+      "diameter_in": 0.1024,
+      "height_mm": 2.032,
+      "tap_spec": null,
+      "tap_major_mm": null,
+      "pct_thickness": 128.0,
+      "flat_dist_to_bend_center_mm": 8.059,
+      "flat_dist_to_bend_edge_mm": 6.759,
+      "min_edge_center_mm": 4.8,
+      "min_web_mm": 3.5,
+      "min_web_xT": 1.72
+    },
+    {
+      "id": 9,
+      "flange_id": 0,
+      "diameter_mm": 3.41,
+      "diameter_in": 0.1343,
+      "height_mm": 2.032,
+      "tap_spec": null,
+      "tap_major_mm": null,
+      "pct_thickness": 167.8,
+      "flat_dist_to_bend_center_mm": 19.527,
+      "flat_dist_to_bend_edge_mm": 17.822,
+      "min_edge_center_mm": 8.003,
+      "min_web_mm": 6.298,
+      "min_web_xT": 3.1
+    },
+    {
+      "id": 10,
+      "flange_id": 0,
+      "diameter_mm": 3.41,
+      "diameter_in": 0.1343,
+      "height_mm": 2.032,
+      "tap_spec": null,
+      "tap_major_mm": null,
+      "pct_thickness": 167.8,
+      "flat_dist_to_bend_center_mm": 9.527,
+      "flat_dist_to_bend_edge_mm": 7.822,
+      "min_edge_center_mm": 8.003,
+      "min_web_mm": 6.298,
+      "min_web_xT": 3.1
+    },
+    {
+      "id": 11,
+      "flange_id": 0,
+      "diameter_mm": 3.41,
+      "diameter_in": 0.1343,
+      "height_mm": 2.032,
+      "tap_spec": null,
+      "tap_major_mm": null,
+      "pct_thickness": 167.8,
+      "flat_dist_to_bend_center_mm": 14.527,
+      "flat_dist_to_bend_edge_mm": 12.822,
+      "min_edge_center_mm": 27.803,
+      "min_web_mm": 16.369,
+      "min_web_xT": 8.06
+    },
+    {
+      "id": 12,
+      "flange_id": 0,
+      "diameter_mm": 4.2,
+      "diameter_in": 0.1654,
+      "height_mm": 2.032,
+      "tap_spec": null,
+      "tap_major_mm": null,
+      "pct_thickness": 206.7,
+      "flat_dist_to_bend_center_mm": 8.257,
+      "flat_dist_to_bend_edge_mm": 6.157,
+      "min_edge_center_mm": 20.0,
+      "min_web_mm": 17.9,
+      "min_web_xT": 8.81
+    },
+    {
+      "id": 13,
+      "flange_id": 0,
+      "diameter_mm": 5.8,
+      "diameter_in": 0.2283,
+      "height_mm": 2.032,
+      "tap_spec": null,
+      "tap_major_mm": null,
+      "pct_thickness": 285.4,
+      "flat_dist_to_bend_center_mm": 9.133,
+      "flat_dist_to_bend_edge_mm": 6.233,
+      "min_edge_center_mm": 44.0,
+      "min_web_mm": 17.416,
+      "min_web_xT": 8.57
+    },
+    {
+      "id": 14,
+      "flange_id": 0,
+      "diameter_mm": 7.4,
+      "diameter_in": 0.2913,
+      "height_mm": 2.032,
+      "tap_spec": null,
+      "tap_major_mm": null,
+      "pct_thickness": 364.2,
+      "flat_dist_to_bend_center_mm": 10.009,
+      "flat_dist_to_bend_edge_mm": 6.309,
+      "min_edge_center_mm": 68.0,
+      "min_web_mm": 15.816,
+      "min_web_xT": 7.78
+    },
+    {
+      "id": 15,
+      "flange_id": 0,
+      "diameter_mm": 9.0,
+      "diameter_in": 0.3543,
+      "height_mm": 2.032,
+      "tap_spec": null,
+      "tap_major_mm": null,
+      "pct_thickness": 442.9,
+      "flat_dist_to_bend_center_mm": 10.884,
+      "flat_dist_to_bend_edge_mm": 6.384,
+      "min_edge_center_mm": 92.0,
+      "min_web_mm": 14.216,
+      "min_web_xT": 7.0
+    },
+    {
+      "id": 16,
+      "flange_id": 0,
+      "diameter_mm": 10.6,
+      "diameter_in": 0.4173,
+      "height_mm": 2.032,
+      "tap_spec": null,
+      "tap_major_mm": null,
+      "pct_thickness": 521.7,
+      "flat_dist_to_bend_center_mm": 11.76,
+      "flat_dist_to_bend_edge_mm": 6.46,
+      "min_edge_center_mm": 75.803,
+      "min_web_mm": 12.716,
+      "min_web_xT": 6.26
+    },
+    {
+      "id": 17,
+      "flange_id": 0,
+      "diameter_mm": 12.0,
+      "diameter_in": 0.4724,
+      "height_mm": 2.032,
+      "tap_spec": null,
+      "tap_major_mm": null,
+      "pct_thickness": 590.6,
+      "flat_dist_to_bend_center_mm": 12.636,
+      "flat_dist_to_bend_edge_mm": 6.636,
+      "min_edge_center_mm": 51.803,
+      "min_web_mm": 12.716,
+      "min_web_xT": 6.26
+    }
+  ],
+  "dxf_audit": null,
+  "checks": [
+    {
+      "gate": "S1",
+      "title": "STEP Solid Integrity",
+      "status": "PASS",
+      "measured": "1 solid, 1 closed shell, 0 open shells (scale=1.000 mm)",
+      "limit": "Exact 1 watertight sheet-metal solid",
+      "detail": "Clean single-body manifold STEP ready for SendCutSend import."
+    },
+    {
+      "gate": "S2",
+      "title": "Uniform Stock Thickness",
+      "status": "PASS",
+      "measured": "2.032\u20132.032 mm across 3 flanges",
+      "limit": "2.032 mm (0.080\" 5052 Aluminum) \u00b1 0.05 mm",
+      "detail": "100% uniform stock thickness matching SendCutSend catalog gauge."
+    },
+    {
+      "gate": "S2b",
+      "title": "Orthogonal Laser Cut Edges",
+      "status": "PASS",
+      "measured": "6 planar cut edges, 0 bevels/splines",
+      "limit": "All cut edges 90.0\u00b0 \u00b1 0.9\u00b0 to flange normal",
+      "detail": "Every perimeter cut edge is perpendicular to sheet face (laser-cuttable & STEP-unfoldable)."
+    },
+    {
+      "gate": "S3",
+      "title": "Bend Recognition & Radius Match",
+      "status": "PASS",
+      "measured": "Bend#0: 90.0\u00b0, R_in=0.965mm (0.038\"), R_out=2.997mm, L=189.93mm; Bend#1: 90.0\u00b0, R_in=0.965mm (0.038\"), R_out=2.997mm, L=191.80mm",
+      "limit": "R_in=0.965 mm (0.038\") \u00b1 0.15 mm, <=130\u00b0",
+      "detail": "Exact concentric bend radii matching SendCutSend STEP unfolder specs."
+    },
+    {
+      "gate": "S4",
+      "title": "Min Flange Height & 2:1 Ratio",
+      "status": "PASS",
+      "measured": "min formed=8.56 mm (0.337\"), ratio=2.02:1",
+      "limit": ">= 7.95 mm (0.313\") everywhere, >= 2.0:1",
+      "detail": "100% of bend length meets SendCutSend minimum formed flange height & 2:1 ratio."
+    },
+    {
+      "gate": "S6",
+      "title": "Holes, Laser Min & Tapping Spec",
+      "status": "PASS",
+      "measured": "18 through-holes (0 tapped, 18 clearance)",
+      "limit": "\u00d8 >= 1.02 mm hard (2.03 mm Al rec.), exact tap pilot \u00b10.06 mm",
+      "detail": "All holes perpendicular, full-through, and compliant with SendCutSend laser & tapping charts."
+    },
+    {
+      "gate": "S5",
+      "title": "Unfolded Flat Pattern Size",
+      "status": "PASS",
+      "measured": "29.78 \u00d7 191.80 mm (1.173\" \u00d7 7.551\")",
+      "limit": ">= 0.375\" \u00d7 1.500\" (bend), <= 30\"\u00d744\"",
+      "detail": "Unfolded flat blank comfortably within SendCutSend bending & tapping envelopes."
+    },
+    {
+      "gate": "S7",
+      "title": "Die-Width Feature Distortion Check",
+      "status": "PASS",
+      "measured": "min hole edge=6.13 mm (0.241\"), min notch=7.09 mm (0.279\")",
+      "limit": ">= 5.99 mm (0.236\" = Die_Width/2)",
+      "detail": "Every hole, tapped bore, and U-portal cutout clears the press-brake V-die distortion zone."
+    },
+    {
+      "gate": "S8",
+      "title": "Minimum Web & Tapped Edge Spacing",
+      "status": "PASS",
+      "measured": "min web=3.50 mm (1.72\u00d7T)",
+      "limit": "web >= 2.03 mm (1.0\u00d7T rec., 1.02 mm hard); tapped ctr >= 1.5\u00d7\u00d8",
+      "detail": "All webs and tapped hole edge clearances exceed SendCutSend minimums."
+    }
+  ]
+}

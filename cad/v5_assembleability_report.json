@@ -1,0 +1,312 @@
+{
+  "overall_status": "PASS",
+  "fastener_sweeps_passed": "26/26",
+  "fastener_checks": [
+    {
+      "step": 1,
+      "group": "Base_SeamN_M5",
+      "fastener": "2x M5x25 SHCS",
+      "axis": "+X",
+      "sweep_mm": 45.0,
+      "status": "PASS",
+      "obstructions": []
+    },
+    {
+      "step": 1,
+      "group": "Base_BedPed_M5",
+      "fastener": "1x M5x16 SHCS",
+      "axis": "+Z",
+      "sweep_mm": 45.0,
+      "status": "PASS",
+      "obstructions": []
+    },
+    {
+      "step": 2,
+      "group": "Base_ZMot_M3",
+      "fastener": "4x M3x8 SHCS",
+      "axis": "+Z",
+      "sweep_mm": 45.0,
+      "status": "PASS",
+      "obstructions": []
+    },
+    {
+      "step": 11,
+      "group": "Elec_MCU_M3",
+      "fastener": "4x M3x8 SHCS (door open)",
+      "axis": "+Y",
+      "sweep_mm": 45.0,
+      "status": "PASS",
+      "obstructions": []
+    },
+    {
+      "step": 4,
+      "group": "Tower_TopTieN_M5",
+      "fastener": "2x M5x16 SHCS",
+      "axis": "+Y",
+      "sweep_mm": 45.0,
+      "status": "PASS",
+      "obstructions": []
+    },
+    {
+      "step": 4,
+      "group": "Tower_PostSeamN_M5",
+      "fastener": "4x M5x25 SHCS",
+      "axis": "+X",
+      "sweep_mm": 45.0,
+      "status": "PASS",
+      "obstructions": []
+    },
+    {
+      "step": 4,
+      "group": "Tower_MGN12N_M3",
+      "fastener": "11x M3x8 SHCS",
+      "axis": "-Y",
+      "sweep_mm": 45.0,
+      "status": "PASS",
+      "obstructions": []
+    },
+    {
+      "step": 5,
+      "group": "LG_MGN9N_M3",
+      "fastener": "10x M3x8 SHCS",
+      "axis": "-Y",
+      "sweep_mm": 45.0,
+      "status": "PASS",
+      "obstructions": []
+    },
+    {
+      "step": 5,
+      "group": "LG_MGN9E_M3",
+      "fastener": "10x M3x8 SHCS",
+      "axis": "-X",
+      "sweep_mm": 45.0,
+      "status": "PASS",
+      "obstructions": []
+    },
+    {
+      "step": 5,
+      "group": "LG_TensScrewN_M3",
+      "fastener": "1x M3x22 Recessed SHCS",
+      "axis": "-X",
+      "sweep_mm": 45.0,
+      "status": "PASS",
+      "obstructions": []
+    },
+    {
+      "step": 5,
+      "group": "LG_TensScrewE_M3",
+      "fastener": "1x M3x22 Recessed SHCS",
+      "axis": "-Y",
+      "sweep_mm": 45.0,
+      "status": "PASS",
+      "obstructions": []
+    },
+    {
+      "step": 5,
+      "group": "LG_MotorX_M3",
+      "fastener": "4x M3x10 SHCS",
+      "axis": "+Z",
+      "sweep_mm": 45.0,
+      "status": "PASS",
+      "obstructions": []
+    },
+    {
+      "step": 5,
+      "group": "LG_MotorY_M3",
+      "fastener": "4x M3x10 SHCS",
+      "axis": "-Z",
+      "sweep_mm": 45.0,
+      "status": "PASS",
+      "obstructions": []
+    },
+    {
+      "step": 7,
+      "group": "ZTruss_RootBrkt_M4",
+      "fastener": "2x M4x12 SHCS",
+      "axis": "+X",
+      "sweep_mm": 45.0,
+      "status": "PASS",
+      "obstructions": []
+    },
+    {
+      "step": 7,
+      "group": "ZTruss_RootPlug_M4",
+      "fastener": "1x M4x10 SHCS",
+      "axis": "-X",
+      "sweep_mm": 45.0,
+      "status": "PASS",
+      "obstructions": []
+    },
+    {
+      "step": 7,
+      "group": "ZTruss_MGN9H_M3",
+      "fastener": "4x M3x8 SHCS",
+      "axis": "-Y",
+      "sweep_mm": 45.0,
+      "status": "PASS",
+      "obstructions": []
+    },
+    {
+      "step": 7,
+      "group": "ZTruss_BeltClampX_M3",
+      "fastener": "2x M3x10 SHCS",
+      "axis": "-Y",
+      "sweep_mm": 45.0,
+      "status": "PASS",
+      "obstructions": []
+    },
+    {
+      "step": 6,
+      "group": "LG_POMNutN_M3",
+      "fastener": "4x M3x10 SHCS",
+      "axis": "+Z",
+      "sweep_mm": 45.0,
+      "status": "PASS",
+      "obstructions": []
+    },
+    {
+      "step": 6,
+      "group": "LG_POMNutE_M3",
+      "fastener": "4x M3x10 SHCS",
+      "axis": "+Z",
+      "sweep_mm": 45.0,
+      "status": "PASS",
+      "obstructions": []
+    },
+    {
+      "step": 8,
+      "group": "Cross_LowMGN9C_M3",
+      "fastener": "4x M3x8 SHCS (pre-cap)",
+      "axis": "+Z",
+      "sweep_mm": 45.0,
+      "status": "PASS",
+      "obstructions": []
+    },
+    {
+      "step": 8,
+      "group": "Cross_UpMGN9C_M3",
+      "fastener": "4x M3x8 SHCS (pre-cap)",
+      "axis": "-Z",
+      "sweep_mm": 45.0,
+      "status": "PASS",
+      "obstructions": []
+    },
+    {
+      "step": 8,
+      "group": "Cross_ClampTop_M3",
+      "fastener": "3x M3x10 SHCS",
+      "axis": "+Z",
+      "sweep_mm": 45.0,
+      "status": "PASS",
+      "obstructions": []
+    },
+    {
+      "step": 8,
+      "group": "Cross_ClampNW_M3",
+      "fastener": "1x M3x10 SHCS (bot)",
+      "axis": "-Z",
+      "sweep_mm": 45.0,
+      "status": "PASS",
+      "obstructions": []
+    },
+    {
+      "step": 10,
+      "group": "Top_Bowden_M3",
+      "fastener": "4x M3x10 SHCS",
+      "axis": "+Z",
+      "sweep_mm": 45.0,
+      "status": "PASS",
+      "obstructions": []
+    },
+    {
+      "step": 10,
+      "group": "Top_CPAPMani_M3",
+      "fastener": "4x M3x28 SHCS",
+      "axis": "+Z",
+      "sweep_mm": 45.0,
+      "status": "PASS",
+      "obstructions": []
+    },
+    {
+      "step": 11,
+      "group": "Elec_DoorThumb_M3",
+      "fastener": "2x M3 Knurled Thumbscrew",
+      "axis": "+Y",
+      "sweep_mm": 45.0,
+      "status": "PASS",
+      "obstructions": []
+    }
+  ],
+  "belt_checks": {
+    "north_x_gt2_belt": {
+      "belt_z_mm": [
+        149.0,
+        155.0
+      ],
+      "return_channel_z_mm": [
+        145.5,
+        158.5
+      ],
+      "return_channel_y_mm": [
+        211.0,
+        216.5
+      ],
+      "belt_return_y_mm": [
+        213.9,
+        215.3
+      ],
+      "min_channel_clearance_mm": 1.1999999999999886,
+      "tensioner_stroke_mm": 8.0,
+      "tension_screw_recessed_clear_of_q2": true,
+      "status": "PASS"
+    },
+    "east_y_gt2_belt": {
+      "belt_z_mm": [
+        83.0,
+        89.0
+      ],
+      "return_channel_z_mm": [
+        79.5,
+        92.5
+      ],
+      "return_channel_x_mm": [
+        211.0,
+        216.5
+      ],
+      "belt_return_x_mm": [
+        213.9,
+        215.3
+      ],
+      "min_channel_clearance_mm": 1.1999999999999886,
+      "tensioner_stroke_mm": 8.0,
+      "tension_screw_recessed_clear_of_q4": true,
+      "status": "PASS"
+    },
+    "bottom_z_sync_belt": {
+      "belt_z_mm": [
+        -24.0,
+        -18.0
+      ],
+      "pulley_z_mm": [
+        -29.0,
+        -16.0
+      ],
+      "motor_z_pulley_waist_z_mm": [
+        -24.65,
+        -16.45
+      ],
+      "radial_clearance_to_bed_spider_mm": 48.5,
+      "status": "PASS"
+    }
+  },
+  "wire_checks": {
+    "tower_vertical_conduit_fill_pct": 42.7,
+    "tower_conduit_limit_pct": 50.0,
+    "base_mousehole_fill_pct": 4.6,
+    "base_mousehole_limit_pct": 25.0,
+    "ptfe_min_bend_radius_mm": 36.0,
+    "toolhead_loom_min_bend_radius_mm": 32.0,
+    "min_required_bend_radius_mm": 25.0,
+    "status": "PASS"
+  }
+}

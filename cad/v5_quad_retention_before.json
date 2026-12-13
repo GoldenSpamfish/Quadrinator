@@ -1,0 +1,1902 @@
+{
+  "sc_path": "cad\\asm_quad_corner_module.sc",
+  "pass": false,
+  "elapsed_s": 14.52,
+  "counts": {
+    "total_bodies": 209,
+    "structural_bodies": 209,
+    "grounded_structural": 1,
+    "detached_structural": 208,
+    "detached_islands": 208,
+    "fasteners_audited": 0,
+    "inserts_audited": 0,
+    "bolted_edges": 0,
+    "declared_edges": 0,
+    "critical": 208,
+    "fail": 0,
+    "warn": 0
+  },
+  "detached_islands": [
+    [
+      "Q1_Corner_Tower"
+    ],
+    [
+      "Q1_ElecDoor_Bezel"
+    ],
+    [
+      "Ref_DoorKnob_L"
+    ],
+    [
+      "Ref_DoorKnob_R"
+    ],
+    [
+      "Q1_BowdenExtBody"
+    ],
+    [
+      "Q1_LGantry_Box"
+    ],
+    [
+      "Belt_Tensioner_Body"
+    ],
+    [
+      "Belt_Tensioner_Body (2)"
+    ],
+    [
+      "TH_PACF_Saddle"
+    ],
+    [
+      "TH_CPAP_Duct"
+    ],
+    [
+      "Crossing_Lower_Deck"
+    ],
+    [
+      "Crossing_Upper_Deck"
+    ],
+    [
+      "Crossing_M3_Bolt0"
+    ],
+    [
+      "Crossing_M3_Bolt1"
+    ],
+    [
+      "Crossing_M3_Bolt2"
+    ],
+    [
+      "Crossing_M3_Bolt3"
+    ],
+    [
+      "CHC_PTFE_Tube"
+    ],
+    [
+      "ZTruss_RootPlug"
+    ],
+    [
+      "ZTruss_RootPlug (2)"
+    ],
+    [
+      "SCS_ZTruss_Beam"
+    ],
+    [
+      "SCS_Root_Bracket"
+    ],
+    [
+      "SCS_ZTruss_Beam (2)"
+    ],
+    [
+      "SCS_Root_Bracket (2)"
+    ],
+    [
+      "TH_SCS_ThermalRing"
+    ],
+    [
+      "SCS_MotorShim"
+    ],
+    [
+      "SCS_MotorShim (2)"
+    ],
+    [
+      "Q1_SCS_CornerFlexTab"
+    ],
+    [
+      "SCS_Frame_TiePlate"
+    ],
+    [
+      "Q1_IdlerX_Pin"
+    ],
+    [
+      "Q1_IdlerX_Bear"
+    ],
+    [
+      "Q1_TensBoltX"
+    ],
+    [
+      "Q1_BeltX_Loop"
+    ],
+    [
+      "Q1_BeltClamp_X"
+    ],
+    [
+      "Q1_IdlerY_Pin"
+    ],
+    [
+      "Q1_IdlerY_Bear"
+    ],
+    [
+      "Q1_TensBoltY"
+    ],
+    [
+      "Q1_BeltY_Loop"
+    ],
+    [
+      "Q1_BeltClamp_Y"
+    ],
+    [
+      "Q1_Leadscrew_N"
+    ],
+    [
+      "Q1_Leadscrew_E"
+    ],
+    [
+      "Q1_608ZZ_N"
+    ],
+    [
+      "Q1_608ZZ_E"
+    ],
+    [
+      "Q1_ZPulley_N"
+    ],
+    [
+      "Q1_ZPulley_E"
+    ],
+    [
+      "Q1_POMNut_N"
+    ],
+    [
+      "Q1_POMNut_E"
+    ],
+    [
+      "Q1_ZBelt_Loop"
+    ],
+    [
+      "Q1_RootLow_M4A"
+    ],
+    [
+      "Q1_RootLow_M4B"
+    ],
+    [
+      "Q1_PlugLow_M4"
+    ],
+    [
+      "Q1_RootUp_M4A"
+    ],
+    [
+      "Q1_RootUp_M4B"
+    ],
+    [
+      "Q1_PlugUp_M4"
+    ],
+    [
+      "Q1_POMBoltN_0"
+    ],
+    [
+      "Q1_POMBoltE_0"
+    ],
+    [
+      "Q1_POMBoltN_1"
+    ],
+    [
+      "Q1_POMBoltE_1"
+    ],
+    [
+      "Q1_POMBoltN_2"
+    ],
+    [
+      "Q1_POMBoltE_2"
+    ],
+    [
+      "Q1_POMBoltN_3"
+    ],
+    [
+      "Q1_POMBoltE_3"
+    ],
+    [
+      "CHC_Volcano_Nozzle"
+    ],
+    [
+      "CHC_Cu_Sleeve"
+    ],
+    [
+      "CHC_CopperCore"
+    ],
+    [
+      "CHC_CeramicMCH"
+    ],
+    [
+      "CHC_Clip1"
+    ],
+    [
+      "CHC_Clip2"
+    ],
+    [
+      "CHC_Clip3"
+    ],
+    [
+      "CHC_SiliconeSock"
+    ],
+    [
+      "CHC_WireLeadA_Stub"
+    ],
+    [
+      "CHC_WireLeadB_Stub"
+    ],
+    [
+      "CHC_WireZipCollar"
+    ],
+    [
+      "CHC_Heatbreak_Ti"
+    ],
+    [
+      "CHC_Heatbreak_Cu"
+    ],
+    [
+      "CHC_Heatsink"
+    ],
+    [
+      "CHC_Bolt0"
+    ],
+    [
+      "CHC_Bolt1"
+    ],
+    [
+      "CHC_Bolt2"
+    ],
+    [
+      "CHC_Bolt3"
+    ],
+    [
+      "CHC_PTFE_Collet"
+    ],
+    [
+      "CHC_Collet_Clip"
+    ],
+    [
+      "Fan_Housing"
+    ],
+    [
+      "Fan_Rotor"
+    ],
+    [
+      "Fan_HubSticker"
+    ],
+    [
+      "MGN9_Rail_C"
+    ],
+    [
+      "MGN9C_SteelCore"
+    ],
+    [
+      "MGN9C_CapL"
+    ],
+    [
+      "MGN9C_CapR"
+    ],
+    [
+      "MGN9C_WiperL"
+    ],
+    [
+      "MGN9C_WiperR"
+    ],
+    [
+      "MGN9_Rail_C (2)"
+    ],
+    [
+      "MGN9C_SteelCore (2)"
+    ],
+    [
+      "MGN9C_CapL (2)"
+    ],
+    [
+      "MGN9C_CapR (2)"
+    ],
+    [
+      "MGN9C_WiperL (2)"
+    ],
+    [
+      "MGN9C_WiperR (2)"
+    ],
+    [
+      "MGN9_Rail_H"
+    ],
+    [
+      "MGN9H_SteelCore"
+    ],
+    [
+      "MGN9H_CapL"
+    ],
+    [
+      "MGN9H_CapR"
+    ],
+    [
+      "MGN9H_WiperL"
+    ],
+    [
+      "MGN9H_WiperR"
+    ],
+    [
+      "MGN9_Rail_H (2)"
+    ],
+    [
+      "MGN9H_SteelCore (2)"
+    ],
+    [
+      "MGN9H_CapL (2)"
+    ],
+    [
+      "MGN9H_CapR (2)"
+    ],
+    [
+      "MGN9H_WiperL (2)"
+    ],
+    [
+      "MGN9H_WiperR (2)"
+    ],
+    [
+      "MGN12_Rail"
+    ],
+    [
+      "MGN12H_SteelCore"
+    ],
+    [
+      "MGN12H_CapB"
+    ],
+    [
+      "MGN12H_CapT"
+    ],
+    [
+      "MGN12H_WiperB"
+    ],
+    [
+      "MGN12H_WiperT"
+    ],
+    [
+      "MGN12_Rail (2)"
+    ],
+    [
+      "MGN12H_SteelCore (2)"
+    ],
+    [
+      "MGN12H_CapB (2)"
+    ],
+    [
+      "MGN12H_CapT (2)"
+    ],
+    [
+      "MGN12H_WiperB (2)"
+    ],
+    [
+      "MGN12H_WiperT (2)"
+    ],
+    [
+      "MGN12_Rail (3)"
+    ],
+    [
+      "MGN12H_SteelCore (3)"
+    ],
+    [
+      "MGN12H_CapB (3)"
+    ],
+    [
+      "MGN12H_CapT (3)"
+    ],
+    [
+      "MGN12H_WiperB (3)"
+    ],
+    [
+      "MGN12H_WiperT (3)"
+    ],
+    [
+      "NEMA17_RearCap"
+    ],
+    [
+      "NEMA17_FrontCap"
+    ],
+    [
+      "NEMA17_Stator"
+    ],
+    [
+      "NEMA17_JST_Housing"
+    ],
+    [
+      "NEMA17_Shaft"
+    ],
+    [
+      "GT2_20T_Pulley"
+    ],
+    [
+      "GT2_Grub1"
+    ],
+    [
+      "GT2_Grub2"
+    ],
+    [
+      "NEMA17_RearCap (2)"
+    ],
+    [
+      "NEMA17_FrontCap (2)"
+    ],
+    [
+      "NEMA17_Stator (2)"
+    ],
+    [
+      "NEMA17_JST_Housing (2)"
+    ],
+    [
+      "NEMA17_Shaft (2)"
+    ],
+    [
+      "GT2_20T_Pulley (2)"
+    ],
+    [
+      "GT2_Grub1 (2)"
+    ],
+    [
+      "GT2_Grub2 (2)"
+    ],
+    [
+      "NEMA17_RearCap (3)"
+    ],
+    [
+      "NEMA17_FrontCap (3)"
+    ],
+    [
+      "NEMA17_Stator (3)"
+    ],
+    [
+      "NEMA17_JST_Housing (3)"
+    ],
+    [
+      "NEMA17_Shaft (3)"
+    ],
+    [
+      "GT2_20T_Pulley (3)"
+    ],
+    [
+      "GT2_Grub1 (3)"
+    ],
+    [
+      "GT2_Grub2 (3)"
+    ],
+    [
+      "NEMA17_RearCap (4)"
+    ],
+    [
+      "NEMA17_FrontCap (4)"
+    ],
+    [
+      "NEMA17_Stator (4)"
+    ],
+    [
+      "NEMA17_JST_Housing (4)"
+    ],
+    [
+      "NEMA17_Shaft (4)"
+    ],
+    [
+      "GT2_20T_Pulley (4)"
+    ],
+    [
+      "GT2_Grub1 (4)"
+    ],
+    [
+      "GT2_Grub2 (4)"
+    ],
+    [
+      "OMRON_D2F_Switch: Imported1"
+    ],
+    [
+      "OMRON_D2F_Switch: Imported2"
+    ],
+    [
+      "OMRON_D2F_Switch: Imported3"
+    ],
+    [
+      "OMRON_D2F_Switch: Imported4"
+    ],
+    [
+      "OMRON_D2F_Switch: Imported5"
+    ],
+    [
+      "OMRON_D2F_Switch: Imported1 (2)"
+    ],
+    [
+      "OMRON_D2F_Switch: Imported2 (2)"
+    ],
+    [
+      "OMRON_D2F_Switch: Imported3 (2)"
+    ],
+    [
+      "OMRON_D2F_Switch: Imported4 (2)"
+    ],
+    [
+      "OMRON_D2F_Switch: Imported5 (2)"
+    ],
+    [
+      "QuadMCU_PCB"
+    ],
+    [
+      "QuadMCU_Pad1"
+    ],
+    [
+      "QuadMCU_Pad1 (2)"
+    ],
+    [
+      "QuadMCU_Pad1 (3)"
+    ],
+    [
+      "QuadMCU_Pad1 (4)"
+    ],
+    [
+      "MCU_TMC5160_X_PCB"
+    ],
+    [
+      "MCU_TMC5160_X_HS"
+    ],
+    [
+      "MCU_TMC5160_Y_PCB"
+    ],
+    [
+      "MCU_TMC5160_Y_HS"
+    ],
+    [
+      "MCU_TMC2209_Z_HS"
+    ],
+    [
+      "MCU_TMC2209_E_HS"
+    ],
+    [
+      "MCU_Term48V"
+    ],
+    [
+      "MCU_Term48V_Met1"
+    ],
+    [
+      "MCU_Term48V_Met1 (2)"
+    ],
+    [
+      "MCU_Term24V"
+    ],
+    [
+      "MCU_USB_C"
+    ],
+    [
+      "MCU_JST_Hdrs"
+    ],
+    [
+      "MCU_JST_Hdrs (2)"
+    ],
+    [
+      "MCU_JST_Hdrs (3)"
+    ],
+    [
+      "MCU_JST_Hdrs (4)"
+    ],
+    [
+      "MCU_STM32_IC"
+    ],
+    [
+      "MCU_Cap1"
+    ],
+    [
+      "MCU_Cap1 (2)"
+    ],
+    [
+      "MCU_Cap1 (3)"
+    ],
+    [
+      "MCU_Cap1_Top"
+    ],
+    [
+      "MCU_Cap1_Top (2)"
+    ],
+    [
+      "Fan_Housing (2)"
+    ],
+    [
+      "Fan_Rotor (2)"
+    ],
+    [
+      "Fan_HubSticker (2)"
+    ],
+    [
+      "Q1_Wire_ToolheadArc"
+    ],
+    [
+      "Q1_Wire_TowerConduit"
+    ],
+    [
+      "Q1_Wire_MCUFeeder"
+    ],
+    [
+      "Q1_Wire_MotorX"
+    ],
+    [
+      "Q1_Wire_MotorY"
+    ],
+    [
+      "Q1_Wire_MotorZ_A"
+    ],
+    [
+      "Q1_Wire_MotorZ_B"
+    ],
+    [
+      "Q1_Wire_MotorE"
+    ],
+    [
+      "Q1_Bus_48V_Red"
+    ],
+    [
+      "Q1_Bus_24V_Ylw"
+    ],
+    [
+      "Q1_Bus_USBC_Blu"
+    ]
+  ],
+  "findings": [
+    {
+      "severity": "CRITICAL",
+      "code": "DETACHED_ISLAND",
+      "body": "Q1_Corner_Tower",
+      "message": "Detached floating sub-assembly (1 body(s) with ZERO load path to ground): ['Q1_Corner_Tower']"
+    },
+    {
+      "severity": "CRITICAL",
+      "code": "DETACHED_ISLAND",
+      "body": "Q1_ElecDoor_Bezel",
+      "message": "Detached floating sub-assembly (1 body(s) with ZERO load path to ground): ['Q1_ElecDoor_Bezel']"
+    },
+    {
+      "severity": "CRITICAL",
+      "code": "DETACHED_ISLAND",
+      "body": "Ref_DoorKnob_L",
+      "message": "Detached floating sub-assembly (1 body(s) with ZERO load path to ground): ['Ref_DoorKnob_L']"
+    },
+    {
+      "severity": "CRITICAL",
+      "code": "DETACHED_ISLAND",
+      "body": "Ref_DoorKnob_R",
+      "message": "Detached floating sub-assembly (1 body(s) with ZERO load path to ground): ['Ref_DoorKnob_R']"
+    },
+    {
+      "severity": "CRITICAL",
+      "code": "DETACHED_ISLAND",
+      "body": "Q1_BowdenExtBody",
+      "message": "Detached floating sub-assembly (1 body(s) with ZERO load path to ground): ['Q1_BowdenExtBody']"
+    },
+    {
+      "severity": "CRITICAL",
+      "code": "DETACHED_ISLAND",
+      "body": "Q1_LGantry_Box",
+      "message": "Detached floating sub-assembly (1 body(s) with ZERO load path to ground): ['Q1_LGantry_Box']"
+    },
+    {
+      "severity": "CRITICAL",
+      "code": "DETACHED_ISLAND",
+      "body": "Belt_Tensioner_Body",
+      "message": "Detached floating sub-assembly (1 body(s) with ZERO load path to ground): ['Belt_Tensioner_Body']"
+    },
+    {
+      "severity": "CRITICAL",
+      "code": "DETACHED_ISLAND",
+      "body": "Belt_Tensioner_Body (2)",
+      "message": "Detached floating sub-assembly (1 body(s) with ZERO load path to ground): ['Belt_Tensioner_Body (2)']"
+    },
+    {
+      "severity": "CRITICAL",
+      "code": "DETACHED_ISLAND",
+      "body": "TH_PACF_Saddle",
+      "message": "Detached floating sub-assembly (1 body(s) with ZERO load path to ground): ['TH_PACF_Saddle']"
+    },
+    {
+      "severity": "CRITICAL",
+      "code": "DETACHED_ISLAND",
+      "body": "TH_CPAP_Duct",
+      "message": "Detached floating sub-assembly (1 body(s) with ZERO load path to ground): ['TH_CPAP_Duct']"
+    },
+    {
+      "severity": "CRITICAL",
+      "code": "DETACHED_ISLAND",
+      "body": "Crossing_Lower_Deck",
+      "message": "Detached floating sub-assembly (1 body(s) with ZERO load path to ground): ['Crossing_Lower_Deck']"
+    },
+    {
+      "severity": "CRITICAL",
+      "code": "DETACHED_ISLAND",
+      "body": "Crossing_Upper_Deck",
+      "message": "Detached floating sub-assembly (1 body(s) with ZERO load path to ground): ['Crossing_Upper_Deck']"
+    },
+    {
+      "severity": "CRITICAL",
+      "code": "DETACHED_ISLAND",
+      "body": "Crossing_M3_Bolt0",
+      "message": "Detached floating sub-assembly (1 body(s) with ZERO load path to ground): ['Crossing_M3_Bolt0']"
+    },
+    {
+      "severity": "CRITICAL",
+      "code": "DETACHED_ISLAND",
+      "body": "Crossing_M3_Bolt1",
+      "message": "Detached floating sub-assembly (1 body(s) with ZERO load path to ground): ['Crossing_M3_Bolt1']"
+    },
+    {
+      "severity": "CRITICAL",
+      "code": "DETACHED_ISLAND",
+      "body": "Crossing_M3_Bolt2",
+      "message": "Detached floating sub-assembly (1 body(s) with ZERO load path to ground): ['Crossing_M3_Bolt2']"
+    },
+    {
+      "severity": "CRITICAL",
+      "code": "DETACHED_ISLAND",
+      "body": "Crossing_M3_Bolt3",
+      "message": "Detached floating sub-assembly (1 body(s) with ZERO load path to ground): ['Crossing_M3_Bolt3']"
+    },
+    {
+      "severity": "CRITICAL",
+      "code": "DETACHED_ISLAND",
+      "body": "CHC_PTFE_Tube",
+      "message": "Detached floating sub-assembly (1 body(s) with ZERO load path to ground): ['CHC_PTFE_Tube']"
+    },
+    {
+      "severity": "CRITICAL",
+      "code": "DETACHED_ISLAND",
+      "body": "ZTruss_RootPlug",
+      "message": "Detached floating sub-assembly (1 body(s) with ZERO load path to ground): ['ZTruss_RootPlug']"
+    },
+    {
+      "severity": "CRITICAL",
+      "code": "DETACHED_ISLAND",
+      "body": "ZTruss_RootPlug (2)",
+      "message": "Detached floating sub-assembly (1 body(s) with ZERO load path to ground): ['ZTruss_RootPlug (2)']"
+    },
+    {
+      "severity": "CRITICAL",
+      "code": "DETACHED_ISLAND",
+      "body": "SCS_ZTruss_Beam",
+      "message": "Detached floating sub-assembly (1 body(s) with ZERO load path to ground): ['SCS_ZTruss_Beam']"
+    },
+    {
+      "severity": "CRITICAL",
+      "code": "DETACHED_ISLAND",
+      "body": "SCS_Root_Bracket",
+      "message": "Detached floating sub-assembly (1 body(s) with ZERO load path to ground): ['SCS_Root_Bracket']"
+    },
+    {
+      "severity": "CRITICAL",
+      "code": "DETACHED_ISLAND",
+      "body": "SCS_ZTruss_Beam (2)",
+      "message": "Detached floating sub-assembly (1 body(s) with ZERO load path to ground): ['SCS_ZTruss_Beam (2)']"
+    },
+    {
+      "severity": "CRITICAL",
+      "code": "DETACHED_ISLAND",
+      "body": "SCS_Root_Bracket (2)",
+      "message": "Detached floating sub-assembly (1 body(s) with ZERO load path to ground): ['SCS_Root_Bracket (2)']"
+    },
+    {
+      "severity": "CRITICAL",
+      "code": "DETACHED_ISLAND",
+      "body": "TH_SCS_ThermalRing",
+      "message": "Detached floating sub-assembly (1 body(s) with ZERO load path to ground): ['TH_SCS_ThermalRing']"
+    },
+    {
+      "severity": "CRITICAL",
+      "code": "DETACHED_ISLAND",
+      "body": "SCS_MotorShim",
+      "message": "Detached floating sub-assembly (1 body(s) with ZERO load path to ground): ['SCS_MotorShim']"
+    },
+    {
+      "severity": "CRITICAL",
+      "code": "DETACHED_ISLAND",
+      "body": "SCS_MotorShim (2)",
+      "message": "Detached floating sub-assembly (1 body(s) with ZERO load path to ground): ['SCS_MotorShim (2)']"
+    },
+    {
+      "severity": "CRITICAL",
+      "code": "DETACHED_ISLAND",
+      "body": "Q1_SCS_CornerFlexTab",
+      "message": "Detached floating sub-assembly (1 body(s) with ZERO load path to ground): ['Q1_SCS_CornerFlexTab']"
+    },
+    {
+      "severity": "CRITICAL",
+      "code": "DETACHED_ISLAND",
+      "body": "SCS_Frame_TiePlate",
+      "message": "Detached floating sub-assembly (1 body(s) with ZERO load path to ground): ['SCS_Frame_TiePlate']"
+    },
+    {
+      "severity": "CRITICAL",
+      "code": "DETACHED_ISLAND",
+      "body": "Q1_IdlerX_Pin",
+      "message": "Detached floating sub-assembly (1 body(s) with ZERO load path to ground): ['Q1_IdlerX_Pin']"
+    },
+    {
+      "severity": "CRITICAL",
+      "code": "DETACHED_ISLAND",
+      "body": "Q1_IdlerX_Bear",
+      "message": "Detached floating sub-assembly (1 body(s) with ZERO load path to ground): ['Q1_IdlerX_Bear']"
+    },
+    {
+      "severity": "CRITICAL",
+      "code": "DETACHED_ISLAND",
+      "body": "Q1_TensBoltX",
+      "message": "Detached floating sub-assembly (1 body(s) with ZERO load path to ground): ['Q1_TensBoltX']"
+    },
+    {
+      "severity": "CRITICAL",
+      "code": "DETACHED_ISLAND",
+      "body": "Q1_BeltX_Loop",
+      "message": "Detached floating sub-assembly (1 body(s) with ZERO load path to ground): ['Q1_BeltX_Loop']"
+    },
+    {
+      "severity": "CRITICAL",
+      "code": "DETACHED_ISLAND",
+      "body": "Q1_BeltClamp_X",
+      "message": "Detached floating sub-assembly (1 body(s) with ZERO load path to ground): ['Q1_BeltClamp_X']"
+    },
+    {
+      "severity": "CRITICAL",
+      "code": "DETACHED_ISLAND",
+      "body": "Q1_IdlerY_Pin",
+      "message": "Detached floating sub-assembly (1 body(s) with ZERO load path to ground): ['Q1_IdlerY_Pin']"
+    },
+    {
+      "severity": "CRITICAL",
+      "code": "DETACHED_ISLAND",
+      "body": "Q1_IdlerY_Bear",
+      "message": "Detached floating sub-assembly (1 body(s) with ZERO load path to ground): ['Q1_IdlerY_Bear']"
+    },
+    {
+      "severity": "CRITICAL",
+      "code": "DETACHED_ISLAND",
+      "body": "Q1_TensBoltY",
+      "message": "Detached floating sub-assembly (1 body(s) with ZERO load path to ground): ['Q1_TensBoltY']"
+    },
+    {
+      "severity": "CRITICAL",
+      "code": "DETACHED_ISLAND",
+      "body": "Q1_BeltY_Loop",
+      "message": "Detached floating sub-assembly (1 body(s) with ZERO load path to ground): ['Q1_BeltY_Loop']"
+    },
+    {
+      "severity": "CRITICAL",
+      "code": "DETACHED_ISLAND",
+      "body": "Q1_BeltClamp_Y",
+      "message": "Detached floating sub-assembly (1 body(s) with ZERO load path to ground): ['Q1_BeltClamp_Y']"
+    },
+    {
+      "severity": "CRITICAL",
+      "code": "DETACHED_ISLAND",
+      "body": "Q1_Leadscrew_N",
+      "message": "Detached floating sub-assembly (1 body(s) with ZERO load path to ground): ['Q1_Leadscrew_N']"
+    },
+    {
+      "severity": "CRITICAL",
+      "code": "DETACHED_ISLAND",
+      "body": "Q1_Leadscrew_E",
+      "message": "Detached floating sub-assembly (1 body(s) with ZERO load path to ground): ['Q1_Leadscrew_E']"
+    },
+    {
+      "severity": "CRITICAL",
+      "code": "DETACHED_ISLAND",
+      "body": "Q1_608ZZ_N",
+      "message": "Detached floating sub-assembly (1 body(s) with ZERO load path to ground): ['Q1_608ZZ_N']"
+    },
+    {
+      "severity": "CRITICAL",
+      "code": "DETACHED_ISLAND",
+      "body": "Q1_608ZZ_E",
+      "message": "Detached floating sub-assembly (1 body(s) with ZERO load path to ground): ['Q1_608ZZ_E']"
+    },
+    {
+      "severity": "CRITICAL",
+      "code": "DETACHED_ISLAND",
+      "body": "Q1_ZPulley_N",
+      "message": "Detached floating sub-assembly (1 body(s) with ZERO load path to ground): ['Q1_ZPulley_N']"
+    },
+    {
+      "severity": "CRITICAL",
+      "code": "DETACHED_ISLAND",
+      "body": "Q1_ZPulley_E",
+      "message": "Detached floating sub-assembly (1 body(s) with ZERO load path to ground): ['Q1_ZPulley_E']"
+    },
+    {
+      "severity": "CRITICAL",
+      "code": "DETACHED_ISLAND",
+      "body": "Q1_POMNut_N",
+      "message": "Detached floating sub-assembly (1 body(s) with ZERO load path to ground): ['Q1_POMNut_N']"
+    },
+    {
+      "severity": "CRITICAL",
+      "code": "DETACHED_ISLAND",
+      "body": "Q1_POMNut_E",
+      "message": "Detached floating sub-assembly (1 body(s) with ZERO load path to ground): ['Q1_POMNut_E']"
+    },
+    {
+      "severity": "CRITICAL",
+      "code": "DETACHED_ISLAND",
+      "body": "Q1_ZBelt_Loop",
+      "message": "Detached floating sub-assembly (1 body(s) with ZERO load path to ground): ['Q1_ZBelt_Loop']"
+    },
+    {
+      "severity": "CRITICAL",
+      "code": "DETACHED_ISLAND",
+      "body": "Q1_RootLow_M4A",
+      "message": "Detached floating sub-assembly (1 body(s) with ZERO load path to ground): ['Q1_RootLow_M4A']"
+    },
+    {
+      "severity": "CRITICAL",
+      "code": "DETACHED_ISLAND",
+      "body": "Q1_RootLow_M4B",
+      "message": "Detached floating sub-assembly (1 body(s) with ZERO load path to ground): ['Q1_RootLow_M4B']"
+    },
+    {
+      "severity": "CRITICAL",
+      "code": "DETACHED_ISLAND",
+      "body": "Q1_PlugLow_M4",
+      "message": "Detached floating sub-assembly (1 body(s) with ZERO load path to ground): ['Q1_PlugLow_M4']"
+    },
+    {
+      "severity": "CRITICAL",
+      "code": "DETACHED_ISLAND",
+      "body": "Q1_RootUp_M4A",
+      "message": "Detached floating sub-assembly (1 body(s) with ZERO load path to ground): ['Q1_RootUp_M4A']"
+    },
+    {
+      "severity": "CRITICAL",
+      "code": "DETACHED_ISLAND",
+      "body": "Q1_RootUp_M4B",
+      "message": "Detached floating sub-assembly (1 body(s) with ZERO load path to ground): ['Q1_RootUp_M4B']"
+    },
+    {
+      "severity": "CRITICAL",
+      "code": "DETACHED_ISLAND",
+      "body": "Q1_PlugUp_M4",
+      "message": "Detached floating sub-assembly (1 body(s) with ZERO load path to ground): ['Q1_PlugUp_M4']"
+    },
+    {
+      "severity": "CRITICAL",
+      "code": "DETACHED_ISLAND",
+      "body": "Q1_POMBoltN_0",
+      "message": "Detached floating sub-assembly (1 body(s) with ZERO load path to ground): ['Q1_POMBoltN_0']"
+    },
+    {
+      "severity": "CRITICAL",
+      "code": "DETACHED_ISLAND",
+      "body": "Q1_POMBoltE_0",
+      "message": "Detached floating sub-assembly (1 body(s) with ZERO load path to ground): ['Q1_POMBoltE_0']"
+    },
+    {
+      "severity": "CRITICAL",
+      "code": "DETACHED_ISLAND",
+      "body": "Q1_POMBoltN_1",
+      "message": "Detached floating sub-assembly (1 body(s) with ZERO load path to ground): ['Q1_POMBoltN_1']"
+    },
+    {
+      "severity": "CRITICAL",
+      "code": "DETACHED_ISLAND",
+      "body": "Q1_POMBoltE_1",
+      "message": "Detached floating sub-assembly (1 body(s) with ZERO load path to ground): ['Q1_POMBoltE_1']"
+    },
+    {
+      "severity": "CRITICAL",
+      "code": "DETACHED_ISLAND",
+      "body": "Q1_POMBoltN_2",
+      "message": "Detached floating sub-assembly (1 body(s) with ZERO load path to ground): ['Q1_POMBoltN_2']"
+    },
+    {
+      "severity": "CRITICAL",
+      "code": "DETACHED_ISLAND",
+      "body": "Q1_POMBoltE_2",
+      "message": "Detached floating sub-assembly (1 body(s) with ZERO load path to ground): ['Q1_POMBoltE_2']"
+    },
+    {
+      "severity": "CRITICAL",
+      "code": "DETACHED_ISLAND",
+      "body": "Q1_POMBoltN_3",
+      "message": "Detached floating sub-assembly (1 body(s) with ZERO load path to ground): ['Q1_POMBoltN_3']"
+    },
+    {
+      "severity": "CRITICAL",
+      "code": "DETACHED_ISLAND",
+      "body": "Q1_POMBoltE_3",
+      "message": "Detached floating sub-assembly (1 body(s) with ZERO load path to ground): ['Q1_POMBoltE_3']"
+    },
+    {
+      "severity": "CRITICAL",
+      "code": "DETACHED_ISLAND",
+      "body": "CHC_Volcano_Nozzle",
+      "message": "Detached floating sub-assembly (1 body(s) with ZERO load path to ground): ['CHC_Volcano_Nozzle']"
+    },
+    {
+      "severity": "CRITICAL",
+      "code": "DETACHED_ISLAND",
+      "body": "CHC_Cu_Sleeve",
+      "message": "Detached floating sub-assembly (1 body(s) with ZERO load path to ground): ['CHC_Cu_Sleeve']"
+    },
+    {
+      "severity": "CRITICAL",
+      "code": "DETACHED_ISLAND",
+      "body": "CHC_CopperCore",
+      "message": "Detached floating sub-assembly (1 body(s) with ZERO load path to ground): ['CHC_CopperCore']"
+    },
+    {
+      "severity": "CRITICAL",
+      "code": "DETACHED_ISLAND",
+      "body": "CHC_CeramicMCH",
+      "message": "Detached floating sub-assembly (1 body(s) with ZERO load path to ground): ['CHC_CeramicMCH']"
+    },
+    {
+      "severity": "CRITICAL",
+      "code": "DETACHED_ISLAND",
+      "body": "CHC_Clip1",
+      "message": "Detached floating sub-assembly (1 body(s) with ZERO load path to ground): ['CHC_Clip1']"
+    },
+    {
+      "severity": "CRITICAL",
+      "code": "DETACHED_ISLAND",
+      "body": "CHC_Clip2",
+      "message": "Detached floating sub-assembly (1 body(s) with ZERO load path to ground): ['CHC_Clip2']"
+    },
+    {
+      "severity": "CRITICAL",
+      "code": "DETACHED_ISLAND",
+      "body": "CHC_Clip3",
+      "message": "Detached floating sub-assembly (1 body(s) with ZERO load path to ground): ['CHC_Clip3']"
+    },
+    {
+      "severity": "CRITICAL",
+      "code": "DETACHED_ISLAND",
+      "body": "CHC_SiliconeSock",
+      "message": "Detached floating sub-assembly (1 body(s) with ZERO load path to ground): ['CHC_SiliconeSock']"
+    },
+    {
+      "severity": "CRITICAL",
+      "code": "DETACHED_ISLAND",
+      "body": "CHC_WireLeadA_Stub",
+      "message": "Detached floating sub-assembly (1 body(s) with ZERO load path to ground): ['CHC_WireLeadA_Stub']"
+    },
+    {
+      "severity": "CRITICAL",
+      "code": "DETACHED_ISLAND",
+      "body": "CHC_WireLeadB_Stub",
+      "message": "Detached floating sub-assembly (1 body(s) with ZERO load path to ground): ['CHC_WireLeadB_Stub']"
+    },
+    {
+      "severity": "CRITICAL",
+      "code": "DETACHED_ISLAND",
+      "body": "CHC_WireZipCollar",
+      "message": "Detached floating sub-assembly (1 body(s) with ZERO load path to ground): ['CHC_WireZipCollar']"
+    },
+    {
+      "severity": "CRITICAL",
+      "code": "DETACHED_ISLAND",
+      "body": "CHC_Heatbreak_Ti",
+      "message": "Detached floating sub-assembly (1 body(s) with ZERO load path to ground): ['CHC_Heatbreak_Ti']"
+    },
+    {
+      "severity": "CRITICAL",
+      "code": "DETACHED_ISLAND",
+      "body": "CHC_Heatbreak_Cu",
+      "message": "Detached floating sub-assembly (1 body(s) with ZERO load path to ground): ['CHC_Heatbreak_Cu']"
+    },
+    {
+      "severity": "CRITICAL",
+      "code": "DETACHED_ISLAND",
+      "body": "CHC_Heatsink",
+      "message": "Detached floating sub-assembly (1 body(s) with ZERO load path to ground): ['CHC_Heatsink']"
+    },
+    {
+      "severity": "CRITICAL",
+      "code": "DETACHED_ISLAND",
+      "body": "CHC_Bolt0",
+      "message": "Detached floating sub-assembly (1 body(s) with ZERO load path to ground): ['CHC_Bolt0']"
+    },
+    {
+      "severity": "CRITICAL",
+      "code": "DETACHED_ISLAND",
+      "body": "CHC_Bolt1",
+      "message": "Detached floating sub-assembly (1 body(s) with ZERO load path to ground): ['CHC_Bolt1']"
+    },
+    {
+      "severity": "CRITICAL",
+      "code": "DETACHED_ISLAND",
+      "body": "CHC_Bolt2",
+      "message": "Detached floating sub-assembly (1 body(s) with ZERO load path to ground): ['CHC_Bolt2']"
+    },
+    {
+      "severity": "CRITICAL",
+      "code": "DETACHED_ISLAND",
+      "body": "CHC_Bolt3",
+      "message": "Detached floating sub-assembly (1 body(s) with ZERO load path to ground): ['CHC_Bolt3']"
+    },
+    {
+      "severity": "CRITICAL",
+      "code": "DETACHED_ISLAND",
+      "body": "CHC_PTFE_Collet",
+      "message": "Detached floating sub-assembly (1 body(s) with ZERO load path to ground): ['CHC_PTFE_Collet']"
+    },
+    {
+      "severity": "CRITICAL",
+      "code": "DETACHED_ISLAND",
+      "body": "CHC_Collet_Clip",
+      "message": "Detached floating sub-assembly (1 body(s) with ZERO load path to ground): ['CHC_Collet_Clip']"
+    },
+    {
+      "severity": "CRITICAL",
+      "code": "DETACHED_ISLAND",
+      "body": "Fan_Housing",
+      "message": "Detached floating sub-assembly (1 body(s) with ZERO load path to ground): ['Fan_Housing']"
+    },
+    {
+      "severity": "CRITICAL",
+      "code": "DETACHED_ISLAND",
+      "body": "Fan_Rotor",
+      "message": "Detached floating sub-assembly (1 body(s) with ZERO load path to ground): ['Fan_Rotor']"
+    },
+    {
+      "severity": "CRITICAL",
+      "code": "DETACHED_ISLAND",
+      "body": "Fan_HubSticker",
+      "message": "Detached floating sub-assembly (1 body(s) with ZERO load path to ground): ['Fan_HubSticker']"
+    },
+    {
+      "severity": "CRITICAL",
+      "code": "DETACHED_ISLAND",
+      "body": "MGN9_Rail_C",
+      "message": "Detached floating sub-assembly (1 body(s) with ZERO load path to ground): ['MGN9_Rail_C']"
+    },
+    {
+      "severity": "CRITICAL",
+      "code": "DETACHED_ISLAND",
+      "body": "MGN9C_SteelCore",
+      "message": "Detached floating sub-assembly (1 body(s) with ZERO load path to ground): ['MGN9C_SteelCore']"
+    },
+    {
+      "severity": "CRITICAL",
+      "code": "DETACHED_ISLAND",
+      "body": "MGN9C_CapL",
+      "message": "Detached floating sub-assembly (1 body(s) with ZERO load path to ground): ['MGN9C_CapL']"
+    },
+    {
+      "severity": "CRITICAL",
+      "code": "DETACHED_ISLAND",
+      "body": "MGN9C_CapR",
+      "message": "Detached floating sub-assembly (1 body(s) with ZERO load path to ground): ['MGN9C_CapR']"
+    },
+    {
+      "severity": "CRITICAL",
+      "code": "DETACHED_ISLAND",
+      "body": "MGN9C_WiperL",
+      "message": "Detached floating sub-assembly (1 body(s) with ZERO load path to ground): ['MGN9C_WiperL']"
+    },
+    {
+      "severity": "CRITICAL",
+      "code": "DETACHED_ISLAND",
+      "body": "MGN9C_WiperR",
+      "message": "Detached floating sub-assembly (1 body(s) with ZERO load path to ground): ['MGN9C_WiperR']"
+    },
+    {
+      "severity": "CRITICAL",
+      "code": "DETACHED_ISLAND",
+      "body": "MGN9_Rail_C (2)",
+      "message": "Detached floating sub-assembly (1 body(s) with ZERO load path to ground): ['MGN9_Rail_C (2)']"
+    },
+    {
+      "severity": "CRITICAL",
+      "code": "DETACHED_ISLAND",
+      "body": "MGN9C_SteelCore (2)",
+      "message": "Detached floating sub-assembly (1 body(s) with ZERO load path to ground): ['MGN9C_SteelCore (2)']"
+    },
+    {
+      "severity": "CRITICAL",
+      "code": "DETACHED_ISLAND",
+      "body": "MGN9C_CapL (2)",
+      "message": "Detached floating sub-assembly (1 body(s) with ZERO load path to ground): ['MGN9C_CapL (2)']"
+    },
+    {
+      "severity": "CRITICAL",
+      "code": "DETACHED_ISLAND",
+      "body": "MGN9C_CapR (2)",
+      "message": "Detached floating sub-assembly (1 body(s) with ZERO load path to ground): ['MGN9C_CapR (2)']"
+    },
+    {
+      "severity": "CRITICAL",
+      "code": "DETACHED_ISLAND",
+      "body": "MGN9C_WiperL (2)",
+      "message": "Detached floating sub-assembly (1 body(s) with ZERO load path to ground): ['MGN9C_WiperL (2)']"
+    },
+    {
+      "severity": "CRITICAL",
+      "code": "DETACHED_ISLAND",
+      "body": "MGN9C_WiperR (2)",
+      "message": "Detached floating sub-assembly (1 body(s) with ZERO load path to ground): ['MGN9C_WiperR (2)']"
+    },
+    {
+      "severity": "CRITICAL",
+      "code": "DETACHED_ISLAND",
+      "body": "MGN9_Rail_H",
+      "message": "Detached floating sub-assembly (1 body(s) with ZERO load path to ground): ['MGN9_Rail_H']"
+    },
+    {
+      "severity": "CRITICAL",
+      "code": "DETACHED_ISLAND",
+      "body": "MGN9H_SteelCore",
+      "message": "Detached floating sub-assembly (1 body(s) with ZERO load path to ground): ['MGN9H_SteelCore']"
+    },
+    {
+      "severity": "CRITICAL",
+      "code": "DETACHED_ISLAND",
+      "body": "MGN9H_CapL",
+      "message": "Detached floating sub-assembly (1 body(s) with ZERO load path to ground): ['MGN9H_CapL']"
+    },
+    {
+      "severity": "CRITICAL",
+      "code": "DETACHED_ISLAND",
+      "body": "MGN9H_CapR",
+      "message": "Detached floating sub-assembly (1 body(s) with ZERO load path to ground): ['MGN9H_CapR']"
+    },
+    {
+      "severity": "CRITICAL",
+      "code": "DETACHED_ISLAND",
+      "body": "MGN9H_WiperL",
+      "message": "Detached floating sub-assembly (1 body(s) with ZERO load path to ground): ['MGN9H_WiperL']"
+    },
+    {
+      "severity": "CRITICAL",
+      "code": "DETACHED_ISLAND",
+      "body": "MGN9H_WiperR",
+      "message": "Detached floating sub-assembly (1 body(s) with ZERO load path to ground): ['MGN9H_WiperR']"
+    },
+    {
+      "severity": "CRITICAL",
+      "code": "DETACHED_ISLAND",
+      "body": "MGN9_Rail_H (2)",
+      "message": "Detached floating sub-assembly (1 body(s) with ZERO load path to ground): ['MGN9_Rail_H (2)']"
+    },
+    {
+      "severity": "CRITICAL",
+      "code": "DETACHED_ISLAND",
+      "body": "MGN9H_SteelCore (2)",
+      "message": "Detached floating sub-assembly (1 body(s) with ZERO load path to ground): ['MGN9H_SteelCore (2)']"
+    },
+    {
+      "severity": "CRITICAL",
+      "code": "DETACHED_ISLAND",
+      "body": "MGN9H_CapL (2)",
+      "message": "Detached floating sub-assembly (1 body(s) with ZERO load path to ground): ['MGN9H_CapL (2)']"
+    },
+    {
+      "severity": "CRITICAL",
+      "code": "DETACHED_ISLAND",
+      "body": "MGN9H_CapR (2)",
+      "message": "Detached floating sub-assembly (1 body(s) with ZERO load path to ground): ['MGN9H_CapR (2)']"
+    },
+    {
+      "severity": "CRITICAL",
+      "code": "DETACHED_ISLAND",
+      "body": "MGN9H_WiperL (2)",
+      "message": "Detached floating sub-assembly (1 body(s) with ZERO load path to ground): ['MGN9H_WiperL (2)']"
+    },
+    {
+      "severity": "CRITICAL",
+      "code": "DETACHED_ISLAND",
+      "body": "MGN9H_WiperR (2)",
+      "message": "Detached floating sub-assembly (1 body(s) with ZERO load path to ground): ['MGN9H_WiperR (2)']"
+    },
+    {
+      "severity": "CRITICAL",
+      "code": "DETACHED_ISLAND",
+      "body": "MGN12_Rail",
+      "message": "Detached floating sub-assembly (1 body(s) with ZERO load path to ground): ['MGN12_Rail']"
+    },
+    {
+      "severity": "CRITICAL",
+      "code": "DETACHED_ISLAND",
+      "body": "MGN12H_SteelCore",
+      "message": "Detached floating sub-assembly (1 body(s) with ZERO load path to ground): ['MGN12H_SteelCore']"
+    },
+    {
+      "severity": "CRITICAL",
+      "code": "DETACHED_ISLAND",
+      "body": "MGN12H_CapB",
+      "message": "Detached floating sub-assembly (1 body(s) with ZERO load path to ground): ['MGN12H_CapB']"
+    },
+    {
+      "severity": "CRITICAL",
+      "code": "DETACHED_ISLAND",
+      "body": "MGN12H_CapT",
+      "message": "Detached floating sub-assembly (1 body(s) with ZERO load path to ground): ['MGN12H_CapT']"
+    },
+    {
+      "severity": "CRITICAL",
+      "code": "DETACHED_ISLAND",
+      "body": "MGN12H_WiperB",
+      "message": "Detached floating sub-assembly (1 body(s) with ZERO load path to ground): ['MGN12H_WiperB']"
+    },
+    {
+      "severity": "CRITICAL",
+      "code": "DETACHED_ISLAND",
+      "body": "MGN12H_WiperT",
+      "message": "Detached floating sub-assembly (1 body(s) with ZERO load path to ground): ['MGN12H_WiperT']"
+    },
+    {
+      "severity": "CRITICAL",
+      "code": "DETACHED_ISLAND",
+      "body": "MGN12_Rail (2)",
+      "message": "Detached floating sub-assembly (1 body(s) with ZERO load path to ground): ['MGN12_Rail (2)']"
+    },
+    {
+      "severity": "CRITICAL",
+      "code": "DETACHED_ISLAND",
+      "body": "MGN12H_SteelCore (2)",
+      "message": "Detached floating sub-assembly (1 body(s) with ZERO load path to ground): ['MGN12H_SteelCore (2)']"
+    },
+    {
+      "severity": "CRITICAL",
+      "code": "DETACHED_ISLAND",
+      "body": "MGN12H_CapB (2)",
+      "message": "Detached floating sub-assembly (1 body(s) with ZERO load path to ground): ['MGN12H_CapB (2)']"
+    },
+    {
+      "severity": "CRITICAL",
+      "code": "DETACHED_ISLAND",
+      "body": "MGN12H_CapT (2)",
+      "message": "Detached floating sub-assembly (1 body(s) with ZERO load path to ground): ['MGN12H_CapT (2)']"
+    },
+    {
+      "severity": "CRITICAL",
+      "code": "DETACHED_ISLAND",
+      "body": "MGN12H_WiperB (2)",
+      "message": "Detached floating sub-assembly (1 body(s) with ZERO load path to ground): ['MGN12H_WiperB (2)']"
+    },
+    {
+      "severity": "CRITICAL",
+      "code": "DETACHED_ISLAND",
+      "body": "MGN12H_WiperT (2)",
+      "message": "Detached floating sub-assembly (1 body(s) with ZERO load path to ground): ['MGN12H_WiperT (2)']"
+    },
+    {
+      "severity": "CRITICAL",
+      "code": "DETACHED_ISLAND",
+      "body": "MGN12_Rail (3)",
+      "message": "Detached floating sub-assembly (1 body(s) with ZERO load path to ground): ['MGN12_Rail (3)']"
+    },
+    {
+      "severity": "CRITICAL",
+      "code": "DETACHED_ISLAND",
+      "body": "MGN12H_SteelCore (3)",
+      "message": "Detached floating sub-assembly (1 body(s) with ZERO load path to ground): ['MGN12H_SteelCore (3)']"
+    },
+    {
+      "severity": "CRITICAL",
+      "code": "DETACHED_ISLAND",
+      "body": "MGN12H_CapB (3)",
+      "message": "Detached floating sub-assembly (1 body(s) with ZERO load path to ground): ['MGN12H_CapB (3)']"
+    },
+    {
+      "severity": "CRITICAL",
+      "code": "DETACHED_ISLAND",
+      "body": "MGN12H_CapT (3)",
+      "message": "Detached floating sub-assembly (1 body(s) with ZERO load path to ground): ['MGN12H_CapT (3)']"
+    },
+    {
+      "severity": "CRITICAL",
+      "code": "DETACHED_ISLAND",
+      "body": "MGN12H_WiperB (3)",
+      "message": "Detached floating sub-assembly (1 body(s) with ZERO load path to ground): ['MGN12H_WiperB (3)']"
+    },
+    {
+      "severity": "CRITICAL",
+      "code": "DETACHED_ISLAND",
+      "body": "MGN12H_WiperT (3)",
+      "message": "Detached floating sub-assembly (1 body(s) with ZERO load path to ground): ['MGN12H_WiperT (3)']"
+    },
+    {
+      "severity": "CRITICAL",
+      "code": "DETACHED_ISLAND",
+      "body": "NEMA17_RearCap",
+      "message": "Detached floating sub-assembly (1 body(s) with ZERO load path to ground): ['NEMA17_RearCap']"
+    },
+    {
+      "severity": "CRITICAL",
+      "code": "DETACHED_ISLAND",
+      "body": "NEMA17_FrontCap",
+      "message": "Detached floating sub-assembly (1 body(s) with ZERO load path to ground): ['NEMA17_FrontCap']"
+    },
+    {
+      "severity": "CRITICAL",
+      "code": "DETACHED_ISLAND",
+      "body": "NEMA17_Stator",
+      "message": "Detached floating sub-assembly (1 body(s) with ZERO load path to ground): ['NEMA17_Stator']"
+    },
+    {
+      "severity": "CRITICAL",
+      "code": "DETACHED_ISLAND",
+      "body": "NEMA17_JST_Housing",
+      "message": "Detached floating sub-assembly (1 body(s) with ZERO load path to ground): ['NEMA17_JST_Housing']"
+    },
+    {
+      "severity": "CRITICAL",
+      "code": "DETACHED_ISLAND",
+      "body": "NEMA17_Shaft",
+      "message": "Detached floating sub-assembly (1 body(s) with ZERO load path to ground): ['NEMA17_Shaft']"
+    },
+    {
+      "severity": "CRITICAL",
+      "code": "DETACHED_ISLAND",
+      "body": "GT2_20T_Pulley",
+      "message": "Detached floating sub-assembly (1 body(s) with ZERO load path to ground): ['GT2_20T_Pulley']"
+    },
+    {
+      "severity": "CRITICAL",
+      "code": "DETACHED_ISLAND",
+      "body": "GT2_Grub1",
+      "message": "Detached floating sub-assembly (1 body(s) with ZERO load path to ground): ['GT2_Grub1']"
+    },
+    {
+      "severity": "CRITICAL",
+      "code": "DETACHED_ISLAND",
+      "body": "GT2_Grub2",
+      "message": "Detached floating sub-assembly (1 body(s) with ZERO load path to ground): ['GT2_Grub2']"
+    },
+    {
+      "severity": "CRITICAL",
+      "code": "DETACHED_ISLAND",
+      "body": "NEMA17_RearCap (2)",
+      "message": "Detached floating sub-assembly (1 body(s) with ZERO load path to ground): ['NEMA17_RearCap (2)']"
+    },
+    {
+      "severity": "CRITICAL",
+      "code": "DETACHED_ISLAND",
+      "body": "NEMA17_FrontCap (2)",
+      "message": "Detached floating sub-assembly (1 body(s) with ZERO load path to ground): ['NEMA17_FrontCap (2)']"
+    },
+    {
+      "severity": "CRITICAL",
+      "code": "DETACHED_ISLAND",
+      "body": "NEMA17_Stator (2)",
+      "message": "Detached floating sub-assembly (1 body(s) with ZERO load path to ground): ['NEMA17_Stator (2)']"
+    },
+    {
+      "severity": "CRITICAL",
+      "code": "DETACHED_ISLAND",
+      "body": "NEMA17_JST_Housing (2)",
+      "message": "Detached floating sub-assembly (1 body(s) with ZERO load path to ground): ['NEMA17_JST_Housing (2)']"
+    },
+    {
+      "severity": "CRITICAL",
+      "code": "DETACHED_ISLAND",
+      "body": "NEMA17_Shaft (2)",
+      "message": "Detached floating sub-assembly (1 body(s) with ZERO load path to ground): ['NEMA17_Shaft (2)']"
+    },
+    {
+      "severity": "CRITICAL",
+      "code": "DETACHED_ISLAND",
+      "body": "GT2_20T_Pulley (2)",
+      "message": "Detached floating sub-assembly (1 body(s) with ZERO load path to ground): ['GT2_20T_Pulley (2)']"
+    },
+    {
+      "severity": "CRITICAL",
+      "code": "DETACHED_ISLAND",
+      "body": "GT2_Grub1 (2)",
+      "message": "Detached floating sub-assembly (1 body(s) with ZERO load path to ground): ['GT2_Grub1 (2)']"
+    },
+    {
+      "severity": "CRITICAL",
+      "code": "DETACHED_ISLAND",
+      "body": "GT2_Grub2 (2)",
+      "message": "Detached floating sub-assembly (1 body(s) with ZERO load path to ground): ['GT2_Grub2 (2)']"
+    },
+    {
+      "severity": "CRITICAL",
+      "code": "DETACHED_ISLAND",
+      "body": "NEMA17_RearCap (3)",
+      "message": "Detached floating sub-assembly (1 body(s) with ZERO load path to ground): ['NEMA17_RearCap (3)']"
+    },
+    {
+      "severity": "CRITICAL",
+      "code": "DETACHED_ISLAND",
+      "body": "NEMA17_FrontCap (3)",
+      "message": "Detached floating sub-assembly (1 body(s) with ZERO load path to ground): ['NEMA17_FrontCap (3)']"
+    },
+    {
+      "severity": "CRITICAL",
+      "code": "DETACHED_ISLAND",
+      "body": "NEMA17_Stator (3)",
+      "message": "Detached floating sub-assembly (1 body(s) with ZERO load path to ground): ['NEMA17_Stator (3)']"
+    },
+    {
+      "severity": "CRITICAL",
+      "code": "DETACHED_ISLAND",
+      "body": "NEMA17_JST_Housing (3)",
+      "message": "Detached floating sub-assembly (1 body(s) with ZERO load path to ground): ['NEMA17_JST_Housing (3)']"
+    },
+    {
+      "severity": "CRITICAL",
+      "code": "DETACHED_ISLAND",
+      "body": "NEMA17_Shaft (3)",
+      "message": "Detached floating sub-assembly (1 body(s) with ZERO load path to ground): ['NEMA17_Shaft (3)']"
+    },
+    {
+      "severity": "CRITICAL",
+      "code": "DETACHED_ISLAND",
+      "body": "GT2_20T_Pulley (3)",
+      "message": "Detached floating sub-assembly (1 body(s) with ZERO load path to ground): ['GT2_20T_Pulley (3)']"
+    },
+    {
+      "severity": "CRITICAL",
+      "code": "DETACHED_ISLAND",
+      "body": "GT2_Grub1 (3)",
+      "message": "Detached floating sub-assembly (1 body(s) with ZERO load path to ground): ['GT2_Grub1 (3)']"
+    },
+    {
+      "severity": "CRITICAL",
+      "code": "DETACHED_ISLAND",
+      "body": "GT2_Grub2 (3)",
+      "message": "Detached floating sub-assembly (1 body(s) with ZERO load path to ground): ['GT2_Grub2 (3)']"
+    },
+    {
+      "severity": "CRITICAL",
+      "code": "DETACHED_ISLAND",
+      "body": "NEMA17_RearCap (4)",
+      "message": "Detached floating sub-assembly (1 body(s) with ZERO load path to ground): ['NEMA17_RearCap (4)']"
+    },
+    {
+      "severity": "CRITICAL",
+      "code": "DETACHED_ISLAND",
+      "body": "NEMA17_FrontCap (4)",
+      "message": "Detached floating sub-assembly (1 body(s) with ZERO load path to ground): ['NEMA17_FrontCap (4)']"
+    },
+    {
+      "severity": "CRITICAL",
+      "code": "DETACHED_ISLAND",
+      "body": "NEMA17_Stator (4)",
+      "message": "Detached floating sub-assembly (1 body(s) with ZERO load path to ground): ['NEMA17_Stator (4)']"
+    },
+    {
+      "severity": "CRITICAL",
+      "code": "DETACHED_ISLAND",
+      "body": "NEMA17_JST_Housing (4)",
+      "message": "Detached floating sub-assembly (1 body(s) with ZERO load path to ground): ['NEMA17_JST_Housing (4)']"
+    },
+    {
+      "severity": "CRITICAL",
+      "code": "DETACHED_ISLAND",
+      "body": "NEMA17_Shaft (4)",
+      "message": "Detached floating sub-assembly (1 body(s) with ZERO load path to ground): ['NEMA17_Shaft (4)']"
+    },
+    {
+      "severity": "CRITICAL",
+      "code": "DETACHED_ISLAND",
+      "body": "GT2_20T_Pulley (4)",
+      "message": "Detached floating sub-assembly (1 body(s) with ZERO load path to ground): ['GT2_20T_Pulley (4)']"
+    },
+    {
+      "severity": "CRITICAL",
+      "code": "DETACHED_ISLAND",
+      "body": "GT2_Grub1 (4)",
+      "message": "Detached floating sub-assembly (1 body(s) with ZERO load path to ground): ['GT2_Grub1 (4)']"
+    },
+    {
+      "severity": "CRITICAL",
+      "code": "DETACHED_ISLAND",
+      "body": "GT2_Grub2 (4)",
+      "message": "Detached floating sub-assembly (1 body(s) with ZERO load path to ground): ['GT2_Grub2 (4)']"
+    },
+    {
+      "severity": "CRITICAL",
+      "code": "DETACHED_ISLAND",
+      "body": "OMRON_D2F_Switch: Imported1",
+      "message": "Detached floating sub-assembly (1 body(s) with ZERO load path to ground): ['OMRON_D2F_Switch: Imported1']"
+    },
+    {
+      "severity": "CRITICAL",
+      "code": "DETACHED_ISLAND",
+      "body": "OMRON_D2F_Switch: Imported2",
+      "message": "Detached floating sub-assembly (1 body(s) with ZERO load path to ground): ['OMRON_D2F_Switch: Imported2']"
+    },
+    {
+      "severity": "CRITICAL",
+      "code": "DETACHED_ISLAND",
+      "body": "OMRON_D2F_Switch: Imported3",
+      "message": "Detached floating sub-assembly (1 body(s) with ZERO load path to ground): ['OMRON_D2F_Switch: Imported3']"
+    },
+    {
+      "severity": "CRITICAL",
+      "code": "DETACHED_ISLAND",
+      "body": "OMRON_D2F_Switch: Imported4",
+      "message": "Detached floating sub-assembly (1 body(s) with ZERO load path to ground): ['OMRON_D2F_Switch: Imported4']"
+    },
+    {
+      "severity": "CRITICAL",
+      "code": "DETACHED_ISLAND",
+      "body": "OMRON_D2F_Switch: Imported5",
+      "message": "Detached floating sub-assembly (1 body(s) with ZERO load path to ground): ['OMRON_D2F_Switch: Imported5']"
+    },
+    {
+      "severity": "CRITICAL",
+      "code": "DETACHED_ISLAND",
+      "body": "OMRON_D2F_Switch: Imported1 (2)",
+      "message": "Detached floating sub-assembly (1 body(s) with ZERO load path to ground): ['OMRON_D2F_Switch: Imported1 (2)']"
+    },
+    {
+      "severity": "CRITICAL",
+      "code": "DETACHED_ISLAND",
+      "body": "OMRON_D2F_Switch: Imported2 (2)",
+      "message": "Detached floating sub-assembly (1 body(s) with ZERO load path to ground): ['OMRON_D2F_Switch: Imported2 (2)']"
+    },
+    {
+      "severity": "CRITICAL",
+      "code": "DETACHED_ISLAND",
+      "body": "OMRON_D2F_Switch: Imported3 (2)",
+      "message": "Detached floating sub-assembly (1 body(s) with ZERO load path to ground): ['OMRON_D2F_Switch: Imported3 (2)']"
+    },
+    {
+      "severity": "CRITICAL",
+      "code": "DETACHED_ISLAND",
+      "body": "OMRON_D2F_Switch: Imported4 (2)",
+      "message": "Detached floating sub-assembly (1 body(s) with ZERO load path to ground): ['OMRON_D2F_Switch: Imported4 (2)']"
+    },
+    {
+      "severity": "CRITICAL",
+      "code": "DETACHED_ISLAND",
+      "body": "OMRON_D2F_Switch: Imported5 (2)",
+      "message": "Detached floating sub-assembly (1 body(s) with ZERO load path to ground): ['OMRON_D2F_Switch: Imported5 (2)']"
+    },
+    {
+      "severity": "CRITICAL",
+      "code": "DETACHED_ISLAND",
+      "body": "QuadMCU_PCB",
+      "message": "Detached floating sub-assembly (1 body(s) with ZERO load path to ground): ['QuadMCU_PCB']"
+    },
+    {
+      "severity": "CRITICAL",
+      "code": "DETACHED_ISLAND",
+      "body": "QuadMCU_Pad1",
+      "message": "Detached floating sub-assembly (1 body(s) with ZERO load path to ground): ['QuadMCU_Pad1']"
+    },
+    {
+      "severity": "CRITICAL",
+      "code": "DETACHED_ISLAND",
+      "body": "QuadMCU_Pad1 (2)",
+      "message": "Detached floating sub-assembly (1 body(s) with ZERO load path to ground): ['QuadMCU_Pad1 (2)']"
+    },
+    {
+      "severity": "CRITICAL",
+      "code": "DETACHED_ISLAND",
+      "body": "QuadMCU_Pad1 (3)",
+      "message": "Detached floating sub-assembly (1 body(s) with ZERO load path to ground): ['QuadMCU_Pad1 (3)']"
+    },
+    {
+      "severity": "CRITICAL",
+      "code": "DETACHED_ISLAND",
+      "body": "QuadMCU_Pad1 (4)",
+      "message": "Detached floating sub-assembly (1 body(s) with ZERO load path to ground): ['QuadMCU_Pad1 (4)']"
+    },
+    {
+      "severity": "CRITICAL",
+      "code": "DETACHED_ISLAND",
+      "body": "MCU_TMC5160_X_PCB",
+      "message": "Detached floating sub-assembly (1 body(s) with ZERO load path to ground): ['MCU_TMC5160_X_PCB']"
+    },
+    {
+      "severity": "CRITICAL",
+      "code": "DETACHED_ISLAND",
+      "body": "MCU_TMC5160_X_HS",
+      "message": "Detached floating sub-assembly (1 body(s) with ZERO load path to ground): ['MCU_TMC5160_X_HS']"
+    },
+    {
+      "severity": "CRITICAL",
+      "code": "DETACHED_ISLAND",
+      "body": "MCU_TMC5160_Y_PCB",
+      "message": "Detached floating sub-assembly (1 body(s) with ZERO load path to ground): ['MCU_TMC5160_Y_PCB']"
+    },
+    {
+      "severity": "CRITICAL",
+      "code": "DETACHED_ISLAND",
+      "body": "MCU_TMC5160_Y_HS",
+      "message": "Detached floating sub-assembly (1 body(s) with ZERO load path to ground): ['MCU_TMC5160_Y_HS']"
+    },
+    {
+      "severity": "CRITICAL",
+      "code": "DETACHED_ISLAND",
+      "body": "MCU_TMC2209_Z_HS",
+      "message": "Detached floating sub-assembly (1 body(s) with ZERO load path to ground): ['MCU_TMC2209_Z_HS']"
+    },
+    {
+      "severity": "CRITICAL",
+      "code": "DETACHED_ISLAND",
+      "body": "MCU_TMC2209_E_HS",
+      "message": "Detached floating sub-assembly (1 body(s) with ZERO load path to ground): ['MCU_TMC2209_E_HS']"
+    },
+    {
+      "severity": "CRITICAL",
+      "code": "DETACHED_ISLAND",
+      "body": "MCU_Term48V",
+      "message": "Detached floating sub-assembly (1 body(s) with ZERO load path to ground): ['MCU_Term48V']"
+    },
+    {
+      "severity": "CRITICAL",
+      "code": "DETACHED_ISLAND",
+      "body": "MCU_Term48V_Met1",
+      "message": "Detached floating sub-assembly (1 body(s) with ZERO load path to ground): ['MCU_Term48V_Met1']"
+    },
+    {
+      "severity": "CRITICAL",
+      "code": "DETACHED_ISLAND",
+      "body": "MCU_Term48V_Met1 (2)",
+      "message": "Detached floating sub-assembly (1 body(s) with ZERO load path to ground): ['MCU_Term48V_Met1 (2)']"
+    },
+    {
+      "severity": "CRITICAL",
+      "code": "DETACHED_ISLAND",
+      "body": "MCU_Term24V",
+      "message": "Detached floating sub-assembly (1 body(s) with ZERO load path to ground): ['MCU_Term24V']"
+    },
+    {
+      "severity": "CRITICAL",
+      "code": "DETACHED_ISLAND",
+      "body": "MCU_USB_C",
+      "message": "Detached floating sub-assembly (1 body(s) with ZERO load path to ground): ['MCU_USB_C']"
+    },
+    {
+      "severity": "CRITICAL",
+      "code": "DETACHED_ISLAND",
+      "body": "MCU_JST_Hdrs",
+      "message": "Detached floating sub-assembly (1 body(s) with ZERO load path to ground): ['MCU_JST_Hdrs']"
+    },
+    {
+      "severity": "CRITICAL",
+      "code": "DETACHED_ISLAND",
+      "body": "MCU_JST_Hdrs (2)",
+      "message": "Detached floating sub-assembly (1 body(s) with ZERO load path to ground): ['MCU_JST_Hdrs (2)']"
+    },
+    {
+      "severity": "CRITICAL",
+      "code": "DETACHED_ISLAND",
+      "body": "MCU_JST_Hdrs (3)",
+      "message": "Detached floating sub-assembly (1 body(s) with ZERO load path to ground): ['MCU_JST_Hdrs (3)']"
+    },
+    {
+      "severity": "CRITICAL",
+      "code": "DETACHED_ISLAND",
+      "body": "MCU_JST_Hdrs (4)",
+      "message": "Detached floating sub-assembly (1 body(s) with ZERO load path to ground): ['MCU_JST_Hdrs (4)']"
+    },
+    {
+      "severity": "CRITICAL",
+      "code": "DETACHED_ISLAND",
+      "body": "MCU_STM32_IC",
+      "message": "Detached floating sub-assembly (1 body(s) with ZERO load path to ground): ['MCU_STM32_IC']"
+    },
+    {
+      "severity": "CRITICAL",
+      "code": "DETACHED_ISLAND",
+      "body": "MCU_Cap1",
+      "message": "Detached floating sub-assembly (1 body(s) with ZERO load path to ground): ['MCU_Cap1']"
+    },
+    {
+      "severity": "CRITICAL",
+      "code": "DETACHED_ISLAND",
+      "body": "MCU_Cap1 (2)",
+      "message": "Detached floating sub-assembly (1 body(s) with ZERO load path to ground): ['MCU_Cap1 (2)']"
+    },
+    {
+      "severity": "CRITICAL",
+      "code": "DETACHED_ISLAND",
+      "body": "MCU_Cap1 (3)",
+      "message": "Detached floating sub-assembly (1 body(s) with ZERO load path to ground): ['MCU_Cap1 (3)']"
+    },
+    {
+      "severity": "CRITICAL",
+      "code": "DETACHED_ISLAND",
+      "body": "MCU_Cap1_Top",
+      "message": "Detached floating sub-assembly (1 body(s) with ZERO load path to ground): ['MCU_Cap1_Top']"
+    },
+    {
+      "severity": "CRITICAL",
+      "code": "DETACHED_ISLAND",
+      "body": "MCU_Cap1_Top (2)",
+      "message": "Detached floating sub-assembly (1 body(s) with ZERO load path to ground): ['MCU_Cap1_Top (2)']"
+    },
+    {
+      "severity": "CRITICAL",
+      "code": "DETACHED_ISLAND",
+      "body": "Fan_Housing (2)",
+      "message": "Detached floating sub-assembly (1 body(s) with ZERO load path to ground): ['Fan_Housing (2)']"
+    },
+    {
+      "severity": "CRITICAL",
+      "code": "DETACHED_ISLAND",
+      "body": "Fan_Rotor (2)",
+      "message": "Detached floating sub-assembly (1 body(s) with ZERO load path to ground): ['Fan_Rotor (2)']"
+    },
+    {
+      "severity": "CRITICAL",
+      "code": "DETACHED_ISLAND",
+      "body": "Fan_HubSticker (2)",
+      "message": "Detached floating sub-assembly (1 body(s) with ZERO load path to ground): ['Fan_HubSticker (2)']"
+    },
+    {
+      "severity": "CRITICAL",
+      "code": "DETACHED_ISLAND",
+      "body": "Q1_Wire_ToolheadArc",
+      "message": "Detached floating sub-assembly (1 body(s) with ZERO load path to ground): ['Q1_Wire_ToolheadArc']"
+    },
+    {
+      "severity": "CRITICAL",
+      "code": "DETACHED_ISLAND",
+      "body": "Q1_Wire_TowerConduit",
+      "message": "Detached floating sub-assembly (1 body(s) with ZERO load path to ground): ['Q1_Wire_TowerConduit']"
+    },
+    {
+      "severity": "CRITICAL",
+      "code": "DETACHED_ISLAND",
+      "body": "Q1_Wire_MCUFeeder",
+      "message": "Detached floating sub-assembly (1 body(s) with ZERO load path to ground): ['Q1_Wire_MCUFeeder']"
+    },
+    {
+      "severity": "CRITICAL",
+      "code": "DETACHED_ISLAND",
+      "body": "Q1_Wire_MotorX",
+      "message": "Detached floating sub-assembly (1 body(s) with ZERO load path to ground): ['Q1_Wire_MotorX']"
+    },
+    {
+      "severity": "CRITICAL",
+      "code": "DETACHED_ISLAND",
+      "body": "Q1_Wire_MotorY",
+      "message": "Detached floating sub-assembly (1 body(s) with ZERO load path to ground): ['Q1_Wire_MotorY']"
+    },
+    {
+      "severity": "CRITICAL",
+      "code": "DETACHED_ISLAND",
+      "body": "Q1_Wire_MotorZ_A",
+      "message": "Detached floating sub-assembly (1 body(s) with ZERO load path to ground): ['Q1_Wire_MotorZ_A']"
+    },
+    {
+      "severity": "CRITICAL",
+      "code": "DETACHED_ISLAND",
+      "body": "Q1_Wire_MotorZ_B",
+      "message": "Detached floating sub-assembly (1 body(s) with ZERO load path to ground): ['Q1_Wire_MotorZ_B']"
+    },
+    {
+      "severity": "CRITICAL",
+      "code": "DETACHED_ISLAND",
+      "body": "Q1_Wire_MotorE",
+      "message": "Detached floating sub-assembly (1 body(s) with ZERO load path to ground): ['Q1_Wire_MotorE']"
+    },
+    {
+      "severity": "CRITICAL",
+      "code": "DETACHED_ISLAND",
+      "body": "Q1_Bus_48V_Red",
+      "message": "Detached floating sub-assembly (1 body(s) with ZERO load path to ground): ['Q1_Bus_48V_Red']"
+    },
+    {
+      "severity": "CRITICAL",
+      "code": "DETACHED_ISLAND",
+      "body": "Q1_Bus_24V_Ylw",
+      "message": "Detached floating sub-assembly (1 body(s) with ZERO load path to ground): ['Q1_Bus_24V_Ylw']"
+    },
+    {
+      "severity": "CRITICAL",
+      "code": "DETACHED_ISLAND",
+      "body": "Q1_Bus_USBC_Blu",
+      "message": "Detached floating sub-assembly (1 body(s) with ZERO load path to ground): ['Q1_Bus_USBC_Blu']"
+    }
+  ],
+  "load_paths": [
+    {
+      "body": "Q1_Frame_Base",
+      "depth": 0,
+      "via": "GROUND"
+    }
+  ]
+}

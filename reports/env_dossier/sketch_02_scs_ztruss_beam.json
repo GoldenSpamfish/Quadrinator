@@ -1,0 +1,42 @@
+{
+  "sc_path": "C:\\Users\\RYAN-PERSONAL\\Engineering\\Quadrinator\\cad\\parts\\02_scs_ztruss_beam.sc",
+  "pass": true,
+  "elapsed_s": 0.22,
+  "summary": {
+    "components_audited": 1,
+    "sketches_audited": 13,
+    "offending_sketches": 0,
+    "bad_fixed_pts": 0,
+    "nonzero_dof_sketches": 0,
+    "custom_planes": 0,
+    "axis_aligned_custom_planes": 0,
+    "compound_custom_planes_allowed": 0,
+    "root_sketches": 0,
+    "visible_dims": 91,
+    "edge_or_local_dims": 24,
+    "origin_dims": 67,
+    "proj_curves": 2
+  },
+  "per_component": {
+    "SCS_ZTruss_Beam_5052_0080": {
+      "sketches_total": 13,
+      "sketches_audited": 13,
+      "procedural_sketches_skipped": 0,
+      "custom_planes": 0,
+      "axis_aligned_custom_planes": 0,
+      "bad_fixed_sketches": 0,
+      "bad_fixed_pts": 0,
+      "nonzero_dof_sketches": 0,
+      "bad_status_sketches": 0,
+      "zero_dim_no_proj_sketches": 0,
+      "visible_dims": 91,
+      "edge_or_local_dims": 24,
+      "origin_dims": 67,
+      "proj_curves": 2,
+      "proj_pts": 4
+    }
+  },
+  "offenders": [],
+  "custom_plane_offenders": [],
+  "compound_custom_planes_allowed": []
+}

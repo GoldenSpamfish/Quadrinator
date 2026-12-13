@@ -1,0 +1,12 @@
+=== Quadrinator 4-Quadrant G-code Split Summary ===
+Layers: 6 | Input E-mode: M83 (relative) | Arcs linearized: 1
+Center: (128.0, 128.0) mm | Stagger: ±1.50 mm | Overlap: 0.30 mm | Flow-fade: True | Wipe: 1.00 mm
+Filament E: input=81.863 mm -> output=81.863 mm (delta -0.0000 mm / -0.00%)
+Seam cuts: 55 | Protected Bridges: 6 | Internal Bridges: 6 | Overhangs: 1
+Bridge assignments: Q1=5, Q2=5, Q3=1, Q4=1
+Yield events: {'SEAM_STAGGER': 49, 'INTERNAL_BRIDGE': 6, 'BRIDGE': 6, 'OVERHANG_WALL': 1}
+Max seam intrusion: Q1=12.00 mm, Q2=12.00 mm, Q3=4.00 mm, Q4=4.00 mm (limit 5.0 mm -> WARN (10 > 5.0 mm))
+Est. time (single-head orig): 28.7 s (0.48 min)
+Est. time (P1S single-nozzle-sim): 39.1 s (0.65 min)
+Est. time (4-quad parallel): 14.5 s (0.24 min) -> 1.98x speedup (yield wait 2.1 s)
+Per-quad work time: Q1=10.8s | Q2=10.5s | Q3=9.1s | Q4=8.0s

@@ -1,0 +1,203 @@
+{
+  "verdict": "PASS_WITH_WARNINGS",
+  "sendcutsend_order_ready": true,
+  "counts": {
+    "CRIT": 0,
+    "FAIL": 0,
+    "WARN": 1,
+    "PASS": 6
+  },
+  "step_file": "C:\\Users\\RYAN-PERSONAL\\Engineering\\Quadrinator\\manufacturing\\sendcutsend\\02_scs_corner_flex_tab_5052_0100in.step",
+  "dxf_file": null,
+  "material": "5052 Aluminum",
+  "thickness_in": 0.1,
+  "thickness_mm": 2.54,
+  "sendcutsend_spec": {
+    "k_factor": 0.4,
+    "bend_deduction_90_in": 0.191,
+    "bend_deduction_90_mm": 4.851,
+    "effective_bend_radius_in": 0.125,
+    "effective_bend_radius_mm": 3.175,
+    "die_width_in": 0.63,
+    "die_width_mm": 16.002,
+    "half_die_width_mm": 8.001,
+    "min_formed_flange_90_in": 0.463,
+    "min_formed_flange_90_mm": 11.76,
+    "min_flat_flange_90_mm": 9.334
+  },
+  "flat_pattern_mm": {
+    "width": 31.0,
+    "length": 49.0
+  },
+  "flat_pattern_in": {
+    "width": 1.2205,
+    "length": 1.9291
+  },
+  "bends": [],
+  "flanges": [],
+  "holes": [
+    {
+      "id": 0,
+      "flange_id": 0,
+      "diameter_mm": 3.25,
+      "diameter_in": 0.128,
+      "height_mm": 2.54,
+      "tap_spec": null,
+      "tap_major_mm": null,
+      "pct_thickness": 128.0,
+      "min_edge_center_mm": 5.5,
+      "min_web_mm": 3.875,
+      "min_web_xT": 1.53
+    },
+    {
+      "id": 1,
+      "flange_id": 0,
+      "diameter_mm": 3.25,
+      "diameter_in": 0.128,
+      "height_mm": 2.54,
+      "tap_spec": null,
+      "tap_major_mm": null,
+      "pct_thickness": 128.0,
+      "min_edge_center_mm": 5.5,
+      "min_web_mm": 3.875,
+      "min_web_xT": 1.53
+    },
+    {
+      "id": 2,
+      "flange_id": 0,
+      "diameter_mm": 3.25,
+      "diameter_in": 0.128,
+      "height_mm": 2.54,
+      "tap_spec": null,
+      "tap_major_mm": null,
+      "pct_thickness": 128.0,
+      "min_edge_center_mm": 5.5,
+      "min_web_mm": 3.875,
+      "min_web_xT": 1.53
+    },
+    {
+      "id": 3,
+      "flange_id": 0,
+      "diameter_mm": 3.25,
+      "diameter_in": 0.128,
+      "height_mm": 2.54,
+      "tap_spec": null,
+      "tap_major_mm": null,
+      "pct_thickness": 128.0,
+      "min_edge_center_mm": 5.5,
+      "min_web_mm": 3.875,
+      "min_web_xT": 1.53
+    },
+    {
+      "id": 4,
+      "flange_id": 0,
+      "diameter_mm": 3.25,
+      "diameter_in": 0.128,
+      "height_mm": 2.54,
+      "tap_spec": null,
+      "tap_major_mm": null,
+      "pct_thickness": 128.0,
+      "min_edge_center_mm": 4.5,
+      "min_web_mm": 2.875,
+      "min_web_xT": 1.13
+    },
+    {
+      "id": 5,
+      "flange_id": 0,
+      "diameter_mm": 3.25,
+      "diameter_in": 0.128,
+      "height_mm": 2.54,
+      "tap_spec": null,
+      "tap_major_mm": null,
+      "pct_thickness": 128.0,
+      "min_edge_center_mm": 4.5,
+      "min_web_mm": 2.875,
+      "min_web_xT": 1.13
+    },
+    {
+      "id": 6,
+      "flange_id": 0,
+      "diameter_mm": 3.25,
+      "diameter_in": 0.128,
+      "height_mm": 2.54,
+      "tap_spec": null,
+      "tap_major_mm": null,
+      "pct_thickness": 128.0,
+      "min_edge_center_mm": 4.5,
+      "min_web_mm": 2.875,
+      "min_web_xT": 1.13
+    },
+    {
+      "id": 7,
+      "flange_id": 0,
+      "diameter_mm": 3.25,
+      "diameter_in": 0.128,
+      "height_mm": 2.54,
+      "tap_spec": null,
+      "tap_major_mm": null,
+      "pct_thickness": 128.0,
+      "min_edge_center_mm": 4.5,
+      "min_web_mm": 2.875,
+      "min_web_xT": 1.13
+    }
+  ],
+  "dxf_audit": null,
+  "checks": [
+    {
+      "gate": "S1",
+      "title": "STEP Solid Integrity",
+      "status": "PASS",
+      "measured": "1 solid, 1 closed shell, 0 open shells (scale=1.000 mm)",
+      "limit": "Exact 1 watertight sheet-metal solid",
+      "detail": "Clean single-body manifold STEP ready for SendCutSend import."
+    },
+    {
+      "gate": "S2",
+      "title": "Uniform Stock Thickness",
+      "status": "PASS",
+      "measured": "2.540\u20132.540 mm across 1 flanges",
+      "limit": "2.540 mm (0.100\" 5052 Aluminum) \u00b1 0.05 mm",
+      "detail": "100% uniform stock thickness matching SendCutSend catalog gauge."
+    },
+    {
+      "gate": "S2b",
+      "title": "Orthogonal Laser Cut Edges",
+      "status": "PASS",
+      "measured": "12 planar cut edges, 0 bevels/splines",
+      "limit": "All cut edges 90.0\u00b0 \u00b1 0.9\u00b0 to flange normal",
+      "detail": "Every perimeter cut edge is perpendicular to sheet face (laser-cuttable & STEP-unfoldable)."
+    },
+    {
+      "gate": "S3",
+      "title": "Bend Recognition & Radius Match",
+      "status": "WARN",
+      "measured": "0 bends detected (flat laser-cut part)",
+      "limit": "R_in=3.175 mm (0.125\"), angle<=130\u00b0",
+      "detail": "Part has no formed bends; evaluated as flat sheet."
+    },
+    {
+      "gate": "S6",
+      "title": "Holes, Laser Min & Tapping Spec",
+      "status": "PASS",
+      "measured": "8 through-holes (0 tapped, 8 clearance)",
+      "limit": "\u00d8 >= 1.27 mm hard (2.54 mm Al rec.), exact tap pilot \u00b10.06 mm",
+      "detail": "All holes perpendicular, full-through, and compliant with SendCutSend laser & tapping charts."
+    },
+    {
+      "gate": "S5",
+      "title": "Unfolded Flat Pattern Size",
+      "status": "PASS",
+      "measured": "31.00 \u00d7 49.00 mm (1.220\" \u00d7 1.929\")",
+      "limit": ">= 0.375\" \u00d7 1.500\" (bend), <= 30\"\u00d744\"",
+      "detail": "Unfolded flat blank comfortably within SendCutSend bending & tapping envelopes."
+    },
+    {
+      "gate": "S8",
+      "title": "Minimum Web & Tapped Edge Spacing",
+      "status": "PASS",
+      "measured": "min web=2.88 mm (1.13\u00d7T)",
+      "limit": "web >= 2.54 mm (1.0\u00d7T rec., 1.27 mm hard); tapped ctr >= 1.5\u00d7\u00d8",
+      "detail": "All webs and tapped hole edge clearances exceed SendCutSend minimums."
+    }
+  ]
+}

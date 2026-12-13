@@ -1,0 +1,131 @@
+{
+  "n_nodes": 102200,
+  "n_elements": 54513,
+  "element_type": "C3D10",
+  "mesh_size_mm": 2.4,
+  "volume_cm3": 7.332,
+  "mass_g": 8.95,
+  "n_fixed_nodes": 59,
+  "n_loaded_nodes": 55796,
+  "total_applied_force_N": [
+    10.0,
+    0.0,
+    20.0
+  ],
+  "u_max_mm": 0.04817,
+  "u_max_xyz_mm": [
+    14.5,
+    6.5,
+    57.0
+  ],
+  "u_max_vec_mm": [
+    0.03808,
+    0.00758,
+    0.02851
+  ],
+  "vm_max_MPa": 2.4669,
+  "vm_p99_MPa": 1.0329,
+  "z_peel_max_MPa": 0.9793,
+  "z_peel_p99_MPa": 0.1271,
+  "hotspots": [
+    {
+      "vm_MPa": 2.467,
+      "szz_MPa": -2.187,
+      "u_mm": 0.0022,
+      "xyz_mm": [
+        -2.91,
+        8.55,
+        95.69
+      ]
+    },
+    {
+      "vm_MPa": 2.376,
+      "szz_MPa": -2.451,
+      "u_mm": 0.0021,
+      "xyz_mm": [
+        -2.91,
+        -8.55,
+        95.69
+      ]
+    },
+    {
+      "vm_MPa": 1.493,
+      "szz_MPa": -0.043,
+      "u_mm": 0.0211,
+      "xyz_mm": [
+        10.56,
+        11.34,
+        79.91
+      ]
+    },
+    {
+      "vm_MPa": 1.401,
+      "szz_MPa": -0.075,
+      "u_mm": 0.0216,
+      "xyz_mm": [
+        7.31,
+        -5.27,
+        77.25
+      ]
+    },
+    {
+      "vm_MPa": 1.264,
+      "szz_MPa": -0.07,
+      "u_mm": 0.0145,
+      "xyz_mm": [
+        -4.19,
+        4.8,
+        77.25
+      ]
+    }
+  ],
+  "modes": [
+    {
+      "mode": 1,
+      "freq_hz": 191.663
+    },
+    {
+      "mode": 2,
+      "freq_hz": 207.38
+    },
+    {
+      "mode": 3,
+      "freq_hz": 422.31
+    },
+    {
+      "mode": 4,
+      "freq_hz": 583.299
+    },
+    {
+      "mode": 5,
+      "freq_hz": 1102.865
+    },
+    {
+      "mode": 6,
+      "freq_hz": 1349.866
+    }
+  ],
+  "first_mode_hz": 191.663,
+  "part_name": "TH_PACF_Saddle (Orthotropic PPA-CF Dual-Web)",
+  "material": {
+    "name": "Bambu PPA-CF FDM (Orthotropic)",
+    "E_xy_MPa": 5500.0,
+    "E_z_MPa": 3200.0,
+    "nu": 0.35,
+    "density_kg_m3": 1220.0,
+    "yield_MPa": 75.0,
+    "interlayer_yield_MPa": 42.0,
+    "orthotropic": true
+  },
+  "safety_factor_p99": 72.611,
+  "safety_factor_peak": 30.403,
+  "safety_factor_z_peel": 330.448,
+  "min_safety_factor": 2.0,
+  "max_deflection_mm": 0.08,
+  "min_first_mode_hz": 150.0,
+  "excitation_hz": null,
+  "elapsed_s": 39.37,
+  "resonance_separation_pct": null,
+  "plot_path": "C:\\Users\\RYAN-PERSONAL\\Engineering\\Quadrinator\\fea\\v4_results\\saddle_pacf\\calculix_fea_modal.png",
+  "report_path": "C:\\Users\\RYAN-PERSONAL\\Engineering\\Quadrinator\\fea\\v4_results\\saddle_pacf\\calculix_fea_report.json"
+}
