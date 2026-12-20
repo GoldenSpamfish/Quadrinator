@@ -1,0 +1,2383 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Quadrinator Rev 7.6 R3 — Formal Illustrated Block Wiring Workbench (Mode A)</title>
+<style>
+  * { box-sizing: border-box; }
+  html, body {
+    margin: 0; padding: 0; height: 100%;
+    background: #ffffff; color: #0f172a;
+    font-family: "Segoe UI", -apple-system, BlinkMacSystemFont, sans-serif;
+    font-size: 13px; line-height: 1.4;
+    overflow: hidden;
+  }
+
+  .app {
+    --vm-chrome-bg: #18181b;
+    --vm-chrome-hdr: #222226;
+    --vm-chrome-border: #333338;
+    --vm-chrome-txt: #f4f4f5;
+    --vm-chrome-muted: #a1a1aa;
+    --vm-accent: #d95a11;
+    --vm-accent-hi: #f26c1d;
+    --vm-canvas-bg: #ffffff;
+    --vm-panel-bg: #f8fafc;
+    --vm-panel-hdr: #f1f5f9;
+    --vm-panel-border: #cbd5e1;
+    --vm-ink: #0f172a;
+    --vm-ink-muted: #475569;
+    --vm-ink-dim: #64748b;
+    --vm-font-sans: "Segoe UI", -apple-system, BlinkMacSystemFont, sans-serif;
+    --vm-font-mono: "Consolas", "Cascadia Mono", ui-monospace, monospace;
+    display: flex; flex-direction: column; height: 100vh; min-height: 560px;
+  }
+
+  .topbar {
+    background: var(--vm-chrome-bg); color: var(--vm-chrome-txt);
+    border-bottom: 2px solid var(--vm-accent);
+    padding: 7px 14px;
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px;
+    flex-shrink: 0;
+  }
+  .brand { display: flex; align-items: center; gap: 10px; }
+  .badge {
+    background: var(--vm-accent); color: #fff;
+    font-family: var(--vm-font-mono); font-weight: 700; font-size: 11.5px;
+    padding: 3px 8px; border-radius: 2px; letter-spacing: 0.04em;
+  }
+  .brand-title { font-weight: 700; font-size: 14px; }
+  .brand-sub { font-family: var(--vm-font-mono); font-size: 11px; color: var(--vm-chrome-muted); }
+  .kpi-strip { display: flex; flex-wrap: wrap; gap: 6px; }
+  .kpi {
+    background: var(--vm-chrome-hdr); border: 1px solid var(--vm-chrome-border); border-radius: 2px;
+    padding: 3px 8px; font-family: var(--vm-font-mono); font-size: 11px; color: var(--vm-chrome-muted);
+  }
+  .kpi strong { color: #fb923c; }
+
+  .toolbar {
+    background: var(--vm-panel-hdr); border-bottom: 1px solid var(--vm-panel-border);
+    padding: 6px 14px;
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px;
+    flex-shrink: 0;
+  }
+  .tab-group, .tool-group { display: flex; flex-wrap: wrap; align-items: center; gap: 5px; }
+  .sep { width: 1px; height: 20px; background: #cbd5e1; margin: 0 4px; }
+
+  button {
+    font-family: var(--vm-font-sans); font-size: 12px;
+    background: #ffffff; color: #334155;
+    border: 1px solid #cbd5e1; border-radius: 2px;
+    padding: 4px 10px; cursor: pointer;
+    display: inline-flex; align-items: center; gap: 5px;
+    transition: all 0.12s; white-space: nowrap;
+  }
+  button:hover { border-color: #64748b; color: #0f172a; background: #f8fafc; }
+  button.active { background: var(--vm-accent); border-color: var(--vm-accent); color: #ffffff; font-weight: 600; }
+  button.sub-active { background: #18181b; border-color: #18181b; color: #ffffff; font-weight: 600; }
+  .pill {
+    font-family: var(--vm-font-mono); font-size: 10.5px; font-weight: 700;
+    padding: 1px 4px; border-radius: 2px; background: rgba(0,0,0,0.08);
+  }
+  button.active .pill { background: rgba(255,255,255,0.22); color: #fff; }
+
+  .workspace { display: flex; flex: 1 1 auto; min-height: 0; overflow: hidden; }
+  .canvas-pane {
+    flex: 1 1 auto; position: relative; overflow: hidden; min-width: 0;
+    background-color: #ffffff;
+    background-image:
+      linear-gradient(to right, #f8fafc 1px, transparent 1px),
+      linear-gradient(to bottom, #f8fafc 1px, transparent 1px);
+    background-size: 24px 24px;
+  }
+  .svg-stage { width: 100%; height: 100%; display: block; cursor: grab; user-select: none; }
+  .svg-stage:active { cursor: grabbing; }
+
+  .stage-hud {
+    position: absolute; left: 10px; bottom: 10px;
+    background: rgba(255,255,255,0.97);
+    border: 1px solid #cbd5e1; border-radius: 2px;
+    padding: 5px 10px;
+    display: flex; flex-wrap: wrap; align-items: center; gap: 9px;
+    font-family: var(--vm-font-mono); font-size: 11px; color: #334155;
+    box-shadow: 0 2px 6px rgba(15,23,42,0.07);
+    max-width: calc(100% - 20px);
+  }
+  .sw-it { display: inline-flex; align-items: center; gap: 4px; }
+  .sw { width: 14px; height: 4px; border-radius: 1px; display: inline-block; }
+  .sw-wht { background: #fff; border: 1px solid #475569; }
+  .sw-ylw { background: #facc15; border: 1px solid #854d0e; }
+  .sw-pe  { background: repeating-linear-gradient(90deg,#16a34a 0 5px,#facc15 5px 9px); border: 1px solid #166534; }
+  .sw-bun { background: #334155; height: 7px; border-radius: 2px; border: 1px solid #0f172a; }
+
+  .inspector {
+    width: 344px; max-width: 36vw;
+    background: var(--vm-panel-bg); border-left: 1px solid var(--vm-panel-border);
+    display: flex; flex-direction: column; overflow: hidden; flex-shrink: 0;
+  }
+  .insp-hdr {
+    background: var(--vm-panel-hdr); border-bottom: 1px solid var(--vm-panel-border);
+    padding: 8px 12px; display: flex; align-items: center; justify-content: space-between;
+    font-weight: 700; font-size: 12px;
+  }
+  .insp-tag {
+    font-family: var(--vm-font-mono); font-size: 11px; font-weight: 700;
+    color: var(--vm-accent); background: #ffedd5; border: 1px solid #fdba74;
+    padding: 1px 6px; border-radius: 2px;
+  }
+  .insp-body {
+    padding: 12px; overflow-y: auto; flex: 1 1 auto;
+    display: flex; flex-direction: column; gap: 10px;
+  }
+  .insp-title { margin: 0; font-size: 14.5px; font-weight: 700; }
+  .insp-sub { font-family: var(--vm-font-mono); font-size: 11.5px; color: var(--vm-ink-muted); margin-top: 2px; }
+
+  .spec-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+  .spec-cell { background: #fff; border: 1px solid #e2e8f0; border-radius: 2px; padding: 6px 8px; }
+  .spec-k { font-size: 10.5px; font-weight: 700; color: var(--vm-ink-dim); text-transform: uppercase; letter-spacing: 0.04em; }
+  .spec-v { font-family: var(--vm-font-mono); font-size: 11.5px; color: var(--vm-ink); font-weight: 600; margin-top: 2px; }
+
+  .callout {
+    background: #fff7ed; border: 1px solid #fed7aa; border-left: 3px solid var(--vm-accent);
+    border-radius: 2px; padding: 8px 10px; font-size: 11.5px; color: #1e293b;
+  }
+  .callout.crit { background: #fef2f2; border-color: #fecaca; border-left-color: #dc2626; }
+  .callout.ok { background: #f0fdf4; border-color: #bbf7d0; border-left-color: #16a34a; }
+  .callout strong { display: block; font-family: var(--vm-font-mono); font-size: 11px; margin-bottom: 3px; color: #0f172a; }
+
+  table.pin-tbl { width: 100%; border-collapse: collapse; background: #fff; border: 1px solid #cbd5e1; font-size: 11px; }
+  table.pin-tbl th { background: #f1f5f9; color: #475569; font-family: var(--vm-font-mono); font-size: 10.5px; text-align: left; padding: 5px 6px; border-bottom: 1px solid #cbd5e1; }
+  table.pin-tbl td { padding: 5px 6px; border-bottom: 1px solid #e2e8f0; font-family: var(--vm-font-mono); vertical-align: top; }
+  .wdot { width: 9px; height: 9px; border-radius: 2px; border: 1px solid rgba(0,0,0,0.35); display: inline-block; vertical-align: middle; margin-right: 4px; }
+
+  .schedule-pane { display: none; flex: 1 1 auto; overflow: auto; padding: 14px; background: #f8fafc; }
+  .schedule-pane.visible { display: block; }
+  .sched-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 8px; margin-bottom: 12px; }
+  .bcard { background: #fff; border: 1px solid #cbd5e1; border-top: 3px solid var(--vm-accent); border-radius: 2px; padding: 9px 12px; }
+  .bcard-h { display: flex; justify-content: space-between; font-size: 11px; color: #475569; font-weight: 700; font-family: var(--vm-font-mono); }
+  .bcard-v { font-family: var(--vm-font-mono); font-size: 14.5px; font-weight: 700; color: #0f172a; margin: 3px 0; }
+  .search-input {
+    background: #fff; border: 1px solid #cbd5e1; border-radius: 2px;
+    padding: 6px 10px; font-family: var(--vm-font-mono); font-size: 12px; min-width: 280px; color: #0f172a;
+  }
+  .search-input:focus { outline: none; border-color: var(--vm-accent); }
+  table.sched-tbl { width: 100%; border-collapse: collapse; background: #fff; border: 1px solid #cbd5e1; font-size: 11.5px; }
+  table.sched-tbl th { background: #18181b; color: #f8fafc; font-family: var(--vm-font-mono); font-size: 11px; text-align: left; padding: 8px 9px; position: sticky; top: 0; z-index: 2; }
+  table.sched-tbl td { padding: 7px 9px; border-bottom: 1px solid #e2e8f0; vertical-align: top; }
+  table.sched-tbl tr:hover td { background: #fff7ed; }
+
+  .bundle-g { cursor: pointer; }
+  .bundle-g .hit { fill: none; stroke: transparent; stroke-width: 18; }
+  .bundle-g:hover .trunk-casing { stroke: #ea580c; stroke-width: 10.5; }
+  .bundle-g.selected .trunk-casing { stroke: #d95a11; stroke-width: 11.5; filter: drop-shadow(0 0 4px rgba(217,90,17,0.55)); }
+
+  .drill-btn { cursor: pointer; }
+  .drill-btn rect { fill: #fff7ed; stroke: #d95a11; stroke-width: 1.2; rx: 2; }
+  .drill-btn text { fill: #c2410c; font-family: Consolas, monospace; font-size: 10.5px; font-weight: 700; }
+  .drill-btn:hover rect { fill: #d95a11; }
+  .drill-btn:hover text { fill: #ffffff; }
+
+  @media (max-width: 960px) {
+    .workspace { flex-direction: column; }
+    .inspector { width: 100%; max-width: 100%; height: 240px; border-left: none; border-top: 1px solid var(--vm-panel-border); }
+    .brand-sub { display: none; }
+  }
+  @media print {
+    .topbar, .toolbar, .inspector, .stage-hud { display: none !important; }
+    .canvas-pane { background: #fff !important; }
+    html, body, .app, .workspace { height: auto !important; overflow: visible !important; }
+  }
+</style>
+</head>
+<body>
+<div class="app">
+  <header class="topbar">
+    <div class="brand">
+      <span class="badge">QUADRINATOR</span>
+      <div>
+        <div class="brand-title">Formal Illustrated Block Wiring Guide (Mode A)</div>
+        <div class="brand-sub">Full-Machine Overview + 4 Close-Up Sheets · 25 Harnesses · Safe XHP-3 Pinout · 3.3→5V CPAP Shifter · Locking Molex</div>
+      </div>
+    </div>
+    <div class="kpi-strip">
+      <span class="kpi">MCUs: <strong>4× BTT SKR 3 EZ</strong></span>
+      <span class="kpi">Bus: <strong>Q1 USB-B→CAN</strong></span>
+      <span class="kpi">SSR: <strong>Omron G3NB-210B-1</strong></span>
+      <span class="kpi">AI Cam: <strong>Low-Chamber Z=28</strong></span>
+    </div>
+  </header>
+
+  <div class="toolbar">
+    <div class="tab-group">
+      <button id="tab-s0" class="active" onclick="setSheet('s0')"><span class="pill">S0</span> Full Machine Overview</button>
+      <button id="tab-s1" onclick="setSheet('s1')"><span class="pill">S1</span> 110V AC &amp; Bed</button>
+      <button id="tab-s2" onclick="setSheet('s2')"><span class="pill">S2</span> Spine DC Power</button>
+      <button id="tab-s3" onclick="setSheet('s3')"><span class="pill">S3</span> Host, CAN &amp; CPAP</button>
+      <button id="tab-s4" onclick="setSheet('s4')"><span class="pill">S4</span> Quadrant (×4)</button>
+      <button id="tab-s5" onclick="setSheet('s5')"><span class="pill">S5</span> Schedule (25)</button>
+      <span class="sep"></span>
+      <span id="ctx-controls" class="tab-group"></span>
+    </div>
+    <div class="tool-group" id="zoom-tools">
+      <button onclick="zoomBy(1.22)" title="Zoom In">+</button>
+      <button onclick="zoomBy(0.82)" title="Zoom Out">−</button>
+      <button onclick="resetZoom()">Fit</button>
+      <button onclick="exportSvg()">SVG</button>
+      <button onclick="window.print()">Print</button>
+    </div>
+  </div>
+
+  <div class="workspace">
+    <div class="canvas-pane" id="canvas-pane">
+      <svg id="diagram-svg" class="svg-stage" xmlns="http://www.w3.org/2000/svg"></svg>
+      <div class="stage-hud">
+        <span class="sw-it"><span class="sw" style="background:#ea580c"></span>+48V / ORG</span>
+        <span class="sw-it"><span class="sw" style="background:#dc2626"></span>+24V / RED</span>
+        <span class="sw-it"><span class="sw" style="background:#18181b"></span>GND / AC Hot</span>
+        <span class="sw-it"><span class="sw sw-wht"></span>AC Neut / NTC</span>
+        <span class="sw-it"><span class="sw sw-pe"></span>PE Earth</span>
+        <span class="sw-it"><span class="sw sw-ylw"></span>CAN-H / PWM</span>
+        <span class="sw-it"><span class="sw" style="background:#16a34a"></span>CAN-L / Stop</span>
+        <span class="sw-it"><span class="sw" style="background:#2563eb"></span>USB / Z_PRB</span>
+        <span class="sw-it"><span class="sw" style="background:#7c3aed"></span>E-Stop NC2</span>
+        <span class="sw-it"><span class="sw" style="background:#0284c7"></span>15mm CPAP Air</span>
+        <span class="sw-it"><span class="sw sw-bun"></span>Braided Sleeve</span>
+      </div>
+    </div>
+
+    <div class="schedule-pane" id="schedule-pane">
+      <div class="sched-cards">
+        <div class="bcard">
+          <div class="bcard-h"><span>110V AC MAINS &amp; BED</span><span style="color:#dc2626">10A FUSED IEC</span></div>
+          <div class="bcard-v">500W Bed · 4.55A</div>
+          <div style="font-size:11.5px;color:#475569">IEC C14 Built-In 10A Fuse (320mm) → WAGO 221-415 → Omron G3NB-210B-1 + Crimp-Only 125°C Cutoff</div>
+        </div>
+        <div class="bcard">
+          <div class="bcard-h"><span>48V MOTION RAIL (XY)</span><span style="color:#c2410c">LRS-350-48</span></div>
+          <div class="bcard-v">350W · 7.3A Max</div>
+          <div style="font-size:11.5px;color:#475569">XT60 (260mm) → Spine HAT 4× 7A Nano2 → 6P Mini-Fit Jr. (680mm) → 8× EZ5160 Pro (1,200mm XY!)</div>
+        </div>
+        <div class="bcard">
+          <div class="bcard-h"><span>24V MAIN + HOTENDS + CPAP</span><span style="color:#a16207">LRS-600-24</span></div>
+          <div class="bcard-v">600W · 25.0A Max</div>
+          <div style="font-size:11.5px;color:#475569">4× 15A 5×20mm (Doubled 16G) + F5 10A CPAP (1,600mm) + F10 3A 5.1V Buck · Stagger 4× CHC XL Warmup!</div>
+        </div>
+        <div class="bcard">
+          <div class="bcard-h"><span>3D-CAD LENGTH AUDIT</span><span style="color:#16a34a">REV 7.6 R3</span></div>
+          <div class="bcard-v">25 / 25 Reconciled</div>
+          <div style="font-size:11.5px;color:#475569">100% matched to <code>cad/v76_wiring_lengths.json</code> + LCSC RFQ (0 Duponts · Safe XHP-3 Pin 1 EMPTY)</div>
+        </div>
+      </div>
+
+      <div style="display:flex;gap:10px;align-items:center;margin-bottom:10px;flex-wrap:wrap">
+        <input id="sched-q" class="search-input" type="text" placeholder="Filter by harness ID, connector, AWG, cut length, pin..." oninput="renderSchedule()" />
+        <span id="sched-count" style="font-family:var(--vm-font-mono);font-size:12px;color:#475569"></span>
+      </div>
+
+      <table class="sched-tbl">
+        <thead>
+          <tr>
+            <th>Harness ID</th><th>Qty</th><th>Wires &amp; Colors</th><th>AWG &amp; 3D-CAD Cut</th>
+            <th>End A Termination</th><th>End B Termination</th><th>Protection &amp; Bench Check</th>
+          </tr>
+        </thead>
+        <tbody id="sched-body"></tbody>
+      </table>
+    </div>
+
+    <aside class="inspector" id="inspector">
+      <div class="insp-hdr">
+        <span>CRIMP &amp; PINOUT INSPECTOR</span>
+        <span class="insp-tag" id="insp-tag">FORMAL BLOCK</span>
+      </div>
+      <div class="insp-body" id="insp-body"></div>
+    </aside>
+  </div>
+</div>
+
+<script>
+const WCOL = {
+  BLK: { hex: "#18181b", stroke: null,      text: "#ffffff", name: "Black" },
+  RED: { hex: "#dc2626", stroke: null,      text: "#ffffff", name: "Red" },
+  ORG: { hex: "#ea580c", stroke: null,      text: "#ffffff", name: "Orange" },
+  YLW: { hex: "#facc15", stroke: "#b45309", text: "#0f172a", name: "Yellow" },
+  GRN: { hex: "#16a34a", stroke: null,      text: "#ffffff", name: "Green" },
+  BLU: { hex: "#2563eb", stroke: null,      text: "#ffffff", name: "Blue" },
+  VIO: { hex: "#7c3aed", stroke: null,      text: "#ffffff", name: "Violet" },
+  WHT: { hex: "#ffffff", stroke: "#475569", text: "#0f172a", name: "White" },
+  GRY: { hex: "#64748b", stroke: null,      text: "#ffffff", name: "Gray" },
+  PE:  { hex: "#16a34a", stroke: "#14532d", text: "#ffffff", name: "Grn/Ylw PE", pe: true },
+  CYN: { hex: "#0284c7", stroke: null,      text: "#ffffff", name: "15mm CPAP Air" },
+};
+
+// ============================================================================
+// MASTER 25-HARNESS DATABASE (Rev 7.6 R3 — Exact cad/v76_wiring_lengths.json!)
+// ============================================================================
+const HARNESSES = [
+  { id:"H-AC-IN", s:"s1", qty:"1×", awg:"3× 14 AWG UL1015", cut:"320 mm (0.32 m)", cols:["BLK","WHT","PE"],
+    title:"Fused IEC C14 10A Switch Inlet → WAGO 221-415 & PE Earth Star Bar",
+    endA:"IEC C14 Rear 6.3mm Insulated Spades (Built-In 10A Slow-Blow Fuse)", endB:"WAGO-L #1 · WAGO-N #1 · PE Stud S1 (M5 Ring)",
+    prot:"Built-In IEC 10A 250V Slow-Blow Fuse Protects All AC Branches (251 mm route + 69 mm slack)", sev:"crit",
+    note:"The IEC C14 inlet's built-in 10A slow-blow fuse protects BOTH PSUs and the 500W bed SSR (eliminates redundant inline AC fuse!). Confirm rocker switch breaks LINE (Black), torque PE M5 to < 0.1 Ω, and warm bed before ramping all 4× hotends simultaneously.",
+    rows:[
+      {c:"BLK", a:"IEC C14 Spade L (Fused & Switched Hot)", b:"WAGO-L Slot 1 (Line Bus)"},
+      {c:"WHT", a:"IEC C14 Spade N (Neutral)",              b:"WAGO-N Slot 1 (Neutral Bus)"},
+      {c:"PE",  a:"IEC C14 Center Spade PE",                b:"PE Earth Bar Stud S1 (M5 Ring)"}
+    ]},
+  { id:"H-AC-PSU48", s:"s1", qty:"1×", awg:"3× 16 AWG UL1015", cut:"320 mm (0.32 m)", cols:["BLK","WHT","PE"],
+    title:"AC Mains → Mean Well LRS-350-48 (48V 350W Case 207A)",
+    endA:"WAGO-L #2 · WAGO-N #2 · PE Stud S2", endB:"LRS-350-48 Barrier T9(L), T8(N), T7(FG) M4 Forks",
+    prot:"IEC 10A Upstream · VERIFY 115V Red Switch!", sev:"crit",
+    note:"MANDATORY: Confirm red side selector switch = 115V BEFORE power-on! Use <=8 mm wide insulated M4 fork/ring lugs on T7/T8/T9 and M4×6 max base mounting screws.",
+    rows:[
+      {c:"BLK", a:"WAGO-L Slot 2",   b:"LRS-350-48 Screw T9 (AC/L)"},
+      {c:"WHT", a:"WAGO-N Slot 2",   b:"LRS-350-48 Screw T8 (AC/N)"},
+      {c:"PE",  a:"PE Earth Bar S2", b:"LRS-350-48 Screw T7 (FG Earth)"}
+    ]},
+  { id:"H-AC-PSU24", s:"s1", qty:"1×", awg:"3× 14 AWG UL1015", cut:"300 mm (0.30 m)", cols:["BLK","WHT","PE"],
+    title:"AC Mains → Mean Well LRS-600-24 (24V 600W Case 292)",
+    endA:"WAGO-L #3 · WAGO-N #3 · PE Stud S3", endB:"LRS-600-24 Barrier T9(L), T8(N), T7(FG) M4 Forks",
+    prot:"IEC 10A Upstream · VERIFY 115V Red Switch!", sev:"crit",
+    note:"MANDATORY: Confirm red side selector switch = 115V! Case 292 base screws MUST be M4×6 max (3.0 mm max chassis thread depth).",
+    rows:[
+      {c:"BLK", a:"WAGO-L Slot 3",   b:"LRS-600-24 Screw T9 (AC/L)"},
+      {c:"WHT", a:"WAGO-N Slot 3",   b:"LRS-600-24 Screw T8 (AC/N)"},
+      {c:"PE",  a:"PE Earth Bar S3", b:"LRS-600-24 Screw T7 (FG Earth)"}
+    ]},
+  { id:"H-AC-BED", s:"s1", qty:"1×", awg:"3× 16 AWG UL3135", cut:"550 mm (0.55 m)", cols:["BLK","WHT","PE"],
+    title:"Omron G3NB-210B-1 SSR → Keenovo 500W 110V Bed + 125°C Cutoff + MIC-6 PE",
+    endA:"WAGO-L #4 → Omron AC1/AC2 · WAGO-N #4 · PE S4", endB:"Keenovo 500W Heater + 125°C Cutoff (Crimp Only!) + MIC-6 M4 PE",
+    prot:"Protected by IEC C14 Built-In 10A Slow-Blow Fuse + 125°C Thermal Cutoff on Bed", sev:"crit",
+    note:"Over-current protection is handled cleanly by the IEC C14 inlet's built-in 10A slow-blow fuse (no extra inline AC fuse holder needed!). Bolt genuine Omron G3NB-210B-1 directly to 3 mm Al tray with thin thermal paste (~5.5 W @ 4.55 A). NEVER solder the 125°C thermal cutoff — crimp with bare metal barrels on the bed. Bond MIC-6 to PE Stud S4 (< 0.2 Ω).",
+    rows:[
+      {c:"BLK", a:"WAGO-L #4 → Omron SSR AC1",      b:"SSR AC2 → Keenovo Heater Hot"},
+      {c:"WHT", a:"WAGO-N #4 → 125°C Cutoff",       b:"Keenovo Heater Neutral (Crimp Only!)"},
+      {c:"PE",  a:"PE Earth Bar Stud S4 (M5 Ring)", b:"MIC-6 Bed M4 Ring + ElecTray S5"}
+    ]},
+  { id:"H-ESTOP-SSR", s:"s1", qty:"1×", awg:"2× 22 AWG UL3135", cut:"820 mm (0.82 m)", cols:["RED","BLK"],
+    title:"Q1 SKR 3 EZ HE0 (PB3) → E-Stop Pole 1 (NC) → Omron G3NB SSR DC Control",
+    endA:"Q1 SKR 3 EZ HE0 (22G Ferrules: +24V / PB3-)", endB:"E-Stop NC1 Forks (541mm) → Omron SSR DC+(3)/DC-(4) (158mm)",
+    prot:"Hardware Failsafe: Pressing E-Stop Cuts SSR Coil Instantly (699 mm route + 121 mm slack)", sev:"crit",
+    note:"Verified 3D path = 698.8 mm (540.9 mm Q1→E-Stop + 157.9 mm E-Stop→SSR) + 121 mm slack = 820 mm. Zero firmware dependency to kill 500W AC bed.",
+    rows:[
+      {c:"RED", a:"Q1 SKR HE0 (+) → E-Stop NC1-1", b:"E-Stop NC1-2 → Omron SSR Pin 3 (DC+)"},
+      {c:"BLK", a:"Q1 SKR HE0 (-) [PB3]",          b:"Omron SSR Pin 4 (DC-)"}
+    ]},
+  { id:"H-DC48-TRUNK", s:"s2", qty:"1×", awg:"2× 12 AWG UL3135", cut:"260 mm (0.26 m)", cols:["ORG","BLK"],
+    title:"Mean Well LRS-350-48 → Central Spine HAT 48V XT60 Input",
+    endA:"LRS-350-48 T1/T2 (+48V) & T4/T5 (0V) M4 Ring Lugs", endB:"Central Spine HAT XT60-48V Female Plug",
+    prot:"LRS-350-48 Built-in OCP + 4× 7A Nano2 on Spine HAT", sev:"warn",
+    note:"Verify 48.0 V DC with DMM at XT60 plug BEFORE mating! Label `48V ONLY — DO NOT SWAP`. 0V ties cleanly to 24V 0V on the Spine HAT's 2 oz Cu star ground plane.",
+    rows:[
+      {c:"ORG", a:"LRS-350-48 T1 (+48V M4 Lug)", b:"Spine HAT XT60_48 Pin 2 (+48V)"},
+      {c:"BLK", a:"LRS-350-48 T4 (0V M4 Lug)",   b:"Spine HAT XT60_48 Pin 1 (0V)"}
+    ]},
+  { id:"H-DC24-TRUNK", s:"s2", qty:"1×", awg:"2× 10 AWG UL3135", cut:"260 mm (0.26 m)", cols:["RED","BLK"],
+    title:"Mean Well LRS-600-24 → Central Spine HAT 24V XT60 Input",
+    endA:"LRS-600-24 T1/T2 (+24V) & T4/T5 (0V) M4 Ring Lugs", endB:"Central Spine HAT XT60-24V Female Plug",
+    prot:"LRS-600-24 Built-in OCP + 4× 15A 5×20mm + F5 10A + F10 3A Nano2", sev:"ok",
+    note:"10 AWG silicone carries 25 A with < 0.04 V drop. Feeds 4× Quadrant 24V rails, F5 CPAP, and onboard 5.1V 5A Buck → RPi 4B 40-pin GPIO stack (zero Duponts!).",
+    rows:[
+      {c:"RED", a:"LRS-600-24 T1/T2 (+24V M4 Lug)", b:"Spine HAT XT60_24 Pin 2 (+24V)"},
+      {c:"BLK", a:"LRS-600-24 T4/T5 (0V M4 Lug)",   b:"Spine HAT XT60_24 Pin 1 (0V)"}
+    ]},
+  { id:"H-QUAD-PWR", s:"s2", qty:"4× (+1 sp)", awg:"6× 16 AWG UL3135", cut:"680 mm (0.68 m) ea", cols:["ORG","BLK","RED","RED","BLK","BLK"],
+    title:"Central Spine HAT → Quadrant SKR 3 EZ Dual-Rail Power (6P Mini-Fit Jr.)",
+    endA:"Spine HAT PWR_Q1..Q4 (6P Molex Mini-Fit Jr. 39-01-2060)", endB:"90mm Breakout: 2× Single 16G (48V MOT-PWR) + 2× Twin-16G (24V POWER)",
+    prot:"Onboard 7A Nano2 (48V) + 15A 5×20mm (24V) · Phase-1: Pull F2–F4 & F7–F9", sev:"warn",
+    note:"3D CAD worst-case Q4 = 497 mm + 183 mm drop-deck slack = 680 mm. Single 16G carries 48V (8A pin > 7A fuse); DOUBLED 2×16G carries 24V (16A > 15A fuse, 0.18 V drop @ 10A!).",
+    rows:[
+      {c:"ORG", a:"Mini-Fit Pin 1 (+48V · 7A)", b:"SKR MOT-PWR + (Single 16G Ferrule)"},
+      {c:"BLK", a:"Mini-Fit Pin 2 (48V 0V)",   b:"SKR MOT-PWR − (Single 16G Ferrule)"},
+      {c:"RED", a:"Mini-Fit Pin 3 (+24V · 15A)",b:"SKR POWER + (Paired Twin-16G Ferrule)"},
+      {c:"RED", a:"Mini-Fit Pin 4 (+24V · 15A)",b:"SKR POWER + (Paired Twin-16G Ferrule)"},
+      {c:"BLK", a:"Mini-Fit Pin 5 (24V 0V)",     b:"SKR POWER − (Paired Twin-16G Ferrule)"},
+      {c:"BLK", a:"Mini-Fit Pin 6 (24V 0V)",     b:"SKR POWER − (Paired Twin-16G Ferrule)"}
+    ]},
+  { id:"H-DC24-CPAP", s:"s2", qty:"2×", awg:"2× 16 AWG UL3135", cut:"1,600 mm (1.60 m) ea", cols:["RED","BLK"],
+    title:"Central Spine HAT F5 (10A) → North & South Top-Manifold WS7040 BLDC Drivers",
+    endA:"Spine HAT CPAP_N / CPAP_S (2P Molex Mini-Fit Jr. 39-01-2020)", endB:"WS7040 Top-Manifold Driver 2P Power Input (Tinned 6mm / Stock Jack)",
+    prot:"Onboard F5 10A Nano2 · 0.15 V @ 3.5A / 0.32 V @ 5.5A @ 55°C", sev:"ok",
+    note:"Rev 7.6 R3 CAD verified dual-tube split: North = 1,352.6 mm, South = 1,417.1 mm all the way to Spine_MiniFit2P_CPAP (+183 mm slack = 1,600 mm!). Dedicated Ø5.0 mm tube on Shelf Tier 1 & NE Chase Lane A2.",
+    rows:[
+      {c:"RED", a:"Spine CPAP_N/S Pin 1 (+24V)", b:"WS7040 Driver 2P Pin 1 (+24V)"},
+      {c:"BLK", a:"Spine CPAP_N/S Pin 2 (0V)",   b:"WS7040 Driver 2P Pin 2 (GND)"}
+    ]},
+  { id:"H-USB-Q1", s:"s3", qty:"1× (Q1 Only)", awg:"Stock USB 2.0", cut:"600 mm (0.60 m)", cols:["BLU"],
+    title:"RPi 4B USB2 #1 → Q1 SKR 3 EZ ONLY (USB-A → Right-Angle USB Type-B!)",
+    endA:"RPi 4B Native USB2 Port #1 (USB-A)", endB:"Q1 SKR 3 EZ Right-Angle USB Type-B (USB-PWR Jumper OFF!)",
+    prot:"Eliminates 3× USB Cables + Powered USB Hub!", sev:"ok",
+    note:"3D CAD path = 449.1 mm + 151 mm slack = 600 mm! Real BTT SKR 3 EZ V1.0 uses native USB Type-B (NOT USB-C!). Flash Q1 Klipper as `USB to CAN bus bridge (PB8/PB9 @ 1 Mbps)` and leave USB-PWR OFF.",
+    rows:[{c:"BLU", a:"RPi 4B Native USB2 #1 (USB-A)", b:"Q1 SKR 3 EZ Right-Angle USB Type-B"}]},
+  { id:"H-AI-CAM", s:"s3", qty:"1×", awg:"Stock USB 2.0", cut:"450 mm min (1.0 m stock)", cols:["BLU"],
+    title:"RPi 4B USB2 #2 → Arducam B0202 1080p 120° Low-Chamber AI Bed Camera",
+    endA:"RPi 4B Native USB2 Port #2 (USB-A)", endB:"Arducam B0202 Rear JST-ZH 4P (Factory Stock Cable · 0 Crimps)",
+    prot:"5V <= 0.30 A via Native RPi USB2", sev:"ok",
+    note:"3D CAD path = 276.9 mm from RPi 4B to Q1 Low-Chamber mount (Z=28 mm, +3.3 mm below L-Gantry, 28° yaw, 100% L1 FOV!). Factory 1.0 m shielded cable coils cleanly under deck.",
+    rows:[{c:"BLU", a:"RPi 4B Native USB2 #2", b:"Arducam B0202 Stock JST-ZH 4P Shielded Cable"}]},
+  { id:"H-CALIB-USB", s:"s3", qty:"1×", awg:"Stock USB 3.0", cut:"750 mm (0.75 m)", cols:["BLU"],
+    title:"RPi 4B USB3 #1 → Front Skirt Panel-Mount USB-A Calib Bulkhead",
+    endA:"RPi 4B Native USB3 Port #1", endB:"Front Skirt Panel-Mount USB-A Bulkhead (ADXL345 / Axiscope)",
+    prot:"CAD Path 628.4 mm + 122 mm Slack = 750 mm (Upgraded from 400 mm!)", sev:"warn",
+    note:"Rev 7.6 R3 CAD verified path = 628.4 mm (West + South deck channels to front skirt) → order 750 mm panel-mount USB-A extension! Keeps temporary ADXL345 / Axiscope accessible without dropping tray.",
+    rows:[{c:"BLU", a:"RPi 4B Native USB3 #1", b:"Front Skirt Panel-Mount USB-A Bulkhead"}]},
+  { id:"H-QUAD-CAN", s:"s3", qty:"4× (+1 sp)", awg:"4× 22 AWG UL3135", cut:"880 mm (0.88 m) ea", cols:["YLW","GRN","BLU","BLK"],
+    title:"Central Spine HAT → Quadrant SKR 3 EZ CAN-Bus (PB8/PB9) + Z_PROBE",
+    endA:"Spine HAT CAN_Q1..Q4 (4P Molex Micro-Fit 3.0 43025-0400)", endB:"120mm Y-Breakout: JST XHP-6 (Pins 3,4,5) + JST XHP-3 Z-STOP (Pin 3 ONLY!)",
+    prot:"60 Ω Bus (REMOVE 120 Ω on Q1–Q3!) · XHP-3 Pins 1 (+5V) & 2 (GND) EMPTY!", sev:"crit",
+    note:"3D CAD worst-case Q3 = 736 mm + 144 mm slack = 880 mm! CRITICAL: (1) Leave 120 Ω active ONLY on Spine HAT + Q4 — desolder/remove 120 Ω on Q1, Q2, Q3 so bus = 60 Ω! (2) On Z-STOP XHP-3, populate Pin 3 (PC0) ONLY — Pins 1 (+5V) & 2 (GND) MUST STAY EMPTY! Twist YLW/GRN >= 1 twist/25 mm.",
+    rows:[
+      {c:"YLW", a:"Micro-Fit Pin 1 (CAN-H, Twisted)", b:"SKR CAN XHP-6 Pin 4 (PB9 CAN-H)"},
+      {c:"GRN", a:"Micro-Fit Pin 2 (CAN-L, Twisted)", b:"SKR CAN XHP-6 Pin 3 (PB8 CAN-L)"},
+      {c:"BLU", a:"Micro-Fit Pin 3 (Z_PROBE · 1 kΩ)", b:"SKR Z-STOP XHP-3 Pin 3 (PC0 — Pins 1 & 2 EMPTY!)"},
+      {c:"BLK", a:"Micro-Fit Pin 4 (GND Ref)",        b:"SKR CAN XHP-6 Pin 5 (GND · Pins 1,2,6 EMPTY)"}
+    ]},
+  { id:"H-LC-CELL", s:"s3", qty:"3×", awg:"4× 26 AWG Shld", cut:"420 mm (0.42 m) stock", cols:["RED","BLK","WHT","GRN"],
+    title:"3× 55mm TAL220B Bed Load Cells → Spine HAT Plug-In Micro-Fit 3.0",
+    endA:"TAL220B 55mm Stock Shielded Leads (LC1 N, LC2 SW, LC3 SE)", endB:"Spine HAT LC_1, LC_2, LC_3 (3× 4P Micro-Fit 3.0 43025-0400)",
+    prot:"Zero 12-Wire Splice · LC3_SE >= 62.8 mm Clear of 110V AC via Ø92 Bore!", sev:"ok",
+    note:"3D CAD paths: LC1=110.2 mm, LC2=285.2 mm, LC3=199.8 mm (routed cleanly through Ø92 mm Bed Spider bore -> >= 62.8 mm to 110V AC!). Stock 420 mm leads reach with >= 135 mm slack. Order 55 mm TAL220B (40 mm M5 pitch), NOT 80 mm!",
+    rows:[
+      {c:"RED", a:"TAL220B E+ (Red)",   b:"Spine LC_x Pin 1 (EXC+ 3.3V)"},
+      {c:"BLK", a:"TAL220B E- (Black)", b:"Spine LC_x Pin 2 (EXC- GND)"},
+      {c:"WHT", a:"TAL220B S- (White)", b:"Spine LC_x Pin 3 (SIG- AIN1)"},
+      {c:"GRN", a:"TAL220B S+ (Green)", b:"Spine LC_x Pin 4 (SIG+ AIN0)"}
+    ]},
+  { id:"H-ESTOP-P2", s:"s3", qty:"1×", awg:"2× 22 AWG UL3135", cut:"680 mm (0.68 m)", cols:["VIO","BLK"],
+    title:"E-Stop Pole 2 (NC) → Central Spine HAT Klipper Emergency Halt",
+    endA:"Mushroom E-Stop NC2-1 / NC2-2 (Insulated M3.5/M4 Forks)", endB:"Spine HAT ESTOP2 (2P Molex Micro-Fit 3.0 43025-0200 → RPi GPIO17)",
+    prot:"CAD Path 575.5 mm + 105 mm Slack = 680 mm (Upgraded from 450 mm!)", sev:"warn",
+    note:"Rev 7.6 R3 CAD verified West low-voltage corridor path = 575.5 mm → cut 680 mm! Wired Normally-Closed (NC) so even a broken/unplugged wire trips Klipper M112 halt immediately.",
+    rows:[
+      {c:"VIO", a:"E-Stop NC2-1", b:"Spine ESTOP2 Pin 1 (RPi GPIO17 Pull-Up)"},
+      {c:"BLK", a:"E-Stop NC2-2", b:"Spine ESTOP2 Pin 2 (GND)"}
+    ]},
+  { id:"H-CPAP-3PH-EXT", s:"s3", qty:"2×", awg:"3× 20 AWG UL3135", cut:"450 mm (0.45 m) ea", cols:["RED","YLW","BLK"],
+    title:"WS7040 BLDC Driver → 3P Micro-Fit 3.0 Service Break → WS7040 Blower + Air Manifold",
+    endA:"WS7040 Top-Manifold Driver U/V/W (3P Micro-Fit 3.0 43645-0300)", endB:"3P Micro-Fit 3.0 Plug (43640-0300) → Blower → 4× ~550 mm Ø15 mm Hoses",
+    prot:"Locking Service Break for Top-Beam Blower Swap · OpenFOAM 5.64 CFM/head", sev:"ok",
+    note:"Blower & driver co-mount on 01_cpap_top_manifold.sc (23.8 mm deck span), so 450 mm 3P Micro-Fit WTW gives generous bench service disconnect slack. Pair w/ 4× ~550 mm Ø15 mm ID / Ø19.5 mm OD hoses (416 mm Far-SW Z=0 CAD).",
+    rows:[
+      {c:"RED", a:"WS7040 Drv Phase U", b:"3P Micro-Fit Pin 1 → Blower Red"},
+      {c:"YLW", a:"WS7040 Drv Phase V", b:"3P Micro-Fit Pin 2 → Blower Yellow"},
+      {c:"BLK", a:"WS7040 Drv Phase W", b:"3P Micro-Fit Pin 3 → Blower Black"},
+      {c:"CYN", a:"WS7040 Air Outlet",  b:"Top Manifold → 4× ~550 mm Ø15 mm Hoses"}
+    ]},
+  { id:"H-CPAP-PWM", s:"s3", qty:"2× (Q1 & Q3)", awg:"3× 24 AWG UL3135", cut:"1,350 mm (1.35 m) ea", cols:["RED","BLK","YLW"],
+    title:"Q1 & Q3 SKR 3 EZ SERVOS (PE5) → 3.3V→5V BSS138 Shifter → WS7040 VSP Speed",
+    endA:"Q1/Q3 SKR 3 EZ SERVOS XHP-3 (Loose Housing — Verify Silkscreen w/ DMM: +5V Center Pin 2!)", endB:"Inline 3.3V→5V BSS138/2N7000 Level Shifter → WS7040 Driver VSP (0–5V)",
+    prot:"Order XHP-3 Uninserted + Verify BTT SERVOS Pin Order w/ DMM Before Snap-In!", sev:"crit",
+    note:"Rev 7.6 R3 CAD verified path = 982.2 mm (dedicated Ø3.5 mm tube in NE Chase Lane A1) + 368 mm slack = 1,350 mm! BTT SKR 3 EZ SERVOS puts +5V in center Pin 2 (outer GND / PE5). Verify silkscreen + DMM before snapping leads into XHP-3!",
+    rows:[
+      {c:"BLK", a:"SKR SERVOS Outer GND Pin (Verify PCB)", b:"BSS138 Shifter GND + WS7040 Driver GND"},
+      {c:"RED", a:"SKR SERVOS Center Pin 2 (+5V)",        b:"BSS138 Shifter HV (+5V Pull-Up Rail)"},
+      {c:"YLW", a:"SKR SERVOS Outer PE5 Pin (3.3V PWM)",  b:"BSS138 Shifter LV1 → HV1 (0–5V) → WS7040 VSP"}
+    ]},
+  { id:"H-Q-STEP-XY", s:"s4", qty:"8× (2/Q)", awg:"4× 22 AWG UL3135", cut:"1,200 mm (1.20 m) ea", cols:["BLK","GRN","RED","BLU"],
+    title:"SKR 3 EZ XM & YM (48V EZ5160 Pro) → X & Y NEMA-17 Steppers (Crossed!)",
+    endA:"SKR 3 EZ XM & YM (JST XHP-4 · RED 48V MOT-PWR Jumpers!)", endB:"17HS16-2004S1 NEMA-17 JST PHR-6 (Pre-Made / LCSC Crossed Cable)",
+    prot:"EZ5160 Pro SPI (sense_resistor: 0.075 · 48V MOT-PWR)", sev:"crit",
+    note:"3D CAD VERIFIED: Worst-case MotY = 1,067 mm (Z-Flex U-loop + Floor Lane #6 + East Riser) + 133 mm slack = 1,200 mm! Standard 1.0 m cables are TOO SHORT — order 1,200 mm! Middle pair crossed: XH 1-2-3-4 → PH 1-4-3-6.",
+    rows:[
+      {c:"BLK", a:"SKR XM/YM XHP-4 Pin 1 (2B)", b:"NEMA-17 PHR-6 Pin 1 (Coil A+)"},
+      {c:"GRN", a:"SKR XM/YM XHP-4 Pin 2 (2A)", b:"NEMA-17 PHR-6 Pin 4 (Coil A-)"},
+      {c:"RED", a:"SKR XM/YM XHP-4 Pin 3 (1A)", b:"NEMA-17 PHR-6 Pin 3 (Coil B+)"},
+      {c:"BLU", a:"SKR XM/YM XHP-4 Pin 4 (1B)", b:"NEMA-17 PHR-6 Pin 6 (Coil B-)"}
+    ]},
+  { id:"H-Q-STEP-ZN", s:"s4", qty:"4× (1/Q)", awg:"4× 22 AWG UL3135", cut:"460 mm (0.46 m) ea", cols:["BLK","GRN","RED","BLU"],
+    title:"SKR 3 EZ ZMA (24V EZ2209) → North Z Stepper (Motor_Z_N)",
+    endA:"SKR 3 EZ ZMA (JST XHP-4 · BLUE 24V MAIN Jumper · Leave ZMB Empty!)", endB:"17HS4401 North Base Z Motor JST PHR-6 (Crossed Cable)",
+    prot:"CRITICAL: BLUE Z Jumper MUST Be on MAIN (24V) — 48V Fries EZ2209!", sev:"crit",
+    note:"3D CAD VERIFIED: Base floor path = 323 mm (Floor Lane #1 X=95 → West Bay Riser → ZMA) + 137 mm slack = 460 mm! Leave ZMB socket EMPTY for independent Z_TILT_ADJUST.",
+    rows:[
+      {c:"BLK", a:"SKR ZMA XHP-4 Pin 1", b:"Z_N Motor PHR-6 Pin 1 (Coil A+)"},
+      {c:"GRN", a:"SKR ZMA XHP-4 Pin 2", b:"Z_N Motor PHR-6 Pin 4 (Coil A-)"},
+      {c:"RED", a:"SKR ZMA XHP-4 Pin 3", b:"Z_N Motor PHR-6 Pin 3 (Coil B+)"},
+      {c:"BLU", a:"SKR ZMA XHP-4 Pin 4", b:"Z_N Motor PHR-6 Pin 6 (Coil B-)"}
+    ]},
+  { id:"H-Q-STEP-ZE", s:"s4", qty:"4× (1/Q)", awg:"4× 22 AWG UL3135", cut:"720 mm (0.72 m) ea", cols:["BLK","GRN","RED","BLU"],
+    title:"SKR 3 EZ E0M (24V EZ2209) → East Z Stepper (Motor_Z_E · Independent Z2)",
+    endA:"SKR 3 EZ E0M (JST XHP-4 · BLUE 24V MAIN Jumper!)", endB:"17HS4401 East Base Z Motor JST PHR-6 (Crossed Cable)",
+    prot:"CRITICAL: BLUE E0 Jumper MUST Be on MAIN (24V) — Independent Z_TILT_ADJUST!", sev:"crit",
+    note:"3D CAD VERIFIED: East skirt path = 594 mm (Upper Floor Bus Z=-92 → West Bay Riser → E0M) + 126 mm slack = 720 mm!",
+    rows:[
+      {c:"BLK", a:"SKR E0M XHP-4 Pin 1", b:"Z_E Motor PHR-6 Pin 1 (Coil A+)"},
+      {c:"GRN", a:"SKR E0M XHP-4 Pin 2", b:"Z_E Motor PHR-6 Pin 4 (Coil A-)"},
+      {c:"RED", a:"SKR E0M XHP-4 Pin 3", b:"Z_E Motor PHR-6 Pin 3 (Coil B+)"},
+      {c:"BLU", a:"SKR E0M XHP-4 Pin 4", b:"Z_E Motor PHR-6 Pin 6 (Coil B-)"}
+    ]},
+  { id:"H-Q-STEP-E", s:"s4", qty:"4× (1/Q)", awg:"4× 22 AWG UL3135", cut:"1,080 mm (1.08 m) ea", cols:["BLK","GRN","RED","BLU"],
+    title:"SKR 3 EZ E1M (24V EZ2209) → Top-Beam BMG 3:1 Bowden Extruder",
+    endA:"SKR 3 EZ E1M (JST XHP-4 · BLUE 24V MAIN Jumper!)", endB:"Top-Beam BMG Motor_E JST PHR-6 (Crossed Cable)",
+    prot:"CRITICAL: BLUE E1 Jumper MUST Be on MAIN (24V) — 48V Fries EZ2209!", sev:"crit",
+    note:"3D CAD VERIFIED: NE raceway path = 918 mm (Top BMG → Shelf Tier 3 Z=381.2 → NE Chase Lane B → Concealed Gable → Top Bay Lane → E1M) + 162 mm slack = 1,080 mm!",
+    rows:[
+      {c:"BLK", a:"SKR E1M XHP-4 Pin 1", b:"BMG Motor PHR-6 Pin 1 (Coil A+)"},
+      {c:"GRN", a:"SKR E1M XHP-4 Pin 2", b:"BMG Motor PHR-6 Pin 4 (Coil A-)"},
+      {c:"RED", a:"SKR E1M XHP-4 Pin 3", b:"BMG Motor PHR-6 Pin 3 (Coil B+)"},
+      {c:"BLU", a:"SKR E1M XHP-4 Pin 4", b:"BMG Motor PHR-6 Pin 6 (Coil B-)"}
+    ]},
+  { id:"H-Q-UMB", s:"s4", qty:"4× (+1 sp)", awg:"2×18G + 4×24G PTFE", cut:"1,500 mm (1.50 m) ea", cols:["RED","ORG","WHT","GRY","YLW","BLK"],
+    title:"SKR 3 EZ (HB PD7, TH0 PA2, FAN0 PB7) → ~3g Passive Toolhead Breakout PCB",
+    endA:"140mm 3-Way Breakout: SKR HB (18G Ferrules) · TH0 (XHP-2) · FAN0 (XHP-2)", endB:"Toolhead PCB 6P Molex Micro-Fit 3.0 (43025-0600 + 2× Genuine 43030-0038 18G!)",
+    prot:"HB PD7 10A MOSFET · 18G UL1332 PTFE: 0.28 V @ 3.5A / 0.42 V @ 5.3A @ 55°C", sev:"crit",
+    note:"3D CAD VERIFIED: Worst-case full-stroke = 1,367 mm + 133 mm slack = 1,500 mm. Jacketed in smooth tight-weave soft nylon multifilament sleeve (or thin-wall Ø5×6 mm soft silicone tube, <= Ø5.8 mm OD for Ø6.2 mm umbilical clips). Pair w/ ~750 mm 4mm PTFE Bowden. Stock CHC XL, NTC & 2510 Fan plug straight into the ~3 g PCB!",
+    rows:[
+      {c:"RED", a:"SKR HB Pin 1 (+24V · 18G PTFE)",  b:"Toolhead UMB_1 (43030-0038) → CHC_1"},
+      {c:"ORG", a:"SKR HB Pin 2 (PD7- · 18G PTFE)",  b:"Toolhead UMB_2 (43030-0038) → CHC_2"},
+      {c:"WHT", a:"SKR TH0 Pin 1 (PA2 · 24G PTFE)",  b:"Toolhead UMB_3 (43030-0007) → NTC_1"},
+      {c:"GRY", a:"SKR TH0 Pin 2 (GND · 24G PTFE)",  b:"Toolhead UMB_4 (43030-0007) → NTC_2"},
+      {c:"YLW", a:"SKR FAN0 Pin 1 (+24V · 24G PTFE)",b:"Toolhead UMB_5 (43030-0007) → FAN_1"},
+      {c:"BLK", a:"SKR FAN0 Pin 2 (PB7- · 24G PTFE)",b:"Toolhead UMB_6 (43030-0007) → FAN_2"}
+    ]},
+  { id:"H-Q-ENDSTOP", s:"s4", qty:"8× (+2 sp)", awg:"2× 24 AWG UL3135", cut:"1,300 mm (1.30 m) ea", cols:["BLK","GRN"],
+    title:"SKR 3 EZ X-STOP (PC1) & Y-STOP (PC3) → 2× Genuine Omron D2F-L Microswitches",
+    endA:"SKR X-STOP (^PC1) & Y-STOP (^PC3) JST XHP-3 (Pin 1 +5V EMPTY! · Pin 2 GND · Pin 3 SIG)", endB:"Omron D2F-L COM (BLK) & NC (GRN) Silver Tabs (Solder + 2:1 HS)",
+    prot:"CRITICAL: XHP-3 Pin 1 (+5V) MUST STAY EMPTY! (Prevents +5V-to-GND Dead Short!)", sev:"crit",
+    note:"Worst-case Y endstop route = 1,149 mm + 151 mm slack = 1,300 mm. Official SKR 3 EZ silkscreen is Pin 1=+5V | Pin 2=GND | Pin 3=SIGNAL (PC1/PC3). NEVER populate Pin 1 on NC switch!",
+    rows:[
+      {c:"BLK", a:"SKR XSTOP/YSTOP XHP-3 Pin 2 (GND)",     b:"Omron D2F-L COM Tab (Pin 1 +5V EMPTY!)"},
+      {c:"GRN", a:"SKR XSTOP/YSTOP XHP-3 Pin 3 (PC1/PC3)", b:"Omron D2F-L NC Tab (Fail-Safe Open-Wire)"}
+    ]},
+  { id:"H-Q-FAN4010", s:"s4", qty:"4× (1/Q)", awg:"2× 24 AWG Stock", cut:"100 mm (0.10 m) ea", cols:["RED","BLK"],
+    title:"SKR 3 EZ FAN1 (PB6) → 4010 Bay Cooling Fan (Stock JST-XH 2P · 0 Crimps)",
+    endA:"SKR 3 EZ FAN1 (PB6 · 24V PWM)", endB:"4010 Dual-Ball Fan in 01_elec_door_bezel.sc (Stock Plug)",
+    prot:"Direct Inward Airflow Over 2× 48V EZ5160 Pro Heatsinks (@ fan_x = 155 mm)", sev:"ok",
+    note:"3D CAD exact 100 mm door service loop inside SKR bay so removable louvered bezel opens freely without unplugging.",
+    rows:[
+      {c:"RED", a:"SKR FAN1 Pin 1 (+24V)", b:"4010 Fan Red (+24V)"},
+      {c:"BLK", a:"SKR FAN1 Pin 2 (PB6-)", b:"4010 Fan Black (PWM-)"}
+    ]},
+  { id:"H-Q1-AUX", s:"s4", qty:"1× (Q1 Only)", awg:"Stock 24 AWG", cut:"600 mm stock (341 mm CAD)", cols:["WHT","GRY"],
+    title:"Q1-Only Bed Thermistor: Keenovo Built-In 100K NTC → Q1 SKR 3 EZ THB (PA1)",
+    endA:"Q1 SKR 3 EZ THB (JST-XH 2P · PA1)", endB:"Keenovo 500W Built-In 100K NTC Stock Lead (0 Crimps!)",
+    prot:"Rev 7.6 R3 CAD Path = 340.6 mm (+259 mm Slack!) · North/West EMI-Safe Side", sev:"ok",
+    note:"Routed strictly on the North/West low-voltage side of the bed spider (clear of East 110V AC!). Q2, Q3 & Q4 leave HE0 and THB empty; Q1 & Q3 own H-CPAP-PWM on SERVOS.",
+    rows:[
+      {c:"WHT", a:"Q1 SKR THB Pin 1 (PA1)", b:"Keenovo Bed 100K NTC Lead 1 (Q1 Only)"},
+      {c:"GRY", a:"Q1 SKR THB Pin 2 (GND)", b:"Keenovo Bed 100K NTC Lead 2 (Q1 Only)"}
+    ]}
+];
+const LINKS = Object.fromEntries(HARNESSES.map(h => [h.id, h]));
+
+// ============================================================================
+// STATE & VIEWBOXES
+// ============================================================================
+let curSheet = "s0", activeQuad = "Q1", pilotMode = "full", selId = null;
+const VB_BASE = {
+  s0: { x: 0, y: 0, w: 2380, h: 1320 },
+  s1: { x: 0, y: 0, w: 1620, h: 940 },
+  s2: { x: 0, y: 0, w: 1620, h: 940 },
+  s3: { x: 0, y: 0, w: 1620, h: 960 },
+  s4: { x: 0, y: 0, w: 1640, h: 980 },
+};
+let vb = { ...VB_BASE.s0 }, panning = false, pan0 = { x: 0, y: 0, vx: 0, vy: 0 };
+let _topLayer = [];
+
+// ============================================================================
+// FORMAL BLOCK & SLEEVED BEZIER BUNDLE PRIMITIVES
+// ============================================================================
+function esc(s) {
+  return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
+}
+
+function roundedPath(pts, radius = 12) {
+  if (!pts || pts.length < 2) return "";
+  let d = `M ${pts[0][0]} ${pts[0][1]}`;
+  for (let i = 1; i < pts.length - 1; i++) {
+    const [x0, y0] = pts[i - 1], [x1, y1] = pts[i], [x2, y2] = pts[i + 1];
+    const d1 = Math.hypot(x1 - x0, y1 - y0), d2 = Math.hypot(x2 - x1, y2 - y1);
+    const r = Math.min(radius, d1 * 0.45, d2 * 0.45);
+    if (r < 0.5) { d += ` L ${x1} ${y1}`; continue; }
+    const ax = x1 - (x1 - x0) / d1 * r, ay = y1 - (y1 - y0) / d1 * r;
+    const bx = x1 + (x2 - x1) / d2 * r, by = y1 + (y2 - y1) / d2 * r;
+    d += ` L ${ax.toFixed(1)} ${ay.toFixed(1)} Q ${x1} ${y1} ${bx.toFixed(1)} ${by.toFixed(1)}`;
+  }
+  const last = pts[pts.length - 1];
+  return d + ` L ${last[0]} ${last[1]}`;
+}
+
+function bezierFan(x0, y0, dir0, x1, y1, dir1) {
+  const vec = { R:[1,0], L:[-1,0], D:[0,1], U:[0,-1] };
+  const [dx0, dy0] = vec[dir0] || [1,0];
+  const [dx1, dy1] = vec[dir1] || [-1,0];
+  const dist = Math.hypot(x1 - x0, y1 - y0);
+  const pull = Math.max(16, Math.min(dist * 0.52, 44));
+  const c1x = x0 + dx0 * pull, c1y = y0 + dy0 * pull;
+  const c2x = x1 + dx1 * pull, c2y = y1 + dy1 * pull;
+  return `M ${x0} ${y0} C ${c1x.toFixed(1)} ${c1y.toFixed(1)}, ${c2x.toFixed(1)} ${c2y.toFixed(1)}, ${x1} ${y1}`;
+}
+
+function wireStroke(d, colKey, w = 2.8, dash = "") {
+  const c = WCOL[colKey] || WCOL.BLK;
+  const da = dash ? ` stroke-dasharray="${dash}"` : "";
+  if (c.pe) {
+    return `
+      <path d="${d}" fill="none" stroke="#14532d" stroke-width="${w + 1.5}" stroke-linecap="round" stroke-linejoin="round"${da}/>
+      <path d="${d}" fill="none" stroke="#16a34a" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round"${da}/>
+      <path d="${d}" fill="none" stroke="#facc15" stroke-width="${w}" stroke-dasharray="6,6" stroke-linecap="butt" stroke-linejoin="round"/>`;
+  }
+  if (c.stroke) {
+    return `
+      <path d="${d}" fill="none" stroke="${c.stroke}" stroke-width="${w + 1.6}" stroke-linecap="round" stroke-linejoin="round"${da}/>
+      <path d="${d}" fill="none" stroke="${c.hex}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round"${da}/>`;
+  }
+  return `<path d="${d}" fill="none" stroke="${c.hex}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round"${da}/>`;
+}
+
+function airTube(bid, pts, w = 8.5, op = 1.0) {
+  const d = roundedPath(pts, 14);
+  const isSel = (selId === bid) ? " selected" : "";
+  return `<g class="bundle-g${isSel}" opacity="${op}" onclick="selectBundle('${bid}',event)">
+    <path class="hit" d="${d}"/>
+    <path d="${d}" fill="none" stroke="#0369a1" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="${d}" fill="none" stroke="#38bdf8" stroke-width="${w - 3.2}" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="${d}" fill="none" stroke="#e0f2fe" stroke-width="1.6" stroke-dasharray="6,6" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>`;
+}
+
+function smoothBundle(bid, fanA, bootA, trunkPts, bootB, fanB, tag, op = 1.0, dashed = false) {
+  const isSel = (selId === bid) ? " selected" : "";
+  const wDash = dashed ? "5,4" : "";
+  let svg = "";
+  for (const f of fanA) {
+    svg += wireStroke(bezierFan(f.x, f.y, f.dir, bootA.x, bootA.y, bootA.inDir), f.c, f.w || 2.6, wDash);
+  }
+  for (const f of fanB) {
+    svg += wireStroke(bezierFan(f.x, f.y, f.dir, bootB.x, bootB.y, bootB.inDir), f.c, f.w || 2.6, wDash);
+  }
+  const td = roundedPath(trunkPts, 13);
+  const tDash = dashed ? ` stroke-dasharray="7,5"` : "";
+  svg += `
+    <path class="hit" d="${td}"/>
+    <path class="trunk-casing" d="${td}" fill="none" stroke="#1e293b" stroke-width="8.5" stroke-linecap="round" stroke-linejoin="round"${tDash}/>
+    <path d="${td}" fill="none" stroke="#64748b" stroke-width="4.6" stroke-dasharray="4,4" stroke-linecap="butt" stroke-linejoin="round"/>
+    <circle cx="${bootA.x}" cy="${bootA.y}" r="5.5" fill="#0f172a" stroke="#94a3b8" stroke-width="1.3"/>
+    <circle cx="${bootB.x}" cy="${bootB.y}" r="5.5" fill="#0f172a" stroke="#94a3b8" stroke-width="1.3"/>`;
+
+  if (tag) {
+    const cols = tag.cols || fanA.map(f => f.c);
+    const txt = `${tag.count} · ${tag.spec}`;
+    const tw = Math.max(txt.length * 6.5 + 20, cols.length * 10 + 26, 98);
+    const px = tag.x - tw / 2, py = tag.y - 15;
+    const sw0 = tag.x - (cols.length * 10 - 2) / 2;
+    const swatches = cols.map((ck, i) => {
+      const c = WCOL[ck] || WCOL.BLK;
+      const brd = c.stroke || (ck === "WHT" ? "#475569" : "rgba(0,0,0,0.35)");
+      return `<rect x="${sw0 + i * 10}" y="${py + 19}" width="8" height="6" rx="1" fill="${c.hex}" stroke="${brd}" stroke-width="0.8"/>`;
+    }).join("");
+    _topLayer.push(`
+      <g opacity="${op}" onclick="selectBundle('${bid}',event)" style="cursor:pointer">
+        <rect x="${px}" y="${py}" width="${tw}" height="28" rx="2" fill="#ffffff" stroke="${isSel ? '#d95a11' : '#334155'}" stroke-width="${isSel ? 2.2 : 1.2}"/>
+        <rect x="${px}" y="${py}" width="4" height="28" rx="1" fill="#d95a11"/>
+        <text x="${tag.x + 2}" y="${py + 13}" text-anchor="middle" fill="#0f172a" font-family="Consolas,monospace" font-size="10.8" font-weight="700">${esc(txt)}</text>
+        ${swatches}
+      </g>`);
+  }
+  return `<g class="bundle-g${isSel}" opacity="${op}" onclick="selectBundle('${bid}',event)">${svg}</g>`;
+}
+
+function smoothSingle(bid, pts, colKey, w = 2.8, op = 1.0, dash = "") {
+  const isSel = (selId === bid) ? " selected" : "";
+  const d = roundedPath(pts, 11);
+  return `<g class="bundle-g${isSel}" opacity="${op}" onclick="selectBundle('${bid}',event)"><path class="hit" d="${d}"/>${wireStroke(d, colKey, w, dash)}</g>`;
+}
+
+function pinFlag(x, y, text, colKey, align = "left", w = 44) {
+  const c = WCOL[colKey] || WCOL.BLK;
+  const rx = align === "left" ? x : (align === "right" ? x - w : x - w / 2);
+  const brd = c.stroke || c.hex;
+  return `
+    <g pointer-events="none">
+      <rect x="${rx}" y="${y - 8}" width="${w}" height="16" rx="2" fill="${c.hex}" stroke="${brd}" stroke-width="1"/>
+      <text x="${rx + w/2}" y="${y + 3.8}" text-anchor="middle" fill="${c.text}" font-family="Consolas,monospace" font-size="10" font-weight="700">${esc(text)}</text>
+    </g>`;
+}
+
+function emptyPinFlag(x, y, text, align = "left", w = 44) {
+  const rx = align === "left" ? x : (align === "right" ? x - w : x - w / 2);
+  return `
+    <g pointer-events="none">
+      <rect x="${rx}" y="${y - 8}" width="${w}" height="16" rx="2" fill="#fef2f2" stroke="#dc2626" stroke-width="1" stroke-dasharray="3,2"/>
+      <text x="${rx + w/2}" y="${y + 3.5}" text-anchor="middle" fill="#b91c1c" font-family="Consolas,monospace" font-size="9.5" font-weight="700">${esc(text)}</text>
+    </g>`;
+}
+
+function termTag(x, y, text, align = "middle") {
+  const tw = text.length * 6.2 + 12;
+  const rx = align === "left" ? x : (align === "right" ? x - tw : x - tw / 2);
+  return `
+    <g pointer-events="none">
+      <rect x="${rx}" y="${y - 8}" width="${tw}" height="16" rx="2" fill="#f1f5f9" stroke="#94a3b8" stroke-width="0.9"/>
+      <text x="${rx + tw/2}" y="${y + 3.5}" text-anchor="middle" fill="#334155" font-family="Consolas,monospace" font-size="9.8" font-weight="700">${esc(text)}</text>
+    </g>`;
+}
+
+function drawSpade(x, y, dir = "R", col = "#2563eb") {
+  if (dir === "R") return `
+    <g pointer-events="none">
+      <rect x="${x - 16}" y="${y - 4.5}" width="8" height="9" rx="1" fill="#cbd5e1" stroke="#475569" stroke-width="0.9"/>
+      <rect x="${x - 8}" y="${y - 5.5}" width="8" height="11" rx="1.5" fill="${col}" stroke="#1e293b" stroke-width="0.9"/>
+    </g>`;
+  if (dir === "L") return `
+    <g pointer-events="none">
+      <rect x="${x + 8}" y="${y - 4.5}" width="8" height="9" rx="1" fill="#cbd5e1" stroke="#475569" stroke-width="0.9"/>
+      <rect x="${x}" y="${y - 5.5}" width="8" height="11" rx="1.5" fill="${col}" stroke="#1e293b" stroke-width="0.9"/>
+    </g>`;
+  return `
+    <g pointer-events="none">
+      <rect x="${x - 4.5}" y="${y - 16}" width="9" height="8" rx="1" fill="#cbd5e1" stroke="#475569" stroke-width="0.9"/>
+      <rect x="${x - 5.5}" y="${y - 8}" width="11" height="8" rx="1.5" fill="${col}" stroke="#1e293b" stroke-width="0.9"/>
+    </g>`;
+}
+
+function drawLug(x, y, dir = "R", barrelCol = "#2563eb") {
+  const dx = dir === "R" ? 1 : (dir === "L" ? -1 : 0);
+  const dy = dir === "D" ? 1 : (dir === "U" ? -1 : 0);
+  const bx = x - dx * 9, by = y - dy * 9;
+  return `
+    <g pointer-events="none">
+      <circle cx="${bx - dx*6}" cy="${by - dy*6}" r="5.0" fill="#e2e8f0" stroke="#475569" stroke-width="1.3"/>
+      <circle cx="${bx - dx*6}" cy="${by - dy*6}" r="2.1" fill="#64748b"/>
+      <rect x="${Math.min(x, bx) - (dx===0?4:0)}" y="${Math.min(y, by) - (dy===0?4:0)}" width="${dx===0?8:Math.abs(x-bx)}" height="${dy===0?8:Math.abs(y-by)}" rx="1.5" fill="${barrelCol}" stroke="#1e293b" stroke-width="0.9"/>
+    </g>`;
+}
+
+function drawJst(x, y, pins, orient = "h", pitch = 13, lbl = "") {
+  if (orient === "h") {
+    const w = pins * pitch + 8, h = 18, x0 = x - w/2, y0 = y - h/2;
+    let r = "";
+    for (let i = 0; i < pins; i++) {
+      const px = x0 + 4 + i * pitch + pitch/2;
+      r += `<rect x="${px-2.3}" y="${y0+3}" width="4.6" height="12" fill="#d6d3d1" stroke="#78716c" stroke-width="0.7"/>`;
+    }
+    return `<g pointer-events="none"><rect x="${x0}" y="${y0}" width="${w}" height="${h}" rx="2" fill="#f5f2e9" stroke="#78716c" stroke-width="1.2"/>${r}${lbl ? `<text x="${x}" y="${y0-5}" text-anchor="middle" fill="#334155" font-family="Consolas,monospace" font-size="10" font-weight="700">${esc(lbl)}</text>` : ""}</g>`;
+  }
+  const w = 18, h = pins * pitch + 8, x0 = x - w/2, y0 = y - h/2;
+  let r = "";
+  for (let i = 0; i < pins; i++) {
+    const py = y0 + 4 + i * pitch + pitch/2;
+    r += `<rect x="${x0+3}" y="${py-2.3}" width="12" height="4.6" fill="#d6d3d1" stroke="#78716c" stroke-width="0.7"/>`;
+  }
+  return `<g pointer-events="none"><rect x="${x0}" y="${y0}" width="${w}" height="${h}" rx="2" fill="#f5f2e9" stroke="#78716c" stroke-width="1.2"/>${r}${lbl ? `<text x="${x}" y="${y0-5}" text-anchor="middle" fill="#334155" font-family="Consolas,monospace" font-size="10" font-weight="700">${esc(lbl)}</text>` : ""}</g>`;
+}
+
+function drawMolex(x, y, pins = 4, orient = "v", pitch = 12, kind = "micro") {
+  const fill = kind === "mini" ? "#f8fafc" : "#18181b";
+  const stroke = kind === "mini" ? "#475569" : "#64748b";
+  const cav = kind === "mini" ? "#cbd5e1" : "#334155";
+  const latch = kind === "mini" ? "#d95a11" : "#f26c1d";
+  if (orient === "v") {
+    const w = kind === "mini" ? 20 : 17, h = pins * pitch + 8, x0 = x - w/2, y0 = y - h/2;
+    let r = "";
+    for (let i = 0; i < pins; i++) r += `<rect x="${x0+3}" y="${y0+4+i*pitch+pitch/2-2.5}" width="${w-6}" height="5" rx="0.8" fill="${cav}" stroke="${stroke}" stroke-width="0.6"/>`;
+    return `<g pointer-events="none"><rect x="${x0}" y="${y0}" width="${w}" height="${h}" rx="2" fill="${fill}" stroke="${stroke}" stroke-width="1.3"/>${r}<rect x="${x0+w/2-3}" y="${y0-3}" width="6" height="4" rx="1" fill="${latch}"/></g>`;
+  }
+  const w = pins * pitch + 8, h = kind === "mini" ? 20 : 17, x0 = x - w/2, y0 = y - h/2;
+  let r = "";
+  for (let i = 0; i < pins; i++) r += `<rect x="${x0+4+i*pitch+pitch/2-2.5}" y="${y0+3}" width="5" height="${h-6}" rx="0.8" fill="${cav}" stroke="${stroke}" stroke-width="0.6"/>`;
+  return `<g pointer-events="none"><rect x="${x0}" y="${y0}" width="${w}" height="${h}" rx="2" fill="${fill}" stroke="${stroke}" stroke-width="1.3"/>${r}<rect x="${x0-3}" y="${y0+h/2-3}" width="4" height="6" rx="1" fill="${latch}"/></g>`;
+}
+
+function drawXt60(x, y) {
+  return `<g pointer-events="none"><rect x="${x-12}" y="${y-18}" width="24" height="36" rx="3" fill="#facc15" stroke="#854d0e" stroke-width="1.4"/><text x="${x}" y="${y+3.5}" text-anchor="middle" fill="#18181b" font-family="Consolas,monospace" font-size="9.5" font-weight="700">XT60</text></g>`;
+}
+
+function drawPhoenix(x, y, pins = 2, orient = "h", fill = "#16a34a", stroke = "#14532d", pitch = 54) {
+  if (orient === "h") {
+    const w = pins * pitch, h = 22, x0 = x - w/2, y0 = y - h/2;
+    let r = "";
+    for (let i = 0; i < pins; i++) {
+      const px = x0 + i * pitch + pitch/2;
+      r += `<circle cx="${px}" cy="${y0+9}" r="5.0" fill="#e2e8f0" stroke="#334155" stroke-width="1"/>
+            <line x1="${px-3.2}" y1="${y0+9}" x2="${px+3.2}" y2="${y0+9}" stroke="#334155" stroke-width="1.1"/>
+            <rect x="${px-5}" y="${y0+h-5}" width="10" height="5" fill="#0f172a"/>`;
+    }
+    return `<g pointer-events="none"><rect x="${x0}" y="${y0}" width="${w}" height="${h}" rx="2" fill="${fill}" stroke="${stroke}" stroke-width="1.4"/>${r}</g>`;
+  }
+  const w = 18, h = pins * pitch + 8, x0 = x - w/2, y0 = y - h/2;
+  let r = "";
+  for (let i = 0; i < pins; i++) {
+    const py = y0 + 4 + i * pitch + pitch/2;
+    r += `<circle cx="${x0+11}" cy="${py}" r="4.0" fill="#e2e8f0" stroke="#334155" stroke-width="0.9"/>
+          <line x1="${x0+11}" y1="${py-2.5}" x2="${x0+11}" y2="${py+2.5}" stroke="#334155" stroke-width="1"/>
+          <rect x="${x0}" y="${py-3.5}" width="4.5" height="7" fill="#0f172a"/>`;
+  }
+  return `<g pointer-events="none"><rect x="${x0}" y="${y0}" width="${w}" height="${h}" rx="2" fill="${fill}" stroke="${stroke}" stroke-width="1.3"/>${r}</g>`;
+}
+
+function drawWago(x, y, ports, title, wireCol) {
+  const h = ports * 22 + 34, w = 104;
+  let levers = "";
+  for (let i = 0; i < ports; i++) {
+    const py = y + 32 + i * 22;
+    levers += `
+      <rect x="${x+8}" y="${py-7}" width="22" height="14" rx="1.5" fill="#ea580c" stroke="#9a3412" stroke-width="0.9"/>
+      <rect x="${x+34}" y="${py-6}" width="54" height="12" rx="1.5" fill="#f1f5f9" stroke="#94a3b8" stroke-width="0.8"/>
+      <text x="${x+61}" y="${py+3.5}" text-anchor="middle" fill="#0f172a" font-family="Consolas,monospace" font-size="10" font-weight="700">PORT ${i+1}</text>
+      <circle cx="${x+w-8}" cy="${py}" r="3.2" fill="${wireCol}" stroke="#334155" stroke-width="0.8"/>`;
+  }
+  return `
+    <g>
+      <rect x="${x}" y="${y}" width="${w}" height="${h}" rx="3" fill="#ffffff" stroke="#64748b" stroke-width="1.5"/>
+      <rect x="${x}" y="${y}" width="${w}" height="20" rx="2" fill="#334155"/>
+      <text x="${x+w/2}" y="${y+14}" text-anchor="middle" fill="#fff" font-family="Consolas,monospace" font-size="10.2" font-weight="700">${esc(title)}</text>
+      ${levers}
+    </g>`;
+}
+
+function drawMeanWell(x, y, model, rating, accent, side = "L") {
+  const w = 310, h = 212;
+  const labels = ["9: AC/L","8: AC/N","7: FG","6: −V","5: −V","4: −V","3: +V","2: +V","1: +V"];
+  let strip = "";
+  const sx = side === "L" ? x + 4 : x + w - 76;
+  const screwX = side === "L" ? x + 16 : x + w - 16;
+  const txtX = side === "L" ? x + 26 : x + w - 72;
+  for (let i = 0; i < 9; i++) {
+    const ty = y + 22 + i * 21;
+    strip += `
+      <rect x="${sx}" y="${ty-9}" width="72" height="18" fill="#1e293b" stroke="#475569" stroke-width="0.8"/>
+      <circle cx="${screwX}" cy="${ty}" r="4.5" fill="#e2e8f0" stroke="#475569" stroke-width="1"/>
+      <line x1="${screwX-3}" y1="${ty}" x2="${screwX+3}" y2="${ty}" stroke="#475569" stroke-width="1"/>
+      <text x="${txtX}" y="${ty+3.5}" fill="#f8fafc" font-family="Consolas,monospace" font-size="10.2" font-weight="700">${labels[i]}</text>`;
+  }
+  const fanX = side === "L" ? x + 150 : x + 158;
+  const lblX = side === "L" ? x + 212 : x + 18;
+  return `
+    <g>
+      <rect x="${x}" y="${y}" width="${w}" height="${h}" rx="4" fill="#e2e8f0" stroke="#475569" stroke-width="1.6"/>
+      <rect x="${side==='L'?x+w-7:x}" y="${y}" width="7" height="${h}" rx="2" fill="${accent}"/>
+      <circle cx="${fanX}" cy="${y+106}" r="50" fill="#cbd5e1" stroke="#64748b" stroke-width="1.4"/>
+      <circle cx="${fanX}" cy="${y+106}" r="35" fill="none" stroke="#64748b" stroke-width="1.2"/>
+      <circle cx="${fanX}" cy="${y+106}" r="20" fill="#94a3b8" stroke="#475569" stroke-width="1.2"/>
+      <line x1="${fanX-50}" y1="${y+106}" x2="${fanX+50}" y2="${y+106}" stroke="#64748b" stroke-width="1.2"/>
+      <line x1="${fanX}" y1="${y+56}" x2="${fanX}" y2="${y+156}" stroke="#64748b" stroke-width="1.2"/>
+      <rect x="${lblX}" y="${y+18}" width="84" height="84" rx="2" fill="#ffffff" stroke="#94a3b8"/>
+      <text x="${lblX+42}" y="${y+38}" text-anchor="middle" fill="${accent}" font-family="Consolas,monospace" font-size="11.5" font-weight="700">${esc(model)}</text>
+      <text x="${lblX+42}" y="${y+56}" text-anchor="middle" fill="#0f172a" font-family="Consolas,monospace" font-size="11" font-weight="700">${esc(rating)}</text>
+      <rect x="${lblX+6}" y="${y+68}" width="72" height="22" rx="2" fill="#dc2626"/>
+      <text x="${lblX+42}" y="${y+83}" text-anchor="middle" fill="#ffffff" font-family="Consolas,monospace" font-size="10.8" font-weight="700">SW: 115V!</text>
+      <text x="${lblX+42}" y="${y+134}" text-anchor="middle" fill="#334155" font-family="Consolas,monospace" font-size="10" font-weight="700">M4 FORK / RING</text>
+      <text x="${lblX+42}" y="${y+150}" text-anchor="middle" fill="#64748b" font-family="Consolas,monospace" font-size="9.5">BARRIER T1–T9</text>
+      ${strip}
+    </g>`;
+}
+
+// ============================================================================
+// SHEET 0 (DEFAULT): FULL MACHINE OVERVIEW — FORMAL BLOCK STYLE (2380 x 1320)
+// ============================================================================
+function buildS0() {
+  _topLayer = [];
+  const isPilot = (pilotMode === "pilot");
+  const opRep = isPilot ? 0.25 : 1.0;
+
+  const zoneHdrs = `
+    <line x1="744" y1="36" x2="744" y2="1286" stroke="#cbd5e1" stroke-width="1.5" stroke-dasharray="6,6"/>
+    <line x1="1496" y1="36" x2="1496" y2="1286" stroke="#cbd5e1" stroke-width="1.5" stroke-dasharray="6,6"/>
+    <rect x="20" y="10" width="704" height="24" rx="2" fill="#fef2f2" stroke="#fca5a5"/>
+    <text x="372" y="26" text-anchor="middle" fill="#991b1b" font-family="Consolas,monospace" font-size="11.5" font-weight="700">① 110V AC MAINS · DUAL MEAN WELL PSUs · OMRON G3NB SSR · E-STOP · BED</text>
+    <rect x="764" y="10" width="712" height="24" rx="2" fill="#f0fdf4" stroke="#86efac"/>
+    <text x="1120" y="26" text-anchor="middle" fill="#166534" font-family="Consolas,monospace" font-size="11.5" font-weight="700">② RPi 4B + CENTRAL SPINE HAT · 3× LOAD CELLS · LOW-CHAMBER AI CAM · 2× CPAP</text>
+    <rect x="1516" y="10" width="844" height="24" rx="2" fill="#fff7ed" stroke="#fdba74"/>
+    <text x="1938" y="26" text-anchor="middle" fill="#9a3412" font-family="Consolas,monospace" font-size="11.5" font-weight="700">③ QUADRANT Q1 (FULL SKR 3 EZ DETAIL) + Q2 · Q3 · Q4 LIVE SPINE NODES</text>
+  `;
+
+  // --- ZONE 1 BLOCKS (LEFT: x=24..724) ---
+  const z1Blocks = `
+    <!-- IEC C14 Inlet -->
+    <g>
+      <rect x="24" y="92" width="166" height="148" rx="4" fill="#18181b" stroke="#09090b" stroke-width="1.8"/>
+      <text x="107" y="114" text-anchor="middle" fill="#fff" font-family="Consolas,monospace" font-size="11.5" font-weight="700">IEC C14 INLET</text>
+      <text x="107" y="130" text-anchor="middle" fill="#fde047" font-family="Consolas,monospace" font-size="10">110V · 10A Fuse</text>
+      ${pinFlag(180, 152, "L", "BLK", "right", 30)} ${drawSpade(198, 152, "R", "#2563eb")}
+      ${pinFlag(180, 180, "N", "WHT", "right", 30)} ${drawSpade(198, 180, "R", "#2563eb")}
+      ${pinFlag(180, 208, "PE","PE",  "right", 30)} ${drawSpade(198, 208, "R", "#eab308")}
+      ${termTag(107, 228, "320mm · 6.3mm SPADES")}
+    </g>
+    <!-- WAGO 221-415 L & N + PE Star Bar -->
+    ${drawWago(244, 64,  4, "WAGO L (HOT)",  "#18181b")}
+    ${drawWago(244, 212, 4, "WAGO N (NEUT)", "#ffffff")}
+    <g>
+      <rect x="234" y="360" width="124" height="128" rx="3" fill="#f0fdf4" stroke="#16a34a" stroke-width="1.6"/>
+      <rect x="234" y="360" width="124" height="20" rx="2" fill="#16a34a"/>
+      <text x="296" y="374" text-anchor="middle" fill="#fff" font-family="Consolas,monospace" font-size="10" font-weight="700">PE M5 STAR BAR</text>
+      ${["S1:IEC","S2:48V","S3:24V","S4:BED"].map((t,i)=>`<circle cx="250" cy="${398+i*22}" r="4.5" fill="#cbd5e1" stroke="#166534"/><text x="262" y="${401+i*22}" fill="#14532d" font-family="Consolas,monospace" font-size="9.5" font-weight="700">${t}</text>`).join("")}
+      ${drawLug(234, 398, "L", "#eab308")} ${drawLug(366, 420, "R", "#eab308")}
+      ${drawLug(366, 442, "R", "#eab308")} ${drawLug(366, 464, "R", "#eab308")}
+    </g>
+    <!-- Mean Well LRS-350-48 & LRS-600-24 Compact Cards -->
+    <g>
+      <rect x="468" y="64" width="246" height="148" rx="4" fill="#e2e8f0" stroke="#475569" stroke-width="1.6"/>
+      <rect x="468" y="64" width="246" height="22" rx="2" fill="#ea580c"/>
+      <text x="591" y="79" text-anchor="middle" fill="#fff" font-family="Consolas,monospace" font-size="11" font-weight="700">MEAN WELL LRS-350-48</text>
+      <text x="591" y="106" text-anchor="middle" fill="#0f172a" font-family="Consolas,monospace" font-size="11.5" font-weight="700">48V · 7.3A (350W)</text>
+      <rect x="546" y="114" width="90" height="20" rx="2" fill="#dc2626"/>
+      <text x="591" y="128" text-anchor="middle" fill="#fff" font-family="Consolas,monospace" font-size="10" font-weight="700">CHECK 115V!</text>
+      <text x="591" y="154" text-anchor="middle" fill="#475569" font-family="Consolas,monospace" font-size="9.5">Case 207A · M4 Forks</text>
+      ${pinFlag(474, 108, "L",  "BLK", "left", 28)} ${drawLug(462, 108, "L", "#2563eb")}
+      ${pinFlag(474, 134, "N",  "WHT", "left", 28)} ${drawLug(462, 134, "L", "#2563eb")}
+      ${pinFlag(474, 160, "FG", "PE",  "left", 28)} ${drawLug(462, 160, "L", "#eab308")}
+      ${pinFlag(708, 118, "+48V","ORG","right", 40)} ${drawLug(720, 118, "R", "#ea580c")}
+      ${pinFlag(708, 152, "0V",  "BLK","right", 40)} ${drawLug(720, 152, "R", "#18181b")}
+      ${termTag(591, 198, "320mm AC · 260mm XT60")}
+    </g>
+    <g>
+      <rect x="468" y="246" width="246" height="148" rx="4" fill="#e2e8f0" stroke="#475569" stroke-width="1.6"/>
+      <rect x="468" y="246" width="246" height="22" rx="2" fill="#ca8a04"/>
+      <text x="591" y="261" text-anchor="middle" fill="#fff" font-family="Consolas,monospace" font-size="11" font-weight="700">MEAN WELL LRS-600-24</text>
+      <text x="591" y="288" text-anchor="middle" fill="#0f172a" font-family="Consolas,monospace" font-size="11.5" font-weight="700">24V · 25A (600W)</text>
+      <rect x="546" y="296" width="90" height="20" rx="2" fill="#dc2626"/>
+      <text x="591" y="310" text-anchor="middle" fill="#fff" font-family="Consolas,monospace" font-size="10" font-weight="700">CHECK 115V!</text>
+      <text x="591" y="336" text-anchor="middle" fill="#475569" font-family="Consolas,monospace" font-size="9.5">Case 292 · M4×6 Max</text>
+      ${pinFlag(474, 290, "L",  "BLK", "left", 28)} ${drawLug(462, 290, "L", "#2563eb")}
+      ${pinFlag(474, 316, "N",  "WHT", "left", 28)} ${drawLug(462, 316, "L", "#2563eb")}
+      ${pinFlag(474, 342, "FG", "PE",  "left", 28)} ${drawLug(462, 342, "L", "#eab308")}
+      ${pinFlag(708, 300, "+24V","RED","right", 40)} ${drawLug(720, 300, "R", "#dc2626")}
+      ${pinFlag(708, 334, "0V",  "BLK","right", 40)} ${drawLug(720, 334, "R", "#18181b")}
+      ${termTag(591, 380, "300mm AC · 260mm XT60")}
+    </g>
+    <!-- Omron G3NB-210B-1 SSR (Protected by Built-In 10A IEC Fuse!) + MIC-6 Bed Stack + 22mm E-Stop -->
+    <g>
+      <rect x="24" y="636" width="184" height="148" rx="4" fill="#f8fafc" stroke="#1e293b" stroke-width="1.8"/>
+      <rect x="24" y="636" width="184" height="22" rx="2" fill="#1e293b"/>
+      <text x="116" y="651" text-anchor="middle" fill="#fff" font-family="Consolas,monospace" font-size="10.5" font-weight="700">OMRON G3NB-210B-1</text>
+      <text x="116" y="676" text-anchor="middle" fill="#dc2626" font-family="Consolas,monospace" font-size="10" font-weight="700">10A UL/CE · ON 3mm Al TRAY</text>
+      ${pinFlag(74, 704, "1:AC IN","BLK","center",60)} ${pinFlag(156, 704, "2:AC OUT","BLK","center",66)}
+      ${pinFlag(74, 748, "3:DC+",  "RED","center",56)} ${pinFlag(156, 748, "4:DC-",   "BLK","center",56)}
+      ${drawLug(74, 632, "U", "#18181b")} ${drawLug(156, 632, "U", "#dc2626")}
+      ${drawLug(74, 788, "D", "#dc2626")} ${drawLug(156, 788, "D", "#18181b")}
+      ${termTag(116, 772, "M4 FORKS · ZERO-CROSS")}
+    </g>
+    <g>
+      <rect x="336" y="572" width="354" height="228" rx="4" fill="#fff7ed" stroke="#ea580c" stroke-width="1.8"/>
+      <rect x="336" y="572" width="354" height="24" rx="2" fill="#ea580c"/>
+      <text x="513" y="588" text-anchor="middle" fill="#fff" font-family="Consolas,monospace" font-size="11" font-weight="700">MIC-6 + PEI + KEENOVO 500W BED</text>
+      <rect x="394" y="608" width="276" height="34" rx="2" fill="#dc2626"/>
+      <text x="532" y="629" text-anchor="middle" fill="#fff" font-family="Consolas,monospace" font-size="10.5" font-weight="700">125°C CUTOFF · CRIMP ONLY!</text>
+      <rect x="394" y="652" width="276" height="44" rx="2" fill="#fed7aa" stroke="#ea580c"/>
+      <text x="532" y="672" text-anchor="middle" fill="#7c2d12" font-family="Consolas,monospace" font-size="11" font-weight="700">500W 110V AC (4.55A)</text>
+      <text x="532" y="688" text-anchor="middle" fill="#9a3412" font-family="Consolas,monospace" font-size="9.8">550mm Silicone · 3× TAL220B</text>
+      <rect x="394" y="706" width="276" height="30" rx="2" fill="#16a34a"/>
+      <text x="532" y="725" text-anchor="middle" fill="#fff" font-family="Consolas,monospace" font-size="10" font-weight="700">MIC-6 M4 PE LUG (&lt; 0.2 Ω)</text>
+      <rect x="394" y="746" width="276" height="38" rx="2" fill="#f8fafc" stroke="#64748b"/>
+      <text x="532" y="764" text-anchor="middle" fill="#0f172a" font-family="Consolas,monospace" font-size="10.5" font-weight="700">100K NTC → Q1 SKR THB</text>
+      <text x="532" y="778" text-anchor="middle" fill="#475569" font-family="Consolas,monospace" font-size="9.5">600mm Stock (341mm CAD · N/W Safe)</text>
+      ${pinFlag(342, 626, "HOT","RED","left",36)} ${drawSpade(332, 626, "L", "#dc2626")}
+      ${pinFlag(342, 674, "NEU","WHT","left",36)} ${drawSpade(332, 674, "L", "#475569")}
+      ${pinFlag(342, 720, "PE", "PE", "left",36)} ${drawLug(332, 720, "L", "#eab308")}
+      ${drawJst(690, 764, 2, "v", 12, "")} ${pinFlag(676, 764, "NTC","WHT","right",34)}
+    </g>
+    <g>
+      <rect x="44" y="920" width="236" height="128" rx="4" fill="#fef2f2" stroke="#dc2626" stroke-width="1.8"/>
+      <circle cx="84" cy="980" r="24" fill="#dc2626" stroke="#7f1d1d" stroke-width="2"/>
+      <text x="84" y="984" text-anchor="middle" fill="#fff" font-family="Consolas,monospace" font-size="10.5" font-weight="700">STOP</text>
+      <text x="116" y="948" fill="#991b1b" font-family="Consolas,monospace" font-size="11" font-weight="700">22mm E-STOP (2× NC)</text>
+      <text x="116" y="966" fill="#0f172a" font-family="Consolas,monospace" font-size="10">NC1: Q1 HE0→SSR (820mm)</text>
+      <text x="116" y="984" fill="#6b21a8" font-family="Consolas,monospace" font-size="10">NC2: Spine GPIO17 (680mm)</text>
+      ${pinFlag(274, 954, "NC1","RED","right",34)} ${drawSpade(288, 954, "R", "#dc2626")}
+      ${pinFlag(274, 1002,"NC2","VIO","right",34)} ${drawSpade(288, 1002,"R", "#7c3aed")}
+      ${termTag(162, 1032, "SKIRT BORE Ø22.3mm · M4 FORKS")}
+    </g>
+    <g class="drill-btn" onclick="setSheet('s1')"><rect x="24" y="1238" width="220" height="24"/><text x="134" y="1254" text-anchor="middle">OPEN SHEET 1: AC &amp; BED →</text></g>
+  `;
+
+  // --- ZONE 2 BLOCKS (CENTER: x=768..1474) ---
+  const z2Blocks = `
+    <!-- RPi 4B + Arducam + Panel Calib -->
+    <g>
+      <rect x="772" y="64" width="236" height="162" rx="4" fill="#166534" stroke="#14532d" stroke-width="1.8"/>
+      <rect x="772" y="64" width="236" height="24" rx="2" fill="#14532d"/>
+      <text x="890" y="80" text-anchor="middle" fill="#fff" font-family="Consolas,monospace" font-size="11" font-weight="700">RASPBERRY PI 4B</text>
+      <text x="890" y="104" text-anchor="middle" fill="#bbf7d0" font-family="Consolas,monospace" font-size="10">Stacked Under Spine HAT</text>
+      <text x="890" y="120" text-anchor="middle" fill="#fde047" font-family="Consolas,monospace" font-size="10" font-weight="700">0 USB Hub · 0 Duponts!</text>
+      <rect x="936" y="132" width="72" height="20" rx="2" fill="#e2e8f0" stroke="#2563eb"/>
+      <text x="972" y="146" text-anchor="middle" fill="#1d4ed8" font-family="Consolas,monospace" font-size="9.5" font-weight="700">USB2 #1</text>
+      <rect x="936" y="160" width="72" height="20" rx="2" fill="#e2e8f0" stroke="#16a34a"/>
+      <text x="972" y="174" text-anchor="middle" fill="#15803d" font-family="Consolas,monospace" font-size="9.5" font-weight="700">USB2 #2</text>
+      <rect x="936" y="188" width="72" height="20" rx="2" fill="#e2e8f0" stroke="#475569"/>
+      <text x="972" y="202" text-anchor="middle" fill="#0f172a" font-family="Consolas,monospace" font-size="9.5" font-weight="700">USB3 #1</text>
+      ${termTag(852, 206, "40P GPIO STACK ↓")}
+    </g>
+    <g>
+      <rect x="1116" y="148" width="264" height="58" rx="3" fill="#f0fdf4" stroke="#16a34a" stroke-width="1.5"/>
+      <text x="1248" y="168" text-anchor="middle" fill="#15803d" font-family="Consolas,monospace" font-size="10.8" font-weight="700">ARDUCAM B0202 AI CAM</text>
+      <text x="1248" y="184" text-anchor="middle" fill="#0f172a" font-family="Consolas,monospace" font-size="9.5">Low-Chamber Z=28 · 277mm CAD (1m Stock)</text>
+      <rect x="1110" y="166" width="38" height="16" rx="2" fill="#e2e8f0" stroke="#16a34a"/>
+      <text x="1129" y="178" text-anchor="middle" fill="#15803d" font-family="Consolas,monospace" font-size="9" font-weight="700">ZH4</text>
+    </g>
+    <g>
+      <rect x="1116" y="218" width="264" height="44" rx="3" fill="#eff6ff" stroke="#2563eb" stroke-width="1.4"/>
+      <text x="1248" y="236" text-anchor="middle" fill="#1d4ed8" font-family="Consolas,monospace" font-size="10.5" font-weight="700">PANEL CALIB USB-A (750mm)</text>
+      <text x="1248" y="252" text-anchor="middle" fill="#334155" font-family="Consolas,monospace" font-size="9.5">Front Skirt Bulkhead · ADXL345 / Axiscope</text>
+      <rect x="1110" y="230" width="38" height="16" rx="2" fill="#e2e8f0" stroke="#2563eb"/>
+      <text x="1129" y="242" text-anchor="middle" fill="#1d4ed8" font-family="Consolas,monospace" font-size="9" font-weight="700">USB</text>
+    </g>
+
+    <!-- CENTRAL SPINE RPi HAT PCB (HERO CENTER BLOCK) -->
+    <g>
+      <rect x="822" y="294" width="496" height="392" rx="6" fill="#18221e" stroke="#15803d" stroke-width="2.2"/>
+      <rect x="822" y="294" width="496" height="38" rx="4" fill="#14532d"/>
+      <text x="1070" y="312" text-anchor="middle" fill="#fff" font-family="Consolas,monospace" font-size="12.5" font-weight="700">CENTRAL SPINE RPi HAT PCB (145×85 · 2oz Cu)</text>
+      <text x="1070" y="326" text-anchor="middle" fill="#bbf7d0" font-family="Consolas,monospace" font-size="9.8">Onboard 10× Fuses (Nano2 + 5×20mm) · 0V Plane · 5.1V Buck · ADS1220 · 120Ω CAN · 4×1kΩ Z_PROBE</text>
+      <!-- Left XT60 Inputs (Pin 1 = 0V, Pin 2 = +V) + ESTOP2 -->
+      ${drawXt60(822, 378)} ${pinFlag(840, 368, "P1:0V","BLK","left",38)} ${pinFlag(840, 388, "P2:+48","ORG","left",42)}
+      ${drawXt60(822, 466)} ${pinFlag(840, 456, "P1:0V","BLK","left",38)} ${pinFlag(840, 476, "P2:+24","RED","left",42)}
+      ${drawMolex(822, 560, 2, "v", 12, "micro")} ${pinFlag(838, 554, "ESTOP","VIO","left",42)} ${pinFlag(838, 570, "GND","BLK","left",34)}
+      <!-- Internal Functional Blocks -->
+      <rect x="900" y="346" width="154" height="114" rx="3" fill="#0f172a" stroke="#ea580c"/>
+      <text x="977" y="364" text-anchor="middle" fill="#fdba74" font-family="Consolas,monospace" font-size="10.5" font-weight="700">10× ONBOARD FUSES</text>
+      <text x="977" y="382" text-anchor="middle" fill="#fed7aa" font-family="Consolas,monospace" font-size="9.5">4× 7A Nano2 (48V Q1–Q4)</text>
+      <text x="977" y="398" text-anchor="middle" fill="#93c5fd" font-family="Consolas,monospace" font-size="9.5">4× 15A 5×20mm (24V Q1–Q4)</text>
+      <text x="977" y="414" text-anchor="middle" fill="#fca5a5" font-family="Consolas,monospace" font-size="9.5">F5:10A CPAP · F10:3A 5V</text>
+      <text x="977" y="440" text-anchor="middle" fill="#fde047" font-family="Consolas,monospace" font-size="9.2" font-weight="700">${isPilot ? '★ PILOT: POPULATE F1 ONLY!' : '2oz Cu Common 0V Plane'}</text>
+
+      <rect x="900" y="472" width="154" height="106" rx="3" fill="#581c87" stroke="#c084fc"/>
+      <text x="977" y="492" text-anchor="middle" fill="#fff" font-family="Consolas,monospace" font-size="10.5" font-weight="700">ADS1220 + CAN BUS</text>
+      <text x="977" y="510" text-anchor="middle" fill="#e9d5ff" font-family="Consolas,monospace" font-size="9.5">24-bit 3-Cell SPI ADC</text>
+      <text x="977" y="526" text-anchor="middle" fill="#fde047" font-family="Consolas,monospace" font-size="9.5">60 Ω Bus (120Ω End)</text>
+      <text x="977" y="542" text-anchor="middle" fill="#86efac" font-family="Consolas,monospace" font-size="9.5">4× 1kΩ Z_PROBE Iso</text>
+      <text x="977" y="562" text-anchor="middle" fill="#cbd5e1" font-family="Consolas,monospace" font-size="9">>= 62.8mm from AC!</text>
+
+      <!-- Bottom Load Cell Micro-Fit Sockets -->
+      ${[0,1,2].map(i=>{
+        const lx = 900 + i * 114;
+        return `${drawMolex(lx, 686, 4, "h", 10, "micro")}
+          <text x="${lx}" y="668" text-anchor="middle" fill="#bbf7d0" font-family="Consolas,monospace" font-size="9.5" font-weight="700">LC${i+1} (4P)</text>`;
+      }).join("")}
+      <!-- Right Edge: 4x 4P Micro-Fit CAN + 4x 6P Mini-Fit PWR + 2x 2P CPAP -->
+      ${[1,2,3,4].map((n,i)=>{
+        const cy = 358 + i * 32;
+        return `${drawMolex(1318, cy, 4, "v", 5.5, "micro")}
+          <text x="1302" y="${cy+3.5}" text-anchor="end" fill="#fde047" font-family="Consolas,monospace" font-size="9.5" font-weight="700">CAN_Q${n} (4P)</text>`;
+      }).join("")}
+      ${[1,2,3,4].map((n,i)=>{
+        const py = 502 + i * 34;
+        return `${drawMolex(1318, py, 4, "v", 6, "mini")}
+          <text x="1302" y="${py+3.5}" text-anchor="end" fill="#fdba74" font-family="Consolas,monospace" font-size="9.5" font-weight="700">PWR_Q${n} (6P)</text>`;
+      }).join("")}
+      ${drawMolex(1224, 686, 2, "h", 12, "mini")}
+      <text x="1224" y="668" text-anchor="middle" fill="#5eead4" font-family="Consolas,monospace" font-size="9.5" font-weight="700">CPAP N/S (2P)</text>
+    </g>
+
+    <!-- 3x 55mm TAL220B Load Cells -->
+    ${[
+      {x:772,  t:"LC1 · NORTH", p:"(0,+90) · 110mm"},
+      {x:916,  t:"LC2 · SW",    p:"(-72,-58) · 285mm"},
+      {x:1060, t:"LC3 · SE",    p:"(+72,-58) · Ø92 Bore"},
+    ].map(l=>`
+      <g>
+        <rect x="${l.x}" y="766" width="132" height="62" rx="3" fill="#ffffff" stroke="#64748b" stroke-width="1.4"/>
+        <text x="${l.x+66}" y="786" text-anchor="middle" fill="#0f172a" font-family="Consolas,monospace" font-size="10" font-weight="700">${l.t}</text>
+        <text x="${l.x+66}" y="802" text-anchor="middle" fill="#475569" font-family="Consolas,monospace" font-size="9">${l.p}</text>
+        <text x="${l.x+66}" y="818" text-anchor="middle" fill="#15803d" font-family="Consolas,monospace" font-size="8.8">420mm Stock · 4P</text>
+      </g>`).join("")}
+
+    <!-- WS7040 BLDC Driver + BSS138 5V Shifter + Blower + Top Manifold -->
+    <g>
+      <rect x="780" y="924" width="194" height="176" rx="4" fill="#1e2228" stroke="#0f172a" stroke-width="1.7"/>
+      <text x="877" y="944" text-anchor="middle" fill="#fff" font-family="Consolas,monospace" font-size="10.8" font-weight="700">WS7040 DRIVER (×2)</text>
+      <text x="877" y="958" text-anchor="middle" fill="#5eead4" font-family="Consolas,monospace" font-size="9.5">24V (1.60m) + BSS138 5V</text>
+      <rect x="794" y="968" width="166" height="32" rx="2" fill="#422006" stroke="#facc15"/>
+      <text x="877" y="982" text-anchor="middle" fill="#fde047" font-family="Consolas,monospace" font-size="9.5" font-weight="700">3.3→5V BSS138 SHIFTER</text>
+      <text x="877" y="995" text-anchor="middle" fill="#fef08a" font-family="Consolas,monospace" font-size="8.8">Q1/Q3 SERVOS (1.35m) → 100%</text>
+      ${drawJst(974, 1036, 3, "v", 14, "")}
+      ${pinFlag(958, 1022, "U","RED","right",24)} ${pinFlag(958, 1036, "V","YLW","right",24)} ${pinFlag(958, 1050, "W","BLK","right",24)}
+      ${termTag(877, 1084, "KEEP STOCK PLUGS")}
+    </g>
+    <g>
+      <rect x="1062" y="924" width="164" height="176" rx="4" fill="#ffffff" stroke="#0f766e" stroke-width="1.6"/>
+      <circle cx="1144" cy="996" r="42" fill="#27272a" stroke="#0f172a" stroke-width="1.8"/>
+      <circle cx="1144" cy="996" r="20" fill="#cbd5e1" stroke="#475569"/>
+      <text x="1144" y="1000" text-anchor="middle" fill="#0f172a" font-family="Consolas,monospace" font-size="10" font-weight="700">CCW ↺</text>
+      <text x="1144" y="1056" text-anchor="middle" fill="#0f172a" font-family="Consolas,monospace" font-size="10.5" font-weight="700">WS7040 CPAP (×2)</text>
+      <text x="1144" y="1072" text-anchor="middle" fill="#0f766e" font-family="Consolas,monospace" font-size="9.5">5.64 CFM · 2.80 kPa</text>
+      ${drawMolex(1062, 1036, 3, "v", 14, "micro")}
+      ${termTag(1144, 1088, "450mm 3P MICRO-FIT")}
+    </g>
+    <g>
+      <rect x="1264" y="924" width="194" height="176" rx="4" fill="#f0f9ff" stroke="#0284c7" stroke-width="1.6"/>
+      <rect x="1264" y="924" width="194" height="22" rx="2" fill="#0284c7"/>
+      <text x="1361" y="939" text-anchor="middle" fill="#fff" font-family="Consolas,monospace" font-size="10.5" font-weight="700">CPAP TOP MANIFOLD</text>
+      <text x="1361" y="972" text-anchor="middle" fill="#0c4a6e" font-family="Consolas,monospace" font-size="10.5" font-weight="700">Dual Ø15.5mm Barbs</text>
+      <text x="1361" y="994" text-anchor="middle" fill="#0369a1" font-family="Consolas,monospace" font-size="10">4× ~550mm Corrugated</text>
+      <text x="1361" y="1014" text-anchor="middle" fill="#475569" font-family="Consolas,monospace" font-size="9.5">N: Q1 &amp; Q2 · S: Q3 &amp; Q4</text>
+      <rect x="1282" y="1032" width="158" height="22" rx="2" fill="#e0f2fe" stroke="#0284c7"/>
+      <text x="1361" y="1047" text-anchor="middle" fill="#0369a1" font-family="Consolas,monospace" font-size="9.5" font-weight="700">→ 4× TOOLHEAD BARBS</text>
+      ${termTag(1361, 1084, "Ø19.5 OD · 416mm CAD")}
+    </g>
+    <g class="drill-btn" onclick="setSheet('s2')"><rect x="780" y="1238" width="220" height="24"/><text x="890" y="1254" text-anchor="middle">OPEN SHEET 2: SPINE DC →</text></g>
+    <g class="drill-btn" onclick="setSheet('s3')"><rect x="1020" y="1238" width="244" height="24"/><text x="1142" y="1254" text-anchor="middle">OPEN SHEET 3: HOST, CAN &amp; CPAP →</text></g>
+  `;
+
+  // --- ZONE 3 BLOCKS (RIGHT: x=1516..2360) ---
+  const mTop = [
+    {x:1522, t:"X · 48V",   l:"1,200mm", c:"#ea580c", id:"H-Q-STEP-XY"},
+    {x:1624, t:"Y · 48V",   l:"1,200mm", c:"#ea580c", id:"H-Q-STEP-XY"},
+    {x:1726, t:"Z_N · 24V", l:"460mm",   c:"#0f766e", id:"H-Q-STEP-ZN"},
+    {x:1828, t:"Z_E · 24V", l:"720mm",   c:"#0f766e", id:"H-Q-STEP-ZE"},
+    {x:1930, t:"BMG · 24V", l:"1,080mm", c:"#0f766e", id:"H-Q-STEP-E"},
+  ];
+  const z3Blocks = `
+    ${mTop.map(m=>`
+      <g>
+        <rect x="${m.x}" y="58" width="92" height="92" rx="3" fill="#ffffff" stroke="#334155" stroke-width="1.4"/>
+        <rect x="${m.x}" y="58" width="92" height="20" rx="2" fill="${m.c}"/>
+        <text x="${m.x+46}" y="72" text-anchor="middle" fill="#fff" font-family="Consolas,monospace" font-size="10" font-weight="700">${m.t}</text>
+        <text x="${m.x+46}" y="96" text-anchor="middle" fill="#0f172a" font-family="Consolas,monospace" font-size="10.5" font-weight="700">${m.l}</text>
+        <text x="${m.x+46}" y="114" text-anchor="middle" fill="#475569" font-family="Consolas,monospace" font-size="9">PHR-6↔XHP-4</text>
+        ${drawJst(m.x+46, 150, 4, "h", 10, "")}
+      </g>`).join("")}
+
+    <!-- Q1 FULL SKR 3 EZ BLOCK -->
+    <g>
+      <rect x="1556" y="236" width="428" height="398" rx="6" fill="#1e2228" stroke="#0f172a" stroke-width="2"/>
+      <rect x="1556" y="236" width="428" height="32" rx="4" fill="#0f172a"/>
+      <text x="1770" y="256" text-anchor="middle" fill="#fff" font-family="Consolas,monospace" font-size="12" font-weight="700">Q1 · BTT SKR 3 EZ V1.0 (USB-B→CAN BRIDGE)</text>
+      ${[1602,1686,1770,1854,1938].map((hx,i)=>`${drawJst(hx, 236, 4, "h", 9, "")}<text x="${hx}" y="284" text-anchor="middle" fill="#e2e8f0" font-family="Consolas,monospace" font-size="9.5" font-weight="700">${["XM","YM","ZMA","E0M","E1M"][i]}</text>`).join("")}
+      <!-- Drivers -->
+      <rect x="1584" y="302" width="144" height="72" rx="3" fill="#cbd5e1" stroke="#64748b"/>
+      <text x="1656" y="328" text-anchor="middle" fill="#0f172a" font-family="Consolas,monospace" font-size="11" font-weight="700">2× EZ5160 Pro (X/Y)</text>
+      <rect x="1598" y="340" width="116" height="22" rx="2" fill="#dc2626"/>
+      <text x="1656" y="355" text-anchor="middle" fill="#fff" font-family="Consolas,monospace" font-size="9.8" font-weight="700">RED: 48V MOT-PWR</text>
+      <rect x="1742" y="302" width="214" height="72" rx="3" fill="#ea580c" stroke="#7c2d12"/>
+      <text x="1849" y="328" text-anchor="middle" fill="#fff" font-family="Consolas,monospace" font-size="11" font-weight="700">3× EZ2209 (Z_N / Z_E / E)</text>
+      <rect x="1770" y="340" width="158" height="22" rx="2" fill="#2563eb"/>
+      <text x="1849" y="355" text-anchor="middle" fill="#fff" font-family="Consolas,monospace" font-size="9.8" font-weight="700">BLUE: 24V MAIN (ZMB EMPTY)</text>
+
+      <!-- Left Ports: USB-B + CAN/Z-STOP + Power -->
+      <rect x="1544" y="396" width="54" height="26" rx="2" fill="#e2e8f0" stroke="#2563eb" stroke-width="1.4"/>
+      <text x="1571" y="413" text-anchor="middle" fill="#1d4ed8" font-family="Consolas,monospace" font-size="10" font-weight="700">USB-B</text>
+      ${drawJst(1556, 468, 4, "v", 10, "")}
+      <text x="1574" y="464" fill="#fde047" font-family="Consolas,monospace" font-size="9.5" font-weight="700">CAN XHP-6 (P3/4/5)</text>
+      <text x="1574" y="478" fill="#93c5fd" font-family="Consolas,monospace" font-size="9">Z-STOP P3 (P1/2 EMPTY)</text>
+      ${drawPhoenix(1624, 634, 2, "h", "#16a34a", "#14532d", 36)}
+      <text x="1624" y="612" text-anchor="middle" fill="#4ade80" font-family="Consolas,monospace" font-size="9.5" font-weight="700">MOT-PWR 48V</text>
+      ${drawPhoenix(1720, 634, 2, "h", "#2563eb", "#1e3a8a", 36)}
+      <text x="1720" y="612" text-anchor="middle" fill="#93c5fd" font-family="Consolas,monospace" font-size="9.5" font-weight="700">POWER 24V</text>
+      ${drawPhoenix(1816, 634, 2, "h", "#dc2626", "#7f1d1d", 36)}
+      <text x="1816" y="612" text-anchor="middle" fill="#fca5a5" font-family="Consolas,monospace" font-size="9.5" font-weight="700">HB (CHC XL)</text>
+      ${drawPhoenix(1912, 634, 2, "h", "#7e22ce", "#581c87", 36)}
+      <text x="1912" y="612" text-anchor="middle" fill="#d8b4fe" font-family="Consolas,monospace" font-size="9.5" font-weight="700">HE0 (SSR)</text>
+
+      <!-- Right Edge Ports -->
+      ${drawJst(1984, 412, 2, "v", 10, "")} <text x="1968" y="416" text-anchor="end" fill="#e2e8f0" font-family="Consolas,monospace" font-size="9.5">TH0 + FAN0</text>
+      ${drawJst(1984, 466, 2, "v", 10, "")} <text x="1968" y="470" text-anchor="end" fill="#fca5a5" font-family="Consolas,monospace" font-size="9.5">FAN1 (4010)</text>
+      ${drawJst(1984, 520, 3, "v", 9, "")}  <text x="1968" y="518" text-anchor="end" fill="#86efac" font-family="Consolas,monospace" font-size="9.5">X/Y STOP (P1 EMPTY!)</text>
+      ${drawJst(1984, 574, 3, "v", 9, "")}  <text x="1968" y="576" text-anchor="end" fill="#fde047" font-family="Consolas,monospace" font-size="9.5">THB + SERVOS (5V/PE5)</text>
+    </g>
+
+    <!-- Toolhead PCB + 4010 Fan + Endstops -->
+    <g>
+      <rect x="2082" y="152" width="268" height="190" rx="4" fill="#ffffff" stroke="#dc2626" stroke-width="1.6"/>
+      <rect x="2082" y="152" width="268" height="22" rx="2" fill="#dc2626"/>
+      <text x="2216" y="167" text-anchor="middle" fill="#fff" font-family="Consolas,monospace" font-size="10.5" font-weight="700">TOOLHEAD BREAKOUT PCB (~3g)</text>
+      ${drawMolex(2082, 250, 6, "v", 16, "micro")}
+      <text x="2104" y="206" fill="#991b1b" font-family="Consolas,monospace" font-size="10" font-weight="700">• CHC XL 128W (Stock HX3001)</text>
+      <text x="2104" y="226" fill="#0f172a" font-family="Consolas,monospace" font-size="10">• PT1000/NTC (Stock XH2)</text>
+      <text x="2104" y="246" fill="#0f172a" font-family="Consolas,monospace" font-size="10">• 2510 Fan (Stock XH2)</text>
+      <text x="2104" y="274" fill="#dc2626" font-family="Consolas,monospace" font-size="9.8" font-weight="700">1,500mm Hybrid PTFE Umbilical</text>
+      <text x="2104" y="292" fill="#475569" font-family="Consolas,monospace" font-size="9.2">2×18G (43030-0038) + 4×24G</text>
+      ${termTag(2216, 326, "6P MICRO-FIT 3.0 · 0 SPLICES!")}
+    </g>
+    <g>
+      <rect x="2082" y="384" width="268" height="72" rx="4" fill="#ffffff" stroke="#ca8a04" stroke-width="1.5"/>
+      ${drawJst(2082, 420, 2, "v", 14, "")}
+      <text x="2106" y="414" fill="#0f172a" font-family="Consolas,monospace" font-size="10.8" font-weight="700">4010 BAY COOLING FAN</text>
+      <text x="2106" y="432" fill="#475569" font-family="Consolas,monospace" font-size="9.8">100mm Door Loop · Stock XH2</text>
+    </g>
+    <g>
+      <rect x="2082" y="486" width="268" height="104" rx="4" fill="#faf5ff" stroke="#9333ea" stroke-width="1.5"/>
+      ${drawJst(2082, 538, 3, "v", 14, "")}
+      <text x="2106" y="510" fill="#7e22ce" font-family="Consolas,monospace" font-size="10.8" font-weight="700">2× OMRON D2F-L (1,300mm)</text>
+      <text x="2106" y="530" fill="#0f172a" font-family="Consolas,monospace" font-size="10">X-STOP (^PC1) · Y-STOP (^PC3)</text>
+      <text x="2106" y="548" fill="#dc2626" font-family="Consolas,monospace" font-size="9.8" font-weight="700">XHP-3 Pin 1 (+5V) EMPTY!</text>
+      <text x="2106" y="566" fill="#475569" font-family="Consolas,monospace" font-size="9.5">Pin 2=BLK(COM) · Pin 3=GRN(NC)</text>
+    </g>
+
+    <!-- Q2, Q3, Q4 REPLICATED LIVE SPINE NODES (BOTTOM RIGHT) -->
+    <rect x="1518" y="886" width="840" height="328" rx="5" fill="#f8fafc" stroke="#cbd5e1" stroke-dasharray="6,4" opacity="${opRep}"/>
+    <text x="1938" y="908" text-anchor="middle" fill="#475569" font-family="Consolas,monospace" font-size="11" font-weight="700" opacity="${opRep}">×3 IDENTICAL CAN-ONLY QUADRANTS (Same 5× Steppers, 1.50m Toolhead PCB, 4010 Fan &amp; 1.15m Endstops as Q1 Above)</text>
+    ${[
+      {q:"Q2", x:1538, sub:"CAN Only · REMOVE 120Ω!",     aux:"HE0 / THB / SERVOS Empty"},
+      {q:"Q3", x:1810, sub:"CAN + S-CPAP · REMOVE 120Ω!", aux:"+ H-CPAP-PWM (1.35m BSS138)"},
+      {q:"Q4", x:2082, sub:"CAN END NODE (KEEP 120Ω!)",   aux:"Far 120Ω End Term (60Ω Bus)"},
+    ].map(rq=>`
+      <g opacity="${opRep}">
+        <rect x="${rq.x}" y="934" width="250" height="226" rx="5" fill="#1e2228" stroke="#334155" stroke-width="1.7"/>
+        <rect x="${rq.x}" y="934" width="250" height="26" rx="3" fill="${rq.q==='Q4'?'#b45309':'#334155'}"/>
+        <text x="${rq.x+125}" y="951" text-anchor="middle" fill="#fff" font-family="Consolas,monospace" font-size="11.5" font-weight="700">${rq.q} · BTT SKR 3 EZ (CAN)</text>
+        <text x="${rq.x+125}" y="982" text-anchor="middle" fill="#fde047" font-family="Consolas,monospace" font-size="10" font-weight="700">${rq.sub}</text>
+        <text x="${rq.x+125}" y="1002" text-anchor="middle" fill="#cbd5e1" font-family="Consolas,monospace" font-size="9.5">${rq.aux}</text>
+        <text x="${rq.x+125}" y="1028" text-anchor="middle" fill="#86efac" font-family="Consolas,monospace" font-size="9.5">• 6P Mini-Fit PWR (680mm)</text>
+        <text x="${rq.x+125}" y="1046" text-anchor="middle" fill="#93c5fd" font-family="Consolas,monospace" font-size="9.5">• 4P Micro-Fit CAN (880mm)</text>
+        <text x="${rq.x+125}" y="1064" text-anchor="middle" fill="#e2e8f0" font-family="Consolas,monospace" font-size="9.5">• 0 USB Cables Needed!</text>
+        ${drawJst(rq.x, 1086, 4, "v", 9, "")}
+        ${drawPhoenix(rq.x+78,  1160, 2, "h", "#16a34a", "#14532d", 34)}
+        ${drawPhoenix(rq.x+172, 1160, 2, "h", "#2563eb", "#1e3a8a", 34)}
+        <g class="drill-btn" onclick="openQuad('${rq.q}')"><rect x="${rq.x+56}" y="1178" width="138" height="22"/><text x="${rq.x+125}" y="1193" text-anchor="middle">OPEN ${rq.q} DETAIL →</text></g>
+      </g>`).join("")}
+    <g class="drill-btn" onclick="setSheet('s4')"><rect x="1800" y="1238" width="270" height="24"/><text x="1935" y="1254" text-anchor="middle">OPEN SHEET 4: QUADRANT ×4 DETAIL →</text></g>
+  `;
+
+  // --- FULL-MACHINE CONTINUOUS SLEEVED BUNDLES & SINGLE WIRES ---
+  const w0 = [
+    // Zone 1: IEC -> WAGO / PE
+    smoothSingle("H-AC-IN", [[198,152],[222,152],[222,96],[244,96]], "BLK", 2.8),
+    smoothSingle("H-AC-IN", [[198,180],[222,180],[222,244],[244,244]], "WHT", 2.8),
+    smoothSingle("H-AC-IN", [[198,208],[214,208],[214,398],[234,398]], "PE",  2.8),
+    // WAGO + PE -> PSU48 & PSU24
+    smoothBundle("H-AC-PSU48",
+      [{x:348,y:118,c:"BLK",dir:"R"},{x:348,y:266,c:"WHT",dir:"R"},{x:366,y:420,c:"PE",dir:"R"}],
+      {x:398,y:134,inDir:"L"}, [[398,134],[426,134]], {x:426,y:134,inDir:"R"},
+      [{x:462,y:108,c:"BLK",dir:"L"},{x:462,y:134,c:"WHT",dir:"L"},{x:462,y:160,c:"PE",dir:"L"}],
+      {x:412,y:56,count:"3W",spec:"16G · 320mm"}
+    ),
+    smoothBundle("H-AC-PSU24",
+      [{x:348,y:140,c:"BLK",dir:"R"},{x:348,y:288,c:"WHT",dir:"R"},{x:366,y:442,c:"PE",dir:"R"}],
+      {x:398,y:316,inDir:"L"}, [[398,316],[426,316]], {x:426,y:316,inDir:"R"},
+      [{x:462,y:290,c:"BLK",dir:"L"},{x:462,y:316,c:"WHT",dir:"L"},{x:462,y:342,c:"PE",dir:"L"}],
+      {x:412,y:226,count:"3W",spec:"14G · 300mm"}
+    ),
+    // AC -> Omron SSR (Protected by IEC Built-In 10A Fuse) -> Bed + PE
+    smoothSingle("H-AC-BED", [[348,162],[384,162],[384,514],[74,514],[74,632]], "BLK", 2.8),
+    smoothSingle("H-AC-BED", [[156,632],[156,608],[272,608],[272,626],[332,626]], "RED", 3.0),
+    smoothSingle("H-AC-BED", [[348,310],[392,310],[392,528],[288,528],[288,674],[332,674]], "WHT", 2.8),
+    smoothSingle("H-AC-BED", [[366,464],[378,464],[378,546],[304,546],[304,720],[332,720]], "PE",  2.8),
+
+    // Zone 1 -> Zone 2: Dual DC Trunks (XT60, 260mm — Pin 1 top=0V BLK, Pin 2 bot=+V)
+    smoothBundle("H-DC48-TRUNK",
+      [{x:720,y:118,c:"ORG",dir:"R"},{x:720,y:152,c:"BLK",dir:"R"}],
+      {x:756,y:135,inDir:"L"}, [[756,135],[756,378],[782,378]], {x:782,y:378,inDir:"R"},
+      [{x:810,y:368,c:"BLK",dir:"L"},{x:810,y:388,c:"ORG",dir:"L"}],
+      {x:762,y:230,count:"2W",spec:"12G 260mm"}
+    ),
+    smoothBundle("H-DC24-TRUNK",
+      [{x:720,y:300,c:"RED",dir:"R"},{x:720,y:334,c:"BLK",dir:"R"}],
+      {x:768,y:317,inDir:"L"}, [[768,317],[768,466],[784,466]], {x:784,y:466,inDir:"R"},
+      [{x:810,y:456,c:"BLK",dir:"L"},{x:810,y:476,c:"RED",dir:"L"}],
+      {x:758,y:422,count:"2W",spec:"10G 260mm"}
+    ),
+
+    // RPi 4B Stack link + Native USB links (Q1 USB-B, Arducam, Calib USB)
+    `<path d="${roundedPath([[852,226],[852,294]],6)}" fill="none" stroke="#94a3b8" stroke-width="5" stroke-dasharray="5,4"/>`,
+    smoothSingle("H-USB-Q1",    [[1008,142],[1062,142],[1062,118],[1472,118],[1472,409],[1544,409]], "BLU", 3.0),
+    smoothSingle("H-AI-CAM",    [[1008,170],[1110,170]], "GRN", 2.6),
+    smoothSingle("H-CALIB-USB", [[1008,198],[1054,198],[1054,238],[1110,238]], "BLU", 2.6),
+
+    // E-Stop NC2 (680mm) -> Spine HAT ESTOP2
+    smoothBundle("H-ESTOP-P2",
+      [{x:288,y:1002,c:"VIO",dir:"R"},{x:288,y:1012,c:"BLK",dir:"R"}],
+      {x:336,y:1007,inDir:"L"}, [[336,1007],[722,1007],[722,560],[774,560]], {x:774,y:560,inDir:"R"},
+      [{x:813,y:554,c:"VIO",dir:"L"},{x:813,y:566,c:"BLK",dir:"L"}],
+      {x:540,y:1007,count:"2W",spec:"22G · 680mm (GPIO17)"}
+    ),
+
+    // 3x Load Cells -> Spine HAT LC1..3
+    ...[0,1,2].map(i=>{
+      const cx = 838 + i * 144, sx = 900 + i * 114;
+      return smoothBundle("H-LC-CELL",
+        [{x:cx-12,y:766,c:"RED",dir:"U"},{x:cx-4,y:766,c:"BLK",dir:"U"},{x:cx+4,y:766,c:"WHT",dir:"U"},{x:cx+12,y:766,c:"GRN",dir:"U"}],
+        {x:cx,y:740,inDir:"D"}, [[cx,740],[cx,722],[sx,722]], {x:sx,y:716,inDir:"U"},
+        [{x:sx-12,y:694,c:"RED",dir:"D"},{x:sx-4,y:694,c:"BLK",dir:"D"},{x:sx+4,y:694,c:"WHT",dir:"D"},{x:sx+12,y:694,c:"GRN",dir:"D"}],
+        i===1 ? {x:880,y:850,count:"4W×3",spec:"420mm STOCK"} : null
+      );
+    }),
+
+    // Spine HAT CPAP 24V (1,600mm) -> WS7040 Driver -> 3P Micro-Fit (450mm) -> Blower -> Manifold
+    smoothBundle("H-DC24-CPAP",
+      [{x:1218,y:696,c:"RED",dir:"D"},{x:1230,y:696,c:"BLK",dir:"D"}],
+      {x:1224,y:736,inDir:"U"}, [[1224,736],[1224,874],[848,874],[848,894]], {x:848,y:894,inDir:"D"},
+      [{x:840,y:924,c:"RED",dir:"U"},{x:856,y:924,c:"BLK",dir:"U"}],
+      {x:1126,y:874,count:"2W×2",spec:"16G · 1,600mm"}
+    ),
+    smoothBundle("H-CPAP-3PH-EXT",
+      [{x:983,y:1022,c:"RED",dir:"R"},{x:983,y:1036,c:"YLW",dir:"R"},{x:983,y:1050,c:"BLK",dir:"R"}],
+      {x:1008,y:1036,inDir:"L"}, [[1008,1036],[1034,1036]], {x:1034,y:1036,inDir:"R"},
+      [{x:1053,y:1022,c:"RED",dir:"L"},{x:1053,y:1036,c:"YLW",dir:"L"},{x:1053,y:1050,c:"BLK",dir:"L"}],
+      null
+    ),
+    airTube("H-CPAP-3PH-EXT", [[1226,996],[1264,996]], 9.5),
+
+    // Spine HAT -> Q1 CAN (880mm) & PWR (680mm)
+    smoothBundle("H-QUAD-CAN",
+      [{x:1327,y:351,c:"YLW",dir:"R"},{x:1327,y:356,c:"GRN",dir:"R"},{x:1327,y:361,c:"BLU",dir:"R"},{x:1327,y:366,c:"BLK",dir:"R"}],
+      {x:1364,y:358,inDir:"L"}, [[1364,358],[1446,358],[1446,468],[1514,468]], {x:1514,y:468,inDir:"R"},
+      [{x:1547,y:455,c:"YLW",dir:"L"},{x:1547,y:463,c:"GRN",dir:"L"},{x:1547,y:473,c:"BLU",dir:"L"},{x:1547,y:481,c:"BLK",dir:"L"}],
+      {x:1414,y:322,count:"4W×4",spec:"CAN · 880mm"}
+    ),
+    smoothBundle("H-QUAD-PWR",
+      [{x:1328,y:494,c:"ORG",dir:"R"},{x:1328,y:500,c:"BLK",dir:"R"},{x:1328,y:506,c:"RED",dir:"R"},{x:1328,y:512,c:"BLK",dir:"R"}],
+      {x:1364,y:502,inDir:"L"}, [[1364,502],[1446,502],[1446,708],[1672,708],[1672,676]], {x:1672,y:676,inDir:"D"},
+      [{x:1606,y:645,c:"ORG",dir:"D"},{x:1642,y:645,c:"BLK",dir:"D"},{x:1702,y:645,c:"RED",dir:"D"},{x:1738,y:645,c:"BLK",dir:"D"}],
+      {x:1548,y:708,count:"6W×4",spec:"16G · 680mm",cols:["ORG","BLK","RED","RED","BLK","BLK"]}
+    ),
+
+    // Spine HAT -> Q2, Q3, Q4 Replicated CAN + PWR Trunks (clean monotonic lanes — 0 tangle!)
+    ...[0,1,2].map(i=>{
+      const qx = 1538 + i * 272;
+      const syCan = 390 + i * 32;
+      const syPwr = 536 + i * 34;
+      const gxCan = 1424 - i * 16;
+      const gxPwr = 1408 + i * 16;
+      const yCanBus = 842 + i * 14;
+      const yPwrBus = 1196 + i * 14;
+      return smoothBundle("H-QUAD-CAN",
+        [{x:1327,y:syCan-5,c:"YLW",dir:"R"},{x:1327,y:syCan,c:"GRN",dir:"R"},{x:1327,y:syCan+5,c:"BLU",dir:"R"}],
+        {x:1354,y:syCan,inDir:"L"}, [[1354,syCan],[gxCan,syCan],[gxCan,yCanBus],[qx-22,yCanBus],[qx-22,1086]], {x:qx-22,y:1086,inDir:"R"},
+        [{x:qx-9,y:1076,c:"YLW",dir:"L"},{x:qx-9,y:1086,c:"GRN",dir:"L"},{x:qx-9,y:1096,c:"BLU",dir:"L"}],
+        null, opRep, isPilot
+      ) + smoothBundle("H-QUAD-PWR",
+        [{x:1328,y:syPwr-5,c:"ORG",dir:"R"},{x:1328,y:syPwr,c:"RED",dir:"R"},{x:1328,y:syPwr+5,c:"BLK",dir:"R"}],
+        {x:1354,y:syPwr,inDir:"L"}, [[1354,syPwr],[gxPwr,syPwr],[gxPwr,yPwrBus],[qx+125,yPwrBus],[qx+125,1176]], {x:qx+125,y:1176,inDir:"D"},
+        [{x:qx+61,y:1170,c:"ORG",dir:"D"},{x:qx+155,y:1170,c:"RED",dir:"D"},{x:qx+189,y:1170,c:"BLK",dir:"D"}],
+        null, opRep, isPilot
+      );
+    }),
+
+    // Q1 Steppers (5x Pre-Made / CAD-Length Bundles)
+    ...mTop.map((m,i)=>{
+      const hx = 1602 + i * 84;
+      const midY = 182 + (i % 2) * 20;
+      return smoothBundle(m.id,
+        [{x:m.x+31,y:159,c:"BLK",dir:"D"},{x:m.x+41,y:159,c:"GRN",dir:"D"},{x:m.x+51,y:159,c:"RED",dir:"D"},{x:m.x+61,y:159,c:"BLU",dir:"D"}],
+        {x:m.x+46,y:176,inDir:"U"}, [[m.x+46,176],[m.x+46,midY],[hx,midY],[hx,212]], {x:hx,y:212,inDir:"D"},
+        [{x:hx-13,y:228,c:"BLK",dir:"U"},{x:hx-4,y:228,c:"GRN",dir:"U"},{x:hx+4,y:228,c:"RED",dir:"U"},{x:hx+13,y:228,c:"BLU",dir:"U"}],
+        null
+      );
+    }),
+
+    // Q1 Toolhead Umbilical (1,500mm), 4010 Fan (100mm), Endstops (1,150mm)
+    smoothSingle("H-Q-UMB", [[1798,645],[1798,688],[2016,688],[2016,336]], "RED", 2.6),
+    smoothSingle("H-Q-UMB", [[1834,645],[1834,698],[2024,698],[2024,336]], "ORG", 2.6),
+    smoothBundle("H-Q-UMB",
+      [{x:2016,y:336,c:"RED",dir:"U"},{x:2024,y:336,c:"ORG",dir:"U"},{x:1993,y:407,c:"WHT",dir:"R"},{x:1993,y:417,c:"YLW",dir:"R"}],
+      {x:2036,y:250,inDir:"L"}, [[2036,250],[2054,250]], {x:2054,y:250,inDir:"R"},
+      [{x:2072,y:218,c:"RED",dir:"L"},{x:2072,y:234,c:"ORG",dir:"L"},{x:2072,y:250,c:"WHT",dir:"L"},{x:2072,y:266,c:"YLW",dir:"L"},{x:2072,y:282,c:"BLK",dir:"L"}],
+      {x:2014,y:198,count:"6W",spec:"1.50m PTFE",cols:["RED","ORG","WHT","GRY","YLW","BLK"]}
+    ),
+    smoothBundle("H-Q-FAN4010",
+      [{x:1993,y:461,c:"RED",dir:"R"},{x:1993,y:471,c:"BLK",dir:"R"}],
+      {x:2034,y:420,inDir:"L"}, [[2034,420],[2052,420]], {x:2052,y:420,inDir:"R"},
+      [{x:2073,y:413,c:"RED",dir:"L"},{x:2073,y:427,c:"BLK",dir:"L"}],
+      null
+    ),
+    smoothBundle("H-Q-ENDSTOP",
+      [{x:1993,y:520,c:"BLK",dir:"R"},{x:1993,y:529,c:"GRN",dir:"R"}],
+      {x:2034,y:538,inDir:"L"}, [[2034,538],[2052,538]], {x:2052,y:538,inDir:"R"},
+      [{x:2073,y:531,c:"BLK",dir:"L"},{x:2073,y:545,c:"GRN",dir:"L"}],
+      {x:2068,y:618,count:"2W×2",spec:"1,300mm NC"}
+    ),
+
+    // Q1 Cross-Machine Aux: HE0->E-Stop->SSR (870mm), THB->Bed NTC (600mm), SERVOS->BSS138 CPAP PWM (1,350mm)
+    smoothSingle("H-ESTOP-SSR", [[1894,645],[1894,752],[1464,752],[1464,1164],[312,1164],[312,954],[288,954]], "RED", 2.4),
+    smoothSingle("H-ESTOP-SSR", [[74,788],[74,884],[312,884],[312,954]], "RED", 2.4),
+    smoothSingle("H-ESTOP-SSR", [[1930,645],[1930,762],[1474,762],[1474,1176],[156,1176],[156,788]], "BLK", 2.4),
+    smoothSingle("H-Q1-AUX",    [[1993,566],[2016,566],[2016,782],[714,782],[714,764],[699,764]], "WHT", 2.2),
+    smoothBundle("H-CPAP-PWM",
+      [{x:1993,y:575,c:"BLK",dir:"R"},{x:1993,y:580,c:"RED",dir:"R"},{x:1993,y:585,c:"YLW",dir:"R"}],
+      {x:2032,y:798,inDir:"U"}, [[2032,798],[1486,798],[1486,1140],[916,1140],[916,1122]], {x:916,y:1122,inDir:"D"},
+      [{x:900,y:1100,c:"BLK",dir:"D"},{x:916,y:1100,c:"RED",dir:"D"},{x:932,y:1100,c:"YLW",dir:"D"}],
+      {x:1192,y:1140,count:"3W×2",spec:"1,350mm BSS138 5V"}
+    ),
+  ];
+
+  return zoneHdrs + w0.join("") + z1Blocks + z2Blocks + z3Blocks + _topLayer.join("");
+}
+
+// ============================================================================
+// SHEET 1: 110V AC MAINS, PE STAR BUS, DUAL-PSU INPUTS & OMRON G3NB BED SAFETY
+// ============================================================================
+function buildS1() {
+  _topLayer = [];
+  const hdr = `
+    <rect x="18" y="14" width="1584" height="26" rx="2" fill="#fef2f2" stroke="#fca5a5"/>
+    <text x="30" y="31" fill="#991b1b" font-family="Consolas,monospace" font-size="11.8" font-weight="700">SHEET 1 · 110V AC MAINS (320mm · BUILT-IN 10A IEC FUSE), WAGO 221-415, PE STAR BUS &amp; OMRON G3NB BED SAFETY</text>
+  `;
+
+  const iec = `
+    <g>
+      <rect x="30" y="76" width="230" height="162" rx="4" fill="#18181b" stroke="#09090b" stroke-width="1.8"/>
+      <text x="145" y="100" text-anchor="middle" fill="#ffffff" font-family="Consolas,monospace" font-size="12.5" font-weight="700">IEC C14 FUSED INLET</text>
+      <text x="145" y="118" text-anchor="middle" fill="#fde047" font-family="Consolas,monospace" font-size="11">110V 60Hz · 10A Slow-Blow</text>
+      <rect x="44" y="132" width="54" height="44" rx="2" fill="#27272a" stroke="#52525b"/>
+      <rect x="53" y="144" width="6" height="18" fill="#cbd5e1"/><rect x="68" y="138" width="6" height="16" fill="#22c55e"/><rect x="83" y="144" width="6" height="18" fill="#cbd5e1"/>
+      <rect x="108" y="132" width="44" height="44" rx="2" fill="#dc2626" stroke="#991b1b"/>
+      <text x="130" y="158" text-anchor="middle" fill="#fff" font-family="Consolas,monospace" font-size="12" font-weight="700">I / O</text>
+      ${pinFlag(248, 134, "L",  "BLK", "right", 34)} ${drawSpade(268, 134, "R", "#2563eb")}
+      ${pinFlag(248, 170, "N",  "WHT", "right", 34)} ${drawSpade(268, 170, "R", "#2563eb")}
+      ${pinFlag(248, 206, "PE", "PE",  "right", 34)} ${drawSpade(268, 206, "R", "#eab308")}
+      ${termTag(145, 224, "320mm · 6.3mm SPADES")}
+    </g>`;
+
+  const wagoL = drawWago(370, 74,  4, "WAGO 221 (AC L)", "#18181b");
+  const wagoN = drawWago(370, 228, 4, "WAGO 221 (AC N)", "#ffffff");
+  const peBar = `
+    <g>
+      <rect x="348" y="394" width="150" height="148" rx="3" fill="#f0fdf4" stroke="#16a34a" stroke-width="1.8"/>
+      <rect x="348" y="394" width="150" height="22" rx="2" fill="#16a34a"/>
+      <text x="423" y="409" text-anchor="middle" fill="#fff" font-family="Consolas,monospace" font-size="11" font-weight="700">PE STAR M5 STUD BAR</text>
+      ${["S1: IEC PE", "S2: LRS-350", "S3: LRS-600", "S4: MIC-6 + Tray"].map((lb,i)=>{
+        const sy = 434 + i * 26;
+        return `<circle cx="368" cy="${sy}" r="5.5" fill="#cbd5e1" stroke="#166534" stroke-width="1.4"/>
+                <text x="380" y="${sy+4}" fill="#14532d" font-family="Consolas,monospace" font-size="10.2" font-weight="700">${lb}</text>`;
+      }).join("")}
+      ${drawLug(348, 434, "L", "#eab308")} ${drawLug(506, 460, "R", "#eab308")}
+      ${drawLug(506, 486, "R", "#eab308")} ${drawLug(506, 512, "R", "#eab308")}
+      ${termTag(423, 530, "M5 RING LUGS + STAR WASH")}
+    </g>`;
+
+  const psu48 = drawMeanWell(1180, 68,  "LRS-350-48", "48V · 350W", "#ea580c", "L");
+  const psu24 = drawMeanWell(1180, 326, "LRS-600-24", "24V · 600W", "#ca8a04", "L");
+  const psuLugs =
+    drawLug(1172, 90,  "L", "#2563eb") + drawLug(1172, 111, "L", "#2563eb") + drawLug(1172, 132, "L", "#eab308") +
+    drawLug(1172, 348, "L", "#2563eb") + drawLug(1172, 369, "L", "#2563eb") + drawLug(1172, 390, "L", "#eab308") +
+    `<g class="drill-btn" onclick="setSheet('s2')"><rect x="1352" y="236" width="132" height="22"/><text x="1418" y="251" text-anchor="middle">DC OUT → SHEET 2</text></g>` +
+    `<g class="drill-btn" onclick="setSheet('s2')"><rect x="1352" y="494" width="132" height="22"/><text x="1418" y="509" text-anchor="middle">DC OUT → SHEET 2</text></g>`;
+
+  const acFuse = "";
+
+  const ssr = `
+    <g>
+      <rect x="814" y="564" width="234" height="148" rx="4" fill="#1e293b" stroke="#0f172a" stroke-width="1.6"/>
+      <rect x="830" y="572" width="202" height="132" rx="3" fill="#f8fafc" stroke="#94a3b8"/>
+      <text x="931" y="626" text-anchor="middle" fill="#0f172a" font-family="Consolas,monospace" font-size="12.5" font-weight="700">OMRON G3NB-210B-1</text>
+      <text x="931" y="642" text-anchor="middle" fill="#dc2626" font-family="Consolas,monospace" font-size="10.2" font-weight="700">10A UL/CE · DIRECT ON 3mm Al TRAY</text>
+      <rect x="840" y="582" width="84" height="24" rx="2" fill="#fee2e2" stroke="#dc2626"/>
+      <text x="882" y="598" text-anchor="middle" fill="#991b1b" font-family="Consolas,monospace" font-size="10.8" font-weight="700">1: AC IN</text>
+      <rect x="938" y="582" width="84" height="24" rx="2" fill="#fee2e2" stroke="#dc2626"/>
+      <text x="980" y="598" text-anchor="middle" fill="#991b1b" font-family="Consolas,monospace" font-size="10.8" font-weight="700">2: AC OUT</text>
+      ${drawLug(882, 560, "U", "#2563eb")} ${drawLug(980, 560, "U", "#dc2626")}
+      <rect x="840" y="670" width="84" height="24" rx="2" fill="#f3e8ff" stroke="#9333ea"/>
+      <text x="882" y="686" text-anchor="middle" fill="#6b21a8" font-family="Consolas,monospace" font-size="10.8" font-weight="700">3: DC +</text>
+      <rect x="938" y="670" width="84" height="24" rx="2" fill="#f1f5f9" stroke="#475569"/>
+      <text x="980" y="686" text-anchor="middle" fill="#0f172a" font-family="Consolas,monospace" font-size="10.8" font-weight="700">4: DC −</text>
+      ${drawLug(882, 716, "D", "#dc2626")} ${drawLug(980, 716, "D", "#18181b")}
+      ${termTag(931, 658, "M4 FORKS · THERMAL PASTE")}
+    </g>`;
+
+  const bed = `
+    <g>
+      <rect x="1180" y="582" width="404" height="290" rx="4" fill="#fff7ed" stroke="#ea580c" stroke-width="1.8"/>
+      <rect x="1180" y="582" width="404" height="26" rx="2" fill="#ea580c"/>
+      <text x="1382" y="600" text-anchor="middle" fill="#ffffff" font-family="Consolas,monospace" font-size="12" font-weight="700">STATIONARY 256×256 MIC-6 + PEI BED STACK</text>
+      <rect x="1234" y="624" width="336" height="44" rx="3" fill="#dc2626"/>
+      <text x="1402" y="643" text-anchor="middle" fill="#ffffff" font-family="Consolas,monospace" font-size="11.5" font-weight="700">125°C INLINE THERMAL CUTOFF FUSE</text>
+      <text x="1402" y="659" text-anchor="middle" fill="#fecaca" font-family="Consolas,monospace" font-size="10">Clamped to MIC-6 · HIGH-TEMP CRIMP BARRELS (NO SOLDER!)</text>
+      <rect x="1234" y="684" width="336" height="62" rx="3" fill="#fed7aa" stroke="#ea580c" stroke-width="1.3"/>
+      <text x="1402" y="709" text-anchor="middle" fill="#7c2d12" font-family="Consolas,monospace" font-size="12.5" font-weight="700">500W KEENOVO SILICONE MAT</text>
+      <text x="1402" y="728" text-anchor="middle" fill="#9a3412" font-family="Consolas,monospace" font-size="11">110V AC · 4.55A · 550mm Silicone Leads</text>
+      <rect x="1234" y="762" width="336" height="36" rx="3" fill="#16a34a"/>
+      <text x="1402" y="784" text-anchor="middle" fill="#ffffff" font-family="Consolas,monospace" font-size="11" font-weight="700">MIC-6 M4 EARTH RING LUG + STAR WASHER (&lt;0.2Ω)</text>
+      <rect x="1234" y="814" width="336" height="42" rx="3" fill="#f8fafc" stroke="#64748b"/>
+      <text x="1402" y="832" text-anchor="middle" fill="#0f172a" font-family="Consolas,monospace" font-size="11.5" font-weight="700">EMBEDDED 100K NTC THERMISTOR</text>
+      <text x="1402" y="848" text-anchor="middle" fill="#475569" font-family="Consolas,monospace" font-size="10">600mm Stock (341mm CAD · N/W Low-V Side) → Q1 THB</text>
+      ${pinFlag(1188, 646, "HOT", "RED", "left", 38)} ${drawSpade(1180, 646, "L", "#dc2626")}
+      ${pinFlag(1188, 720, "NEU", "WHT", "left", 38)} ${drawSpade(1180, 720, "L", "#475569")}
+      ${pinFlag(1188, 780, "PE",  "PE",  "left", 38)} ${drawLug(1180, 780, "L", "#eab308")}
+      ${drawJst(1180, 835, 2, "v", 12, "")} ${pinFlag(1192, 835, "NTC", "WHT", "left", 36)}
+    </g>`;
+
+  const q1Ctrl = `
+    <g>
+      <rect x="30" y="616" width="234" height="148" rx="4" fill="#faf5ff" stroke="#9333ea" stroke-width="1.6"/>
+      <rect x="30" y="616" width="234" height="24" rx="2" fill="#7e22ce"/>
+      <text x="147" y="632" text-anchor="middle" fill="#fff" font-family="Consolas,monospace" font-size="11.5" font-weight="700">REF: Q1 SKR 3 EZ (SHEET 4)</text>
+      <text x="44" y="660" fill="#0f172a" font-family="Consolas,monospace" font-size="11.2" font-weight="700">HE0: PB3 (24V PWM)</text>
+      <text x="44" y="676" fill="#475569" font-family="Consolas,monospace" font-size="10">22G Ferrules · 820mm Loop</text>
+      ${drawPhoenix(264, 672, 2, "v", "#2563eb", "#1e3a8a", 16)}
+      ${pinFlag(252, 664, "HE0+", "RED", "right", 40)} ${pinFlag(252, 680, "PB3-", "BLK", "right", 40)}
+      <text x="44" y="718" fill="#0f172a" font-family="Consolas,monospace" font-size="11.2" font-weight="700">THB: PA1 (100K NTC)</text>
+      <text x="44" y="734" fill="#475569" font-family="Consolas,monospace" font-size="10">JST-XH 2P · 600mm Stock</text>
+      ${drawJst(264, 730, 2, "v", 16, "")}
+      ${pinFlag(252, 722, "PA1", "WHT", "right", 40)} ${pinFlag(252, 738, "GND", "GRY", "right", 40)}
+      ${termTag(147, 754, "HE0 CLAMP + THB XH2 ON Q1")}
+    </g>
+    <g>
+      <rect x="356" y="608" width="232" height="106" rx="4" fill="#fef2f2" stroke="#dc2626" stroke-width="1.6"/>
+      <circle cx="394" cy="660" r="21" fill="#dc2626" stroke="#7f1d1d" stroke-width="2"/>
+      <text x="394" y="664" text-anchor="middle" fill="#fff" font-family="Consolas,monospace" font-size="10.5" font-weight="700">STOP</text>
+      <text x="424" y="634" fill="#991b1b" font-family="Consolas,monospace" font-size="11.2" font-weight="700">22mm NC E-STOP (2× NC)</text>
+      <text x="424" y="652" fill="#0f172a" font-family="Consolas,monospace" font-size="10">NC1: Cuts SSR+ (820mm)</text>
+      <text x="424" y="668" fill="#6b21a8" font-family="Consolas,monospace" font-size="10">NC2: Spine GPIO17 (680mm)</text>
+      ${drawSpade(348, 664, "L", "#dc2626")} ${drawSpade(596, 664, "R", "#dc2626")}
+      ${termTag(486, 696, "M3.5/M4 FORKS (NC1 / NC2)")}
+    </g>`;
+
+  const benchBox = `
+    <rect x="30" y="798" width="1090" height="84" rx="3" fill="#fef2f2" stroke="#fca5a5" stroke-width="1.2"/>
+    <text x="46" y="819" fill="#991b1b" font-family="Consolas,monospace" font-size="11.8" font-weight="700">PRE-POWER 110V AC BENCH CHECKS (MANDATORY BEFORE PLUGGING IN MAINS CORD!)</text>
+    <text x="46" y="839" fill="#0f172a" font-family="Segoe UI,sans-serif" font-size="11.8">1. DMM Continuity: IEC PE → MIC-6 Bed, 3mm Al ElecTray, LRS-350 &amp; LRS-600 cases MUST read &lt; 0.2 Ω.   2. IEC L &amp; N → MIC-6 MUST read OPEN (&gt;10 MΩ).</text>
+    <text x="46" y="859" fill="#0f172a" font-family="Segoe UI,sans-serif" font-size="11.8">3. Visually confirm BOTH Mean Well red switches = 115V.   4. Bolt Omron G3NB-210B-1 w/ thermal paste &amp; crimp 125°C thermal fuse with metal barrels (NO solder!).</text>
+  `;
+
+  const wires = [
+    smoothSingle("H-AC-IN", [[268,134],[318,134],[318,106],[370,106]], "BLK", 3.2),
+    smoothSingle("H-AC-IN", [[268,170],[318,170],[318,260],[370,260]], "WHT", 3.0),
+    smoothSingle("H-AC-IN", [[268,206],[302,206],[302,434],[348,434]], "PE",  3.2),
+
+    smoothSingle("H-AC-PSU48", [[474,128],[554,128],[554,99],[592,99]], "BLK", 3.0),
+    smoothSingle("H-AC-PSU48", [[474,282],[566,282],[566,111],[592,111]], "WHT", 2.8),
+    smoothSingle("H-AC-PSU48", [[506,460],[578,460],[578,123],[592,123]], "PE",  3.0),
+    smoothBundle("H-AC-PSU48",
+      [{x:592,y:99,c:"BLK",dir:"R"},{x:592,y:111,c:"WHT",dir:"R"},{x:592,y:123,c:"PE",dir:"R"}],
+      {x:632,y:111,inDir:"L"}, [[632,111],[1088,111]], {x:1088,y:111,inDir:"R"},
+      [{x:1172,y:90,c:"BLK",dir:"L"},{x:1172,y:111,c:"WHT",dir:"L"},{x:1172,y:132,c:"PE",dir:"L"}],
+      {x:858,y:111,count:"3W",spec:"16G · 320mm → M4 FORKS"}
+    ),
+    smoothSingle("H-AC-PSU24", [[474,150],[540,150],[540,357],[592,357]], "BLK", 3.0),
+    smoothSingle("H-AC-PSU24", [[474,304],[552,304],[552,369],[592,369]], "WHT", 2.8),
+    smoothSingle("H-AC-PSU24", [[506,486],[566,486],[566,381],[592,381]], "PE",  3.0),
+    smoothBundle("H-AC-PSU24",
+      [{x:592,y:357,c:"BLK",dir:"R"},{x:592,y:369,c:"WHT",dir:"R"},{x:592,y:381,c:"PE",dir:"R"}],
+      {x:632,y:369,inDir:"L"}, [[632,369],[1088,369]], {x:1088,y:369,inDir:"R"},
+      [{x:1172,y:348,c:"BLK",dir:"L"},{x:1172,y:369,c:"WHT",dir:"L"},{x:1172,y:390,c:"PE",dir:"L"}],
+      {x:858,y:369,count:"3W",spec:"14G · 300mm → M4 FORKS"}
+    ),
+    smoothSingle("H-AC-BED", [[474,172],[528,172],[528,536],[882,536],[882,560]], "BLK", 3.2),
+    smoothSingle("H-AC-BED", [[980,560],[980,536],[1126,536],[1126,646],[1178,646]], "RED", 3.4),
+    smoothSingle("H-AC-BED", [[474,326],[514,326],[514,518],[1108,518],[1108,720],[1178,720]], "WHT", 3.0),
+    smoothSingle("H-AC-BED", [[506,512],[514,512],[514,548],[770,548],[770,740],[1142,740],[1142,780],[1174,780]], "PE", 3.2),
+
+    smoothSingle("H-ESTOP-SSR", [[273,664],[348,664]], "RED", 2.6),
+    smoothSingle("H-ESTOP-SSR", [[596,664],[622,664],[622,732],[882,732],[882,716]], "RED", 2.6),
+    smoothSingle("H-ESTOP-SSR", [[273,680],[316,680],[316,752],[980,752],[980,716]], "BLK", 2.6),
+    smoothBundle("H-Q1-AUX",
+      [{x:273,y:722,c:"WHT",dir:"R"},{x:273,y:738,c:"GRY",dir:"R"}],
+      {x:316,y:774,inDir:"L"}, [[316,774],[1134,774],[1134,835]], {x:1134,y:835,inDir:"R"},
+      [{x:1171,y:829,c:"WHT",dir:"L"},{x:1171,y:841,c:"GRY",dir:"L"}],
+      {x:720,y:774,count:"2W",spec:"BED 100K NTC · 600mm"}
+    ),
+  ];
+
+  return hdr + wires.join("") + iec + wagoL + wagoN + peBar + psu48 + psu24 + psuLugs + acFuse + ssr + bed + q1Ctrl + benchBox + _topLayer.join("");
+}
+
+// ============================================================================
+// SHEET 2: CENTRAL SPINE RPi HAT PCB · UNIFIED DC DISTRIBUTION (1620 x 940)
+// ============================================================================
+function buildS2() {
+  _topLayer = [];
+  const isPilot = (pilotMode === "pilot");
+  const hdr = `
+    <rect x="18" y="14" width="1584" height="26" rx="2" fill="#fff7ed" stroke="#fdba74"/>
+    <text x="30" y="31" fill="#9a3412" font-family="Consolas,monospace" font-size="11.8" font-weight="700">SHEET 2 · CENTRAL SPINE RPi HAT PCB (2oz Cu · 260mm XT60 TRUNKS · 680mm QUAD 6P MINI-FIT · 1,600mm CPAP 2P MINI-FIT)</text>
+  `;
+
+  const psu48 = drawMeanWell(26, 94,  "LRS-350-48", "48V · 7.3A", "#ea580c", "R");
+  const psu24 = drawMeanWell(26, 404, "LRS-600-24", "24V · 25A",  "#ca8a04", "R");
+  const dcLugs =
+    drawLug(344, 179, "R", "#18181b") + drawLug(344, 242, "R", "#ea580c") +
+    drawLug(344, 489, "R", "#18181b") + drawLug(344, 552, "R", "#dc2626");
+
+  const spinePcb = `
+    <g>
+      <rect x="488" y="64" width="540" height="698" rx="6" fill="#18221e" stroke="#15803d" stroke-width="2.2"/>
+      <rect x="488" y="64" width="540" height="44" rx="4" fill="#14532d"/>
+      <text x="758" y="84" text-anchor="middle" fill="#ffffff" font-family="Consolas,monospace" font-size="13.2" font-weight="700">CENTRAL SPINE RPi HAT PCB (JLCPCB 2oz Cu)</text>
+      <text x="758" y="101" text-anchor="middle" fill="#bbf7d0" font-family="Consolas,monospace" font-size="10.2">145 × 85 mm · Plugs Straight onto RPi 4B 40-Pin Header · ZERO External Bus Bars or Duponts!</text>
+
+      ${drawXt60(488, 210)} ${pinFlag(508, 196, "P1:0V", "BLK", "left", 42)} ${pinFlag(508, 224, "P2:+48V", "ORG", "left", 48)}
+      ${drawXt60(488, 520)} ${pinFlag(508, 506, "P1:0V", "BLK", "left", 42)} ${pinFlag(508, 534, "P2:+24V", "RED", "left", 48)}
+
+      <rect x="572" y="124" width="224" height="398" rx="4" fill="#0f172a" stroke="#475569" stroke-width="1.2"/>
+      <text x="684" y="143" text-anchor="middle" fill="#fdba74" font-family="Consolas,monospace" font-size="11" font-weight="700">ONBOARD NANO2 &amp; 5×20MM FUSES</text>
+      ${[1,2,3,4].map((n,i)=>{
+        const y = 166 + i * 86;
+        const opF = (isPilot && i > 0) ? 0.28 : 1.0;
+        return `<g opacity="${opF}">
+          <rect x="586" y="${y-12}" width="92" height="22" rx="2" fill="#78350f" stroke="#ea580c"/>
+          <text x="632" y="${y+3}" text-anchor="middle" fill="#fff" font-family="Consolas,monospace" font-size="10" font-weight="700">48V F${n}: 7A</text>
+          <rect x="690" y="${y-12}" width="92" height="22" rx="2" fill="#1d4ed8" stroke="#60a5fa"/>
+          <text x="736" y="${y+3}" text-anchor="middle" fill="#fff" font-family="Consolas,monospace" font-size="10" font-weight="700">24V F${n+5}: 15A</text>
+          <text x="684" y="${y+25}" text-anchor="middle" fill="#94a3b8" font-family="Consolas,monospace" font-size="9.5">Q${n} Dual-Rail (16A 24V + 8A 48V)</text></g>`;
+      }).join("")}
+      <rect x="586" y="476" width="92" height="24" rx="2" fill="#dc2626" stroke="#fca5a5"/>
+      <text x="632" y="492" text-anchor="middle" fill="#fff" font-family="Consolas,monospace" font-size="10" font-weight="700">F5: 10A CPAP</text>
+      <rect x="690" y="476" width="92" height="24" rx="2" fill="#7c3aed" stroke="#c4b5fd"/>
+      <text x="736" y="492" text-anchor="middle" fill="#fff" font-family="Consolas,monospace" font-size="10" font-weight="700">F10: 3A BUCK</text>
+
+      <rect x="512" y="540" width="368" height="196" rx="4" fill="#172554" stroke="#3b82f6" stroke-width="1.3"/>
+      <text x="696" y="562" text-anchor="middle" fill="#93c5fd" font-family="Consolas,monospace" font-size="11" font-weight="700">ONBOARD 5.10V 5A BUCK + RPI 40-PIN HAT</text>
+      <text x="696" y="582" text-anchor="middle" fill="#e2e8f0" font-family="Consolas,monospace" font-size="9.8">• Direct underside 2×20 HAT stack (0 Duponts!)</text>
+      <text x="696" y="600" text-anchor="middle" fill="#e2e8f0" font-family="Consolas,monospace" font-size="9.8">• Onboard ADS1220 + 4× 1kΩ SMD + 120Ω CAN (S3)</text>
+      <text x="696" y="618" text-anchor="middle" fill="#86efac" font-family="Consolas,monospace" font-size="9.8">• Single-point 2oz Cu 0V plane (No 0V Star Bar!)</text>
+      <rect x="526" y="636" width="340" height="44" rx="3" fill="#0f172a" stroke="#64748b"/>
+      <text x="696" y="654" text-anchor="middle" fill="#fde047" font-family="Consolas,monospace" font-size="10" font-weight="700">${isPilot ? '★ PHASE-1 Q1 SOLO PILOT ACTIVE!' : 'Q1-ONLY PILOT READY: PLUG PORT 1 ONLY!'}</text>
+      <text x="696" y="670" text-anchor="middle" fill="#cbd5e1" font-family="Consolas,monospace" font-size="9.2">Pull F2–F4 blades during solo Q1 testing · Click Q2–Q4 later</text>
+      <g class="drill-btn" onclick="setSheet('s3')"><rect x="618" y="694" width="156" height="24"/><text x="696" y="710" text-anchor="middle">SIGNALS &amp; CAN → S3</text></g>
+
+      ${[1,2,3,4].map((n,i)=>{
+        const qy = 148 + i * 96;
+        const opQ = (isPilot && i > 0) ? 0.28 : 1.0;
+        return `<g opacity="${opQ}">
+          ${drawMolex(1028, qy, 4, "v", 11, "mini")}
+          <text x="1012" y="${qy-8}" text-anchor="end" fill="#ffffff" font-family="Consolas,monospace" font-size="10.5" font-weight="700">PWR_Q${n} (6P MINI-FIT)</text>
+          <text x="1012" y="${qy+7}" text-anchor="end" fill="#fdba74" font-family="Consolas,monospace" font-size="9.5">48V + 2×24V (680mm)</text></g>`;
+      }).join("")}
+      ${drawMolex(1028, 566, 2, "v", 13, "mini")}
+      <text x="1012" y="562" text-anchor="end" fill="#ffffff" font-family="Consolas,monospace" font-size="10" font-weight="700">CPAP_N (2P)</text>
+      <text x="1012" y="575" text-anchor="end" fill="#5eead4" font-family="Consolas,monospace" font-size="9.2">1,600mm · Q1</text>
+      <g opacity="${isPilot ? 0.28 : 1.0}">
+      ${drawMolex(1028, 636, 2, "v", 13, "mini")}
+      <text x="1012" y="632" text-anchor="end" fill="#ffffff" font-family="Consolas,monospace" font-size="10" font-weight="700">CPAP_S (2P)</text>
+      <text x="1012" y="645" text-anchor="end" fill="#5eead4" font-family="Consolas,monospace" font-size="9.2">1,600mm · Q3/Q4</text>
+      </g>
+    </g>`;
+
+  const quadRefs = [1,2,3,4].map((n,i)=>{
+    const qy = 98 + i * 102;
+    const opQ = (isPilot && i > 0) ? 0.28 : 1.0;
+    return `
+      <g opacity="${opQ}">
+        <rect x="1264" y="${qy}" width="330" height="88" rx="3" fill="#ffffff" stroke="#334155" stroke-width="1.5"/>
+        <rect x="1264" y="${qy}" width="330" height="22" rx="2" fill="#1e293b"/>
+        <text x="1276" y="${qy+15}" fill="#fff" font-family="Consolas,monospace" font-size="11.2" font-weight="700">REF: Q${n} SKR 3 EZ PWR (S4)</text>
+        <g class="drill-btn" onclick="openQuad('Q${n}')"><rect x="1518" y="${qy+3}" width="70" height="16"/><text x="1553" y="${qy+14}" text-anchor="middle">S4 Q${n} →</text></g>
+        ${drawPhoenix(1264, qy+41, 2, "v", "#16a34a", "#14532d", 12)}
+        ${pinFlag(1280, qy+36, "+48V", "ORG", "left", 40)} ${pinFlag(1324, qy+36, "0V", "BLK", "left", 28)}
+        <text x="1360" y="${qy+40}" fill="#15803d" font-family="Consolas,monospace" font-size="10.2" font-weight="700">MOT-PWR · Single 16G Ferrule</text>
+        ${drawPhoenix(1264, qy+71, 2, "v", "#2563eb", "#1e3a8a", 12)}
+        ${pinFlag(1280, qy+66, "+24V", "RED", "left", 40)} ${pinFlag(1324, qy+66, "0V", "BLK", "left", 28)}
+        <text x="1360" y="${qy+70}" fill="#1d4ed8" font-family="Consolas,monospace" font-size="10.2" font-weight="700">POWER · Twin 16G Ferrule (15A)</text>
+      </g>`;
+  }).join("");
+
+  const cpapRef = `
+    <g>
+      <rect x="1264" y="534" width="330" height="148" rx="3" fill="#f0fdfa" stroke="#0f766e" stroke-width="1.6"/>
+      <rect x="1264" y="534" width="330" height="22" rx="2" fill="#0f766e"/>
+      <text x="1276" y="549" fill="#fff" font-family="Consolas,monospace" font-size="11.2" font-weight="700">REF: 2× WS7040 CPAP (SHEET 3)</text>
+      <g class="drill-btn" onclick="setSheet('s3')"><rect x="1518" y="537" width="70" height="16"/><text x="1553" y="548" text-anchor="middle">S3 →</text></g>
+      ${drawJst(1264, 586, 2, "v", 16, "")}
+      ${pinFlag(1280, 578, "+24V", "RED", "left", 42)} ${pinFlag(1280, 596, "GND", "BLK", "left", 42)}
+      <text x="1334" y="584" fill="#0f172a" font-family="Consolas,monospace" font-size="10.8" font-weight="700">North WS7040 (Q1/Q2)</text>
+      <text x="1334" y="600" fill="#475569" font-family="Consolas,monospace" font-size="9.8">1,600mm (1,353mm CAD · Lane A2)</text>
+      <g opacity="${isPilot ? 0.28 : 1.0}">
+      ${drawJst(1264, 646, 2, "v", 16, "")}
+      ${pinFlag(1280, 638, "+24V", "RED", "left", 42)} ${pinFlag(1280, 656, "GND", "BLK", "left", 42)}
+      <text x="1334" y="644" fill="#0f172a" font-family="Consolas,monospace" font-size="10.8" font-weight="700">South WS7040 (Q3/Q4)</text>
+      <text x="1334" y="660" fill="#475569" font-family="Consolas,monospace" font-size="9.8">1,600mm (1,417mm CAD · 0.15V drop)</text>
+      </g>
+    </g>`;
+
+  const notes = `
+    <rect x="26" y="790" width="1568" height="76" rx="3" fill="#fff7ed" stroke="#fdba74"/>
+    <text x="42" y="812" fill="#9a3412" font-family="Consolas,monospace" font-size="11.8" font-weight="700">3D-CAD RECONCILED DC POWER DISTRIBUTION (60+ CRIMPS ELIMINATED BY CENTRAL SPINE HAT!)</text>
+    <text x="42" y="832" fill="#0f172a" font-family="Segoe UI,sans-serif" font-size="11.8">1. Dual XT60 trunks (260mm: 12G 48V + 10G 24V) feed the Spine HAT. Every quadrant clicks in via ONE 6P Mini-Fit Jr. (680mm, 1×16G 48V + 2×16G 24V).</text>
+    <text x="42" y="852" fill="#0f172a" font-family="Segoe UI,sans-serif" font-size="11.8">2. Rev 7.6 R3 Dual-Tube CPAP Split: dedicated Ø5.0 mm 16G 24V power legs (1,600mm) run under-bed from concealed gable straight into Spine_MiniFit2P_CPAP.</text>
+  `;
+
+  const dcWires = [
+    smoothBundle("H-DC48-TRUNK",
+      [{x:344,y:179,c:"BLK",dir:"R"},{x:344,y:242,c:"ORG",dir:"R"}],
+      {x:394,y:210,inDir:"L"}, [[394,210],[434,210]], {x:434,y:210,inDir:"R"},
+      [{x:476,y:198,c:"BLK",dir:"L"},{x:476,y:222,c:"ORG",dir:"L"}],
+      {x:414,y:152,count:"2W",spec:"12G 260mm"}
+    ),
+    smoothBundle("H-DC24-TRUNK",
+      [{x:344,y:489,c:"BLK",dir:"R"},{x:344,y:552,c:"RED",dir:"R"}],
+      {x:394,y:520,inDir:"L"}, [[394,520],[434,520]], {x:434,y:520,inDir:"R"},
+      [{x:476,y:508,c:"BLK",dir:"L"},{x:476,y:532,c:"RED",dir:"L"}],
+      {x:414,y:462,count:"2W",spec:"10G 260mm"}
+    ),
+    ...[0,1,2,3].map(i => {
+      const sy = 148 + i * 96, qy = 148 + i * 102;
+      const opQ = (isPilot && i > 0) ? 0.25 : 1.0;
+      return smoothBundle("H-QUAD-PWR",
+        [{x:1038,y:sy-14,c:"ORG",dir:"R"},{x:1038,y:sy-5,c:"BLK",dir:"R"},{x:1038,y:sy+5,c:"RED",dir:"R"},{x:1038,y:sy+14,c:"BLK",dir:"R"}],
+        {x:1086,y:sy,inDir:"L"}, [[1086,sy],[1138,sy],[1138,qy],[1196,qy]], {x:1196,y:qy,inDir:"R"},
+        [{x:1255,y:qy-13,c:"ORG",dir:"L"},{x:1255,y:qy-5,c:"BLK",dir:"L"},{x:1255,y:qy+15,c:"RED",dir:"L"},{x:1255,y:qy+25,c:"BLK",dir:"L"}],
+        i===0 ? {x:1144,y:86,count:"6W×4",spec:"16G · 680mm",cols:["ORG","BLK","RED","RED","BLK","BLK"]} : null,
+        opQ, (isPilot && i > 0)
+      );
+    }),
+    smoothBundle("H-DC24-CPAP",
+      [{x:1038,y:559,c:"RED",dir:"R"},{x:1038,y:573,c:"BLK",dir:"R"}],
+      {x:1086,y:566,inDir:"L"}, [[1086,566],[1196,586]], {x:1196,y:586,inDir:"R"},
+      [{x:1255,y:578,c:"RED",dir:"L"},{x:1255,y:596,c:"BLK",dir:"L"}],
+      {x:1144,y:528,count:"2W×2",spec:"16G · 1,600mm"}
+    ),
+    smoothBundle("H-DC24-CPAP",
+      [{x:1038,y:629,c:"RED",dir:"R"},{x:1038,y:643,c:"BLK",dir:"R"}],
+      {x:1086,y:636,inDir:"L"}, [[1086,636],[1196,646]], {x:1196,y:646,inDir:"R"},
+      [{x:1255,y:638,c:"RED",dir:"L"},{x:1255,y:656,c:"BLK",dir:"L"}],
+      null, isPilot ? 0.25 : 1.0, isPilot
+    ),
+  ];
+
+  return hdr + dcWires.join("") + psu48 + psu24 + dcLugs + spinePcb + quadRefs + cpapRef + notes + _topLayer.join("");
+}
+
+// ============================================================================
+// SHEET 3: HOST COMPUTE, CAN-BUS (60 OHM), LOAD CELLS, AI CAM & BSS138 CPAP
+// ============================================================================
+function buildS3() {
+  _topLayer = [];
+  const hdr = `
+    <rect x="18" y="14" width="1584" height="26" rx="2" fill="#faf5ff" stroke="#d8b4fe"/>
+    <text x="30" y="31" fill="#6b21a8" font-family="Consolas,monospace" font-size="11.8" font-weight="700">SHEET 3 · RPI 4B + CENTRAL SPINE HAT · 880mm CAN (REMOVE 120Ω ON Q1–Q3) · 3× LOAD CELLS · LOW-CHAMBER AI CAM · 1.35m BSS138 5V CPAP</text>
+  `;
+
+  const loadCells = [
+    {y:56,  t:"LOAD CELL 1 (NORTH)", p:"(0, +90) · 110mm CAD"},
+    {y:168, t:"LOAD CELL 2 (SW)",    p:"(−72, −58) · 285mm CAD"},
+    {y:280, t:"LOAD CELL 3 (SE)",    p:"(+72, −58) · Ø92 Bore (>=62.8mm AC)"},
+  ].map(lc => `
+    <g>
+      <rect x="26" y="${lc.y}" width="222" height="96" rx="3" fill="#ffffff" stroke="#64748b" stroke-width="1.5"/>
+      <rect x="38" y="${lc.y+10}" width="84" height="24" rx="2" fill="#cbd5e1" stroke="#475569"/>
+      <circle cx="68" cy="${lc.y+22}" r="6" fill="#fff" stroke="#475569"/><circle cx="92" cy="${lc.y+22}" r="6" fill="#fff" stroke="#475569"/>
+      <text x="38" y="${lc.y+52}" fill="#0f172a" font-family="Consolas,monospace" font-size="10.8" font-weight="700">${lc.t}</text>
+      <text x="38" y="${lc.y+67}" fill="#475569" font-family="Consolas,monospace" font-size="9.2">${lc.p}</text>
+      ${termTag(104, lc.y+84, "420mm STOCK · 4P MICRO-FIT")}
+      ${pinFlag(248, lc.y+18, "E+", "RED", "right", 32)} ${pinFlag(248, lc.y+36, "E-", "BLK", "right", 32)}
+      ${pinFlag(248, lc.y+54, "S-", "WHT", "right", 32)} ${pinFlag(248, lc.y+72, "S+", "GRN", "right", 32)}
+    </g>`).join("");
+
+  const estopRef = `
+    <g>
+      <rect x="26" y="392" width="222" height="96" rx="3" fill="#fef2f2" stroke="#dc2626" stroke-width="1.5"/>
+      <text x="38" y="412" fill="#991b1b" font-family="Consolas,monospace" font-size="11" font-weight="700">REF: NC E-STOP POLE 2 (S1)</text>
+      <text x="38" y="430" fill="#0f172a" font-family="Consolas,monospace" font-size="10.2">Software M112 halt (NC)</text>
+      <text x="38" y="446" fill="#6b21a8" font-family="Consolas,monospace" font-size="10">NC2 → Spine HAT (GPIO17)</text>
+      ${termTag(116, 472, "680mm · M4 FORK ↔ 2P MICRO-FIT")}
+      ${drawSpade(256, 428, "R", "#7c3aed")} ${drawSpade(256, 448, "R", "#18181b")}
+    </g>`;
+
+  const rpiStack = `
+    <g>
+      <rect x="442" y="56" width="520" height="432" rx="6" fill="#166534" stroke="#14532d" stroke-width="2"/>
+      <rect x="442" y="56" width="520" height="44" rx="4" fill="#14532d"/>
+      <text x="702" y="76" text-anchor="middle" fill="#ffffff" font-family="Consolas,monospace" font-size="13.2" font-weight="700">RASPBERRY PI 4B + CENTRAL SPINE HAT PCB</text>
+      <text x="702" y="93" text-anchor="middle" fill="#bbf7d0" font-family="Consolas,monospace" font-size="10.2">40-Pin Direct Stack (0 Duponts!) · Native USB Ports Only (0 USB Hub!)</text>
+
+      ${[0,1,2].map(i=>{
+        const ly = 140 + i * 94;
+        return `${drawMolex(442, ly, 4, "v", 11, "micro")}
+          <text x="458" y="${ly-6}" fill="#bbf7d0" font-family="Consolas,monospace" font-size="10.5" font-weight="700">LC${i+1} (4P MICRO-FIT)</text>
+          <text x="458" y="${ly+9}" fill="#e2e8f0" font-family="Consolas,monospace" font-size="9.5">Parallel to Onboard ADS1220</text>`;
+      }).join("")}
+      ${drawMolex(442, 438, 2, "v", 13, "micro")}
+      <text x="458" y="434" fill="#fecaca" font-family="Consolas,monospace" font-size="10.5" font-weight="700">ESTOP2 (2P MICRO-FIT)</text>
+      <text x="458" y="449" fill="#e2e8f0" font-family="Consolas,monospace" font-size="9.5">PCB Trace → RPi GPIO17</text>
+
+      <rect x="614" y="114" width="166" height="118" rx="4" fill="#581c87" stroke="#c084fc" stroke-width="1.3"/>
+      <text x="697" y="136" text-anchor="middle" fill="#fff" font-family="Consolas,monospace" font-size="11.2" font-weight="700">ONBOARD ADS1220</text>
+      <text x="697" y="154" text-anchor="middle" fill="#fde047" font-family="Consolas,monospace" font-size="10">24-bit · SPI Mode 1</text>
+      <text x="697" y="174" text-anchor="middle" fill="#e9d5ff" font-family="Consolas,monospace" font-size="9.5">Direct PCB traces to RPi SPI0</text>
+      <text x="697" y="192" text-anchor="middle" fill="#86efac" font-family="Consolas,monospace" font-size="9.5">LC3_SE >= 62.8mm to AC!</text>
+      <text x="697" y="216" text-anchor="middle" fill="#86efac" font-family="Consolas,monospace" font-size="9.5" font-weight="700">0 DUPONT WIRES!</text>
+
+      <rect x="614" y="246" width="166" height="116" rx="4" fill="#0f172a" stroke="#f97316" stroke-width="1.3"/>
+      <text x="697" y="268" text-anchor="middle" fill="#fdba74" font-family="Consolas,monospace" font-size="10.8" font-weight="700">CAN + 4×1kΩ SMD BUS</text>
+      <text x="697" y="286" text-anchor="middle" fill="#e2e8f0" font-family="Consolas,monospace" font-size="9.5">• 4× 1kΩ SMD Z_PROBE</text>
+      <text x="697" y="302" text-anchor="middle" fill="#e2e8f0" font-family="Consolas,monospace" font-size="9.5">• Onboard 120Ω End Term</text>
+      <text x="697" y="320" text-anchor="middle" fill="#fca5a5" font-family="Consolas,monospace" font-size="9.3" font-weight="700">• REMOVE 120Ω on Q1–Q3!</text>
+      <text x="697" y="346" text-anchor="middle" fill="#fde047" font-family="Consolas,monospace" font-size="9.5" font-weight="700">60 Ω across H/L unpowered</text>
+
+      <rect x="614" y="376" width="166" height="96" rx="4" fill="#172554" stroke="#60a5fa" stroke-width="1.3"/>
+      <text x="697" y="398" text-anchor="middle" fill="#93c5fd" font-family="Consolas,monospace" font-size="10.8" font-weight="700">NATIVE RPi USB-A</text>
+      <text x="697" y="416" text-anchor="middle" fill="#e2e8f0" font-family="Consolas,monospace" font-size="9.3">• USB2 #1 → Q1 USB-B (600mm)</text>
+      <text x="697" y="432" text-anchor="middle" fill="#86efac" font-family="Consolas,monospace" font-size="9.3">• USB2 #2 → AI Cam (1m stk)</text>
+      <text x="697" y="448" text-anchor="middle" fill="#e2e8f0" font-family="Consolas,monospace" font-size="9.3">• USB3 #1 → Calib (750mm)</text>
+      <text x="697" y="464" text-anchor="middle" fill="#94a3b8" font-family="Consolas,monospace" font-size="9.3">• USB3 #2 → FREE SPARE!</text>
+
+      <rect x="896" y="110" width="66" height="28" rx="2" fill="#cbd5e1" stroke="#2563eb" stroke-width="1.4"/>
+      <text x="929" y="128" text-anchor="middle" fill="#1d4ed8" font-family="Consolas,monospace" font-size="10" font-weight="700">USB2 #1</text>
+      ${[1,2,3,4].map((n,i)=>{
+        const py = 166 + i * 62;
+        return `${drawMolex(962, py, 4, "v", 9, "micro")}
+          <text x="946" y="${py-3}" text-anchor="end" fill="#ffffff" font-family="Consolas,monospace" font-size="10" font-weight="700">CAN_Q${n} (4P)</text>
+          <text x="946" y="${py+10}" text-anchor="end" fill="#fde047" font-family="Consolas,monospace" font-size="9">880mm · Twisted</text>`;
+      }).join("")}
+      <rect x="896" y="398" width="66" height="28" rx="2" fill="#cbd5e1" stroke="#16a34a" stroke-width="1.4"/>
+      <text x="929" y="416" text-anchor="middle" fill="#15803d" font-family="Consolas,monospace" font-size="10" font-weight="700">USB2 #2</text>
+      <rect x="896" y="444" width="66" height="28" rx="2" fill="#cbd5e1" stroke="#475569" stroke-width="1.3"/>
+      <text x="929" y="462" text-anchor="middle" fill="#0f172a" font-family="Consolas,monospace" font-size="10" font-weight="700">USB3 #1</text>
+    </g>`;
+
+  const rightTargets = `
+    ${[1,2,3,4].map((n,i)=>{
+      const ry = 60 + i * 84;
+      const isQ1 = (n === 1), isQ4 = (n === 4);
+      return `
+        <g>
+          <rect x="1280" y="${ry}" width="312" height="72" rx="3" fill="#ffffff" stroke="#334155" stroke-width="1.4"/>
+          <rect x="1280" y="${ry}" width="312" height="20" rx="2" fill="${isQ1 ? '#1d4ed8' : (isQ4 ? '#b45309' : '#1e293b')}"/>
+          <text x="1290" y="${ry+14}" fill="#fff" font-family="Consolas,monospace" font-size="10.5" font-weight="700">REF: Q${n} SKR 3 EZ ${isQ1 ? '(USB-B→CAN BRIDGE)' : (isQ4 ? '(120Ω END NODE)' : '(REMOVE 120Ω!)')}</text>
+          ${isQ1 ? `<rect x="1274" y="${ry+24}" width="44" height="16" rx="2" fill="#e2e8f0" stroke="#2563eb"/><text x="1296" y="${ry+36}" text-anchor="middle" fill="#1d4ed8" font-family="Consolas,monospace" font-size="9.5" font-weight="700">USB-B</text><text x="1324" y="${ry+36}" fill="#1d4ed8" font-family="Consolas,monospace" font-size="9.8" font-weight="700">600mm RA USB-B! (USB-PWR OFF)</text>` : `<text x="1324" y="${ry+36}" fill="${isQ4?'#b45309':'#15803d'}" font-family="Consolas,monospace" font-size="9.8" font-weight="700">${isQ4 ? 'KEEP 120Ω TERM · Pure CAN (PB8/9)' : 'NO USB · REMOVE 120Ω ON SKR!'}</text>`}
+          ${drawJst(1280, ry+54, 3, "v", 9, "")}
+          ${pinFlag(1294, ry+54, "CAN", "YLW", "left", 32)} ${pinFlag(1330, ry+54, "P3:PC0", "BLU", "left", 44)} ${pinFlag(1378, ry+54, "GND", "BLK", "left", 32)}
+          <text x="1416" y="${ry+58}" fill="#475569" font-family="Consolas,monospace" font-size="9.2">XHP-3 P1/P2 EMPTY!</text>
+        </g>`;
+    }).join("")}
+    <g>
+      <rect x="1280" y="396" width="312" height="48" rx="3" fill="#f0fdf4" stroke="#16a34a" stroke-width="1.5"/>
+      <rect x="1274" y="410" width="44" height="18" rx="2" fill="#e2e8f0" stroke="#16a34a"/>
+      <text x="1296" y="423" text-anchor="middle" fill="#15803d" font-family="Consolas,monospace" font-size="9.5" font-weight="700">ZH4/USB</text>
+      <text x="1326" y="415" fill="#15803d" font-family="Consolas,monospace" font-size="10.8" font-weight="700">BED AI CAM (277mm CAD · 1m STOCK)</text>
+      <text x="1326" y="432" fill="#0f172a" font-family="Consolas,monospace" font-size="9.8">Arducam B0202 · Low-Chamber Z=28 (100% L1)</text>
+    </g>
+    <g>
+      <rect x="1280" y="452" width="312" height="44" rx="3" fill="#eff6ff" stroke="#2563eb" stroke-width="1.5"/>
+      <rect x="1274" y="464" width="44" height="18" rx="2" fill="#e2e8f0" stroke="#2563eb"/>
+      <text x="1296" y="477" text-anchor="middle" fill="#1d4ed8" font-family="Consolas,monospace" font-size="9.5" font-weight="700">USB-A</text>
+      <text x="1326" y="470" fill="#1d4ed8" font-family="Consolas,monospace" font-size="10.8" font-weight="700">FRONT SKIRT CALIB USB-A (750mm!)</text>
+      <text x="1326" y="486" fill="#0f172a" font-family="Consolas,monospace" font-size="9.8">628mm CAD Path · ADXL345 / Axiscope</text>
+    </g>`;
+
+  const cpapBand = `
+    <rect x="26" y="514" width="1566" height="394" rx="4" fill="#fafafa" stroke="#0f766e" stroke-width="1.6"/>
+    <rect x="26" y="514" width="1566" height="26" rx="2" fill="#0f766e"/>
+    <text x="40" y="532" fill="#ffffff" font-family="Consolas,monospace" font-size="11.8" font-weight="700">REMOTE WS7040 CPAP SUBSYSTEM — BUILD 2× SETS (1,600mm 24V POWER · 1,350mm 3-WIRE BSS138 5V SHIFTER · 450mm 3P BREAK · ~550mm AIR)</text>
+
+    <rect x="48" y="566" width="236" height="114" rx="3" fill="#fefce8" stroke="#ca8a04" stroke-width="1.5"/>
+    <text x="60" y="586" fill="#a16207" font-family="Consolas,monospace" font-size="11" font-weight="700">REF: SPINE HAT F5 (SHEET 2)</text>
+    <text x="60" y="606" fill="#0f172a" font-family="Consolas,monospace" font-size="10.2">2× Dedicated Mini-Fit 2P</text>
+    <text x="60" y="624" fill="#475569" font-family="Consolas,monospace" font-size="10">1,600mm · 16G (Lane A2)</text>
+    ${drawMolex(284, 624, 2, "v", 16, "mini")}
+    ${pinFlag(270, 615, "+24V", "RED", "right", 42)} ${pinFlag(270, 635, "GND", "BLK", "right", 42)}
+    ${termTag(166, 666, "2P MINI-FIT (4.2mm) · 1,600mm")}
+
+    <rect x="48" y="706" width="236" height="126" rx="3" fill="#faf5ff" stroke="#9333ea" stroke-width="1.5"/>
+    <text x="60" y="726" fill="#7e22ce" font-family="Consolas,monospace" font-size="11" font-weight="700">REF: Q1/Q3 SKR SERVOS</text>
+    <text x="60" y="744" fill="#dc2626" font-family="Consolas,monospace" font-size="10.2" font-weight="700">XHP-3 LOOSE (DMM VERIFY)</text>
+    <text x="60" y="760" fill="#334155" font-family="Consolas,monospace" font-size="9.5">+5V Center P2 (Outer GND/PE5)</text>
+    ${drawJst(284, 788, 3, "v", 14, "")}
+    ${pinFlag(270, 774, "GND",   "BLK", "right", 46)}
+    ${pinFlag(270, 788, "P2:+5V","RED", "right", 46)}
+    ${pinFlag(270, 802, "PE5",   "YLW", "right", 46)}
+    ${termTag(166, 822, "1,350mm · 3×24G (LANE A1)")}
+
+    <!-- Inline 3.3->5V BSS138 Level Shifter Block -->
+    <rect x="362" y="746" width="112" height="72" rx="3" fill="#fef9c3" stroke="#ca8a04" stroke-width="1.5"/>
+    <text x="418" y="766" text-anchor="middle" fill="#854d0e" font-family="Consolas,monospace" font-size="10.5" font-weight="700">BSS138</text>
+    <text x="418" y="782" text-anchor="middle" fill="#0f172a" font-family="Consolas,monospace" font-size="9.8" font-weight="700">3.3V → 5.0V</text>
+    <text x="418" y="798" text-anchor="middle" fill="#475569" font-family="Consolas,monospace" font-size="9">HV=+5V · LV1=PE5</text>
+    <text x="418" y="811" text-anchor="middle" fill="#15803d" font-family="Consolas,monospace" font-size="9" font-weight="700">HV1 → 5V VSP!</text>
+
+    <rect x="528" y="566" width="300" height="266" rx="4" fill="#1e2228" stroke="#0f172a" stroke-width="1.8"/>
+    <text x="678" y="590" text-anchor="middle" fill="#ffffff" font-family="Consolas,monospace" font-size="12.5" font-weight="700">WS7040 BLDC DRIVER PCB</text>
+    <text x="678" y="606" text-anchor="middle" fill="#5eead4" font-family="Consolas,monospace" font-size="10">Co-Mounted on Top Manifold · Remove Pot!</text>
+    <rect x="638" y="646" width="80" height="58" rx="2" fill="#334155" stroke="#94a3b8"/>
+    <text x="678" y="680" text-anchor="middle" fill="#e2e8f0" font-family="Consolas,monospace" font-size="11" font-weight="700">BLDC IC</text>
+    ${drawJst(528, 636, 2, "v", 18, "")}
+    ${pinFlag(542, 627, "24V+", "RED", "left", 42)} ${pinFlag(542, 647, "GND", "BLK", "left", 42)}
+    ${drawJst(528, 774, 3, "v", 16, "")}
+    ${pinFlag(542, 758, "5V",  "RED", "left", 38)} ${pinFlag(542, 774, "VSP", "YLW", "left", 38)} ${pinFlag(542, 790, "GND", "BLK", "left", 38)}
+    ${drawJst(828, 694, 3, "v", 20, "")}
+    ${pinFlag(814, 674, "U", "RED", "right", 32)} ${pinFlag(814, 694, "V", "YLW", "right", 32)} ${pinFlag(814, 714, "W", "BLK", "right", 32)}
+    ${termTag(678, 818, "KEEP FACTORY STOCK PLUGS!")}
+
+    <rect x="1038" y="566" width="528" height="266" rx="4" fill="#ffffff" stroke="#0f766e" stroke-width="1.6"/>
+    <circle cx="1208" cy="696" r="64" fill="#27272a" stroke="#0f172a" stroke-width="2"/>
+    <circle cx="1208" cy="696" r="32" fill="#cbd5e1" stroke="#475569" stroke-width="1.5"/>
+    <rect x="1230" y="632" width="60" height="28" rx="2" fill="#27272a"/>
+    <text x="1208" y="700" text-anchor="middle" fill="#0f172a" font-family="Consolas,monospace" font-size="11.5" font-weight="700">CCW ↺</text>
+    ${drawMolex(1038, 694, 3, "v", 18, "micro")}
+    ${pinFlag(1052, 674, "U", "RED", "left", 30)} ${pinFlag(1052, 694, "V", "YLW", "left", 30)} ${pinFlag(1052, 714, "W", "BLK", "left", 30)}
+    <text x="1316" y="610" fill="#0f172a" font-family="Consolas,monospace" font-size="12.5" font-weight="700">WS7040-24-V200N + MANIFOLD</text>
+    <text x="1316" y="630" fill="#0f766e" font-family="Consolas,monospace" font-size="11" font-weight="700">01_cpap_top_manifold.sc (×2)</text>
+    <text x="1316" y="656" fill="#334155" font-family="Segoe UI,sans-serif" font-size="11.5">• 450mm 3P Micro-Fit 3.0 WTW service break</text>
+    <text x="1316" y="676" fill="#0284c7" font-family="Segoe UI,sans-serif" font-size="11.5" font-weight="700">• 4× ~550mm Ø15mm air hoses (416mm CAD)</text>
+    <text x="1316" y="696" fill="#dc2626" font-family="Segoe UI,sans-serif" font-size="11.5" font-weight="700">• NEVER hot-plug 3-phase motor wires!</text>
+    <text x="1316" y="716" fill="#334155" font-family="Segoe UI,sans-serif" font-size="11.5">• Q1 Pilot: plug unused Q2 barb on N manifold</text>
+    <text x="1316" y="750" fill="#475569" font-family="Consolas,monospace" font-size="10.5">OpenFOAM Verified: 5.64 CFM · 42.8 m/s!</text>
+    ${termTag(1442, 814, "450mm 3P MICRO-FIT + ~550mm HOSES")}
+
+    <rect x="48" y="852" width="1518" height="40" rx="2" fill="#fff7ed" stroke="#fdba74"/>
+    <text x="64" y="876" fill="#9a3412" font-family="Consolas,monospace" font-size="11.2" font-weight="700">CHECKLIST: Measure 60 Ω unpowered across CAN-H/L (REMOVE 120 Ω on Q1–Q3!). Verify 0–5V out of BSS138 shifter before connecting WS7040 VSP!</text>
+  `;
+
+  const s3Wires = [
+    ...[0,1,2].map(i => {
+      const ly0 = 56 + i * 112, sy = 140 + i * 94;
+      return smoothBundle("H-LC-CELL",
+        [{x:248,y:ly0+18,c:"RED",dir:"R"},{x:248,y:ly0+36,c:"BLK",dir:"R"},{x:248,y:ly0+54,c:"WHT",dir:"R"},{x:248,y:ly0+72,c:"GRN",dir:"R"}],
+        {x:300,y:ly0+45,inDir:"L"}, [[300,ly0+45],[340,ly0+45],[340,sy],[386,sy]], {x:386,y:sy,inDir:"R"},
+        [{x:433,y:sy-15,c:"RED",dir:"L"},{x:433,y:sy-5,c:"BLK",dir:"L"},{x:433,y:sy+5,c:"WHT",dir:"L"},{x:433,y:sy+15,c:"GRN",dir:"L"}],
+        i===0 ? {x:344,y:74,count:"4W×3",spec:"420mm STOCK"} : null
+      );
+    }),
+    smoothBundle("H-ESTOP-P2",
+      [{x:256,y:428,c:"VIO",dir:"R"},{x:256,y:448,c:"BLK",dir:"R"}],
+      {x:310,y:438,inDir:"L"}, [[310,438],[384,438]], {x:384,y:438,inDir:"R"},
+      [{x:433,y:431,c:"VIO",dir:"L"},{x:433,y:445,c:"BLK",dir:"L"}],
+      {x:346,y:476,count:"2W",spec:"22G · 680mm"}
+    ),
+    smoothSingle("H-USB-Q1",    [[962,124],[1056,124],[1056,92],[1274,92]], "BLU", 3.0),
+    smoothSingle("H-AI-CAM",    [[962,412],[1056,412],[1056,419],[1274,419]], "GRN", 2.8),
+    smoothSingle("H-CALIB-USB", [[962,458],[1042,458],[1042,473],[1274,473]], "BLU", 2.6),
+    ...[0,1,2,3].map(i => {
+      const sy = 166 + i * 62, ry = 114 + i * 84, gx = 1094 + i * 16;
+      return smoothBundle("H-QUAD-CAN",
+        [{x:971,y:sy-12,c:"YLW",dir:"R"},{x:971,y:sy-4,c:"GRN",dir:"R"},{x:971,y:sy+4,c:"BLU",dir:"R"},{x:971,y:sy+12,c:"BLK",dir:"R"}],
+        {x:1016,y:sy,inDir:"L"}, [[1016,sy],[gx,sy],[gx,ry],[1218,ry]], {x:1218,y:ry,inDir:"R"},
+        [{x:1271,y:ry-9,c:"YLW",dir:"L"},{x:1271,y:ry-3,c:"GRN",dir:"L"},{x:1271,y:ry+3,c:"BLU",dir:"L"},{x:1271,y:ry+9,c:"BLK",dir:"L"}],
+        i===0 ? {x:1164,y:74,count:"4W×4",spec:"CAN · 880mm"} : null
+      );
+    }),
+    smoothBundle("H-DC24-CPAP",
+      [{x:294,y:615,c:"RED",dir:"R"},{x:294,y:635,c:"BLK",dir:"R"}],
+      {x:344,y:636,inDir:"L"}, [[344,636],[474,636]], {x:474,y:636,inDir:"R"},
+      [{x:519,y:627,c:"RED",dir:"L"},{x:519,y:647,c:"BLK",dir:"L"}],
+      {x:410,y:586,count:"2W",spec:"16G · 1,600mm"}
+    ),
+    smoothBundle("H-CPAP-PWM",
+      [{x:293,y:774,c:"BLK",dir:"R"},{x:293,y:788,c:"RED",dir:"R"},{x:293,y:802,c:"YLW",dir:"R"}],
+      {x:322,y:788,inDir:"L"}, [[322,788],[336,788]], {x:336,y:788,inDir:"R"},
+      [{x:362,y:774,c:"BLK",dir:"L"},{x:362,y:788,c:"RED",dir:"L"},{x:362,y:802,c:"YLW",dir:"L"}],
+      {x:388,y:718,count:"3W",spec:"24G · 1,350mm"}
+    ),
+    smoothSingle("H-CPAP-PWM", [[474,774],[519,774]], "YLW", 2.6),
+    smoothSingle("H-CPAP-PWM", [[474,790],[519,790]], "BLK", 2.4),
+    smoothBundle("H-CPAP-3PH-EXT",
+      [{x:837,y:674,c:"RED",dir:"R"},{x:837,y:694,c:"YLW",dir:"R"},{x:837,y:714,c:"BLK",dir:"R"}],
+      {x:882,y:694,inDir:"L"}, [[882,694],[974,694]], {x:974,y:694,inDir:"R"},
+      [{x:1029,y:674,c:"RED",dir:"L"},{x:1029,y:694,c:"YLW",dir:"L"},{x:1029,y:714,c:"BLK",dir:"L"}],
+      {x:930,y:650,count:"3W",spec:"20G · 450mm"}
+    ),
+  ];
+
+  return hdr + s3Wires.join("") + loadCells + estopRef + rpiStack + rightTargets + cpapBand + _topLayer.join("");
+}
+
+// ============================================================================
+// SHEET 4: QUADRANT CORNER BAY (×4 COPIES — REV 7.6 R3 SAFE XHP-3, 1640 x 980)
+// ============================================================================
+function buildS4() {
+  _topLayer = [];
+  const isQ1 = (activeQuad === "Q1"), isQ4 = (activeQuad === "Q4");
+  const auxInfo = {
+    Q1: { on:true,  hdr:"Q1 SKR AUX · ACTIVE (Bed + N-CPAP)", l1:"HE0 (PB3) → Omron G3NB via E-Stop (820mm)", l2:"THB (PA1, XH2) → Bed 100K NTC (600mm Stock)", l3:"SERVOS (3W) → BSS138 5V N-CPAP (1,350mm)", bid:"H-CPAP-PWM", cols:["RED","BLK","WHT","GRY","RED","BLK","YLW"] },
+    Q2: { on:false, hdr:"Q2 SKR AUX · UNUSED (REMOVE 120Ω!)", l1:"HE0, THB & SERVOS left open on Q2", l2:"Remove 120 Ω CAN resistor on Q2 SKR!", l3:"Core corner harness 100% identical to Q1–Q4", bid:"H-Q1-AUX", cols:[] },
+    Q3: { on:true,  hdr:"Q3 SKR AUX · ACTIVE (S-CPAP BSS138)", l1:"SERVOS (3W: +5V/GND/PE5) → BSS138 5V (1.35m)", l2:"Unlocks 100% CPAP static pressure (2.80 kPa)", l3:"Remove 120 Ω CAN resistor on Q3 SKR!", bid:"H-CPAP-PWM", cols:["RED","BLK","YLW"] },
+    Q4: { on:false, hdr:"Q4 SKR AUX · CAN END NODE (120Ω!)",   l1:"HE0, THB & SERVOS left open on Q4", l2:"KEEP 120 Ω CAN resistor active on Q4 (=60Ω bus)", l3:"Core corner harness 100% identical to Q1–Q4", bid:"H-Q1-AUX", cols:[] },
+  }[activeQuad];
+
+  const hdr = `
+    <rect x="18" y="12" width="1604" height="24" rx="2" fill="#fff7ed" stroke="#fdba74"/>
+    <text x="30" y="28" fill="#9a3412" font-family="Consolas,monospace" font-size="11.8" font-weight="700">SHEET 4 · ${activeQuad} CORNER MODULE — BTT SKR 3 EZ V1.0 · EXACT CAD LENGTHS · SAFE XHP-3 PIN 1 (+5V) EMPTY ON X/Y/Z STOPS!</text>
+  `;
+
+  function motorCard(x, title, sub, lenTxt, accent) {
+    const y = 48, w = 286, h = 136;
+    const pins = [{n:"1:A+",c:"BLK"},{n:"2:NC",c:null},{n:"3:B+",c:"RED"},{n:"4:A-",c:"GRN"},{n:"5:NC",c:null},{n:"6:B-",c:"BLU"}];
+    const pHtml = pins.map((p,i)=>{
+      const px = x + 38 + i * 40, nc = !p.c, c = nc ? null : WCOL[p.c];
+      return `<rect x="${px-18}" y="${y+h-24}" width="36" height="20" rx="2" fill="${nc?'#f1f5f9':c.hex}" stroke="${nc?'#cbd5e1':(c.stroke||c.hex)}"/>
+              <text x="${px}" y="${y+h-10}" text-anchor="middle" fill="${nc?'#94a3b8':c.text}" font-family="Consolas,monospace" font-size="10" font-weight="700">${p.n}</text>`;
+    }).join("");
+    return `
+      <g>
+        <rect x="${x}" y="${y}" width="${w}" height="${h}" rx="4" fill="#ffffff" stroke="#334155" stroke-width="1.5"/>
+        <rect x="${x}" y="${y}" width="${w}" height="24" rx="3" fill="#1e293b"/>
+        <rect x="${x}" y="${y}" width="6" height="${h}" fill="${accent}"/>
+        <text x="${x+14}" y="${y+16}" fill="#fff" font-family="Consolas,monospace" font-size="11.2" font-weight="700">${esc(title)}</text>
+        <polygon points="${x+22},${y+36} ${x+58},${y+36} ${x+66},${y+44} ${x+66},${y+80} ${x+58},${y+88} ${x+22},${y+88} ${x+14},${y+80} ${x+14},${y+44}" fill="#27272a" stroke="#52525b"/>
+        <circle cx="${x+40}" cy="${y+62}" r="13" fill="#cbd5e1" stroke="#475569"/><circle cx="${x+40}" cy="${y+62}" r="4" fill="#475569"/>
+        <text x="${x+76}" y="${y+52}" fill="#0f172a" font-family="Segoe UI,sans-serif" font-size="11.8" font-weight="700">${esc(sub)}</text>
+        ${termTag(x+164, y+72, lenTxt)}
+        <text x="${x+76}" y="${y+94}" fill="#475569" font-family="Consolas,monospace" font-size="10">PHR-6↔XHP-4 (Crossed 1-4-3-6)</text>
+        ${pHtml}
+      </g>`;
+  }
+
+  const motors =
+    motorCard(22,   "M1 · MOTOR_X (48V)",   "17HS16-2004S1 · L-Gantry N", "1,200mm (1,067mm CAD!)", "#ea580c") +
+    motorCard(348,  "M2 · MOTOR_Y (48V)",   "17HS16-2004S1 · L-Gantry E", "1,200mm (1,067mm CAD!)", "#ea580c") +
+    motorCard(682,  "M3 · MOTOR_Z_N (24V)", "17HS4401 · Direct T8×8",     "460mm (323mm CAD)",      "#0f766e") +
+    motorCard(1008, "M4 · MOTOR_Z_E (24V)", "17HS4401 · Direct T8×8",     "720mm (594mm CAD)",      "#0f766e") +
+    motorCard(1334, "M5 · MOTOR_E (24V)",   "17HS4401 + BMG 3:1 Top",     "1,080mm (918mm CAD)",    "#0f766e");
+
+  const hdrX = [530, 648, 768, 888, 1008];
+  const hdrL = ["XM (PD4/PD3)","YM (PA15/PA8)","ZMA (PE2/PE3)","E0M (PD15/14)","E1M (PD11/10)"];
+  const topPlugs = hdrX.map((hx,i)=>`
+    ${drawJst(hx, 344, 4, "h", 13, "")}
+    ${pinFlag(hx-19.5, 366, "A+", "BLK", "center", 18)} ${pinFlag(hx-6.5,  366, "A-", "GRN", "center", 18)}
+    ${pinFlag(hx+6.5,  366, "B+", "RED", "center", 18)} ${pinFlag(hx+19.5, 366, "B-", "BLU", "center", 18)}
+    <text x="${hx}" y="390" text-anchor="middle" fill="#e2e8f0" font-family="Consolas,monospace" font-size="10.2" font-weight="700">${hdrL[i]}</text>
+  `).join("");
+
+  const mcu = `
+    <g>
+      <rect x="454" y="332" width="656" height="418" rx="6" fill="#1e2228" stroke="#0f172a" stroke-width="2"/>
+      ${[[476,354],[1088,354],[476,728],[1088,728]].map(([cx,cy])=>`<circle cx="${cx}" cy="${cy}" r="8" fill="#fff" stroke="#d4ae48" stroke-width="2.5"/>`).join("")}
+      ${topPlugs}
+      <rect x="442" y="408" width="54" height="36" rx="2" fill="#e2e8f0" stroke="#475569" stroke-width="1.4"/>
+      <text x="469" y="430" text-anchor="middle" fill="#0f172a" font-family="Consolas,monospace" font-size="11.2" font-weight="700">USB-B</text>
+      <text x="506" y="423" fill="#ffffff" font-family="Consolas,monospace" font-size="12.5" font-weight="700">BIGTREETECH SKR 3 EZ V1.0 · ${activeQuad}</text>
+      <text x="506" y="440" fill="#38bdf8" font-family="Consolas,monospace" font-size="10.2">STM32H723/H743 · 109.7×98 mm · USB-PWR OFF · ${isQ4 ? 'KEEP 120Ω CAN TERM' : 'REMOVE 120Ω CAN TERM!'}</text>
+      ${drawJst(456, 616, 4, "v", 12, "")}
+      ${pinFlag(470, 598, "CAN", "YLW", "left", 34)}
+      ${pinFlag(470, 614, "P3:PC0", "BLU", "left", 42)}
+      ${pinFlag(470, 630, "GND", "BLK", "left", 34)}
+      <text x="518" y="618" fill="#fde047" font-family="Consolas,monospace" font-size="9.2" font-weight="700">CAN+Z</text>
+
+      ${[{x:482,t:"EZ5160 X",cs:"CS:PD5"},{x:602,t:"EZ5160 Y",cs:"CS:PD0"}].map(d=>`
+        <rect x="${d.x}" y="460" width="110" height="118" rx="2" fill="#cbd5e1" stroke="#64748b"/>
+        ${[0,1,2,3,4,5].map(k=>`<line x1="${d.x+10+k*18}" y1="464" x2="${d.x+10+k*18}" y2="500" stroke="#64748b" stroke-width="2"/>`).join("")}
+        <rect x="${d.x+5}" y="504" width="100" height="68" rx="2" fill="#1e293b"/>
+        <text x="${d.x+55}" y="521" text-anchor="middle" fill="#fff" font-family="Consolas,monospace" font-size="12" font-weight="700">${d.t}</text>
+        <text x="${d.x+55}" y="536" text-anchor="middle" fill="#fdba74" font-family="Consolas,monospace" font-size="10">48V · 2A · R=0.075</text>
+        <text x="${d.x+55}" y="550" text-anchor="middle" fill="#94a3b8" font-family="Consolas,monospace" font-size="9.6">${d.cs} (SPI)</text>
+        <rect x="${d.x+9}" y="555" width="92" height="14" rx="1.5" fill="#dc2626"/>
+        <text x="${d.x+55}" y="565" text-anchor="middle" fill="#fff" font-family="Consolas,monospace" font-size="9.2" font-weight="700">RED: 48V MOT</text>
+      `).join("")}
+      ${[{x:726,a:"Z_N (Z)",u:"UART:PE1"},{x:826,a:"Z_E (E0)",u:"UART:PC6"},{x:926,a:"E (E1)",u:"UART:PD9"}].map(d=>`
+        <rect x="${d.x}" y="464" width="92" height="114" rx="2" fill="#ea580c" stroke="#7c2d12"/>
+        ${[0,1,2,3,4].map(k=>`<line x1="${d.x+10+k*18}" y1="468" x2="${d.x+10+k*18}" y2="502" stroke="#9a3412" stroke-width="2"/>`).join("")}
+        <rect x="${d.x+5}" y="506" width="82" height="66" rx="2" fill="#1e293b"/>
+        <text x="${d.x+46}" y="522" text-anchor="middle" fill="#fff" font-family="Consolas,monospace" font-size="11" font-weight="700">EZ2209</text>
+        <text x="${d.x+46}" y="536" text-anchor="middle" fill="#fde047" font-family="Consolas,monospace" font-size="9.8">${d.a}</text>
+        <text x="${d.x+46}" y="549" text-anchor="middle" fill="#94a3b8" font-family="Consolas,monospace" font-size="9.2">${d.u}</text>
+        <rect x="${d.x+7}" y="555" width="78" height="14" rx="1.5" fill="#2563eb"/>
+        <text x="${d.x+46}" y="565" text-anchor="middle" fill="#fff" font-family="Consolas,monospace" font-size="9.2" font-weight="700">BLUE: 24V</text>
+      `).join("")}
+      <text x="735" y="596" text-anchor="middle" fill="#94a3b8" font-family="Consolas,monospace" font-size="9.8">TMC SPI: MISO=PE15 · MOSI=PE13 · SCLK=PE14 · ZMB Socket EMPTY</text>
+
+      <text x="563" y="692" text-anchor="middle" fill="#4ade80" font-family="Consolas,monospace" font-size="10.8" font-weight="700">MOT-PWR (48V·16G)</text>
+      ${pinFlag(536, 712, "+48V", "ORG", "center", 42)} ${pinFlag(590, 712, "0V", "BLK", "center", 42)}
+      ${drawPhoenix(563, 742, 2, "h", "#16a34a", "#14532d", 54)}
+
+      <text x="720" y="692" text-anchor="middle" fill="#93c5fd" font-family="Consolas,monospace" font-size="10.8" font-weight="700">POWER (Twin 16G)</text>
+      ${pinFlag(693, 712, "+24V", "RED", "center", 42)} ${pinFlag(747, 712, "0V", "BLK", "center", 42)}
+      ${drawPhoenix(720, 742, 2, "h", "#2563eb", "#1e3a8a", 54)}
+
+      <!-- Right-Edge SKR 3 EZ Headers (Zero-Crossing Grouped: HB/TH0/FAN0 -> Toolhead, FAN1 -> Door Fan, X/Y-STOP -> Omron!) -->
+      <text x="1068" y="424" text-anchor="middle" fill="#fef08a" font-family="Consolas,monospace" font-size="9.2" font-weight="700">HB:PD7 (10A)</text>
+      ${drawPhoenix(1108, 444, 2, "v", "#2563eb", "#1e3a8a", 16)} ${pinFlag(1094, 436, "HB+", "RED", "right", 44)} ${pinFlag(1094, 452, "HB-", "ORG", "right", 44)}
+      ${drawJst(1108, 492, 2, "v", 14, "")} ${pinFlag(1094, 485, "PA2",  "WHT", "right", 44)} ${pinFlag(1094, 499, "TH0",  "GRY", "right", 44)}
+      ${drawJst(1108, 534, 2, "v", 14, "")} ${pinFlag(1094, 527, "FN0+", "YLW", "right", 44)} ${pinFlag(1094, 541, "PB7-", "BLK", "right", 44)}
+      ${drawJst(1108, 614, 2, "v", 14, "")} ${pinFlag(1094, 607, "FN1+", "RED", "right", 44)} ${pinFlag(1094, 621, "PB6-", "BLK", "right", 44)}
+      ${drawJst(1108, 706, 3, "v", 12, "")}
+      ${emptyPinFlag(1094, 694, "P1:+5V", "right", 48)}
+      ${pinFlag(1094, 706, "P2:GND", "BLK", "right", 48)}
+      ${pinFlag(1094, 718, "P3:PC1/3","GRN", "right", 52)}
+      ${drawJst(964, 744, 4, "h", 12, "")} <text x="964" y="726" text-anchor="middle" fill="${auxInfo.on ? '#fdba74' : '#64748b'}" font-family="Consolas,monospace" font-size="9.5" font-weight="700">HE0/THB/SERVOS</text>
+
+      <rect x="22" y="832" width="942" height="96" rx="3" fill="#fff7ed" stroke="#d95a11" stroke-width="1.4"/>
+      <text x="36" y="853" fill="#c2410c" font-family="Consolas,monospace" font-size="11.2" font-weight="700">${activeQuad} SKR 3 EZ REV 7.6 R3 BENCH CHECKS (MANDATORY BEFORE POWER-ON!)</text>
+      <text x="36" y="873" fill="#0f172a" font-family="Segoe UI,sans-serif" font-size="11.5">1. Jumpers: X &amp; Y = RED 48V MOT-PWR · Z, E0, E1 = BLUE 24V MAIN (48V fries EZ2209!). Leave ZMB empty + ALL DIAG OFF.</text>
+      <text x="36" y="892" fill="#dc2626" font-family="Segoe UI,sans-serif" font-size="11.5" font-weight="700">2. SAFE XHP-3 PINOUT: Official silkscreen is P1=+5V | P2=GND | P3=SIG — LEAVE PIN 1 (+5V) EMPTY on X-STOP, Y-STOP &amp; Z-STOP!</text>
+      <text x="36" y="911" fill="#0f172a" font-family="Segoe UI,sans-serif" font-size="11.5">3. CAN Termination: ${isQ4 ? 'Q4 is the FAR END — KEEP 120 Ω active!' : 'REMOVE/DESOLDER 120 Ω CAN resistor on ' + activeQuad + ' (keep ONLY Spine HAT + Q4 → 60 Ω!).'}</text>
+    </g>`;
+
+  const leftRefs = `
+    <g>
+      <rect x="22" y="382" width="268" height="84" rx="3" fill="${isQ1 ? '#eff6ff' : '#f8fafc'}" stroke="${isQ1 ? '#2563eb' : '#94a3b8'}" stroke-width="1.5"/>
+      <text x="34" y="404" fill="${isQ1 ? '#1d4ed8' : '#64748b'}" font-family="Consolas,monospace" font-size="11.2" font-weight="700">${isQ1 ? 'REF: RPi 4B USB (600mm)' : 'NO USB CABLE NEEDED!'}</text>
+      <text x="34" y="424" fill="#0f172a" font-family="Consolas,monospace" font-size="10.2">${isQ1 ? 'ONLY Q1 uses RA USB Type-B!' : activeQuad + ' runs purely on CAN (PB8/PB9)'}</text>
+      ${termTag(130, 448, isQ1 ? "600mm RIGHT-ANGLE USB TYPE-B" : "USB-B UNUSED ON " + activeQuad)}
+      ${isQ1 ? `<rect x="278" y="414" width="32" height="24" rx="2" fill="#e2e8f0" stroke="#2563eb"/><text x="294" y="430" text-anchor="middle" fill="#1d4ed8" font-family="Consolas,monospace" font-size="9.5" font-weight="700">USB</text>` : ""}
+    </g>
+    <g>
+      <rect x="22" y="494" width="268" height="122" rx="3" fill="#faf5ff" stroke="#9333ea" stroke-width="1.5"/>
+      <text x="34" y="516" fill="#7e22ce" font-family="Consolas,monospace" font-size="11.2" font-weight="700">REF: SPINE CAN_${activeQuad} (S3)</text>
+      <text x="34" y="536" fill="#0f172a" font-family="Consolas,monospace" font-size="10.2">880mm · CAN H/L + Z_PROBE</text>
+      <text x="34" y="552" fill="#dc2626" font-family="Consolas,monospace" font-size="9.5" font-weight="700">Z-STOP P3 ONLY (P1/P2 EMPTY)</text>
+      ${drawMolex(290, 566, 4, "v", 12, "micro")}
+      ${pinFlag(276, 548, "CANH", "YLW", "right", 40)} ${pinFlag(276, 562, "CANL", "GRN", "right", 40)}
+      ${pinFlag(276, 576, "PC0",  "BLU", "right", 40)} ${pinFlag(276, 590, "GND",  "BLK", "right", 40)}
+      ${termTag(134, 602, "880mm · 4P MICRO-FIT 3.0")}
+    </g>
+    <g>
+      <rect x="22" y="636" width="268" height="170" rx="3" fill="#fff7ed" stroke="#ea580c" stroke-width="1.6"/>
+      <text x="34" y="658" fill="#c2410c" font-family="Consolas,monospace" font-size="11.2" font-weight="700">REF: SPINE HAT PWR_${activeQuad} (S2)</text>
+      <text x="34" y="678" fill="#0f172a" font-family="Consolas,monospace" font-size="10.2">ONE 6P Mini-Fit Jr. (680mm)</text>
+      <text x="34" y="694" fill="#475569" font-family="Consolas,monospace" font-size="9.8">48V (1×16G) + 24V (2×16G)</text>
+      <text x="34" y="712" fill="#15803d" font-family="Consolas,monospace" font-size="9.8" font-weight="700">Onboard 7A Nano2 + 15A 5×20mm</text>
+      ${drawMolex(290, 732, 4, "v", 16, "mini")}
+      ${pinFlag(276, 708, "+48V", "ORG", "right", 42)} ${pinFlag(276, 724, "0V48", "BLK", "right", 42)}
+      ${pinFlag(276, 744, "+24V", "RED", "right", 42)} ${pinFlag(276, 760, "0V24", "BLK", "right", 42)}
+      ${termTag(144, 792, "680mm · 6P MINI-FIT JR (4.2mm)")}
+    </g>`;
+
+  const rightCards = `
+    <g>
+      <rect x="1296" y="328" width="322" height="224" rx="4" fill="#ffffff" stroke="#dc2626" stroke-width="1.6"/>
+      <rect x="1296" y="328" width="322" height="24" rx="2" fill="#dc2626"/>
+      <text x="1308" y="344" fill="#fff" font-family="Consolas,monospace" font-size="10.8" font-weight="700">TOOLHEAD BREAKOUT PCB (~3g · 1,500mm)</text>
+      ${drawMolex(1296, 444, 6, "v", 24, "micro")}
+      ${pinFlag(1312, 380, "P1:HB+", "RED", "left", 48)} <text x="1366" y="384" fill="#991b1b" font-family="Consolas,monospace" font-size="10.2" font-weight="700">CHC XL 128W (Stock HX3001!)</text>
+      ${pinFlag(1312, 402, "P2:HB-", "ORG", "left", 48)} <text x="1366" y="406" fill="#9a3412" font-family="Consolas,monospace" font-size="9.6">18G PTFE (0.28V@3.5A/0.42V@5.3A)</text>
+      ${pinFlag(1312, 432, "P3:NTC", "WHT", "left", 48)} <text x="1366" y="436" fill="#0f172a" font-family="Consolas,monospace" font-size="10.2">PT1000/NTC (Stock XH2!)</text>
+      ${pinFlag(1312, 454, "P4:GND", "GRY", "left", 48)} <text x="1366" y="458" fill="#64748b" font-family="Consolas,monospace" font-size="9.8">1,367mm CAD + 133mm Slack</text>
+      ${pinFlag(1312, 488, "P5:24V", "YLW", "left", 48)} <text x="1366" y="492" fill="#0f172a" font-family="Consolas,monospace" font-size="10.2" font-weight="700">2510 Fan (Stock XH2 Plug!)</text>
+      ${pinFlag(1312, 510, "P6:FN-", "BLK", "left", 48)} <text x="1366" y="514" fill="#475569" font-family="Consolas,monospace" font-size="9.8">Genuine 43030-0038 18G P1/2!</text>
+      <rect x="1560" y="370" width="44" height="56" rx="3" fill="#0d9488" stroke="#115e59" opacity="0.88"/>
+      <polygon points="1570,426 1594,426 1586,454 1578,454" fill="#d97706" stroke="#92400e"/>
+      <text x="1582" y="402" text-anchor="middle" fill="#fff" font-family="Consolas,monospace" font-size="10" font-weight="700">CHC</text>
+      ${termTag(1456, 538, "1,500mm · 6P MICRO-FIT 3.0")}
+    </g>
+
+    <g>
+      <rect x="1296" y="572" width="322" height="84" rx="4" fill="#ffffff" stroke="#ca8a04" stroke-width="1.5"/>
+      ${drawJst(1296, 614, 2, "v", 18, "")}
+      ${pinFlag(1310, 604, "+24V", "RED", "left", 40)} <text x="1358" y="604" fill="#0f172a" font-family="Consolas,monospace" font-size="11.2" font-weight="700">4010 MCU Bay Door Fan</text>
+      ${pinFlag(1310, 624, "FN1-", "BLK", "left", 40)} <text x="1358" y="622" fill="#475569" font-family="Consolas,monospace" font-size="10">100mm Loop · Blows Inward!</text>
+      <circle cx="1580" cy="614" r="25" fill="#27272a" stroke="#52525b"/><circle cx="1580" cy="614" r="9" fill="#ea580c"/>
+      ${termTag(1448, 642, "100mm · STOCK JST-XH 2P")}
+    </g>
+
+    <g>
+      <rect x="1296" y="676" width="322" height="128" rx="4" fill="#faf5ff" stroke="#9333ea" stroke-width="1.5"/>
+      <text x="1310" y="696" fill="#7e22ce" font-family="Consolas,monospace" font-size="11" font-weight="700">2× OMRON D2F-L (1,300mm · NC)</text>
+      ${pinFlag(1306, 718, "X:COM", "BLK", "left", 46)} ${pinFlag(1306, 738, "X:NC", "GRN", "left", 46)}
+      <rect x="1364" y="710" width="60" height="30" rx="2" fill="#18181b"/><line x1="1368" y1="710" x2="1420" y2="702" stroke="#94a3b8" stroke-width="2"/>
+      <text x="1394" y="729" text-anchor="middle" fill="#fff" font-family="Consolas,monospace" font-size="10" font-weight="700">X_MAX</text>
+      <text x="1434" y="724" fill="#dc2626" font-family="Consolas,monospace" font-size="9.8" font-weight="700">P1 (+5V) EMPTY!</text>
+      <text x="1434" y="739" fill="#6b21a8" font-family="Consolas,monospace" font-size="10.2">Klipper: ^!PC1</text>
+
+      ${pinFlag(1306, 764, "Y:COM", "BLK", "left", 46)} ${pinFlag(1306, 784, "Y:NC", "GRN", "left", 46)}
+      <rect x="1364" y="756" width="60" height="30" rx="2" fill="#18181b"/><line x1="1368" y1="756" x2="1420" y2="748" stroke="#94a3b8" stroke-width="2"/>
+      <text x="1394" y="775" text-anchor="middle" fill="#fff" font-family="Consolas,monospace" font-size="10" font-weight="700">Y_MAX</text>
+      <text x="1434" y="770" fill="#6b21a8" font-family="Consolas,monospace" font-size="10.2">Klipper: ^!PC3</text>
+      ${termTag(1516, 792, "1,300mm · SOLDER+HS")}
+    </g>
+
+    <g>
+      <rect x="1296" y="824" width="322" height="104" rx="4" fill="${auxInfo.on ? '#fff7ed' : '#f8fafc'}" stroke="${auxInfo.on ? '#d95a11' : '#94a3b8'}" stroke-width="1.5"/>
+      <text x="1310" y="845" fill="${auxInfo.on ? '#c2410c' : '#64748b'}" font-family="Consolas,monospace" font-size="11" font-weight="700">${esc(auxInfo.hdr)}</text>
+      <text x="1310" y="866" fill="#0f172a" font-family="Consolas,monospace" font-size="10">${esc(auxInfo.l1)}</text>
+      <text x="1310" y="884" fill="#334155" font-family="Consolas,monospace" font-size="10">${esc(auxInfo.l2)}</text>
+      <text x="1310" y="902" fill="#64748b" font-family="Consolas,monospace" font-size="10">${esc(auxInfo.l3)}</text>
+      ${auxInfo.on ? drawJst(1296, 876, 3, "v", 12, "") : ""}
+    </g>`;
+
+  function motorHarness(bid, mx, hx, midY, tagX, spec) {
+    return smoothBundle(bid,
+      [{x:mx+38,y:184,c:"BLK",dir:"D"},{x:mx+118,y:184,c:"RED",dir:"D"},{x:mx+158,y:184,c:"GRN",dir:"D"},{x:mx+238,y:184,c:"BLU",dir:"D"}],
+      {x:mx+140,y:214,inDir:"U"}, [[mx+140,214],[mx+140,midY],[hx,midY],[hx,294]], {x:hx,y:294,inDir:"D"},
+      [{x:hx-19.5,y:335,c:"BLK",dir:"U"},{x:hx-6.5,y:335,c:"GRN",dir:"U"},{x:hx+6.5,y:335,c:"RED",dir:"U"},{x:hx+19.5,y:335,c:"BLU",dir:"U"}],
+      {x:tagX,y:midY,count:"4W",spec:spec}
+    );
+  }
+
+  const s4Wires = [
+    motorHarness("H-Q-STEP-XY", 22,   530, 250, 342, "1,200mm (X)"),
+    motorHarness("H-Q-STEP-XY", 348,  648, 224, 566, "1,200mm (Y)"),
+    motorHarness("H-Q-STEP-ZN", 682,  768, 266, 794, "460mm (Z_N)"),
+    motorHarness("H-Q-STEP-ZE", 1008, 888, 224, 1020,"720mm (Z_E)"),
+    motorHarness("H-Q-STEP-E",  1334, 1008,266, 1244,"1,080mm (BMG)"),
+
+    isQ1 ? smoothSingle("H-USB-Q1", [[310,426],[442,426]], "BLU", 3.4) : "",
+    smoothBundle("H-QUAD-CAN",
+      [{x:299,y:548,c:"YLW",dir:"R"},{x:299,y:562,c:"GRN",dir:"R"},{x:299,y:576,c:"BLU",dir:"R"},{x:299,y:590,c:"BLK",dir:"R"}],
+      {x:344,y:569,inDir:"L"}, [[344,569],[378,569],[378,616],[420,616]], {x:420,y:616,inDir:"R"},
+      [{x:447,y:598,c:"YLW",dir:"L"},{x:447,y:606,c:"GRN",dir:"L"},{x:447,y:616,c:"BLU",dir:"L"},{x:447,y:630,c:"BLK",dir:"L"}],
+      {x:370,y:524,count:"4W",spec:"880mm CAN+PRB"}
+    ),
+    smoothBundle("H-QUAD-PWR",
+      [{x:300,y:708,c:"ORG",dir:"R"},{x:300,y:724,c:"BLK",dir:"R"},{x:300,y:744,c:"RED",dir:"R"},{x:300,y:760,c:"BLK",dir:"R"}],
+      {x:368,y:734,inDir:"L"}, [[368,734],[410,734],[410,798],[642,798],[642,774]], {x:642,y:774,inDir:"D"},
+      [{x:536,y:753,c:"ORG",dir:"D"},{x:590,y:753,c:"BLK",dir:"D"},{x:693,y:753,c:"RED",dir:"D"},{x:747,y:753,c:"BLK",dir:"D"}],
+      {x:512,y:798,count:"6W",spec:"680mm MINI-FIT",cols:["ORG","BLK","RED","RED","BLK","BLK"]}
+    ),
+
+    smoothBundle("H-Q-UMB",
+      [{x:1117,y:436,c:"RED",dir:"R"},{x:1117,y:452,c:"ORG",dir:"R"},{x:1117,y:485,c:"WHT",dir:"R"},{x:1117,y:499,c:"GRY",dir:"R"},{x:1117,y:527,c:"YLW",dir:"R"},{x:1117,y:541,c:"BLK",dir:"R"}],
+      {x:1168,y:488,inDir:"L"}, [[1168,488],[1202,488],[1202,444],[1238,444]], {x:1238,y:444,inDir:"R"},
+      [{x:1286,y:380,c:"RED",dir:"L"},{x:1286,y:402,c:"ORG",dir:"L"},{x:1286,y:432,c:"WHT",dir:"L"},{x:1286,y:454,c:"GRY",dir:"L"},{x:1286,y:488,c:"YLW",dir:"L"},{x:1286,y:510,c:"BLK",dir:"L"}],
+      {x:1202,y:366,count:"6W",spec:"1,500mm PTFE"}
+    ),
+    smoothBundle("H-Q-FAN4010",
+      [{x:1117,y:607,c:"RED",dir:"R"},{x:1117,y:621,c:"BLK",dir:"R"}],
+      {x:1168,y:614,inDir:"L"}, [[1168,614],[1246,614]], {x:1246,y:614,inDir:"R"},
+      [{x:1287,y:604,c:"RED",dir:"L"},{x:1287,y:624,c:"BLK",dir:"L"}],
+      {x:1208,y:578,count:"2W",spec:"100mm FAN1"}
+    ),
+    smoothBundle("H-Q-ENDSTOP",
+      [{x:1117,y:706,c:"BLK",dir:"R"},{x:1117,y:718,c:"GRN",dir:"R"}],
+      {x:1168,y:712,inDir:"L"}, [[1168,712],[1204,712],[1204,750],[1246,750]], {x:1246,y:750,inDir:"R"},
+      [{x:1296,y:718,c:"BLK",dir:"L"},{x:1296,y:738,c:"GRN",dir:"L"},{x:1296,y:764,c:"BLK",dir:"L"},{x:1296,y:784,c:"GRN",dir:"L"}],
+      {x:1208,y:814,count:"2W×2",spec:"1,300mm NC"}
+    ),
+    auxInfo.on ? smoothBundle(auxInfo.bid,
+      auxInfo.cols.map((c,i)=>({x:946 + i * (36 / Math.max(auxInfo.cols.length-1,1)), y:753, c, dir:"D"})),
+      {x:1084,y:876,inDir:"L"}, [[1084,876],[1238,876]], {x:1238,y:876,inDir:"R"},
+      auxInfo.cols.map((c,i)=>({x:1287,y:862 + i * (28 / Math.max(auxInfo.cols.length-1,1)), c, dir:"L"})),
+      {x:1160,y:912,count:`${auxInfo.cols.length}W`,spec:`${activeQuad} AUX (1.35m)`}
+    ) : "",
+  ];
+
+  return hdr + s4Wires.join("") + motors + mcu + leftRefs + rightCards + _topLayer.join("");
+}
+
+// ============================================================================
+// RENDER, CONTEXT CONTROLS, INSPECTOR, SCHEDULE & PAN/ZOOM
+// ============================================================================
+function updateCtxControls() {
+  const box = document.getElementById("ctx-controls");
+  if (curSheet === "s0" || curSheet === "s2") {
+    box.innerHTML = `<span style="font-family:var(--vm-font-mono);font-size:11px;color:#475569;margin-right:3px">BUILD PHASE:</span>
+      <button class="${pilotMode==='full'?'sub-active':''}" onclick="setPilot('full')">Full 4-Quadrant</button>
+      <button class="${pilotMode==='pilot'?'sub-active':''}" onclick="setPilot('pilot')">Phase-1 · Q1 Solo Pilot</button>`;
+  } else if (curSheet === "s4") {
+    box.innerHTML = `<span style="font-family:var(--vm-font-mono);font-size:11px;color:#475569;margin-right:3px">INSTANCE:</span>
+      ${["Q1","Q2","Q3","Q4"].map(q=>`<button class="${activeQuad===q?'sub-active':''}" onclick="setQuad('${q}')">${q}${q==='Q1'?' (USB-B+Bed+CPAP-N)':(q==='Q3'?' (CPAP-S)':(q==='Q4'?' (120Ω End)':''))}</button>`).join("")}`;
+  } else {
+    box.innerHTML = "";
+  }
+}
+
+function render() {
+  updateCtxControls();
+  const isSched = (curSheet === "s5");
+  document.getElementById("canvas-pane").style.display = isSched ? "none" : "block";
+  document.getElementById("inspector").style.display = isSched ? "none" : "flex";
+  document.getElementById("zoom-tools").style.display = isSched ? "none" : "flex";
+  document.getElementById("schedule-pane").classList.toggle("visible", isSched);
+  if (isSched) { renderSchedule(); return; }
+  const svg = document.getElementById("diagram-svg");
+  if (curSheet === "s0") svg.innerHTML = buildS0();
+  else if (curSheet === "s1") svg.innerHTML = buildS1();
+  else if (curSheet === "s2") svg.innerHTML = buildS2();
+  else if (curSheet === "s3") svg.innerHTML = buildS3();
+  else if (curSheet === "s4") svg.innerHTML = buildS4();
+  applyVB();
+}
+
+function applyVB() { document.getElementById("diagram-svg").setAttribute("viewBox", `${vb.x} ${vb.y} ${vb.w} ${vb.h}`); }
+
+function setSheet(s) {
+  curSheet = s;
+  ["s0","s1","s2","s3","s4","s5"].forEach(k => document.getElementById(`tab-${k}`).classList.toggle("active", k === s));
+  if (s !== "s5") { vb = { ...VB_BASE[s] }; }
+  render();
+  if (!selId) renderDefaultInsp();
+}
+function setPilot(m) { pilotMode = m; render(); }
+function setQuad(q) { activeQuad = q; render(); }
+function openQuad(q) { activeQuad = q; setSheet("s4"); }
+
+function selectBundle(bid, evt) {
+  if (evt) evt.stopPropagation();
+  selId = bid;
+  render();
+  renderBundleInsp(bid);
+}
+
+function renderDefaultInsp() {
+  document.getElementById("insp-tag").textContent = "BUILD GUIDE";
+  document.getElementById("insp-body").innerHTML = `
+    <div>
+      <h3 class="insp-title">Quadrinator Wiring Guide</h3>
+      <div class="insp-sub">Click any braided sleeve, wire, or tag to inspect its cut length, wire gauge, connector pinout, and build notes.</div>
+    </div>
+    <div class="callout crit">
+      <strong>BEFORE YOU POWER ON</strong>
+      1. <b>Driver Voltage Jumpers:</b> Set <b>X &amp; Y</b> jumpers to <b>RED (48V)</b> and <b>Z, E0 &amp; E1</b> to <b>BLUE (24V)</b> — 48V will destroy the 24V EZ2209 drivers.<br/><br/>
+      2. <b>Leave Endstop Pin 1 Empty:</b> On X-Stop, Y-Stop, and Z-Stop, leave <b>Pin 1 (+5V) empty</b> so a closed switch can never short +5V to ground.<br/><br/>
+      3. <b>CAN Termination (60 Ω):</b> Remove the 120 Ω resistor on <b>Q1, Q2 &amp; Q3</b> (keep it only on the Spine HAT and <b>Q4</b>); verify <b>60 Ω</b> unpowered across CAN-H/L.<br/><br/>
+      4. <b>AC Bed &amp; CPAP Safety:</b> Bolt the Omron SSR to the 3 mm Al tray with thermal paste, <b>crimp</b> (never solder) the 125°C thermal fuse, and wire CPAP speed through the inline 3.3→5V shifter.
+    </div>
+    <div style="font-size:11.5px;color:#475569">Use the top tabs to switch between the full-machine overview, subsystem bench sheets, and the searchable 25-harness cut schedule.</div>`;
+}
+
+function renderBundleInsp(bid) {
+  const h = LINKS[bid];
+  if (!h) return renderDefaultInsp();
+  document.getElementById("insp-tag").textContent = `${h.id} (${h.qty})`;
+  const rows = h.rows.map(r => {
+    const c = WCOL[r.c] || WCOL.BLK;
+    const st = c.pe ? "background:repeating-linear-gradient(90deg,#16a34a 0 4px,#facc15 4px 8px)" : `background:${c.hex}`;
+    return `<tr><td><span class="wdot" style="${st}"></span><b>${esc(c.name)}</b></td><td>${esc(r.a)}</td><td>${esc(r.b)}</td></tr>`;
+  }).join("");
+  document.getElementById("insp-body").innerHTML = `
+    <div>
+      <h3 class="insp-title">${esc(h.title)}</h3>
+      <div class="insp-sub">${h.cols.length}W · Qty: ${esc(h.qty)} · ${esc(h.awg)}</div>
+    </div>
+    <div class="spec-grid">
+      <div class="spec-cell"><div class="spec-k">3D-CAD Cut Length</div><div class="spec-v">${esc(h.cut)}</div></div>
+      <div class="spec-cell"><div class="spec-k">Wire Gauge</div><div class="spec-v">${esc(h.awg)}</div></div>
+      <div class="spec-cell"><div class="spec-k">End A Termination</div><div class="spec-v">${esc(h.endA)}</div></div>
+      <div class="spec-cell"><div class="spec-k">End B Termination</div><div class="spec-v">${esc(h.endB)}</div></div>
+    </div>
+    <table class="pin-tbl"><thead><tr><th>Wire</th><th>From</th><th>To</th></tr></thead><tbody>${rows}</tbody></table>
+    <div class="callout ${h.sev || ''}"><strong>PROTECTION &amp; BENCH CHECK</strong>${esc(h.prot)}<br/><br/>${esc(h.note)}</div>`;
+}
+
+function renderSchedule() {
+  const q = (document.getElementById("sched-q").value || "").trim().toLowerCase();
+  const list = HARNESSES.filter(h => !q || JSON.stringify(h).toLowerCase().includes(q));
+  document.getElementById("sched-count").textContent = `Showing ${list.length} / ${HARNESSES.length} harnesses`;
+  document.getElementById("sched-body").innerHTML = list.map(h => {
+    const dots = h.cols.map(ck => {
+      const c = WCOL[ck] || WCOL.BLK;
+      const st = c.pe ? "background:repeating-linear-gradient(90deg,#16a34a 0 4px,#facc15 4px 8px)" : `background:${c.hex}`;
+      return `<span class="wdot" title="${c.name}" style="${st}"></span>`;
+    }).join("");
+    return `<tr style="cursor:pointer" onclick="setSheet('${h.s}');selectBundle('${h.id}')">
+      <td style="font-family:var(--vm-font-mono);font-weight:700;white-space:nowrap">${esc(h.id)}<div style="color:#d95a11;font-size:10px">${h.s.toUpperCase()} →</div></td>
+      <td style="font-family:var(--vm-font-mono);font-weight:700;color:#c2410c">${esc(h.qty)}</td>
+      <td>${dots}<div style="font-family:var(--vm-font-mono);font-size:10px;color:#475569;margin-top:2px">${h.cols.length}W</div></td>
+      <td style="font-family:var(--vm-font-mono)">${esc(h.awg)}<div style="color:#0f172a;font-weight:700;white-space:nowrap">${esc(h.cut)}</div></td>
+      <td style="font-family:var(--vm-font-mono);font-size:10.5px">${esc(h.endA)}</td>
+      <td style="font-family:var(--vm-font-mono);font-size:10.5px">${esc(h.endB)}</td>
+      <td style="font-size:11px"><strong>${esc(h.prot)}</strong><div style="color:#475569;margin-top:2px">${esc(h.note)}</div></td>
+    </tr>`;
+  }).join("");
+}
+
+function zoomBy(f) {
+  const b = VB_BASE[curSheet], cx = vb.x + vb.w/2, cy = vb.y + vb.h/2;
+  vb.w = Math.max(b.w*0.20, Math.min(b.w*1.75, vb.w/f));
+  vb.h = Math.max(b.h*0.20, Math.min(b.h*1.75, vb.h/f));
+  vb.x = cx - vb.w/2; vb.y = cy - vb.h/2; applyVB();
+}
+function resetZoom() { vb = { ...VB_BASE[curSheet] }; applyVB(); }
+
+function exportSvg() {
+  const svg = document.getElementById("diagram-svg"), clone = svg.cloneNode(true);
+  clone.setAttribute("xmlns", "http://www.w3.org/2000/svg");
+  const base = VB_BASE[curSheet];
+  clone.setAttribute("viewBox", `0 0 ${base.w} ${base.h}`);
+  clone.setAttribute("width", base.w); clone.setAttribute("height", base.h);
+  const bg = document.createElementNS("http://www.w3.org/2000/svg", "rect");
+  bg.setAttribute("width", "100%"); bg.setAttribute("height", "100%"); bg.setAttribute("fill", "#ffffff");
+  clone.insertBefore(bg, clone.firstChild);
+  const blob = new Blob([clone.outerHTML], { type: "image/svg+xml;charset=utf-8" });
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(blob); a.download = `quadrinator_block_${curSheet}.svg`; a.click();
+}
+
+const stage = document.getElementById("diagram-svg");
+stage.addEventListener("wheel", e => {
+  e.preventDefault();
+  const r = stage.getBoundingClientRect(), mx = (e.clientX - r.left)/r.width, my = (e.clientY - r.top)/r.height;
+  const f = e.deltaY < 0 ? 1.16 : 0.86, base = VB_BASE[curSheet];
+  const nw = Math.max(base.w*0.20, Math.min(base.w*1.75, vb.w/f));
+  const nh = Math.max(base.h*0.20, Math.min(base.h*1.75, vb.h/f));
+  vb.x += (vb.w - nw)*mx; vb.y += (vb.h - nh)*my; vb.w = nw; vb.h = nh; applyVB();
+}, { passive: false });
+stage.addEventListener("mousedown", e => {
+  if (e.target.closest(".bundle-g") || e.target.closest(".drill-btn")) return;
+  panning = true; pan0 = { x: e.clientX, y: e.clientY, vx: vb.x, vy: vb.y };
+});
+window.addEventListener("mousemove", e => {
+  if (!panning) return;
+  const r = stage.getBoundingClientRect();
+  vb.x = pan0.vx - (e.clientX - pan0.x) * (vb.w / r.width);
+  vb.y = pan0.vy - (e.clientY - pan0.y) * (vb.h / r.height);
+  applyVB();
+});
+window.addEventListener("mouseup", () => { panning = false; });
+stage.addEventListener("click", e => {
+  if (!e.target.closest(".bundle-g")) { selId = null; render(); renderDefaultInsp(); }
+});
+
+// Boot & Hash Routing (supports #s0..#s5, #s0pilot, and legacy #ac/#dc/#host/#quad/#sched)
+const h = location.hash;
+if (h === "#s0pilot") { pilotMode = "pilot"; setSheet("s0"); }
+else if (h === "#s1" || h === "#ac") setSheet("s1");
+else if (h === "#s2" || h === "#dc") setSheet("s2");
+else if (h === "#s3" || h === "#host") setSheet("s3");
+else if (h === "#s4" || h === "#quad") setSheet("s4");
+else if (h === "#s5" || h === "#sched") setSheet("s5");
+else setSheet("s0");
+</script>
+</body>
+</html>

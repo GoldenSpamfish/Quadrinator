@@ -5,34 +5,48 @@ project:
   id: quadrinator
   name: "Quadrinator — 4-Quadrant Crossed-Cantilever Speed Printer"
   domain: general
-  version: "0.1"
-  description: "Four identical stiffened crossed-cantilever XYZ corner modules sharing 4 mid-wall Z-posts around a stationary 256x256 mm load-cell bed with angled short-Bowden CHC XL toolheads for sub-2-minute 3DBenchy prints."
+  version: "0.7.6"
+  description: "Four identical 532x532x506 mm C4-symmetric crossed-cantilever XYZ corner modules (All-ASA frame towers & 1.18 kg Quick-Detach Magnetic Diagonal Pyramidal Vault Roof Hat w/ 16x press-in Ø10x3 N52 magnets + 8x Ø6x14 hardened steel shear dowels [48.1 Hz Door-Open / 55.9 Hz 4-PC Benchy, ZERO PET-CF!], V-Shear Lift-Off Hinged Front Clear PC Door reusing identical 4.5 mm PC panel SKU, 3x 0%-overhang modular ASA skirt plates w/ IEC C14 + 22 mm 2xNC E-Stop + 29 mm USB-A 3.0 bulkhead, smooth R7.2 circular curved jam-free zip-tie bridges clear of PC panels, TRUE 2-setup CNC 6061-T6 cantilever root saddles, every-other-hole direct-tapped MGN12/MGN9 rails slashing M3x5x4 inserts 410->72, full 3D-routed 25-harness cable management w/ 1/2-in M5 P-clamps, Option A dual direct-drive Z, 20 steppers, 48V XY, angled 30-deg CHC XL + 21 mm Cu Volcano monolith toolheads, 2x WS7040 CPAP w/ 5V-shifted PWM & Ø20.3 mm bundled clips, dual-mode QD spools + bench stand) around a stationary 256x256 mm load-cell bed."
   modules:
     - mechanical
     - electronics
     - thermal
     - software
 
-# Verified Phase-1 component datasheets (cross-referenced in PROJECT_STATE.md)
+# Verified Rev 5.4 component datasheets (synced verbatim with PROJECT_STATE.md & CAD!)
 bom_specs:
   - {id: "chc_xl_air", name: "Trianglelab CHC XL Air-Cooled", qty: 4, mass_g: 48.0, power_w: 128.0, voltage_v: 24.0, peak_a: 5.3, unit_cost_usd: 75.0}
-  - {id: "nozzle_v6", name: "Bondtech CHT V6 or Slice AP3X Nozzle", qty: 4, mass_g: 3.0, unit_cost_usd: 25.0}
-  - {id: "mgn9_rail_200", name: "HIWIN MGN9 Linear Rail (~200 mm)", qty: 16, mass_g: 76.0, unit_cost_usd: 14.0}
+  - {id: "nozzle_volcano_cu", name: "21 mm Plated-Copper Volcano Nozzle (Bondtech CHT / Trianglelab) + Cu Sleeve", qty: 4, mass_g: 5.0, unit_cost_usd: 22.0}
+  - {id: "mgn9_rail_200", name: "HIWIN MGN9 Linear Rail (8x 191 mm Cantilever + 8x 200 mm Outer)", qty: 16, mass_g: 76.0, unit_cost_usd: 14.0}
   - {id: "mgn9h_carriage", name: "HIWIN MGN9H Outer Carriage", qty: 8, mass_g: 26.0, unit_cost_usd: 12.0}
   - {id: "mgn9c_carriage", name: "HIWIN MGN9C Crossing Carriage", qty: 8, mass_g: 16.0, unit_cost_usd: 10.0}
-  - {id: "cf_stiffener", name: "12x22x1.5 mm Vertical-Web Rectangular CF Tube Stiffener (~162 mm)", qty: 8, mass_g: 25.0, unit_cost_usd: 9.0}
-  - {id: "fan_2510", name: "2510 24V Axial Heatsink Cooling Fan (25x25x10 mm)", qty: 4, mass_g: 8.0, power_w: 1.2, voltage_v: 24.0, peak_a: 0.05, unit_cost_usd: 4.5}
-  - {id: "endstop_d2f", name: "Omron D2F-L Microswitch Stationary Corner XY Endstop", qty: 8, mass_g: 2.0, unit_cost_usd: 2.0}
-  - {id: "ws7040_cpap", name: "WS7040 24V Brushless CPAP Blower Kit", qty: 2, mass_g: 80.0, power_w: 65.0, voltage_v: 24.0, peak_a: 2.7, unit_cost_usd: 45.0}
-  - {id: "mgn12_z_rail", name: "HIWIN MGN12 Z-Rail (~280 mm, 2 per shared mid-wall post)", qty: 8, mass_g: 185.0, unit_cost_usd: 18.0}
-  - {id: "t8x4_leadscrew", name: "T8x4 Leadscrew (~280 mm) + Floating POM Nut + Bottom Bearing + 20T Pulley", qty: 8, mass_g: 120.0, unit_cost_usd: 9.0}
-  - {id: "mcu_quad", name: "BTT SKR Pico (4x TMC2209: X/Y/Z/E, CHC XL on 10A HB)", qty: 4, mass_g: 55.0, voltage_v: 24.0, unit_cost_usd: 38.0}
-  - {id: "host_sbc", name: "Raspberry Pi 4 / BTT Pi", qty: 1, mass_g: 50.0, power_w: 8.0, voltage_v: 5.0, unit_cost_usd: 50.0}
-  - {id: "stepper_xy", name: "StepperOnline 17HS16-2004S1 (XY)", qty: 8, mass_g: 280.0, voltage_v: 24.0, peak_a: 2.0, unit_cost_usd: 12.0}
-  - {id: "stepper_ze", name: "Usongshine 17HS4401 (4x Corner Z + 4x Bowden E)", qty: 8, mass_g: 280.0, voltage_v: 24.0, peak_a: 1.5, unit_cost_usd: 7.5}
-  - {id: "bed_stack", name: "Bambu 257x257 PEI + 1/4 in MIC-6 + 110V 500W Heater + SSR", qty: 1, mass_g: 1400.0, power_w: 500.0, voltage_v: 110.0, unit_cost_usd: 110.0}
-  - {id: "load_cell_kit", name: "3x Under-Bed Load Cells + ADS1220 24-bit SPI ADC", qty: 1, mass_g: 45.0, voltage_v: 3.3, unit_cost_usd: 30.0}
-  - {id: "psu_24v", name: "Mean Well 24V 750W PSU (or LRS-600-24)", qty: 1, mass_g: 1000.0, voltage_v: 24.0, unit_cost_usd: 75.0}
+  - {id: "scs_ztruss_set", name: "SendCutSend 0.080 in 5052-H32 Tapered Z-Truss + Root Bracket Set", qty: 8, mass_g: 52.6, unit_cost_usd: 14.0}
+  - {id: "fan_2510", name: "2510 24V Axial Heatsink Cooling Fan (25x25x10 mm)", qty: 4, mass_g: 9.0, power_w: 1.2, voltage_v: 24.0, peak_a: 0.05, unit_cost_usd: 4.5}
+  - {id: "fan_4010", name: "4010 24V Axial MCU Bay Cooling Fan (40x40x10 mm)", qty: 4, mass_g: 14.0, power_w: 1.8, voltage_v: 24.0, peak_a: 0.08, unit_cost_usd: 5.0}
+  - {id: "endstop_d2f", name: "Omron D2F-L Lever Microswitch Stationary Corner XY Endstop", qty: 8, mass_g: 2.0, unit_cost_usd: 2.0}
+  - {id: "ws7040_cpap", name: "Wonsmart WS7040 24V Brushless CPAP Blower + BLDC Driver Kit", qty: 2, mass_g: 293.0, power_w: 65.0, voltage_v: 24.0, peak_a: 2.7, unit_cost_usd: 45.0}
+  - {id: "mgn12_z_rail", name: "HIWIN MGN12H 300 mm Z-Rail (8x Mid-Wall + 4x 45-deg NE Corner)", qty: 12, mass_g: 210.0, unit_cost_usd: 18.0}
+  - {id: "t8x8_leadscrew", name: "T8x8 Leadscrew (390 mm) + POM Nut + Jaw Coupler + 608ZZ + F8-16M Thrust + Lock Collar", qty: 8, mass_g: 195.0, unit_cost_usd: 14.0}
+  - {id: "bmg_extruder", name: "Bondtech BMG 3:1 Dual-Drive Geared Bowden Extruder + PC4-M10", qty: 4, mass_g: 82.0, unit_cost_usd: 28.0}
+  - {id: "mcu_quad_48v", name: "BIGTREETECH SKR 3 EZ V1.0 (2x 48V EZ5160 Pro XY + 3x 24V EZ2209 Z_N/Z_E/E, 109.7x98 mm)", qty: 4, mass_g: 135.0, voltage_v: 48.0, unit_cost_usd: 85.0}
+  - {id: "host_sbc", name: "Raspberry Pi 4B", qty: 1, mass_g: 50.0, power_w: 8.0, voltage_v: 5.0, unit_cost_usd: 55.0}
+  - {id: "stepper_xy", name: "StepperOnline 17HS16-2004S1 (48V XY)", qty: 8, mass_g: 280.0, voltage_v: 48.0, peak_a: 2.0, unit_cost_usd: 12.0}
+  - {id: "stepper_ze", name: "Usongshine 17HS4401 (8x Option A Dual Direct-Drive Z + 4x Bowden E)", qty: 12, mass_g: 280.0, voltage_v: 24.0, peak_a: 1.5, unit_cost_usd: 7.5}
+  - {id: "bed_stack", name: "Bambu 257x257 PEI + 1/4 in MIC-6 + 110V 500W Keenovo Heater + Omron G3NB-210B-1 SSR (direct-to-Al-tray)", qty: 1, mass_g: 1665.0, power_w: 500.0, voltage_v: 110.0, unit_cost_usd: 164.0}
+  - {id: "load_cell_kit", name: "3x Under-Bed Load Cells + ADS1220 24-bit SPI ADC", qty: 1, mass_g: 84.0, voltage_v: 3.3, unit_cost_usd: 30.0}
+  - {id: "psu_24v", name: "Mean Well LRS-600-24 (24V 600W PSU: Hotends, Z/E, CPAP, Logic)", qty: 1, mass_g: 820.0, voltage_v: 24.0, unit_cost_usd: 65.0}
+  - {id: "psu_48v", name: "Mean Well LRS-350-48 (48V 350W PSU: 8x XY TMC5160 Steppers)", qty: 1, mass_g: 680.0, voltage_v: 48.0, unit_cost_usd: 45.0}
+  - {id: "bed_ai_camera", name: "Arducam B0202 1080p 120-deg Wide-Angle USB UVC Low-Chamber Bed AI Monitor Camera (IMX291, 38x38 mm, Z=28 mm, JST-ZH4)", qty: 1, mass_g: 28.0, power_w: 1.5, voltage_v: 5.0, peak_a: 0.3, unit_cost_usd: 33.0}
+  - {id: "central_spine_hat_pcb", name: "Custom Central Spine RPi HAT PCB (145x85 mm 2oz Cu: ATO Fuses, 0V Plane, 5.1V Buck, ADS1220, 4x 1kOhm SMD, CAN+Locking Molex)", qty: 1, mass_g: 85.0, voltage_v: 48.0, unit_cost_usd: 35.0}
+  - {id: "toolhead_breakout_pcb", name: "Custom Passive Toolhead Breakout PCB (32x22 mm ~3g: 6P Micro-Fit 3.0 -> Stock CHC/NTC/2510 Sockets)", qty: 4, mass_g: 3.0, voltage_v: 24.0, unit_cost_usd: 3.0}
+  - {id: "din6325_shear_dowel_5x6", name: "McMaster 98381A261 DIN 6325 Hardened Steel Composite Shear Dowel Pin (Ø5.0 x 6.0 mm, 2/quad)", qty: 8, mass_g: 0.92, unit_cost_usd: 0.98}
+  - {id: "pc4_m6_toolhead", name: "Brass PC4-M6 Straight-Through Pneumatic Bowden Coupler (M6x1.0 Toolhead + Spool Guide)", qty: 12, mass_g: 4.5, unit_cost_usd: 1.25}
+  - {id: "cnc_root_saddle_6061", name: "CNC 6061-T6 Bolted Triangulated Cantilever Root Saddle (95.0 Hz Coupled Root, 01_cnc_root_saddle_6061_qty8.step)", qty: 8, mass_g: 32.0, unit_cost_usd: 18.0}
+  - {id: "side_shear_panel_pc45", name: "Laser-Cut 4.5 mm (3/16 in) Clear Polycarbonate Panels (496x286.4 mm: 3x bolted shear + 1x Lift-Off Hinged Magnetic Front Door)", qty: 4, mass_g: 765.0, unit_cost_usd: 22.0}
+  - {id: "mag_10x3_n52", name: "Press-In Ø10 x 3 mm N52 Neodymium Disc Magnet (16x Roof Hat + 4x Front PC Door)", qty: 20, mass_g: 1.8, unit_cost_usd: 0.50}
+  - {id: "din6325_dowel_6x14", name: "McMaster 98381A275 DIN 6325 Hardened Steel Roof Hat Shear Alignment Dowel (Ø6.0 x 14.0 mm)", qty: 8, mass_g: 3.1, unit_cost_usd: 0.92}
+  - {id: "din6325_dowel_4x24", name: "McMaster 98381A237 DIN 6325 Hardened Steel Lift-Off Front Door Hinge Pin (Ø4.0 x 24.0 mm)", qty: 2, mass_g: 2.4, unit_cost_usd: 0.74}
+  - {id: "spool_roller_kit", name: "Quick-Detach Low-CG Spool Roller Hardware (8x 608-2RS + 4x M8x90 Axle Bolts + Nuts)", qty: 4, mass_g: 110.0, unit_cost_usd: 4.5}
 
 requirements:
   min_tolerance_yield_pct: 95.0
@@ -116,7 +130,7 @@ requirements:
       unit: "A"
       group: electrical
       source: ai_inferred
-      notes: "128 W CHC XL pulls 5.3 A inrush; must use 10 A HB channels on SKR Pico, never 70 W HE ports."
+      notes: "128 W CHC XL pulls 5.3 A inrush; must use >= 10 A HB/high-current MOSFET channels on each 5-driver 48V quadrant MCU."
     - id: xy_seam_alignment_mm
       name: "4-Nozzle Relative XY Seam Registration Error"
       operator: "<="
@@ -149,7 +163,7 @@ requirements:
       unit: "g"
       reference: 90.0
       priority: high
-      notes: "Minimizing tip mass maximizes cantilever natural frequency and 24V stepper acceleration headroom."
+      notes: "Minimizing tip mass maximizes cantilever natural frequency and 48V XY stepper acceleration headroom."
     - id: cantilever_first_mode_hz
       name: "Stiffened Cantilever 1st Natural Frequency (f₁)"
       direction: maximize
@@ -167,30 +181,62 @@ requirements:
       reference: 1200.0
       priority: high
       metric_key: bom_total_usd
-      notes: "Keep overall 4-quadrant build affordable via budget 24V MCUs/steppers, printed H2D frame, and targeted SCS plates."
+      notes: "Keep overall 4-quadrant build affordable via modular 48V/24V MCUs/steppers, printed H2D frame, and targeted SCS plates."
 mechanical:
   assembly_sc: "cad/asm_quad_corner_module.sc"
   retention_config: "cad/retention_config.json"
   part_files:
     - "cad/parts/01_crossing_lower_pacf.sc"
     - "cad/parts/01_crossing_upper_pacf.sc"
-    - "cad/parts/01_cpap_nozzle_duct.sc"
+    - "cad/parts/01_fan_shroud_2510.sc"
+    - "cad/parts/01_cpap_top_manifold.sc"
     - "cad/parts/01_lgantry_box_q1.sc"
     - "cad/parts/01_belt_tensioner_q1.sc"
     - "cad/parts/01_frame_base_q1.sc"
     - "cad/parts/01_frame_tower_q1.sc"
     - "cad/parts/01_elec_door_bezel.sc"
+    - "cad/parts/01_z_thrust_cap.sc"
     - "cad/parts/01_bowden_extruder_mount.sc"
+    - "cad/parts/01_bed_cam_mount.sc"
     - "cad/parts/01_ztruss_root_plug.sc"
+    - "cad/parts/01_top_crown_arch.sc"
+    - "cad/parts/01_top_crown_mid_arch.sc"
+    - "cad/parts/01_crown_center_hub.sc"
+    - "cad/parts/01_cpap_umbilical_clip.sc"
+    - "cad/parts/01_belt_clamp_gt2.sc"
+    - "cad/parts/01_cpap_blower_strap.sc"
+    - "cad/parts/01_cpap_driver_strap.sc"
+    - "cad/parts/01_front_door_hinge_frame.sc"
+    - "cad/parts/01_front_door_hinge_door.sc"
+    - "cad/parts/01_front_door_latch_frame.sc"
+    - "cad/parts/01_front_door_handle.sc"
+    - "cad/parts/01_skirt_plate_iec_ac.sc"
+    - "cad/parts/01_skirt_plate_front_io.sc"
+    - "cad/parts/01_skirt_plate_blank.sc"
+    - "cad/parts/01_spool_dock_rail.sc"
+    - "cad/parts/01_spool_arm_qd.sc"
+    - "cad/parts/01_spool_bench_stand.sc"
+    - "cad/parts/02_panel_side_pc.sc"
     - "cad/parts/02_scs_ztruss_beam.sc"
     - "cad/parts/02_scs_root_bracket.sc"
+    - "cad/parts/02_scs_thermal_ring.sc"
+    - "cad/parts/02_scs_motor_shim.sc"
+    - "cad/parts/02_scs_corner_flex_tab.sc"
+    - "cad/parts/02_scs_frame_tie_plate.sc"
+    - "cad/parts/02_scs_bed_spider.sc"
   calculix:
     min_safety_factor: 2.0
     max_deflection_mm: 0.05
     min_first_mode_hz: 100.0
+  cnc:
+    material: "6061-T6 Aluminum"
+    taps: ["M3", "M4"]
+    max_setups: 3
+    step_files:
+      - "manufacturing/cnc/01_cnc_root_saddle_6061_qty8.step"
 
 software:
-  controller: "quad_klipper_4x_skr_pico"
+  controller: "quad_klipper_4x_btt_skr3_ez"
   companion: "raspberry_pi_4"
   firmware: "klipper"
   firmware_version: "0.12.0"
@@ -215,7 +261,7 @@ software:
       title: "Per-Quadrant Outer-Corner XY Homing (Seam-Safe Direction)"
       source: user_primary
       required_states: []
-      notes: "Each quadrant homes X & Y outward toward its own outer corner (+/-128 mm) via endstops or TMC2209 stallguard so homing never approaches the center (0,0) seam."
+      notes: "Each quadrant homes X & Y outward toward its own outer corner (+/-128 mm) via Omron D2F-L lever microswitches so homing never approaches the center (0,0) seam."
     - id: z_safe_retract_and_loadcell_homing
       title: "Sequential Heated-Nozzle Z-Homing via Stationary Under-Bed Load Cells"
       source: user_primary
@@ -225,7 +271,7 @@ software:
       title: "4-Quadrant Independent Local Bed Mesh Compensation"
       source: user_primary
       required_states: [bed_z_height]
-      notes: "Each SKR Pico Klipper instance builds and applies its own local 128x128 mm bed mesh via the shared load-cell trigger line fanned out to all 4 probe inputs."
+      notes: "Each 5-driver quadrant Klipper MCU builds and applies its own local 128x128 mm bed mesh via the shared load-cell trigger line fanned out to all 4 probe inputs."
     - id: nozzle_xy_camera_calibration
       title: "4-Nozzle Relative XY Seam Calibration (DIY Magnetic Upward Camera)"
       source: user_primary
@@ -235,7 +281,7 @@ software:
       title: "Synced Dual-Leadscrew Corner-Gantry Tram Verification"
       source: user_primary
       required_states: [bed_z_height]
-      notes: "Checks that each quadrant's two belt-synced T8x4 leadscrew corners sit parallel to the stationary bed via multi-point quadrant load-cell taps."
+      notes: "Checks and auto-trams each quadrant's two independent direct-drive T8x8 leadscrews (Option A Z_TILT_ADJUST) parallel to the stationary bed via multi-point quadrant load-cell taps."
     - id: quad_layer_sync_barrier
       title: "4-Instance Klipper Per-Layer Synchronization Coordinator (< 1 ms)"
       source: user_primary
@@ -250,12 +296,12 @@ software:
       title: "Synchronized 4-MCU Global E-Stop & Fault Broadcast"
       source: user_primary
       required_states: [heater_temp_c]
-      notes: "Any thermal runaway, MCU disconnect, driver error, or physical E-stop on one SKR Pico immediately halts all 4 Klipper instances and kills all 4x 128W CHC XL heaters + AC bed SSR."
+      notes: "Any thermal runaway, MCU disconnect, driver error, or physical E-stop on one quadrant MCU immediately halts all 4 Klipper instances and kills all 4x 128W CHC XL heaters + AC bed SSR."
     - id: heater_inrush_stagger_control
       title: "Coordinated 4-Hotend Warmup Sequencing & 24V Bus Protection"
       source: user_primary
       required_states: [heater_temp_c]
-      notes: "Host coordinator staggers 4x 128W (5.3A peak) CHC XL heat-ups so simultaneous inrush stays safely inside 24V PSU and SKR Pico 10A HB channel limits."
+      notes: "Host coordinator staggers 4x 128W (5.3A peak) CHC XL heat-ups so simultaneous inrush stays safely inside 24V PSU and quadrant MCU 10A MOSFET channel limits."
     - id: shared_probe_bus_arbitration
       title: "Stationary Load-Cell Probe Single-Tap Mutex Arbitration"
       source: user_primary
@@ -263,9 +309,9 @@ software:
       notes: "Host coordinator guarantees only one quadrant taps the shared under-bed load cell at a time during Z-homing and meshing so simultaneous touches never corrupt readings."
   peripherals:
     - {id: "ntc_thermistor_100k", count: 4, note: "4x CHC XL thermistors + 1x stationary bed thermistor"}
-    - {id: "bltouch_z_probe", note: "Stationary 3x under-bed load cells + ADS1220 SPI ADC digital probe trigger fanned to all 4 SKR Picos"}
+    - {id: "bltouch_z_probe", note: "Stationary 3x under-bed load cells + ADS1220 SPI ADC digital probe trigger fanned to all 4 quadrant MCUs"}
     - {id: "adxl345_imu", count: 1, note: "Single removable USB-C ADXL345/KUSBA (0 g during printing; tune each quadrant once)"}
-    - {id: "usb_camera_uvc", note: "DIY magnetic upward USB nozzle calibration camera puck (Axiscope) at (0,0)"}
+    - {id: "usb_camera_uvc", count: 2, note: "1x fixed wide-angle 1080p USB UVC AI bed-monitor camera on Low-Chamber inner East Base Wall (Z=28 mm, 100% unobstructed Layer-1 view below gantries) + 1x removable magnetic upward Axiscope nozzle calibration puck"}
 
 harness:
   battery_voltage_nom_v: 24.0
@@ -274,7 +320,7 @@ harness:
   ambient_temp_c: 25.0
   operating_temp_c: 55.0
   branches:
-    - name: "24V PSU -> Q1-Q4 SKR Pico (Each: CHC XL + 4 Steppers)"
+    - name: "24V PSU -> Q1-Q4 5-Driver MCU (Each: 128W CHC XL + Z1/Z2/E Steppers + Fans)"
       nominal_v: 24.0
       min_load_v: 22.0
       cruise_a: 5.5
@@ -284,13 +330,203 @@ harness:
       connector_mohm_total: 6.0
       upstream_fuse_a: 15.0
       insulated_bundle: true
-    - name: "24V PSU -> 2x WS7040 Remote CPAP Blowers"
+    - name: "48V PSU -> Q1-Q4 5-Driver MCU (Each: 2x 48V TMC5160 XY Steppers)"
+      nominal_v: 48.0
+      min_load_v: 44.0
+      cruise_a: 2.2
+      peak_a: 4.0
+      awg: 16
+      length_one_way_m: 0.70
+      connector_mohm_total: 6.0
+      upstream_fuse_a: 7.5
+      insulated_bundle: true
+    - name: "24V PSU -> 2x WS7040 Remote CPAP Blowers (3D CAD Routed via NE Raceway)"
       nominal_v: 24.0
       min_load_v: 22.0
       cruise_a: 3.5
       peak_a: 5.5
       awg: 16
-      length_one_way_m: 0.65
+      length_one_way_m: 1.60
       connector_mohm_total: 8.0
       upstream_fuse_a: 10.0
       insulated_bundle: true
+    - name: "SKR 3 EZ HB -> Toolhead CHC XL 128W Heater (H-Q-UMB 18 AWG UL1332 PTFE)"
+      nominal_v: 24.0
+      min_load_v: 22.0
+      cruise_a: 3.5
+      peak_a: 5.3
+      awg: 18
+      length_one_way_m: 1.50
+      connector_mohm_total: 8.0
+      upstream_fuse_a: 10.0
+      insulated_bundle: true
+
+electronics:
+  pcb_name: "Quadrinator Electronics (Central Spine HAT + Toolhead Breakout)"
+  boards:
+    - pcb_name: "Central_Spine_HAT"
+      kicad_sch: "eda/central_spine_hat/central_spine_hat.kicad_sch"
+      kicad_pcb: "eda/central_spine_hat/central_spine_hat.kicad_pcb"
+      pcb_3d_iso: "eda/central_spine_hat/exports/central_spine_hat_3d_iso.png"
+      pcb_3d_top: "eda/central_spine_hat/exports/central_spine_hat_3d_top.png"
+      schematic_pdf: "eda/central_spine_hat/exports/central_spine_hat_schematic.pdf"
+      pcb_physics:
+        t_amb_c: 45.0
+        h_conv_top_w_m2k: 11.0
+        h_conv_bot_w_m2k: 9.0
+        max_board_temp_c: 105.0
+        max_vdrop_mv: 150.0
+        hv_standard: "IPC2221B"
+        min_delta_v: 20.0
+        component_power_w:
+          U_BUCK: 1.4
+          D_CATCH: 0.6
+          L_BUCK: 0.45
+          U_LDO: 0.12
+        rails:
+          - net: "+48V_IN"
+            source_pads: ["J_48V_IN.2"]
+            sinks: {"F1.1": 1.8, "F2.1": 1.8, "F3.1": 1.8, "F4.1": 1.8}
+            v_nom_v: 48.0
+            dx_mm: 0.50
+          - net: "+24V_IN"
+            source_pads: ["J_24V_IN.2"]
+            sinks: {"F5.1": 4.0, "F6.1": 4.5, "F7.1": 4.5, "F8.1": 4.5, "F9.1": 4.5, "F10.1": 1.2}
+            v_nom_v: 24.0
+            dx_mm: 0.50
+          - net: "+5V1"
+            source_pads: ["L_BUCK.2"]
+            sinks: {"J_RPI.2": 2.0, "J_RPI.4": 2.0}
+            v_nom_v: 5.1
+            dx_mm: 0.50
+        net_voltages:
+          "+48V_IN": 48.0
+          "+48V_Q1": 48.0
+          "+48V_Q2": 48.0
+          "+48V_Q3": 48.0
+          "+48V_Q4": 48.0
+          "+24V_IN": 24.0
+          "+5V1": 5.1
+          GND: 0.0
+          CAN_H: 3.5
+      em_si:
+        channels:
+          - name: "CAN_Bus_1Mbps"
+            nets: ["CAN_H", "CAN_L"]
+            z_target_ohm: 110.0
+            z_tol_pct: 18.0
+            bitrate_gbps: 0.005
+            rise_time_ps: 35000.0
+            swing_mv: 2000.0
+            max_skew_mm: 25.0
+            max_crosstalk_pct: 5.0
+            min_eye_height_mv: 800.0
+            min_eye_width_ui: 0.70
+            ref_net: "GND"
+          - name: "SPI0_ADS1220_CLK"
+            nets: ["SPI0_SCLK"]
+            z_target_ohm: 50.0
+            z_tol_pct: 15.0
+            bitrate_gbps: 0.05
+            rise_time_ps: 3000.0
+            swing_mv: 3300.0
+            max_crosstalk_pct: 5.0
+            min_eye_height_mv: 1500.0
+            min_eye_width_ui: 0.70
+            ref_net: "GND"
+        pdn_rails:
+          - name: "+5V1_RPi"
+            net: "+5V1"
+            gnd_net: "GND"
+            v_nom_v: 5.1
+            i_transient_a: 2.5
+            ripple_pct: 3.0
+            f_max_hz: 50000000.0
+          - name: "+3V3_ANA"
+            net: "+3V3_ANA"
+            gnd_net: "AGND"
+            v_nom_v: 3.3
+            i_transient_a: 0.25
+            ripple_pct: 1.5
+            r_vrm_ohm: 0.04
+            l_vrm_uh: 0.02
+            f_max_hz: 50000000.0
+      ngspice:
+        v_bus_nom_v: 24.0
+        v_bus_min_v: 21.6
+        v_bus_max_v: 26.4
+        surge_peak_v: 42.0
+        converter_abs_max_v: 60.0
+        tvs_vbr_v: 31.1
+        tvs_rs_ohm: 0.35
+        converter_power_w: 22.0
+        l_cm_mh: 0.0
+        c_y_total_nf: 0.0
+        c_x0_uf: 10.0
+        l_cm_dm_uh: 0.0
+        r_cm_dm_ohm: 0.0
+        l_dm_uh: 10.0
+        r_dm_ohm: 0.021
+        c_damp_uf: 100.0
+        r_damp_ohm: 0.47
+        c_hf1_uf: 10.0
+        c_hf2_nf: 100.0
+        f_sw1_khz: 538.0
+        i_sw1_pp_a: 1.0
+        f_sw2_khz: 100.0
+        i_sw2_pp_a: 0.25
+        rails:
+          - {name: "+5V1_RPi_Buck", v_nom_v: 5.1, v_min_limit_v: 4.85, r_out_ohm: 0.012, l_out_uh: 0.4, c_bulk_uf: 220.0, r_esr_ohm: 0.015, c_hf_uf: 44.0, i_base_a: 1.5, i_step_a: 2.5, critical: true}
+          - {name: "+3V3_ANA_LDO", v_nom_v: 3.3, v_min_limit_v: 3.15, r_out_ohm: 0.025, l_out_uh: 0.2, c_bulk_uf: 10.0, r_esr_ohm: 0.015, c_hf_uf: 2.2, i_base_a: 0.05, i_step_a: 0.25, critical: true}
+
+    - pcb_name: "Toolhead_Breakout"
+      kicad_sch: "eda/toolhead_breakout/toolhead_breakout.kicad_sch"
+      kicad_pcb: "eda/toolhead_breakout/toolhead_breakout.kicad_pcb"
+      pcb_3d_iso: "eda/toolhead_breakout/exports/toolhead_breakout_3d_iso.png"
+      pcb_3d_top: "eda/toolhead_breakout/exports/toolhead_breakout_3d_top.png"
+      schematic_pdf: "eda/toolhead_breakout/exports/toolhead_breakout_schematic.pdf"
+      pcb_physics:
+        t_amb_c: 50.0
+        h_conv_top_w_m2k: 12.0
+        h_conv_bot_w_m2k: 10.0
+        max_board_temp_c: 105.0
+        max_vdrop_mv: 100.0
+        hv_standard: "IPC2221B"
+        min_delta_v: 15.0
+        rails:
+          - net: "HEATER_+24V"
+            source_pads: ["J1.1"]
+            sinks: {"J2.1": 5.33}
+            v_nom_v: 24.0
+            dx_mm: 0.40
+          - net: "HEATER_PD7-"
+            source_pads: ["J2.2"]
+            sinks: {"J1.2": 5.33}
+            v_nom_v: 24.0
+            dx_mm: 0.40
+        net_voltages:
+          "HEATER_+24V": 24.0
+          "HEATER_PD7-": 0.0
+          "FAN_+24V": 24.0
+          "FAN_PB7-": 0.0
+          NTC_PA2: 3.3
+          NTC_GND: 0.0
+      em_si:
+        channels:
+          - name: "NTC_Analog_Crosstalk"
+            nets: ["NTC_PA2"]
+            crosstalk_only: true
+            rise_time_ps: 50000.0
+            swing_mv: 3300.0
+            max_crosstalk_pct: 1.5
+            agg_swing_mv: 24000.0
+            net_swings_mv:
+              "HEATER_+24V": 24000.0
+              "HEATER_PD7-": 24000.0
+              "FAN_+24V": 24000.0
+              "FAN_PB7-": 24000.0
+            ref_net: "NTC_GND"
+
+domain_blueprint: domains/quadrinator_eda_checks.yaml
+solver_plugins:
+  - sim/pcb_envelope_plugin.py

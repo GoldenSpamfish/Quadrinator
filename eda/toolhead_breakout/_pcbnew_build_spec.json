@@ -1,0 +1,1326 @@
+{
+  "pcb_path": "C:\\Engineering\\Quadrinator\\eda\\toolhead_breakout\\toolhead_breakout.kicad_pcb",
+  "footprint_dir": "C:\\Users\\Fish\\AppData\\Local\\Programs\\KiCad\\10.0\\share\\kicad\\footprints",
+  "extra_footprint_dirs": [],
+  "copper_layer_count": 2,
+  "board_thickness_mm": 1.6,
+  "board_w_mm": 32.0,
+  "board_h_mm": 22.0,
+  "corner_r_mm": 1.5,
+  "outline_polygon": null,
+  "design_rules": {
+    "min_clearance": 0.25,
+    "min_copper_edge_clearance": 0.5,
+    "min_hole_clearance": 0.25,
+    "min_hole_to_hole": 0.4,
+    "min_silk_clearance": 0.12,
+    "min_through_hole_diameter": 0.25,
+    "min_track_width": 0.25,
+    "min_via_annular_width": 0.13,
+    "min_via_diameter": 0.5,
+    "solder_mask_min_width": 0.05,
+    "solder_mask_clearance": 0.03,
+    "use_height_for_length_calcs": true,
+    "min_via_drill": 0.25
+  },
+  "nets": [
+    "FAN_+24V",
+    "FAN_PB7-",
+    "HEATER_+24V",
+    "HEATER_PD7-",
+    "NTC_GND",
+    "NTC_PA2"
+  ],
+  "pin_to_net": [
+    [
+      "D_FAN",
+      "1",
+      "FAN_+24V"
+    ],
+    [
+      "J1",
+      "5",
+      "FAN_+24V"
+    ],
+    [
+      "J4",
+      "1",
+      "FAN_+24V"
+    ],
+    [
+      "D_FAN",
+      "2",
+      "FAN_PB7-"
+    ],
+    [
+      "J1",
+      "6",
+      "FAN_PB7-"
+    ],
+    [
+      "J4",
+      "2",
+      "FAN_PB7-"
+    ],
+    [
+      "J1",
+      "1",
+      "HEATER_+24V"
+    ],
+    [
+      "J2",
+      "1",
+      "HEATER_+24V"
+    ],
+    [
+      "J1",
+      "2",
+      "HEATER_PD7-"
+    ],
+    [
+      "J2",
+      "2",
+      "HEATER_PD7-"
+    ],
+    [
+      "C_NTC",
+      "2",
+      "NTC_GND"
+    ],
+    [
+      "J1",
+      "4",
+      "NTC_GND"
+    ],
+    [
+      "J3",
+      "2",
+      "NTC_GND"
+    ],
+    [
+      "C_NTC",
+      "1",
+      "NTC_PA2"
+    ],
+    [
+      "J1",
+      "3",
+      "NTC_PA2"
+    ],
+    [
+      "J3",
+      "1",
+      "NTC_PA2"
+    ]
+  ],
+  "components": [
+    {
+      "ref": "C_NTC",
+      "value": "10nF_C0G",
+      "footprint": "Capacitor_SMD:C_0603_1608Metric",
+      "x": 24.2,
+      "y": 7.4,
+      "rot": 270.0,
+      "side": "F",
+      "custom_3d_model": null,
+      "show_ref_silk": false,
+      "ref_pos": null,
+      "ref_size_mm": 0.8,
+      "in_bom": true,
+      "exclude_from_pos_files": false,
+      "fields": {
+        "MPN": "C0603X103F3GACAUTO",
+        "LCSC": "C3863450"
+      }
+    },
+    {
+      "ref": "D_FAN",
+      "value": "B5819W",
+      "footprint": "Diode_SMD:D_SOD-123",
+      "x": 25.8,
+      "y": 3.8,
+      "rot": 0.0,
+      "side": "F",
+      "custom_3d_model": null,
+      "show_ref_silk": true,
+      "ref_pos": [
+        28.275,
+        6.275
+      ],
+      "ref_size_mm": 0.8,
+      "in_bom": true,
+      "exclude_from_pos_files": false,
+      "fields": {
+        "MPN": "B5819W",
+        "LCSC": "C8598",
+        "Description": "Freewheeling inductive clamp across 24V 2510 fan PWM low-side FET"
+      }
+    },
+    {
+      "ref": "FID1",
+      "value": "FID_NW",
+      "footprint": "Fiducial:Fiducial_1mm_Mask2mm",
+      "x": 3.0,
+      "y": 4.0,
+      "rot": 0.0,
+      "side": "F",
+      "custom_3d_model": null,
+      "show_ref_silk": false,
+      "ref_pos": null,
+      "ref_size_mm": 0.8,
+      "in_bom": true,
+      "exclude_from_pos_files": true,
+      "fields": {}
+    },
+    {
+      "ref": "FID2",
+      "value": "FID_NE",
+      "footprint": "Fiducial:Fiducial_1mm_Mask2mm",
+      "x": 29.8,
+      "y": 4.0,
+      "rot": 0.0,
+      "side": "F",
+      "custom_3d_model": null,
+      "show_ref_silk": false,
+      "ref_pos": null,
+      "ref_size_mm": 0.8,
+      "in_bom": true,
+      "exclude_from_pos_files": true,
+      "fields": {}
+    },
+    {
+      "ref": "H1",
+      "value": "M2.5_Mount_W",
+      "footprint": "MountingHole:MountingHole_2.7mm_M2.5",
+      "x": 3.0,
+      "y": 11.0,
+      "rot": 0.0,
+      "side": "F",
+      "custom_3d_model": null,
+      "show_ref_silk": false,
+      "ref_pos": null,
+      "ref_size_mm": 0.8,
+      "in_bom": true,
+      "exclude_from_pos_files": true,
+      "fields": {}
+    },
+    {
+      "ref": "H2",
+      "value": "M2.5_Mount_E",
+      "footprint": "MountingHole:MountingHole_2.7mm_M2.5",
+      "x": 29.0,
+      "y": 11.0,
+      "rot": 0.0,
+      "side": "F",
+      "custom_3d_model": null,
+      "show_ref_silk": false,
+      "ref_pos": null,
+      "ref_size_mm": 0.8,
+      "in_bom": true,
+      "exclude_from_pos_files": true,
+      "fields": {}
+    },
+    {
+      "ref": "J1",
+      "value": "Molex_MicroFit_6P_Vert",
+      "footprint": "Connector_Molex:Molex_Micro-Fit_3.0_43045-0612_2x03_P3.00mm_Vertical",
+      "x": 13.0,
+      "y": 6.0,
+      "rot": 0.0,
+      "side": "F",
+      "custom_3d_model": null,
+      "show_ref_silk": false,
+      "ref_pos": null,
+      "ref_size_mm": 0.8,
+      "in_bom": true,
+      "exclude_from_pos_files": true,
+      "fields": {
+        "MPN": "43045-0612",
+        "LCSC": "C234188"
+      }
+    },
+    {
+      "ref": "J2",
+      "value": "CHC_XL_Heater_5.3A",
+      "footprint": "Connector_Molex:Molex_Micro-Fit_3.0_43650-0215_1x02_P3.00mm_Vertical",
+      "x": 6.2,
+      "y": 17.5,
+      "rot": 0.0,
+      "side": "F",
+      "custom_3d_model": null,
+      "show_ref_silk": false,
+      "ref_pos": null,
+      "ref_size_mm": 0.8,
+      "in_bom": true,
+      "exclude_from_pos_files": true,
+      "fields": {
+        "MPN": "43650-0215",
+        "LCSC": "C293740"
+      }
+    },
+    {
+      "ref": "J3",
+      "value": "JST_XH_2P_NTC",
+      "footprint": "Connector_JST:JST_XH_B2B-XH-A_1x02_P2.50mm_Vertical",
+      "x": 17.0,
+      "y": 17.6,
+      "rot": 0.0,
+      "side": "F",
+      "custom_3d_model": null,
+      "show_ref_silk": false,
+      "ref_pos": null,
+      "ref_size_mm": 0.8,
+      "in_bom": true,
+      "exclude_from_pos_files": true,
+      "fields": {
+        "MPN": "B2B-XH-A(LF)(SN)",
+        "LCSC": "C158012"
+      }
+    },
+    {
+      "ref": "J4",
+      "value": "JST_XH_2P_Fan2510",
+      "footprint": "Connector_JST:JST_XH_B2B-XH-A_1x02_P2.50mm_Vertical",
+      "x": 26.2,
+      "y": 17.6,
+      "rot": 0.0,
+      "side": "F",
+      "custom_3d_model": null,
+      "show_ref_silk": false,
+      "ref_pos": null,
+      "ref_size_mm": 0.8,
+      "in_bom": true,
+      "exclude_from_pos_files": true,
+      "fields": {
+        "MPN": "B2B-XH-A(LF)(SN)",
+        "LCSC": "C158012"
+      }
+    }
+  ],
+  "full_connect_pads": [
+    {
+      "ref": "J1",
+      "pads": [
+        "1",
+        "2"
+      ]
+    },
+    {
+      "ref": "J2",
+      "pads": [
+        "1",
+        "2"
+      ]
+    }
+  ],
+  "zones": [
+    {
+      "layer": "F.Cu",
+      "net": "",
+      "poly": [
+        [
+          6.2,
+          11.0
+        ],
+        [
+          5.956,
+          12.225
+        ],
+        [
+          5.263,
+          13.263
+        ],
+        [
+          4.225,
+          13.956
+        ],
+        [
+          3.0,
+          14.2
+        ],
+        [
+          1.775,
+          13.956
+        ],
+        [
+          0.737,
+          13.263
+        ],
+        [
+          0.044,
+          12.225
+        ],
+        [
+          -0.2,
+          11.0
+        ],
+        [
+          0.044,
+          9.775
+        ],
+        [
+          0.737,
+          8.737
+        ],
+        [
+          1.775,
+          8.044
+        ],
+        [
+          3.0,
+          7.8
+        ],
+        [
+          4.225,
+          8.044
+        ],
+        [
+          5.263,
+          8.737
+        ],
+        [
+          5.956,
+          9.775
+        ]
+      ],
+      "clearance_mm": 0.25,
+      "min_width_mm": 0.2,
+      "priority": 0,
+      "thermal_relief": true,
+      "thermal_gap_mm": 0.22,
+      "thermal_spoke_mm": 0.3,
+      "keep_islands": false,
+      "is_keepout": true,
+      "keepout_copper": true,
+      "keepout_tracks": true,
+      "keepout_vias": true,
+      "keepout_pads": false,
+      "keepout_footprints": false
+    },
+    {
+      "layer": "B.Cu",
+      "net": "",
+      "poly": [
+        [
+          6.2,
+          11.0
+        ],
+        [
+          5.956,
+          12.225
+        ],
+        [
+          5.263,
+          13.263
+        ],
+        [
+          4.225,
+          13.956
+        ],
+        [
+          3.0,
+          14.2
+        ],
+        [
+          1.775,
+          13.956
+        ],
+        [
+          0.737,
+          13.263
+        ],
+        [
+          0.044,
+          12.225
+        ],
+        [
+          -0.2,
+          11.0
+        ],
+        [
+          0.044,
+          9.775
+        ],
+        [
+          0.737,
+          8.737
+        ],
+        [
+          1.775,
+          8.044
+        ],
+        [
+          3.0,
+          7.8
+        ],
+        [
+          4.225,
+          8.044
+        ],
+        [
+          5.263,
+          8.737
+        ],
+        [
+          5.956,
+          9.775
+        ]
+      ],
+      "clearance_mm": 0.25,
+      "min_width_mm": 0.2,
+      "priority": 0,
+      "thermal_relief": true,
+      "thermal_gap_mm": 0.22,
+      "thermal_spoke_mm": 0.3,
+      "keep_islands": false,
+      "is_keepout": true,
+      "keepout_copper": true,
+      "keepout_tracks": true,
+      "keepout_vias": true,
+      "keepout_pads": false,
+      "keepout_footprints": false
+    },
+    {
+      "layer": "F.Cu",
+      "net": "",
+      "poly": [
+        [
+          32.2,
+          11.0
+        ],
+        [
+          31.956,
+          12.225
+        ],
+        [
+          31.263,
+          13.263
+        ],
+        [
+          30.225,
+          13.956
+        ],
+        [
+          29.0,
+          14.2
+        ],
+        [
+          27.775,
+          13.956
+        ],
+        [
+          26.737,
+          13.263
+        ],
+        [
+          26.044,
+          12.225
+        ],
+        [
+          25.8,
+          11.0
+        ],
+        [
+          26.044,
+          9.775
+        ],
+        [
+          26.737,
+          8.737
+        ],
+        [
+          27.775,
+          8.044
+        ],
+        [
+          29.0,
+          7.8
+        ],
+        [
+          30.225,
+          8.044
+        ],
+        [
+          31.263,
+          8.737
+        ],
+        [
+          31.956,
+          9.775
+        ]
+      ],
+      "clearance_mm": 0.25,
+      "min_width_mm": 0.2,
+      "priority": 0,
+      "thermal_relief": true,
+      "thermal_gap_mm": 0.22,
+      "thermal_spoke_mm": 0.3,
+      "keep_islands": false,
+      "is_keepout": true,
+      "keepout_copper": true,
+      "keepout_tracks": true,
+      "keepout_vias": true,
+      "keepout_pads": false,
+      "keepout_footprints": false
+    },
+    {
+      "layer": "B.Cu",
+      "net": "",
+      "poly": [
+        [
+          32.2,
+          11.0
+        ],
+        [
+          31.956,
+          12.225
+        ],
+        [
+          31.263,
+          13.263
+        ],
+        [
+          30.225,
+          13.956
+        ],
+        [
+          29.0,
+          14.2
+        ],
+        [
+          27.775,
+          13.956
+        ],
+        [
+          26.737,
+          13.263
+        ],
+        [
+          26.044,
+          12.225
+        ],
+        [
+          25.8,
+          11.0
+        ],
+        [
+          26.044,
+          9.775
+        ],
+        [
+          26.737,
+          8.737
+        ],
+        [
+          27.775,
+          8.044
+        ],
+        [
+          29.0,
+          7.8
+        ],
+        [
+          30.225,
+          8.044
+        ],
+        [
+          31.263,
+          8.737
+        ],
+        [
+          31.956,
+          9.775
+        ]
+      ],
+      "clearance_mm": 0.25,
+      "min_width_mm": 0.2,
+      "priority": 0,
+      "thermal_relief": true,
+      "thermal_gap_mm": 0.22,
+      "thermal_spoke_mm": 0.3,
+      "keep_islands": false,
+      "is_keepout": true,
+      "keepout_copper": true,
+      "keepout_tracks": true,
+      "keepout_vias": true,
+      "keepout_pads": false,
+      "keepout_footprints": false
+    },
+    {
+      "layer": "F.Cu",
+      "net": "HEATER_+24V",
+      "poly": [
+        [
+          6.8,
+          4.4
+        ],
+        [
+          14.2,
+          4.4
+        ],
+        [
+          14.2,
+          7.2
+        ],
+        [
+          10.6,
+          7.2
+        ],
+        [
+          8.2,
+          14.4
+        ],
+        [
+          8.2,
+          20.6
+        ],
+        [
+          5.0,
+          20.6
+        ],
+        [
+          5.0,
+          14.8
+        ],
+        [
+          6.8,
+          12.6
+        ]
+      ],
+      "clearance_mm": 0.72,
+      "min_width_mm": 0.3,
+      "priority": 2,
+      "thermal_relief": false,
+      "thermal_gap_mm": 0.22,
+      "thermal_spoke_mm": 0.3,
+      "keep_islands": false,
+      "is_keepout": false,
+      "keepout_copper": true,
+      "keepout_tracks": false,
+      "keepout_vias": false,
+      "keepout_pads": false,
+      "keepout_footprints": false
+    },
+    {
+      "layer": "B.Cu",
+      "net": "HEATER_+24V",
+      "poly": [
+        [
+          5.0,
+          15.2
+        ],
+        [
+          7.2,
+          15.2
+        ],
+        [
+          7.2,
+          20.6
+        ],
+        [
+          5.0,
+          20.6
+        ]
+      ],
+      "clearance_mm": 0.72,
+      "min_width_mm": 0.3,
+      "priority": 1,
+      "thermal_relief": false,
+      "thermal_gap_mm": 0.22,
+      "thermal_spoke_mm": 0.3,
+      "keep_islands": false,
+      "is_keepout": false,
+      "keepout_copper": true,
+      "keepout_tracks": false,
+      "keepout_vias": false,
+      "keepout_pads": false,
+      "keepout_footprints": false
+    },
+    {
+      "layer": "B.Cu",
+      "net": "HEATER_PD7-",
+      "poly": [
+        [
+          8.4,
+          2.0
+        ],
+        [
+          17.2,
+          2.0
+        ],
+        [
+          17.2,
+          7.2
+        ],
+        [
+          10.8,
+          7.2
+        ],
+        [
+          10.8,
+          20.6
+        ],
+        [
+          8.4,
+          20.6
+        ]
+      ],
+      "clearance_mm": 0.72,
+      "min_width_mm": 0.3,
+      "priority": 2,
+      "thermal_relief": false,
+      "thermal_gap_mm": 0.22,
+      "thermal_spoke_mm": 0.3,
+      "keep_islands": false,
+      "is_keepout": false,
+      "keepout_copper": true,
+      "keepout_tracks": false,
+      "keepout_vias": false,
+      "keepout_pads": false,
+      "keepout_footprints": false
+    }
+  ],
+  "tracks": [
+    {
+      "layer": "F.Cu",
+      "net": "HEATER_+24V",
+      "x1": 13.0,
+      "y1": 6.0,
+      "x2": 7.2,
+      "y2": 6.0,
+      "width_mm": 1.5
+    },
+    {
+      "layer": "F.Cu",
+      "net": "HEATER_+24V",
+      "x1": 7.2,
+      "y1": 6.0,
+      "x2": 7.2,
+      "y2": 14.8,
+      "width_mm": 2.0
+    },
+    {
+      "layer": "F.Cu",
+      "net": "HEATER_+24V",
+      "x1": 7.2,
+      "y1": 14.8,
+      "x2": 6.2,
+      "y2": 17.5,
+      "width_mm": 2.0
+    },
+    {
+      "layer": "B.Cu",
+      "net": "HEATER_+24V",
+      "x1": 6.2,
+      "y1": 15.8,
+      "x2": 6.2,
+      "y2": 17.5,
+      "width_mm": 1.8
+    },
+    {
+      "layer": "B.Cu",
+      "net": "HEATER_PD7-",
+      "x1": 16.0,
+      "y1": 6.0,
+      "x2": 16.0,
+      "y2": 3.0,
+      "width_mm": 1.15
+    },
+    {
+      "layer": "B.Cu",
+      "net": "HEATER_PD7-",
+      "x1": 16.0,
+      "y1": 3.0,
+      "x2": 9.6,
+      "y2": 3.0,
+      "width_mm": 1.15
+    },
+    {
+      "layer": "B.Cu",
+      "net": "HEATER_PD7-",
+      "x1": 9.6,
+      "y1": 3.0,
+      "x2": 8.3,
+      "y2": 5.0,
+      "width_mm": 1.25
+    },
+    {
+      "layer": "B.Cu",
+      "net": "HEATER_PD7-",
+      "x1": 8.3,
+      "y1": 5.0,
+      "x2": 8.3,
+      "y2": 13.4,
+      "width_mm": 1.35
+    },
+    {
+      "layer": "B.Cu",
+      "net": "HEATER_PD7-",
+      "x1": 8.3,
+      "y1": 13.4,
+      "x2": 9.2,
+      "y2": 17.5,
+      "width_mm": 1.55
+    },
+    {
+      "layer": "F.Cu",
+      "net": "HEATER_PD7-",
+      "x1": 16.0,
+      "y1": 6.0,
+      "x2": 16.0,
+      "y2": 3.0,
+      "width_mm": 1.0
+    },
+    {
+      "layer": "F.Cu",
+      "net": "HEATER_PD7-",
+      "x1": 16.0,
+      "y1": 3.0,
+      "x2": 9.6,
+      "y2": 3.0,
+      "width_mm": 1.0
+    },
+    {
+      "layer": "F.Cu",
+      "net": "NTC_PA2",
+      "x1": 19.0,
+      "y1": 6.0,
+      "x2": 20.75,
+      "y2": 6.0,
+      "width_mm": 0.3
+    },
+    {
+      "layer": "F.Cu",
+      "net": "NTC_PA2",
+      "x1": 20.75,
+      "y1": 6.0,
+      "x2": 20.75,
+      "y2": 6.625,
+      "width_mm": 0.3
+    },
+    {
+      "layer": "F.Cu",
+      "net": "NTC_PA2",
+      "x1": 20.75,
+      "y1": 6.625,
+      "x2": 24.2,
+      "y2": 6.625,
+      "width_mm": 0.3
+    },
+    {
+      "layer": "B.Cu",
+      "net": "NTC_PA2",
+      "x1": 20.75,
+      "y1": 6.625,
+      "x2": 20.75,
+      "y2": 12.6,
+      "width_mm": 0.3
+    },
+    {
+      "layer": "B.Cu",
+      "net": "NTC_PA2",
+      "x1": 20.75,
+      "y1": 12.6,
+      "x2": 17.0,
+      "y2": 12.6,
+      "width_mm": 0.3
+    },
+    {
+      "layer": "B.Cu",
+      "net": "NTC_PA2",
+      "x1": 17.0,
+      "y1": 12.6,
+      "x2": 17.0,
+      "y2": 17.6,
+      "width_mm": 0.3
+    },
+    {
+      "layer": "B.Cu",
+      "net": "NTC_GND",
+      "x1": 13.0,
+      "y1": 9.0,
+      "x2": 13.8,
+      "y2": 10.5,
+      "width_mm": 0.35
+    },
+    {
+      "layer": "B.Cu",
+      "net": "NTC_GND",
+      "x1": 13.8,
+      "y1": 10.5,
+      "x2": 13.8,
+      "y2": 19.8,
+      "width_mm": 0.35
+    },
+    {
+      "layer": "B.Cu",
+      "net": "NTC_GND",
+      "x1": 13.8,
+      "y1": 19.8,
+      "x2": 19.5,
+      "y2": 19.8,
+      "width_mm": 0.35
+    },
+    {
+      "layer": "B.Cu",
+      "net": "NTC_GND",
+      "x1": 19.5,
+      "y1": 19.8,
+      "x2": 19.5,
+      "y2": 17.6,
+      "width_mm": 0.35
+    },
+    {
+      "layer": "B.Cu",
+      "net": "NTC_GND",
+      "x1": 19.5,
+      "y1": 19.8,
+      "x2": 23.4,
+      "y2": 19.8,
+      "width_mm": 0.3
+    },
+    {
+      "layer": "B.Cu",
+      "net": "NTC_GND",
+      "x1": 23.4,
+      "y1": 19.8,
+      "x2": 23.4,
+      "y2": 8.175,
+      "width_mm": 0.3
+    },
+    {
+      "layer": "B.Cu",
+      "net": "NTC_GND",
+      "x1": 23.4,
+      "y1": 8.175,
+      "x2": 23.2,
+      "y2": 8.175,
+      "width_mm": 0.3
+    },
+    {
+      "layer": "F.Cu",
+      "net": "NTC_GND",
+      "x1": 23.2,
+      "y1": 8.175,
+      "x2": 24.2,
+      "y2": 8.175,
+      "width_mm": 0.3
+    },
+    {
+      "layer": "F.Cu",
+      "net": "FAN_+24V",
+      "x1": 16.0,
+      "y1": 9.0,
+      "x2": 16.0,
+      "y2": 11.4,
+      "width_mm": 0.65
+    },
+    {
+      "layer": "F.Cu",
+      "net": "FAN_+24V",
+      "x1": 16.0,
+      "y1": 11.4,
+      "x2": 14.5,
+      "y2": 12.6,
+      "width_mm": 0.65
+    },
+    {
+      "layer": "F.Cu",
+      "net": "FAN_+24V",
+      "x1": 14.5,
+      "y1": 12.6,
+      "x2": 14.5,
+      "y2": 13.8,
+      "width_mm": 0.65
+    },
+    {
+      "layer": "F.Cu",
+      "net": "FAN_+24V",
+      "x1": 14.5,
+      "y1": 13.8,
+      "x2": 24.7,
+      "y2": 13.8,
+      "width_mm": 0.65
+    },
+    {
+      "layer": "F.Cu",
+      "net": "FAN_+24V",
+      "x1": 24.7,
+      "y1": 13.8,
+      "x2": 26.2,
+      "y2": 15.6,
+      "width_mm": 0.65
+    },
+    {
+      "layer": "F.Cu",
+      "net": "FAN_+24V",
+      "x1": 26.2,
+      "y1": 15.6,
+      "x2": 26.2,
+      "y2": 17.6,
+      "width_mm": 0.65
+    },
+    {
+      "layer": "B.Cu",
+      "net": "FAN_+24V",
+      "x1": 24.7,
+      "y1": 13.8,
+      "x2": 25.2,
+      "y2": 10.8,
+      "width_mm": 0.55
+    },
+    {
+      "layer": "B.Cu",
+      "net": "FAN_+24V",
+      "x1": 25.2,
+      "y1": 10.8,
+      "x2": 25.2,
+      "y2": 2.3,
+      "width_mm": 0.55
+    },
+    {
+      "layer": "B.Cu",
+      "net": "FAN_+24V",
+      "x1": 25.2,
+      "y1": 2.3,
+      "x2": 24.150000000000002,
+      "y2": 2.3,
+      "width_mm": 0.55
+    },
+    {
+      "layer": "F.Cu",
+      "net": "FAN_+24V",
+      "x1": 24.150000000000002,
+      "y1": 2.3,
+      "x2": 24.150000000000002,
+      "y2": 3.8,
+      "width_mm": 0.55
+    },
+    {
+      "layer": "F.Cu",
+      "net": "FAN_PB7-",
+      "x1": 19.0,
+      "y1": 9.0,
+      "x2": 19.0,
+      "y2": 11.4,
+      "width_mm": 0.65
+    },
+    {
+      "layer": "F.Cu",
+      "net": "FAN_PB7-",
+      "x1": 19.0,
+      "y1": 11.4,
+      "x2": 21.8,
+      "y2": 12.6,
+      "width_mm": 0.65
+    },
+    {
+      "layer": "F.Cu",
+      "net": "FAN_PB7-",
+      "x1": 21.8,
+      "y1": 12.6,
+      "x2": 25.2,
+      "y2": 12.6,
+      "width_mm": 0.65
+    },
+    {
+      "layer": "F.Cu",
+      "net": "FAN_PB7-",
+      "x1": 25.2,
+      "y1": 12.6,
+      "x2": 28.7,
+      "y2": 15.6,
+      "width_mm": 0.65
+    },
+    {
+      "layer": "F.Cu",
+      "net": "FAN_PB7-",
+      "x1": 28.7,
+      "y1": 15.6,
+      "x2": 28.7,
+      "y2": 17.6,
+      "width_mm": 0.65
+    },
+    {
+      "layer": "F.Cu",
+      "net": "FAN_PB7-",
+      "x1": 25.2,
+      "y1": 12.6,
+      "x2": 25.2,
+      "y2": 9.4,
+      "width_mm": 0.55
+    },
+    {
+      "layer": "F.Cu",
+      "net": "FAN_PB7-",
+      "x1": 25.2,
+      "y1": 9.4,
+      "x2": 26.6,
+      "y2": 7.6,
+      "width_mm": 0.55
+    },
+    {
+      "layer": "F.Cu",
+      "net": "FAN_PB7-",
+      "x1": 26.6,
+      "y1": 7.6,
+      "x2": 27.45,
+      "y2": 5.8,
+      "width_mm": 0.55
+    },
+    {
+      "layer": "F.Cu",
+      "net": "FAN_PB7-",
+      "x1": 27.45,
+      "y1": 5.8,
+      "x2": 27.45,
+      "y2": 3.8,
+      "width_mm": 0.55
+    }
+  ],
+  "vias": [
+    {
+      "net": "HEATER_+24V",
+      "x": 6.2,
+      "y": 15.8,
+      "dia_mm": 0.8,
+      "drill_mm": 0.4
+    },
+    {
+      "net": "HEATER_PD7-",
+      "x": 9.6,
+      "y": 3.0,
+      "dia_mm": 0.8,
+      "drill_mm": 0.4
+    },
+    {
+      "net": "NTC_PA2",
+      "x": 20.75,
+      "y": 6.625,
+      "dia_mm": 0.55,
+      "drill_mm": 0.25
+    },
+    {
+      "net": "NTC_GND",
+      "x": 23.2,
+      "y": 8.175,
+      "dia_mm": 0.55,
+      "drill_mm": 0.25
+    },
+    {
+      "net": "FAN_+24V",
+      "x": 24.7,
+      "y": 13.8,
+      "dia_mm": 0.7,
+      "drill_mm": 0.3
+    },
+    {
+      "net": "FAN_+24V",
+      "x": 24.150000000000002,
+      "y": 2.3,
+      "dia_mm": 0.7,
+      "drill_mm": 0.3
+    }
+  ],
+  "silk_texts": [
+    {
+      "text": "QUAD-TH",
+      "x": 5.2,
+      "y": 2.2,
+      "layer": "F.SilkS",
+      "size_mm": 0.9,
+      "thick_mm": 0.14,
+      "rot_deg": 0.0
+    },
+    {
+      "text": "J1",
+      "x": 16.0,
+      "y": 2.2,
+      "layer": "F.SilkS",
+      "size_mm": 0.8,
+      "thick_mm": 0.14,
+      "rot_deg": 0.0
+    },
+    {
+      "text": "J2",
+      "x": 7.5,
+      "y": 13.3,
+      "layer": "F.SilkS",
+      "size_mm": 0.8,
+      "thick_mm": 0.14,
+      "rot_deg": 0.0
+    },
+    {
+      "text": "J3",
+      "x": 18.2,
+      "y": 13.3,
+      "layer": "F.SilkS",
+      "size_mm": 0.8,
+      "thick_mm": 0.14,
+      "rot_deg": 0.0
+    },
+    {
+      "text": "J4",
+      "x": 27.308655439013542,
+      "y": 13.759220118838108,
+      "layer": "F.SilkS",
+      "size_mm": 0.8,
+      "thick_mm": 0.14,
+      "rot_deg": 0.0
+    },
+    {
+      "text": "J1",
+      "x": 16.0,
+      "y": 2.4,
+      "layer": "B.SilkS",
+      "size_mm": 0.8,
+      "thick_mm": 0.14,
+      "rot_deg": 0.0
+    },
+    {
+      "text": "J2",
+      "x": 7.5,
+      "y": 13.3,
+      "layer": "B.SilkS",
+      "size_mm": 0.8,
+      "thick_mm": 0.14,
+      "rot_deg": 0.0
+    },
+    {
+      "text": "J3",
+      "x": 17.0,
+      "y": 13.3,
+      "layer": "B.SilkS",
+      "size_mm": 0.8,
+      "thick_mm": 0.14,
+      "rot_deg": 0.0
+    },
+    {
+      "text": "J4",
+      "x": 27.308655439013542,
+      "y": 13.759220118838108,
+      "layer": "B.SilkS",
+      "size_mm": 0.8,
+      "thick_mm": 0.14,
+      "rot_deg": 0.0
+    },
+    {
+      "text": "HTR +24V/-",
+      "x": 9.63688047535243,
+      "y": 20.234621756054178,
+      "layer": "B.SilkS",
+      "size_mm": 0.8,
+      "thick_mm": 0.14,
+      "rot_deg": 0.0
+    },
+    {
+      "text": "NTC   FAN",
+      "x": 19.967465028475168,
+      "y": 15.158096448796803,
+      "layer": "B.SilkS",
+      "size_mm": 0.8,
+      "thick_mm": 0.14,
+      "rot_deg": 0.0
+    }
+  ]
+}

@@ -1,0 +1,86 @@
+{
+    "$schema": "https://schemas.kicad.org/drc.v1.json",
+    "coordinate_units": "mm",
+    "date": "2026-12-19T23:29:04",
+    "ignored_checks": [
+        {
+            "description": "Track endpoint not centered on via",
+            "key": "track_not_centered_on_via"
+        },
+        {
+            "description": "Tuning profile track geometries",
+            "key": "tuning_profile_track_geometries"
+        }
+    ],
+    "included_severities": [
+        "error",
+        "warning",
+        "exclusion"
+    ],
+    "kicad_version": "10.0.9",
+    "schematic_parity": [
+        {
+            "description": "Connector_Molex:Molex_Mini-Fit_Jr_5569-02A2_2x01_P4.20mm_Horizontal doesn't match symbol's footprint filters (Connector*:*_1x??_*)",
+            "items": [
+                {
+                    "description": "Footprint J_CPAP_N",
+                    "pos": {
+                        "x": 14.5,
+                        "y": 98.0
+                    },
+                    "uuid": "b158be2e-6645-4d73-b086-957509695126"
+                }
+            ],
+            "severity": "warning",
+            "type": "footprint_filters_mismatch"
+        },
+        {
+            "description": "Connector_Molex:Molex_Mini-Fit_Jr_5569-02A2_2x01_P4.20mm_Horizontal doesn't match symbol's footprint filters (Connector*:*_1x??_*)",
+            "items": [
+                {
+                    "description": "Footprint J_CPAP_S",
+                    "pos": {
+                        "x": 14.5,
+                        "y": 112.0
+                    },
+                    "uuid": "83fed2b1-d1d3-45b2-b590-ff9542707634"
+                }
+            ],
+            "severity": "warning",
+            "type": "footprint_filters_mismatch"
+        },
+        {
+            "description": "Connector_Molex:Molex_Micro-Fit_3.0_43045-0210_2x01-1MP_P3.00mm_Horizontal doesn't match symbol's footprint filters (Connector*:*_1x??-1MP*)",
+            "items": [
+                {
+                    "description": "Footprint J_ESTOP2",
+                    "pos": {
+                        "x": 13.5,
+                        "y": 14.5
+                    },
+                    "uuid": "608ae6ac-3515-4bd9-88a4-ef0f912208ed"
+                }
+            ],
+            "severity": "warning",
+            "type": "footprint_filters_mismatch"
+        },
+        {
+            "description": "Package_SO:HSOP-8-1EP_3.9x4.9mm_P1.27mm_EP2.41x3.1mm doesn't match symbol's footprint filters (Texas*R*PDSO*G8*)",
+            "items": [
+                {
+                    "description": "Footprint U_BUCK",
+                    "pos": {
+                        "x": 52.5,
+                        "y": 51.0
+                    },
+                    "uuid": "5c27768d-5fd9-46c8-9e93-be8d1662fb19"
+                }
+            ],
+            "severity": "warning",
+            "type": "footprint_filters_mismatch"
+        }
+    ],
+    "source": "central_spine_hat.kicad_pcb",
+    "unconnected_items": [],
+    "violations": []
+}

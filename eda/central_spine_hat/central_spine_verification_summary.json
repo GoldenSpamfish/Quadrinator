@@ -1,0 +1,50 @@
+{
+  "project_name": "central_spine_hat",
+  "sch_path": "C:\\Engineering\\Quadrinator\\eda\\central_spine_hat\\central_spine_hat.kicad_sch",
+  "pcb_path": "C:\\Engineering\\Quadrinator\\eda\\central_spine_hat\\central_spine_hat.kicad_pcb",
+  "pro_path": "C:\\Engineering\\Quadrinator\\eda\\central_spine_hat\\central_spine_hat.kicad_pro",
+  "bom_path": "C:\\Engineering\\Quadrinator\\eda\\central_spine_hat\\central_spine_hat_bom.csv",
+  "net_path": "C:\\Engineering\\Quadrinator\\eda\\central_spine_hat\\central_spine_hat.net",
+  "failed_route_segments": [],
+  "track_count": 416,
+  "via_count": 123,
+  "component_count": 106,
+  "erc_report": "C:\\Engineering\\Quadrinator\\eda\\central_spine_hat\\erc_report.json",
+  "erc_errors": 0,
+  "erc_warnings": 4,
+  "drc_report": "C:\\Engineering\\Quadrinator\\eda\\central_spine_hat\\drc_report.json",
+  "drc_errors": 0,
+  "drc_warnings": 0,
+  "unconnected_items": 0,
+  "parity_errors": 0,
+  "exports": {
+    "gerbers_dir": "C:\\Engineering\\Quadrinator\\eda\\central_spine_hat\\exports\\gerbers",
+    "gerbers_zip": "C:\\Engineering\\Quadrinator\\eda\\central_spine_hat\\exports\\central_spine_hat_gerbers.zip",
+    "cpl_csv": "C:\\Engineering\\Quadrinator\\eda\\central_spine_hat\\exports\\central_spine_hat_cpl.csv",
+    "schematic_pdf": "C:\\Engineering\\Quadrinator\\eda\\central_spine_hat\\exports\\central_spine_hat_schematic.pdf",
+    "step_3d": "C:\\Engineering\\Quadrinator\\eda\\central_spine_hat\\exports\\central_spine_hat.step"
+  },
+  "renders": {
+    "pcb_3d_top": "C:\\Engineering\\Quadrinator\\eda\\central_spine_hat\\exports\\central_spine_hat_3d_top.png",
+    "pcb_3d_bottom": "C:\\Engineering\\Quadrinator\\eda\\central_spine_hat\\exports\\central_spine_hat_3d_bottom.png",
+    "pcb_3d_iso": "C:\\Engineering\\Quadrinator\\eda\\central_spine_hat\\exports\\central_spine_hat_3d_iso.png"
+  },
+  "physics": {
+    "ir_drops_mv": {
+      "+48V_IN": 14.49,
+      "+24V_IN": 23.07,
+      "+5V1": 13.09
+    },
+    "j_max_a_mm2": {
+      "+48V_IN": 46.12,
+      "+24V_IN": 61.59,
+      "+5V1": 40.65
+    },
+    "peak_board_temp_c": 82.14,
+    "hv_violations": 0,
+    "hs_pass": true,
+    "pdn_pass": true,
+    "emi_pass": true,
+    "elapsed_s": 114.09
+  }
+}

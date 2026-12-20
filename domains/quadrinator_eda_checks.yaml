@@ -1,0 +1,12 @@
+domain: quadrinator_eda_checks
+description: Quadrinator hardware verification blueprint extending VeriMent general with live PCB mechanical envelope & keepout verification.
+inherits:
+  - general
+checks:
+  - id: elec.pcb_mechanical_envelope
+    title: PCB-to-CAD Mechanical Envelope, RPi4 Keepout & Fastener Clearance Gate
+    discipline: power
+    tier: 1
+    gate: gate1_cdr
+    required: true
+    rationale: Verifies KiCad PCB & STEP Z-height ceilings, RPi4 USB3/RJ45 B.Cu keepout clearance, and M2.5 mounting screw-head copper keepouts against Quadrinator enclosure CAD.

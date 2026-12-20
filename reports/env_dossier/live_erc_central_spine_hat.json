@@ -1,0 +1,94 @@
+{
+    "$schema": "https://schemas.kicad.org/erc.v1.json",
+    "coordinate_units": "mm",
+    "date": "2026-12-19T23:28:55",
+    "ignored_checks": [
+        {
+            "description": "Four connection points are joined together",
+            "key": "four_way_junction"
+        },
+        {
+            "description": "SPICE model issue",
+            "key": "simulation_model_issue"
+        },
+        {
+            "description": "Library symbol issue",
+            "key": "lib_symbol_issues"
+        }
+    ],
+    "included_severities": [
+        "error",
+        "warning",
+        "exclusion"
+    ],
+    "kicad_version": "10.0.9",
+    "sheets": [
+        {
+            "path": "/",
+            "uuid_path": "/0c446203-c917-40d0-8392-4c7af07b2698",
+            "violations": [
+                {
+                    "description": "Assigned footprint (molex_micro-fit_3.0_43045-0210_2x01-1mp_p3.00mm_horizontal) doesn't match footprint filters (Connector*:*_1x??-1MP*)",
+                    "items": [
+                        {
+                            "description": "Symbol J_ESTOP2 [Conn_01x02_MountingPin]",
+                            "pos": {
+                                "x": 33.02,
+                                "y": 154.94
+                            },
+                            "uuid": "18e1e5b6-ce1d-43a6-8fbb-5cf69d89ff8b"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "footprint_filter"
+                },
+                {
+                    "description": "Assigned footprint (molex_mini-fit_jr_5569-02a2_2x01_p4.20mm_horizontal) doesn't match footprint filters (Connector*:*_1x??_*)",
+                    "items": [
+                        {
+                            "description": "Symbol J_CPAP_N [Conn_01x02]",
+                            "pos": {
+                                "x": 35.56,
+                                "y": 274.32
+                            },
+                            "uuid": "def942f8-59da-4762-ae17-d21bc3309fdd"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "footprint_filter"
+                },
+                {
+                    "description": "Assigned footprint (molex_mini-fit_jr_5569-02a2_2x01_p4.20mm_horizontal) doesn't match footprint filters (Connector*:*_1x??_*)",
+                    "items": [
+                        {
+                            "description": "Symbol J_CPAP_S [Conn_01x02]",
+                            "pos": {
+                                "x": 35.56,
+                                "y": 289.56
+                            },
+                            "uuid": "349faf84-94df-4a18-95ac-68af7c9b988f"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "footprint_filter"
+                },
+                {
+                    "description": "Assigned footprint (hsop-8-1ep_3.9x4.9mm_p1.27mm_ep2.41x3.1mm) doesn't match footprint filters (Texas*R*PDSO*G8*)",
+                    "items": [
+                        {
+                            "description": "Symbol U_BUCK [TPS54560BDDA]",
+                            "pos": {
+                                "x": 243.84,
+                                "y": 60.96
+                            },
+                            "uuid": "d26c0b2c-2d4b-4329-a363-a29a0c728e0b"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "footprint_filter"
+                }
+            ]
+        }
+    ],
+    "source": "central_spine_hat.kicad_sch"
+}

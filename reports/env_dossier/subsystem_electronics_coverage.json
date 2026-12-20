@@ -1,0 +1,91 @@
+{
+  "project_id": "quadrinator",
+  "domain": "general",
+  "verdict": "CONDITIONAL_GO",
+  "verdict_reason": "100% Gate-1 checklist covered with 0 FAILs and 2 MARGINAL/WARN item(s) to review.",
+  "gate1_pass_count": 5,
+  "gate1_marginal_count": 2,
+  "gate1_fail_count": 0,
+  "gate1_unverified_count": 0,
+  "gate1_total_required": 7,
+  "coverage_pct": 100.0,
+  "items": [
+    {
+      "check_id": "sys.requirements_integrity",
+      "title": "Requirements Lockfile & Hard Safety-Floor Anti-Tamper Gate",
+      "discipline": "software",
+      "tier": 0,
+      "gate": "gate1_cdr",
+      "required": true,
+      "status": "WARN",
+      "solver_available": true,
+      "rationale": "Enforces absolute engineering safety floors and blocks silent loosening of locked requirements or control modes."
+    },
+    {
+      "check_id": "elec.pcb_mechanical_envelope",
+      "title": "PCB-to-CAD Mechanical Envelope, RPi4 Keepout & Fastener Clearance Gate",
+      "discipline": "power",
+      "tier": 1,
+      "gate": "gate1_cdr",
+      "required": true,
+      "status": "PASS",
+      "solver_available": true,
+      "rationale": "Verifies KiCad PCB & STEP Z-height ceilings, RPi4 USB3/RJ45 B.Cu keepout clearance, and M2.5 mounting screw-head copper keepouts against Quadrinator enclosure CAD."
+    },
+    {
+      "check_id": "elec.kicad_erc_drc",
+      "title": "KiCad Schematic ERC & PCB Layout DRC",
+      "discipline": "power",
+      "tier": 1,
+      "gate": "gate1_cdr",
+      "required": true,
+      "status": "WARN",
+      "solver_available": true,
+      "rationale": "Zero electrical rule violations, unconnected nets, clearance faults, or silkscreen/copper errors before fab."
+    },
+    {
+      "check_id": "elec.pcb_power_thermal",
+      "title": "Multi-Layer PCB DC IR-Drop, 2.5D Thermal & HV Creepage/Clearance",
+      "discipline": "power",
+      "tier": 1,
+      "gate": "gate1_cdr",
+      "required": true,
+      "status": "PASS",
+      "solver_available": true,
+      "rationale": "Extracts real tracks, vias, pads, and filled zones from .kicad_pcb to verify IR drop, via current crowding, coupled 2.5D electro-thermal rise, switching hot-loop L, and IPC-2221B / IEC 62368-1 HV clearance."
+    },
+    {
+      "check_id": "elec.harness_power_flow",
+      "title": "Harness Power Flow, Voltage Drop & Fuse Coordination",
+      "discipline": "power",
+      "tier": 1,
+      "gate": "gate1_cdr",
+      "required": true,
+      "status": "PASS",
+      "solver_available": true,
+      "rationale": "Uses exact CAD wire lengths and AWG ratings to verify cruise/burst voltage drops, wire heating, and fuse protection."
+    },
+    {
+      "check_id": "elec.conducted_emi_spice",
+      "title": "Conducted EMI, Middlebrook Stability & Surge Transients (ngspice)",
+      "discipline": "emi",
+      "tier": 1,
+      "gate": "gate1_cdr",
+      "required": true,
+      "status": "PASS",
+      "solver_available": true,
+      "rationale": "Verifies CISPR 32 Class B conducted noise margin, LC filter stability, hot-plug/regen TVS clamping, and load steps."
+    },
+    {
+      "check_id": "elec.pcb_3d_em_si",
+      "title": "2D FEM EM, Signal Integrity, Crosstalk, Eye/TDR & PDN Audit",
+      "discipline": "emi",
+      "tier": 1,
+      "gate": "gate1_cdr",
+      "required": true,
+      "status": "PASS",
+      "solver_available": true,
+      "rationale": "Geometry-extracted 2D Laplace FEM impedance, return-path continuity, via stub resonance, NEXT/FEXT crosstalk, live ngspice Eye/TDR, and multi-rail PDN target impedance."
+    }
+  ]
+}

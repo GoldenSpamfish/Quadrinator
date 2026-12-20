@@ -1,0 +1,69 @@
+{
+  "live_ngspice": true,
+  "board_name": "Central_Spine_HAT",
+  "emi_ac": {
+    "dm_il_300khz_db": -124.7,
+    "dm_il_500khz_db": -79.6,
+    "dm_il_10mhz_homeplug_db": -131.3,
+    "cm_il_300khz_db": 0.0,
+    "cm_il_10mhz_homeplug_db": 0.0,
+    "middlebrook_z_out_peak_ohm": 0.43,
+    "middlebrook_f_peak_hz": 13489.6,
+    "middlebrook_z_in_min_ohm": 21.21,
+    "middlebrook_margin_db": 33.9
+  },
+  "cispr32_fft": {
+    "unfiltered_peak_150k_30m_dbuv": 91.4,
+    "filtered_peak_150k_30m_dbuv": 25.1,
+    "noise_reduction_db": 66.2,
+    "min_margin_below_class_b_qp_db": 36.0,
+    "min_margin_below_class_b_avg_db": 26.0,
+    "homeplug_2_28mhz_unfiltered_dbuv": 70.0,
+    "homeplug_2_28mhz_filtered_dbuv": 20.7
+  },
+  "surge_transient": {
+    "hotplug_overshoot_v": 28.03,
+    "regen_peak_u1_v": 40.41,
+    "tvs_node_peak_v": 39.26,
+    "converter_abs_max_v": 60.0,
+    "headroom_below_75v_v": 19.59
+  },
+  "load_step_and_leak": {
+    "rail_5v_min_v": 5.046,
+    "rail_5v_max_v": 5.106,
+    "rail_5v_droop_mv": 54.3,
+    "rail_5v_min_limit_v": 4.85,
+    "rail_12v_min_v": 3.281,
+    "rail_12v_max_v": 3.312,
+    "rail_12v_droop_mv": 19.0,
+    "rail_12v_min_limit_v": 3.15,
+    "rails": [
+      {
+        "name": "+5V1_RPi_Buck",
+        "v_nom_v": 5.1,
+        "v_min_v": 5.046,
+        "v_max_v": 5.106,
+        "droop_mv": 54.3,
+        "v_min_limit_v": 4.85,
+        "critical": true
+      },
+      {
+        "name": "+3V3_ANA_LDO",
+        "v_nom_v": 3.3,
+        "v_min_v": 3.281,
+        "v_max_v": 3.312,
+        "droop_mv": 19.0,
+        "v_min_limit_v": 3.15,
+        "critical": true
+      }
+    ]
+  },
+  "plot_path": "C:\\Engineering\\Quadrinator\\reports\\env_dossier\\live_ngspice_emi_report.png",
+  "defaulted_filter_keys": [
+    "r_fuse_shunt_ohm",
+    "c_x1_uf",
+    "r_bat_harness_ohm",
+    "l_bat_harness_uh"
+  ],
+  "report_path": "C:\\Engineering\\Quadrinator\\reports\\env_dossier\\live_ngspice_summary.json"
+}

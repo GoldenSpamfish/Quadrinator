@@ -1,0 +1,42 @@
+{
+  "project_name": "toolhead_breakout",
+  "sch_path": "C:\\Engineering\\Quadrinator\\eda\\toolhead_breakout\\toolhead_breakout.kicad_sch",
+  "pcb_path": "C:\\Engineering\\Quadrinator\\eda\\toolhead_breakout\\toolhead_breakout.kicad_pcb",
+  "pro_path": "C:\\Engineering\\Quadrinator\\eda\\toolhead_breakout\\toolhead_breakout.kicad_pro",
+  "bom_path": "C:\\Engineering\\Quadrinator\\eda\\toolhead_breakout\\toolhead_breakout_bom.csv",
+  "net_path": "C:\\Engineering\\Quadrinator\\eda\\toolhead_breakout\\toolhead_breakout.net",
+  "failed_route_segments": [],
+  "track_count": 44,
+  "via_count": 6,
+  "component_count": 10,
+  "erc_report": "C:\\Engineering\\Quadrinator\\eda\\toolhead_breakout\\erc_report.json",
+  "erc_errors": 0,
+  "erc_warnings": 0,
+  "drc_report": "C:\\Engineering\\Quadrinator\\eda\\toolhead_breakout\\drc_report.json",
+  "drc_errors": 0,
+  "drc_warnings": 0,
+  "unconnected_items": 0,
+  "parity_errors": 0,
+  "exports": {
+    "gerbers_dir": "C:\\Engineering\\Quadrinator\\eda\\toolhead_breakout\\exports\\gerbers",
+    "gerbers_zip": "C:\\Engineering\\Quadrinator\\eda\\toolhead_breakout\\exports\\toolhead_breakout_gerbers.zip",
+    "cpl_csv": "C:\\Engineering\\Quadrinator\\eda\\toolhead_breakout\\exports\\toolhead_breakout_cpl.csv",
+    "schematic_pdf": "C:\\Engineering\\Quadrinator\\eda\\toolhead_breakout\\exports\\toolhead_breakout_schematic.pdf",
+    "step_3d": "C:\\Engineering\\Quadrinator\\eda\\toolhead_breakout\\exports\\toolhead_breakout.step"
+  },
+  "renders": {
+    "pcb_3d_top": "C:\\Engineering\\Quadrinator\\eda\\toolhead_breakout\\exports\\toolhead_breakout_3d_top.png",
+    "pcb_3d_bottom": "C:\\Engineering\\Quadrinator\\eda\\toolhead_breakout\\exports\\toolhead_breakout_3d_bottom.png",
+    "pcb_3d_iso": "C:\\Engineering\\Quadrinator\\eda\\toolhead_breakout\\exports\\toolhead_breakout_3d_iso.png"
+  },
+  "physics": {
+    "heater_pos_vdrop_mv": 6.79,
+    "heater_neg_vdrop_mv": 10.0,
+    "peak_board_temp_c": 57.88,
+    "temp_rise_c": 7.88,
+    "hv_violations": 0,
+    "ntc_max_crosstalk_pct": 0.02,
+    "ntc_crosstalk_pass": true,
+    "elapsed_s": 46.23
+  }
+}

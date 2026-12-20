@@ -1,0 +1,6 @@
+(version 1)
+(rule "HV48V_to_LowVoltage_Clearance"
+	(severity error)
+	(condition "A.NetClass == 'HV_48V' && B.NetClass != 'HV_48V'")
+	(constraint clearance (min 0.70mm))
+)

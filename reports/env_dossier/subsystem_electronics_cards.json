@@ -1,0 +1,1291 @@
+[
+  {
+    "check_id": "sys.requirements_integrity",
+    "title": "Requirements Lockfile & Hard Safety-Floor Anti-Tamper Gate",
+    "discipline": "software",
+    "tier": 0,
+    "status": "WARN",
+    "summary": "0 hard floor violations, but lockfile status is ABSENT (2 notice(s) \u2014 pin via `env-lock.exe`).",
+    "solver": "env.requirements_lock",
+    "backend": "windows-native",
+    "margin": 0.0,
+    "confidence_note": "Guards against silent loosening of safety factors, thermal ceilings, HDT, or required control modes.",
+    "elapsed_s": 0.001,
+    "cache_key": "304b457d84647b98",
+    "cached": false,
+    "timestamp_utc": "2026-12-20T04:28:44.178376+00:00",
+    "metrics": [
+      {
+        "name": "Hard Safety Floor Violations",
+        "value": 0,
+        "unit": "",
+        "limit": "0",
+        "margin": 1.0,
+        "status": "PASS"
+      },
+      {
+        "name": "Requirements Lockfile Status",
+        "value": "ABSENT",
+        "unit": "",
+        "limit": "MATCH",
+        "margin": 0.0,
+        "status": "WARN"
+      },
+      {
+        "name": "Loosened Locked Limits",
+        "value": 0,
+        "unit": "",
+        "limit": "0",
+        "margin": 1.0,
+        "status": "PASS"
+      },
+      {
+        "name": "Snapshot SHA-256 (12)",
+        "value": "9767f810b16c",
+        "unit": "",
+        "limit": null,
+        "margin": null,
+        "status": "PASS"
+      }
+    ],
+    "culprits": [
+      {
+        "entity": "requirements.lock.json",
+        "message": "No `requirements.lock.json` found beside system.yaml \u2014 requirements are protected by hard domain floors only, not pinned against gradual spec drift.",
+        "severity": "WARN",
+        "location_xyz_mm": null,
+        "suggested_fix": "Run `env-lock.exe system.yaml` once your requirements are set so AI chats cannot silently loosen limits.",
+        "contribution_pct": null
+      },
+      {
+        "entity": "retention_declared_joints",
+        "message": "34 non-bolted declared_joint(s) in retention_config.json are not yet pinned in `requirements.lock.json`.",
+        "severity": "WARN",
+        "location_xyz_mm": null,
+        "suggested_fix": "Review the Declared Joints Quarantine table in readiness_dossier.html and run `env-lock.exe system.yaml`.",
+        "contribution_pct": null
+      }
+    ],
+    "artifacts": [],
+    "raw": {
+      "lock_path": "C:\\Engineering\\Quadrinator\\requirements.lock.json",
+      "lock_state": "ABSENT",
+      "floor_violations": 0,
+      "loosened_count": 0,
+      "changed_count": 0,
+      "current_sha256": "9767f810b16c62cdad3ff584eb954e33e34a83b371a9c0ae7698e036007b7504",
+      "declared_joints_count": 34,
+      "declared_joints_sha256": "899d3491cafbc6ad88be363f7529e2b97eb26696e2547b8c57f2a87cffdb5e96"
+    }
+  },
+  {
+    "check_id": "elec.kicad_erc_drc",
+    "title": "KiCad 10 Schematic ERC & PCB DRC (2 Boards)",
+    "discipline": "power",
+    "tier": 1,
+    "status": "WARN",
+    "summary": "[LIVE kicad-cli] ERC errors=0 (warn=4, excl=0), DRC errors=0 (warn=4, excl=0), unconnected=0, parity=0. [Central_Spine_HAT(LIVE): ERC=0, DRC=0, unconn=0; Toolhead_Breakout(LIVE): ERC=0, DRC=0, unconn=0]",
+    "solver": "kicad_10_live_cli",
+    "backend": "windows-native",
+    "margin": 1.0,
+    "confidence_note": "Executed live via kicad-cli across 2 board(s) with --schematic-parity & --severity-exclusions.",
+    "elapsed_s": 17.9,
+    "cache_key": "1a1c234f220532f4",
+    "cached": false,
+    "timestamp_utc": "2026-12-20T04:29:18.032961+00:00",
+    "metrics": [
+      {
+        "name": "ERC Errors",
+        "value": 0,
+        "unit": "",
+        "limit": "0",
+        "margin": 1.0,
+        "status": "PASS"
+      },
+      {
+        "name": "DRC Errors",
+        "value": 0,
+        "unit": "",
+        "limit": "0",
+        "margin": 1.0,
+        "status": "PASS"
+      },
+      {
+        "name": "Unconnected Nets",
+        "value": 0,
+        "unit": "",
+        "limit": "0",
+        "margin": 1.0,
+        "status": "PASS"
+      },
+      {
+        "name": "Schematic Parity Mismatches",
+        "value": 0,
+        "unit": "",
+        "limit": "0",
+        "margin": 1.0,
+        "status": "PASS"
+      },
+      {
+        "name": "ERC/DRC Warnings",
+        "value": 8,
+        "unit": "",
+        "limit": "0",
+        "margin": 0.0,
+        "status": "WARN"
+      },
+      {
+        "name": "Excluded/Waived Violations",
+        "value": 0,
+        "unit": "",
+        "limit": "0",
+        "margin": 0.5,
+        "status": "PASS"
+      }
+    ],
+    "culprits": [
+      {
+        "entity": "Central_Spine_HAT",
+        "message": "4 schematic-to-PCB parity warning(s) \u2014 verify KiCad 'Update PCB from Schematic'.",
+        "severity": "WARN",
+        "location_xyz_mm": null,
+        "suggested_fix": null,
+        "contribution_pct": null
+      }
+    ],
+    "artifacts": [
+      {
+        "label": "Central_Spine_HAT 3D Isometric Render",
+        "path": "C:\\Engineering\\Quadrinator\\eda\\central_spine_hat\\exports\\central_spine_hat_3d_iso.png",
+        "kind": "image"
+      },
+      {
+        "label": "Central_Spine_HAT 3D Top View",
+        "path": "C:\\Engineering\\Quadrinator\\eda\\central_spine_hat\\exports\\central_spine_hat_3d_top.png",
+        "kind": "image"
+      },
+      {
+        "label": "Central_Spine_HAT Schematic PDF",
+        "path": "C:\\Engineering\\Quadrinator\\eda\\central_spine_hat\\exports\\central_spine_hat_schematic.pdf",
+        "kind": "pdf"
+      },
+      {
+        "label": "Toolhead_Breakout 3D Isometric Render",
+        "path": "C:\\Engineering\\Quadrinator\\eda\\toolhead_breakout\\exports\\toolhead_breakout_3d_iso.png",
+        "kind": "image"
+      },
+      {
+        "label": "Toolhead_Breakout 3D Top View",
+        "path": "C:\\Engineering\\Quadrinator\\eda\\toolhead_breakout\\exports\\toolhead_breakout_3d_top.png",
+        "kind": "image"
+      },
+      {
+        "label": "Toolhead_Breakout Schematic PDF",
+        "path": "C:\\Engineering\\Quadrinator\\eda\\toolhead_breakout\\exports\\toolhead_breakout_schematic.pdf",
+        "kind": "pdf"
+      }
+    ],
+    "raw": {
+      "live_erc": true,
+      "live_drc": true,
+      "live_tool_fails": 0,
+      "excluded_total": 0,
+      "boards": [
+        "Central_Spine_HAT(LIVE): ERC=0, DRC=0, unconn=0",
+        "Toolhead_Breakout(LIVE): ERC=0, DRC=0, unconn=0"
+      ]
+    }
+  },
+  {
+    "check_id": "elec.conducted_emi_spice",
+    "title": "Conducted EMI, Middlebrook Stability & Surge Transients (ngspice)",
+    "discipline": "emi",
+    "tier": 1,
+    "status": "PASS",
+    "summary": "[LIVE ngspice.dll] CISPR-32 Class B AVG margin=+26.0 dB (HF 2-28 MHz=20.7 dBuV), Middlebrook=33.9 dB, surge headroom=19.59 V, primary rail min=5.046 V.",
+    "solver": "ngspice.dll_live_suite",
+    "backend": "windows-native",
+    "margin": 2.92,
+    "confidence_note": "Executed live in-process via KiCad 10 ngspice.dll from system.yaml `electronics.ngspice` parameters.",
+    "elapsed_s": 17.9,
+    "cache_key": "1a1c234f220532f4",
+    "cached": false,
+    "timestamp_utc": "2026-12-20T04:29:20.056031+00:00",
+    "metrics": [
+      {
+        "name": "CISPR-32 Class B AVG Margin",
+        "value": 26.0,
+        "unit": "dB",
+        "limit": ">= 6.0 dB",
+        "margin": 3.33,
+        "status": "PASS"
+      },
+      {
+        "name": "HF 2-28MHz Filtered",
+        "value": 20.7,
+        "unit": "dB\u00b5V",
+        "limit": "<= 40 dB\u00b5V",
+        "margin": 0.48,
+        "status": "PASS"
+      },
+      {
+        "name": "Middlebrook Stability Margin",
+        "value": 33.9,
+        "unit": "dB",
+        "limit": ">= 6.0 dB",
+        "margin": 4.65,
+        "status": "PASS"
+      },
+      {
+        "name": "Surge TVS Headroom",
+        "value": 19.59,
+        "unit": "V",
+        "limit": ">= 5.0 V",
+        "margin": 2.92,
+        "status": "PASS"
+      },
+      {
+        "name": "+5V1_RPi_Buck Step Min",
+        "value": 5.046,
+        "unit": "V",
+        "limit": ">= 4.85 V",
+        "margin": 0.81,
+        "status": "PASS"
+      },
+      {
+        "name": "+3V3_ANA_LDO Step Min",
+        "value": 3.281,
+        "unit": "V",
+        "limit": ">= 3.15 V",
+        "margin": 0.66,
+        "status": "PASS"
+      }
+    ],
+    "culprits": [],
+    "artifacts": [
+      {
+        "label": "ngspice EMI, Middlebrook & Transient Report",
+        "path": "C:\\Engineering\\Quadrinator\\reports\\env_dossier\\live_ngspice_emi_report.png",
+        "kind": "image"
+      }
+    ],
+    "raw": {
+      "live_ngspice": true,
+      "board_name": "Central_Spine_HAT",
+      "emi_ac": {
+        "dm_il_300khz_db": -124.7,
+        "dm_il_500khz_db": -79.6,
+        "dm_il_10mhz_homeplug_db": -131.3,
+        "cm_il_300khz_db": 0.0,
+        "cm_il_10mhz_homeplug_db": 0.0,
+        "middlebrook_z_out_peak_ohm": 0.43,
+        "middlebrook_f_peak_hz": 13489.6,
+        "middlebrook_z_in_min_ohm": 21.21,
+        "middlebrook_margin_db": 33.9
+      },
+      "cispr32_fft": {
+        "unfiltered_peak_150k_30m_dbuv": 91.4,
+        "filtered_peak_150k_30m_dbuv": 25.1,
+        "noise_reduction_db": 66.2,
+        "min_margin_below_class_b_qp_db": 36.0,
+        "min_margin_below_class_b_avg_db": 26.0,
+        "homeplug_2_28mhz_unfiltered_dbuv": 70.0,
+        "homeplug_2_28mhz_filtered_dbuv": 20.7
+      },
+      "surge_transient": {
+        "hotplug_overshoot_v": 28.03,
+        "regen_peak_u1_v": 40.41,
+        "tvs_node_peak_v": 39.26,
+        "converter_abs_max_v": 60.0,
+        "headroom_below_75v_v": 19.59
+      },
+      "load_step_and_leak": {
+        "rail_5v_min_v": 5.046,
+        "rail_5v_max_v": 5.106,
+        "rail_5v_droop_mv": 54.3,
+        "rail_5v_min_limit_v": 4.85,
+        "rail_12v_min_v": 3.281,
+        "rail_12v_max_v": 3.312,
+        "rail_12v_droop_mv": 19.0,
+        "rail_12v_min_limit_v": 3.15,
+        "rails": [
+          {
+            "name": "+5V1_RPi_Buck",
+            "v_nom_v": 5.1,
+            "v_min_v": 5.046,
+            "v_max_v": 5.106,
+            "droop_mv": 54.3,
+            "v_min_limit_v": 4.85,
+            "critical": true
+          },
+          {
+            "name": "+3V3_ANA_LDO",
+            "v_nom_v": 3.3,
+            "v_min_v": 3.281,
+            "v_max_v": 3.312,
+            "droop_mv": 19.0,
+            "v_min_limit_v": 3.15,
+            "critical": true
+          }
+        ]
+      },
+      "plot_path": "C:\\Engineering\\Quadrinator\\reports\\env_dossier\\live_ngspice_emi_report.png",
+      "defaulted_filter_keys": [
+        "r_fuse_shunt_ohm",
+        "c_x1_uf",
+        "r_bat_harness_ohm",
+        "l_bat_harness_uh"
+      ],
+      "report_path": "C:\\Engineering\\Quadrinator\\reports\\env_dossier\\live_ngspice_summary.json"
+    }
+  },
+  {
+    "check_id": "elec.harness_power_flow",
+    "title": "Harness Power Flow, Voltage Drop & Fuse Coordination",
+    "discipline": "power",
+    "tier": 1,
+    "status": "PASS",
+    "summary": "Audited 4 CAD-measured power branches @ 60\u00b0C Cu: min ampacity SF=2.91x, total harness loss=2.4W cruise / 6.4W peak, 0 finding(s).",
+    "solver": "env.harness_power",
+    "backend": "windows-native",
+    "margin": 0.79,
+    "confidence_note": "Uses CAD-extracted lengths + 60\u00b0C copper resistivity + connector contact resistance.",
+    "elapsed_s": 0.231,
+    "cache_key": "45e6f098bf1070d3",
+    "cached": false,
+    "timestamp_utc": "2026-12-20T04:29:20.303682+00:00",
+    "metrics": [
+      {
+        "name": "Branches Audited",
+        "value": 4,
+        "unit": "",
+        "limit": null,
+        "margin": null,
+        "status": "PASS"
+      },
+      {
+        "name": "Min Ampacity SF",
+        "value": 2.91,
+        "unit": "x",
+        "limit": ">= 1.25x",
+        "margin": 1.66,
+        "status": "PASS"
+      },
+      {
+        "name": "Cruise Harness Loss",
+        "value": 2.4,
+        "unit": "W",
+        "limit": null,
+        "margin": null,
+        "status": "PASS"
+      },
+      {
+        "name": "Peak Burst Harness Loss",
+        "value": 6.36,
+        "unit": "W",
+        "limit": null,
+        "margin": null,
+        "status": "PASS"
+      }
+    ],
+    "culprits": [],
+    "artifacts": [
+      {
+        "label": "Harness Voltage Drop & Ampacity Chart",
+        "path": "C:\\Engineering\\Quadrinator\\reports\\env_dossier\\harness_power_flow.png",
+        "kind": "image"
+      }
+    ],
+    "raw": {
+      "branches": [
+        {
+          "name": "24V PSU -> Q1-Q4 5-Driver MCU (Each: 128W CHC XL + Z1/Z2/E Steppers + Fans)",
+          "v_nom": 24.0,
+          "v_min_req": 22.0,
+          "v_load_peak": 23.806,
+          "dv_cruise_v": 0.107,
+          "dv_peak_v": 0.194,
+          "dv_peak_pct": 0.81,
+          "r_branch_mohm": 19.42,
+          "r_eff_mohm": 19.42,
+          "length_mm": 1400.0,
+          "min_awg": 14,
+          "ampacity_cont_a": 22.099999999999998,
+          "i_cruise_a": 5.5,
+          "i_peak_a": 10.0,
+          "amp_sf": 4.02,
+          "p_loss_cruise_w": 0.59,
+          "p_loss_peak_w": 1.94,
+          "status": "PASS"
+        },
+        {
+          "name": "48V PSU -> Q1-Q4 5-Driver MCU (Each: 2x 48V TMC5160 XY Steppers)",
+          "v_nom": 48.0,
+          "v_min_req": 44.0,
+          "v_load_peak": 47.891,
+          "dv_cruise_v": 0.06,
+          "dv_peak_v": 0.109,
+          "dv_peak_pct": 0.23,
+          "r_branch_mohm": 27.34,
+          "r_eff_mohm": 27.34,
+          "length_mm": 1400.0,
+          "min_awg": 16,
+          "ampacity_cont_a": 15.299999999999999,
+          "i_cruise_a": 2.2,
+          "i_peak_a": 4.0,
+          "amp_sf": 6.95,
+          "p_loss_cruise_w": 0.13,
+          "p_loss_peak_w": 0.44,
+          "status": "PASS"
+        },
+        {
+          "name": "24V PSU -> 2x WS7040 Remote CPAP Blowers (3D CAD Routed via NE Raceway)",
+          "v_nom": 24.0,
+          "v_min_req": 22.0,
+          "v_load_peak": 23.688,
+          "dv_cruise_v": 0.199,
+          "dv_peak_v": 0.312,
+          "dv_peak_pct": 1.3,
+          "r_branch_mohm": 56.77,
+          "r_eff_mohm": 56.77,
+          "length_mm": 3200.0,
+          "min_awg": 16,
+          "ampacity_cont_a": 15.299999999999999,
+          "i_cruise_a": 3.5,
+          "i_peak_a": 5.5,
+          "amp_sf": 4.37,
+          "p_loss_cruise_w": 0.7,
+          "p_loss_peak_w": 1.72,
+          "status": "PASS"
+        },
+        {
+          "name": "SKR 3 EZ HB -> Toolhead CHC XL 128W Heater (H-Q-UMB 18 AWG UL1332 PTFE)",
+          "v_nom": 24.0,
+          "v_min_req": 22.0,
+          "v_load_peak": 23.572,
+          "dv_cruise_v": 0.283,
+          "dv_peak_v": 0.428,
+          "dv_peak_pct": 1.78,
+          "r_branch_mohm": 80.73,
+          "r_eff_mohm": 80.73,
+          "length_mm": 3000.0,
+          "min_awg": 18,
+          "ampacity_cont_a": 10.2,
+          "i_cruise_a": 3.5,
+          "i_peak_a": 5.3,
+          "amp_sf": 2.91,
+          "p_loss_cruise_w": 0.99,
+          "p_loss_peak_w": 2.27,
+          "status": "PASS"
+        }
+      ]
+    }
+  },
+  {
+    "check_id": "elec.pcb_3d_em_si",
+    "title": "PCB 2D FEM EM, SI/Eye/TDR & PDN Audit (2 boards)",
+    "discipline": "emi",
+    "tier": 1,
+    "status": "PASS",
+    "summary": "Central_Spine_HAT: links 2/2 PASS, PDN 2/2 PASS | Toolhead_Breakout: links 1/1 PASS, PDN 0/0 PASS",
+    "solver": "veriment.pcb_em_si_fem",
+    "backend": "windows-native",
+    "margin": 1.0,
+    "confidence_note": "2D Laplace FEM field solve + real filled-polygon RPD + via-stub resonance + FEM crosstalk + Causal ABCD/IFFT PRBS-7 Eye/TDR (ngspice O/T sanity) + live ngspice.dll PDN sweep.",
+    "elapsed_s": 8.273,
+    "cache_key": "e6a019144228688b",
+    "cached": false,
+    "timestamp_utc": "2026-12-20T04:29:28.592543+00:00",
+    "metrics": [
+      {
+        "name": "Worst Impedance Deviation",
+        "value": 3.49,
+        "unit": "%",
+        "limit": null,
+        "margin": null,
+        "status": "PASS"
+      },
+      {
+        "name": "Return-Path Discontinuities",
+        "value": 0,
+        "unit": "",
+        "limit": "0",
+        "margin": null,
+        "status": "PASS"
+      },
+      {
+        "name": "Min PRBS-7 Eye Height",
+        "value": 1988.1,
+        "unit": "mV",
+        "limit": null,
+        "margin": null,
+        "status": "PASS"
+      },
+      {
+        "name": "Min PRBS-7 Eye Width",
+        "value": 0.923,
+        "unit": "UI",
+        "limit": null,
+        "margin": null,
+        "status": "PASS"
+      },
+      {
+        "name": "Peak Adjacent Crosstalk",
+        "value": 0.02,
+        "unit": "%",
+        "limit": null,
+        "margin": null,
+        "status": "PASS"
+      },
+      {
+        "name": "PDN Target Violations",
+        "value": 0,
+        "unit": "",
+        "limit": "0",
+        "margin": null,
+        "status": "PASS"
+      }
+    ],
+    "culprits": [],
+    "artifacts": [
+      {
+        "label": "Central_Spine_HAT EM/SI/Eye/PDN Report",
+        "path": "C:\\Engineering\\Quadrinator\\reports\\env_dossier\\pcb_em_si_central_spine_hat.png",
+        "kind": "image"
+      },
+      {
+        "label": "Toolhead_Breakout EM/SI/Eye/PDN Report",
+        "path": "C:\\Engineering\\Quadrinator\\reports\\env_dossier\\pcb_em_si_toolhead_breakout.png",
+        "kind": "image"
+      }
+    ],
+    "raw": {
+      "boards": {
+        "Central_Spine_HAT": {
+          "channels": [
+            {
+              "name": "CAN_Bus_1Mbps",
+              "mode": "high_speed",
+              "nets": [
+                "CAN_H",
+                "CAN_L"
+              ],
+              "layer": "F.Cu",
+              "topology": "diff_microstrip",
+              "width_mm": 0.24,
+              "pair_gap_mm": 1.981,
+              "length_mm": 75.87,
+              "skew_mm": 1.025,
+              "skew_ps": 6.1,
+              "z_target_ohm": 110.0,
+              "z_fem_ohm": 113.84,
+              "z_err_pct": 3.49,
+              "analytic_delta_pct": 1.65,
+              "rpd_count": 0,
+              "rpd_events": [],
+              "return_via_gap_mm": 9.44,
+              "worst_via_stub_mm": 0.0,
+              "via_stub_res_ghz": null,
+              "crosstalk": [],
+              "worst_next_mv": 0.0,
+              "worst_fext_mv": 0.0,
+              "il_nyquist_db": 0.04,
+              "rl_nyquist_db": 38.85,
+              "z_tdr_min_ohm": 115.9,
+              "z_tdr_max_ohm": 116.9,
+              "eye_height_mv": 1988.1,
+              "eye_width_ui": 0.923,
+              "eye_width_ps": 18460.0,
+              "passed": true,
+              "failures": []
+            },
+            {
+              "name": "SPI0_ADS1220_CLK",
+              "mode": "high_speed",
+              "nets": [
+                "SPI0_SCLK"
+              ],
+              "layer": "F.Cu",
+              "topology": "microstrip",
+              "width_mm": 0.34,
+              "pair_gap_mm": null,
+              "length_mm": 50.59,
+              "skew_mm": 0.0,
+              "skew_ps": 0.0,
+              "z_target_ohm": 50.0,
+              "z_fem_ohm": 48.86,
+              "z_err_pct": 2.29,
+              "analytic_delta_pct": 0.11,
+              "rpd_count": 0,
+              "rpd_events": [],
+              "return_via_gap_mm": 0.0,
+              "worst_via_stub_mm": 0.0,
+              "via_stub_res_ghz": null,
+              "crosstalk": [],
+              "worst_next_mv": 0.0,
+              "worst_fext_mv": 0.0,
+              "il_nyquist_db": 0.02,
+              "rl_nyquist_db": 51.79,
+              "z_tdr_min_ohm": 49.6,
+              "z_tdr_max_ohm": 49.8,
+              "eye_height_mv": 3293.9,
+              "eye_width_ui": 0.985,
+              "eye_width_ps": 19700.0,
+              "passed": true,
+              "failures": []
+            }
+          ],
+          "pdn": [
+            {
+              "net": "+5V1",
+              "v_nom_v": 5.1,
+              "cap_count": 13,
+              "caps": [
+                {
+                  "ref": "C_OUT1",
+                  "val": "22uF_25V",
+                  "c_f": 1.76e-05,
+                  "esl_h": 2.560000000000002e-09,
+                  "esr": 0.012,
+                  "d_pwr_mm": 1.2,
+                  "d_gnd_mm": 1.6
+                },
+                {
+                  "ref": "C_5V_HF7",
+                  "val": "100nF",
+                  "c_f": 9.000000000000001e-08,
+                  "esl_h": 1.9099991e-09,
+                  "esr": 0.035,
+                  "d_pwr_mm": 1.2,
+                  "d_gnd_mm": 1.2
+                },
+                {
+                  "ref": "C_OUT2",
+                  "val": "22uF_25V",
+                  "c_f": 1.76e-05,
+                  "esl_h": 2.7821085978324555e-09,
+                  "esr": 0.012,
+                  "d_pwr_mm": 1.894,
+                  "d_gnd_mm": 1.4
+                },
+                {
+                  "ref": "C_5V_HF1",
+                  "val": "1uF",
+                  "c_f": 7e-07,
+                  "esl_h": 2.18e-09,
+                  "esr": 0.035,
+                  "d_pwr_mm": 1.5,
+                  "d_gnd_mm": 1.5
+                },
+                {
+                  "ref": "C_OUT3",
+                  "val": "100nF_50V",
+                  "c_f": 9.000000000000001e-08,
+                  "esl_h": 1.9100000000000023e-09,
+                  "esr": 0.035,
+                  "d_pwr_mm": 1.2,
+                  "d_gnd_mm": 1.2
+                },
+                {
+                  "ref": "C_5V_HF4",
+                  "val": "1uF",
+                  "c_f": 7e-07,
+                  "esl_h": 2.18e-09,
+                  "esr": 0.035,
+                  "d_pwr_mm": 1.5,
+                  "d_gnd_mm": 1.5
+                },
+                {
+                  "ref": "C_LDO_IN",
+                  "val": "1uF",
+                  "c_f": 7e-07,
+                  "esl_h": 1.8199999999999995e-09,
+                  "esr": 0.035,
+                  "d_pwr_mm": 0.8,
+                  "d_gnd_mm": 1.4
+                },
+                {
+                  "ref": "C_5V_HF8",
+                  "val": "100nF",
+                  "c_f": 9.000000000000001e-08,
+                  "esl_h": 1.9099991e-09,
+                  "esr": 0.035,
+                  "d_pwr_mm": 1.2,
+                  "d_gnd_mm": 1.2
+                },
+                {
+                  "ref": "C_5V_HF3",
+                  "val": "1uF",
+                  "c_f": 7e-07,
+                  "esl_h": 2.1800000000001496e-09,
+                  "esr": 0.035,
+                  "d_pwr_mm": 1.5,
+                  "d_gnd_mm": 1.5
+                },
+                {
+                  "ref": "C_5V_HF2",
+                  "val": "1uF",
+                  "c_f": 7e-07,
+                  "esl_h": 2.18e-09,
+                  "esr": 0.035,
+                  "d_pwr_mm": 1.5,
+                  "d_gnd_mm": 1.5
+                },
+                {
+                  "ref": "C_BULK_5V",
+                  "val": "220uF_35V",
+                  "c_f": 0.00021999999999999998,
+                  "esl_h": 5.85e-09,
+                  "esr": 0.035,
+                  "d_pwr_mm": 2.0,
+                  "d_gnd_mm": 2.0
+                },
+                {
+                  "ref": "C_5V_HF5",
+                  "val": "100nF",
+                  "c_f": 9.000000000000001e-08,
+                  "esl_h": 1.9099999999999994e-09,
+                  "esr": 0.035,
+                  "d_pwr_mm": 1.2,
+                  "d_gnd_mm": 1.2
+                },
+                {
+                  "ref": "C_5V_HF6",
+                  "val": "100nF",
+                  "c_f": 9.000000000000001e-08,
+                  "esl_h": 1.9099999999999994e-09,
+                  "esr": 0.035,
+                  "d_pwr_mm": 1.2,
+                  "d_gnd_mm": 1.2
+                }
+              ],
+              "c_plane_pf": 340.97,
+              "z_target_ohm": 0.0612,
+              "z_peak_ohm": 0.0518,
+              "f_peak_mhz": 50.0,
+              "margin_ohm": 0.0094,
+              "passed": true
+            },
+            {
+              "net": "+3V3_ANA",
+              "v_nom_v": 3.3,
+              "cap_count": 3,
+              "caps": [
+                {
+                  "ref": "C_AVDD_HF",
+                  "val": "100nF",
+                  "c_f": 9.000000000000001e-08,
+                  "esl_h": 1.3249995499999997e-09,
+                  "esr": 0.035,
+                  "d_pwr_mm": 0.3,
+                  "d_gnd_mm": 0.8
+                },
+                {
+                  "ref": "C_LDO_OUT",
+                  "val": "10uF_50V",
+                  "c_f": 8e-06,
+                  "esl_h": 1.5700000000000002e-09,
+                  "esr": 0.012,
+                  "d_pwr_mm": 0.3,
+                  "d_gnd_mm": 0.3
+                },
+                {
+                  "ref": "C_AVDD",
+                  "val": "100nF",
+                  "c_f": 9.000000000000001e-08,
+                  "esl_h": 1.3249995499999997e-09,
+                  "esr": 0.035,
+                  "d_pwr_mm": 0.3,
+                  "d_gnd_mm": 0.8
+                }
+              ],
+              "c_plane_pf": 0.0,
+              "z_target_ohm": 0.198,
+              "z_peak_ohm": 0.196,
+              "f_peak_mhz": 8.32,
+              "margin_ohm": 0.002,
+              "passed": true
+            }
+          ]
+        },
+        "Toolhead_Breakout": {
+          "channels": [
+            {
+              "name": "NTC_Analog_Crosstalk",
+              "mode": "crosstalk_only",
+              "nets": [
+                "NTC_PA2"
+              ],
+              "layer": "B.Cu",
+              "topology": "microstrip",
+              "width_mm": 0.3,
+              "pair_gap_mm": null,
+              "length_mm": 20.55,
+              "skew_mm": 0.0,
+              "skew_ps": 0.0,
+              "z_target_ohm": 50.0,
+              "z_fem_ohm": 117.62,
+              "z_err_pct": 0.0,
+              "analytic_delta_pct": 1.2,
+              "rpd_count": 0,
+              "rpd_events": [],
+              "return_via_gap_mm": 0.0,
+              "worst_via_stub_mm": 0.0,
+              "via_stub_res_ghz": null,
+              "crosstalk": [
+                {
+                  "aggressor_net": "FAN_+24V",
+                  "layer": "B.Cu",
+                  "coupling_mode": "coplanar",
+                  "edge_gap_mm": 3.999,
+                  "coupled_len_mm": 6.0,
+                  "k_c": 0.0223,
+                  "k_l": 0.0721,
+                  "agg_swing_mv": 24000.0,
+                  "next_mv": 0.8,
+                  "fext_mv": 0.4,
+                  "victim_swing_pct": 0.02
+                },
+                {
+                  "aggressor_net": "FAN_PB7-",
+                  "layer": "F.Cu",
+                  "coupling_mode": "coplanar",
+                  "edge_gap_mm": 4.757,
+                  "coupled_len_mm": 3.8,
+                  "k_c": 0.0151,
+                  "k_l": 0.0574,
+                  "agg_swing_mv": 24000.0,
+                  "next_mv": 0.4,
+                  "fext_mv": 0.2,
+                  "victim_swing_pct": 0.01
+                }
+              ],
+              "worst_next_mv": 0.8,
+              "worst_fext_mv": 0.4,
+              "il_nyquist_db": 0.0,
+              "rl_nyquist_db": 99.0,
+              "z_tdr_min_ohm": 117.62,
+              "z_tdr_max_ohm": 117.62,
+              "eye_height_mv": 3300.0,
+              "eye_width_ui": 1.0,
+              "eye_width_ps": 0.0,
+              "passed": true,
+              "failures": []
+            }
+          ],
+          "pdn": []
+        }
+      }
+    }
+  },
+  {
+    "check_id": "elec.pcb_power_thermal",
+    "title": "PCB Multi-Layer DC IR-Drop, 2.5D Thermal & HV Clearance (2 boards)",
+    "discipline": "power",
+    "tier": 1,
+    "status": "PASS",
+    "summary": "Central_Spine_HAT: \u0394Vmax=23.1mV, Tmax=82.1\u00b0C, HV_viol=0 | Toolhead_Breakout: \u0394Vmax=10.0mV, Tmax=57.9\u00b0C, HV_viol=0",
+    "solver": "veriment.pcb_physics_fvm",
+    "backend": "windows-native",
+    "margin": 1.0,
+    "confidence_note": "Extracted directly from `.kicad_pcb` tracks, vias, pads & filled zones using VOF multi-layer FVM + coupled 2.5D heat equation + IPC-2221B geometry scan.",
+    "elapsed_s": 6.269,
+    "cache_key": "ad94b00fe345b542",
+    "cached": false,
+    "timestamp_utc": "2026-12-20T04:29:34.881723+00:00",
+    "metrics": [
+      {
+        "name": "Worst Rail DC IR Drop",
+        "value": 23.1,
+        "unit": "mV",
+        "limit": null,
+        "margin": null,
+        "status": "PASS"
+      },
+      {
+        "name": "Peak Coupled PCB Temp",
+        "value": 82.1,
+        "unit": "\u00b0C",
+        "limit": null,
+        "margin": null,
+        "status": "PASS"
+      },
+      {
+        "name": "Peak Copper Current Density",
+        "value": 61.6,
+        "unit": "A/mm\u00b2",
+        "limit": null,
+        "margin": null,
+        "status": "PASS"
+      },
+      {
+        "name": "Peak Single-Via Current",
+        "value": 2.87,
+        "unit": "A",
+        "limit": null,
+        "margin": null,
+        "status": "PASS"
+      },
+      {
+        "name": "HV Clearance Violations",
+        "value": 0,
+        "unit": "",
+        "limit": "0",
+        "margin": null,
+        "status": "PASS"
+      },
+      {
+        "name": "Min HV Clearance Margin",
+        "value": 0.043,
+        "unit": "mm",
+        "limit": null,
+        "margin": null,
+        "status": "PASS"
+      }
+    ],
+    "culprits": [],
+    "artifacts": [
+      {
+        "label": "Central_Spine_HAT Power/Thermal Map",
+        "path": "C:\\Engineering\\Quadrinator\\reports\\env_dossier\\pcb_power_thermal_central_spine_hat.png",
+        "kind": "image"
+      },
+      {
+        "label": "Toolhead_Breakout Power/Thermal Map",
+        "path": "C:\\Engineering\\Quadrinator\\reports\\env_dossier\\pcb_power_thermal_toolhead_breakout.png",
+        "kind": "image"
+      }
+    ],
+    "raw": {
+      "boards": {
+        "Central_Spine_HAT": {
+          "rails": [
+            {
+              "net": "+48V_IN",
+              "v_drop_mv": 14.49,
+              "r_mohm": 1.862,
+              "j_max_a_mm2": 46.12,
+              "i_via_max_a": 1.45
+            },
+            {
+              "net": "+24V_IN",
+              "v_drop_mv": 23.07,
+              "r_mohm": 0.764,
+              "j_max_a_mm2": 61.59,
+              "i_via_max_a": 2.87
+            },
+            {
+              "net": "+5V1",
+              "v_drop_mv": 13.09,
+              "r_mohm": 3.268,
+              "j_max_a_mm2": 40.65,
+              "i_via_max_a": 2.01
+            }
+          ],
+          "t_max_c": 82.14,
+          "hv_violations": 0,
+          "min_hv_margin_mm": 0.043,
+          "hot_loops": []
+        },
+        "Toolhead_Breakout": {
+          "rails": [
+            {
+              "net": "HEATER_+24V",
+              "v_drop_mv": 6.83,
+              "r_mohm": 1.281,
+              "j_max_a_mm2": 40.73,
+              "i_via_max_a": 0.21
+            },
+            {
+              "net": "HEATER_PD7-",
+              "v_drop_mv": 10.03,
+              "r_mohm": 1.881,
+              "j_max_a_mm2": 58.38,
+              "i_via_max_a": 0.86
+            }
+          ],
+          "t_max_c": 57.92,
+          "hv_violations": 0,
+          "min_hv_margin_mm": 0.425,
+          "hot_loops": []
+        }
+      }
+    }
+  },
+  {
+    "check_id": "elec.pcb_mechanical_envelope",
+    "title": "PCB-to-CAD Mechanical Envelope, RPi4 Keepout & Fastener Clearance Gate",
+    "discipline": "power",
+    "tier": 1,
+    "status": "PASS",
+    "summary": "HAT 85x145mm (max comp 12.80mm, STEP z_max=10.50mm <= 14.5mm, RPi4 B.Cu viol=0, M2.5 clr=6.73mm); Toolhead 32x22mm (max comp 9.90mm, STEP z_max=6.90mm <= 12.0mm, M2.5 clr=3.20mm).",
+    "solver": "quadrinator_pcb_envelope",
+    "backend": "python-kicad-step",
+    "margin": 0.0,
+    "confidence_note": "",
+    "elapsed_s": 0.599,
+    "cache_key": "9a56dfa2b6bac518",
+    "cached": false,
+    "timestamp_utc": "2026-12-20T04:29:35.497384+00:00",
+    "metrics": [
+      {
+        "name": "hat_tallest_component_mm",
+        "value": 12.8,
+        "unit": "mm",
+        "limit": "<= 14.50",
+        "margin": 0.117,
+        "status": "PASS"
+      },
+      {
+        "name": "hat_effective_max_z_mm",
+        "value": 12.8,
+        "unit": "mm",
+        "limit": "<= 14.50",
+        "margin": 0.117,
+        "status": "PASS"
+      },
+      {
+        "name": "hat_rpi_mated_stack_spacing_mm",
+        "value": 16.04,
+        "unit": "mm",
+        "limit": ">= 16.00",
+        "margin": 0.002,
+        "status": "PASS"
+      },
+      {
+        "name": "hat_step_models_on_disk_pct",
+        "value": 73.7,
+        "unit": "%",
+        "limit": "info (stock KiCad 3dmodels)",
+        "margin": null,
+        "status": "WARN"
+      },
+      {
+        "name": "hat_rpi4_bcu_keepout_violations",
+        "value": 0,
+        "unit": "count",
+        "limit": "0",
+        "margin": 1.0,
+        "status": "PASS"
+      },
+      {
+        "name": "hat_m25_screw_min_non_gnd_clearance_mm",
+        "value": 6.728,
+        "unit": "mm",
+        "limit": ">= 3.20",
+        "margin": 1.102,
+        "status": "PASS"
+      },
+      {
+        "name": "toolhead_tallest_component_mm",
+        "value": 9.9,
+        "unit": "mm",
+        "limit": "<= 12.00",
+        "margin": 0.175,
+        "status": "PASS"
+      },
+      {
+        "name": "toolhead_effective_max_z_mm",
+        "value": 9.9,
+        "unit": "mm",
+        "limit": "<= 12.00",
+        "margin": 0.175,
+        "status": "PASS"
+      },
+      {
+        "name": "toolhead_step_models_on_disk_pct",
+        "value": 66.7,
+        "unit": "%",
+        "limit": "info (stock KiCad 3dmodels)",
+        "margin": null,
+        "status": "WARN"
+      },
+      {
+        "name": "toolhead_m25_screw_min_clearance_mm",
+        "value": 3.2,
+        "unit": "mm",
+        "limit": ">= 3.20",
+        "margin": 0.0,
+        "status": "PASS"
+      }
+    ],
+    "culprits": [],
+    "artifacts": [
+      {
+        "label": "Mechanical Envelope Audit JSON",
+        "path": "C:\\Engineering\\Quadrinator\\eda\\mechanical_envelope_audit.json",
+        "kind": "json"
+      }
+    ],
+    "raw": {
+      "timestamp_utc": "2026-12-20T04:29:35Z",
+      "passed": true,
+      "central_spine_hat": {
+        "board": "central_spine_hat",
+        "dims_mm": [
+          85.0,
+          145.0
+        ],
+        "mounting_holes_mm": [
+          [
+            5.0,
+            5.0
+          ],
+          [
+            5.0,
+            140.0
+          ],
+          [
+            80.0,
+            5.0
+          ],
+          [
+            80.0,
+            140.0
+          ]
+        ],
+        "tallest_top_component_mm": 12.8,
+        "tallest_refs": [
+          "J_CPAP_N (12.80 mm)",
+          "J_CPAP_S (12.80 mm)",
+          "J_PWR_Q1 (12.80 mm)",
+          "J_PWR_Q2 (12.80 mm)",
+          "J_PWR_Q3 (12.80 mm)",
+          "J_PWR_Q4 (12.80 mm)"
+        ],
+        "unmapped_footprints": [],
+        "step_model_audit": {
+          "total_real_footprints": 99,
+          "with_model_tag_count": 99,
+          "step_files_on_disk_count": 73,
+          "wrl_only_on_disk_count": 0,
+          "models_missing_on_disk_count": 26,
+          "models_missing_on_disk": [
+            "F10:Fuse.3dshapes/Fuseholder_Littelfuse_Nano2_154x.step",
+            "J_CAN_Q2:Connector_Molex.3dshapes/Molex_Micro-Fit_3.0_43045-0400_2x02_P3.00mm_Horizontal.step",
+            "J_CAN_Q3:Connector_Molex.3dshapes/Molex_Micro-Fit_3.0_43045-0400_2x02_P3.00mm_Horizontal.step",
+            "J_CAN_Q4:Connector_Molex.3dshapes/Molex_Micro-Fit_3.0_43045-0400_2x02_P3.00mm_Horizontal.step",
+            "F9:Fuse.3dshapes/Fuseholder_Clip-5x20mm_Keystone_3517_Inline_P23.11x6.76mm_D1.70mm_Horizontal.step",
+            "J_24V_IN:Connector_AMASS.3dshapes/AMASS_XT60PW-M_1x02_P7.20mm_Horizontal.step",
+            "J_PWR_Q2:Connector_Molex.3dshapes/Molex_Mini-Fit_Jr_5569-06A2_2x03_P4.20mm_Horizontal.step",
+            "J_LC1:Connector_Molex.3dshapes/Molex_Micro-Fit_3.0_43045-0410_2x02-1MP_P3.00mm_Horizontal.step",
+            "J_PWR_Q4:Connector_Molex.3dshapes/Molex_Mini-Fit_Jr_5569-06A2_2x03_P4.20mm_Horizontal.step",
+            "F6:Fuse.3dshapes/Fuseholder_Clip-5x20mm_Keystone_3517_Inline_P23.11x6.76mm_D1.70mm_Horizontal.step",
+            "J_PWR_Q1:Connector_Molex.3dshapes/Molex_Mini-Fit_Jr_5569-06A2_2x03_P4.20mm_Horizontal.step",
+            "J_ESTOP2:Connector_Molex.3dshapes/Molex_Micro-Fit_3.0_43045-0210_2x01-1MP_P3.00mm_Horizontal.step",
+            "J_LC2:Connector_Molex.3dshapes/Molex_Micro-Fit_3.0_43045-0410_2x02-1MP_P3.00mm_Horizontal.step",
+            "J_CPAP_S:Connector_Molex.3dshapes/Molex_Mini-Fit_Jr_5569-02A2_2x01_P4.20mm_Horizontal.step",
+            "J_48V_IN:Connector_AMASS.3dshapes/AMASS_XT60PW-M_1x02_P7.20mm_Horizontal.step",
+            "F5:Fuse.3dshapes/Fuseholder_Littelfuse_Nano2_154x.step",
+            "J_PWR_Q3:Connector_Molex.3dshapes/Molex_Mini-Fit_Jr_5569-06A2_2x03_P4.20mm_Horizontal.step",
+            "F3:Fuse.3dshapes/Fuseholder_Littelfuse_Nano2_154x.step",
+            "J_CPAP_N:Connector_Molex.3dshapes/Molex_Mini-Fit_Jr_5569-02A2_2x01_P4.20mm_Horizontal.step",
+            "F2:Fuse.3dshapes/Fuseholder_Littelfuse_Nano2_154x.step",
+            "J_CAN_Q1:Connector_Molex.3dshapes/Molex_Micro-Fit_3.0_43045-0400_2x02_P3.00mm_Horizontal.step",
+            "F7:Fuse.3dshapes/Fuseholder_Clip-5x20mm_Keystone_3517_Inline_P23.11x6.76mm_D1.70mm_Horizontal.step",
+            "F4:Fuse.3dshapes/Fuseholder_Littelfuse_Nano2_154x.step",
+            "J_LC3:Connector_Molex.3dshapes/Molex_Micro-Fit_3.0_43045-0410_2x02-1MP_P3.00mm_Horizontal.step",
+            "F8:Fuse.3dshapes/Fuseholder_Clip-5x20mm_Keystone_3517_Inline_P23.11x6.76mm_D1.70mm_Horizontal.step",
+            "F1:Fuse.3dshapes/Fuseholder_Littelfuse_Nano2_154x.step"
+          ],
+          "step_model_complete_on_disk": false,
+          "envelope_governed_by": "datasheet_height_rules_and_step_max"
+        },
+        "rpi_mated_stack_spacing_mm": 16.04,
+        "rpi_stack_note": "KiCad stock PinSocket_2x20 lacks a 3D .step file on disk so STEP z_min (-3.107 mm) excludes J_RPI; mated PCB spacing (16.04 mm >= 16.00 mm over RPi4 USB3/RJ45) is governed by Adafruit 1979 13.50 mm body + 2.54 mm pin seat.",
+        "height_limit_mm": 14.5,
+        "effective_max_z_mm": 12.8,
+        "z_headroom_mm": 1.7,
+        "step_bbox_mm": {
+          "exists": true,
+          "point_count": 10888,
+          "x_min": -6.25,
+          "x_max": 82.0,
+          "y_min": -142.0,
+          "y_max": 6.25,
+          "z_min": -3.107,
+          "z_max": 10.5
+        },
+        "step_z_min_mm": -3.107,
+        "rpi4_bcu_keepout_min_south_gap_mm": 0.16,
+        "rpi4_bcu_keepout_violations": [],
+        "m25_screw_min_non_gnd_clearance_mm": 6.728,
+        "m25_screw_violations": [],
+        "checks": {
+          "board_dims_85x145": true,
+          "mounting_holes_match_cad": true,
+          "all_footprints_height_mapped": true,
+          "component_height_within_14_5mm": true,
+          "step_z_within_14_5mm": true,
+          "rpi_mated_stack_clears_16mm": true,
+          "rpi4_bcu_keepout_clean": true,
+          "m25_screw_keepout_non_gnd_clean": true
+        },
+        "passed": true
+      },
+      "toolhead_breakout": {
+        "board": "toolhead_breakout",
+        "dims_mm": [
+          32.0,
+          22.0
+        ],
+        "mounting_holes_mm": [
+          [
+            3.0,
+            11.0
+          ],
+          [
+            29.0,
+            11.0
+          ]
+        ],
+        "tallest_top_component_mm": 9.9,
+        "tallest_refs": [
+          "J1 (9.90 mm)",
+          "J2 (9.90 mm)"
+        ],
+        "unmapped_footprints": [],
+        "step_model_audit": {
+          "total_real_footprints": 6,
+          "with_model_tag_count": 6,
+          "step_files_on_disk_count": 4,
+          "wrl_only_on_disk_count": 0,
+          "models_missing_on_disk_count": 2,
+          "models_missing_on_disk": [
+            "J2:Connector_Molex.3dshapes/Molex_Micro-Fit_3.0_43650-0215_1x02_P3.00mm_Vertical.step",
+            "J1:Connector_Molex.3dshapes/Molex_Micro-Fit_3.0_43045-0612_2x03_P3.00mm_Vertical.step"
+          ],
+          "step_model_complete_on_disk": false,
+          "envelope_governed_by": "datasheet_height_rules_and_step_max"
+        },
+        "height_limit_mm": 12.0,
+        "effective_max_z_mm": 9.9,
+        "z_headroom_mm": 2.1,
+        "step_bbox_mm": {
+          "exists": true,
+          "point_count": 807,
+          "x_min": -2.45,
+          "x_max": 30.5,
+          "y_min": -20.5,
+          "y_max": 2.35,
+          "z_min": -3.482,
+          "z_max": 6.9
+        },
+        "step_z_min_mm": -3.482,
+        "tht_tail_protrusion_below_bcu_mm": 1.882,
+        "tht_tail_trim_note": "STEP z_min=-3.482 mm (1.88 mm THT lead protrusion below 1.6 mm B.Cu; trim THT tails <= 1.2 mm before mounting against rear heatsink fan).",
+        "m25_screw_min_clearance_mm": 3.2,
+        "m25_screw_violations": [],
+        "checks": {
+          "board_dims_32x22": true,
+          "mounting_holes_26mm_pitch": true,
+          "all_footprints_height_mapped": true,
+          "component_height_within_12mm": true,
+          "step_z_within_12mm": true,
+          "m25_screw_keepout_all_copper_clean": true
+        },
+        "passed": true
+      }
+    }
+  }
+]
