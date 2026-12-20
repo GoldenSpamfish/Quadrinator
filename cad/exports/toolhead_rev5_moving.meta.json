@@ -1,0 +1,537 @@
+{
+  "model_name": "Quadrinator Rev 5.x Live B-Rep CAD (30\u00b0 Volcano + Monolith PPA-CF + CPAP + Bolts)",
+  "revision": "5.x",
+  "design_tilt_deg": 30.0,
+  "meltzone_clock_deg": 45.0,
+  "max_reach_mm": 10.0,
+  "tip_origin_cad_mm": [
+    2.2206,
+    2.2913,
+    20.0
+  ],
+  "cpap_duct_z_clearance_mm": 2.541,
+  "min_non_nozzle_z_mm": 2.541,
+  "source": "cad/asm_toolhead_detail.sc",
+  "tessellation": "solidcraft-cli native analytical B-Rep chord (0.04-0.18 mm), zero decimation",
+  "tri_count": 60474,
+  "cantilever_geometry": {
+    "d_cross_mm": 49.0,
+    "z_low_stiff_bot_mm": 52.0,
+    "z_low_rail_bot_mm": 84.0,
+    "cz_low_bot_mm": 94.0,
+    "cz_up_top_mm": 104.0,
+    "z_up_rail_top_mm": 114.0,
+    "z_up_stiff_top_mm": 146.0,
+    "beam_length_mm": 195.0,
+    "beam_thickness_mm": 12.0
+  },
+  "groups": [
+    {
+      "name": "CHC_Volcano_Nozzle",
+      "rgb": [
+        0.855,
+        0.565,
+        0.345
+      ],
+      "quad_tint": false,
+      "spec": 0.62,
+      "chord_mm": 0.04,
+      "start_vert": 0,
+      "vert_count": 3936
+    },
+    {
+      "name": "CHC_Cu_Sleeve",
+      "rgb": [
+        0.82,
+        0.52,
+        0.32
+      ],
+      "quad_tint": false,
+      "spec": 0.58,
+      "chord_mm": 0.06,
+      "start_vert": 3936,
+      "vert_count": 2730
+    },
+    {
+      "name": "CHC_CopperCore",
+      "rgb": [
+        0.74,
+        0.68,
+        0.62
+      ],
+      "quad_tint": false,
+      "spec": 0.48,
+      "chord_mm": 0.1,
+      "start_vert": 6666,
+      "vert_count": 12390
+    },
+    {
+      "name": "CHC_CeramicMCH",
+      "rgb": [
+        0.941,
+        0.933,
+        0.91
+      ],
+      "quad_tint": false,
+      "spec": 0.25,
+      "chord_mm": 0.1,
+      "start_vert": 19056,
+      "vert_count": 6882
+    },
+    {
+      "name": "CHC_Clip1",
+      "rgb": [
+        0.647,
+        0.675,
+        0.714
+      ],
+      "quad_tint": false,
+      "spec": 0.5,
+      "chord_mm": 0.1,
+      "start_vert": 25938,
+      "vert_count": 1788
+    },
+    {
+      "name": "CHC_Clip2",
+      "rgb": [
+        0.647,
+        0.675,
+        0.714
+      ],
+      "quad_tint": false,
+      "spec": 0.5,
+      "chord_mm": 0.1,
+      "start_vert": 27726,
+      "vert_count": 1788
+    },
+    {
+      "name": "CHC_Clip3",
+      "rgb": [
+        0.647,
+        0.675,
+        0.714
+      ],
+      "quad_tint": false,
+      "spec": 0.5,
+      "chord_mm": 0.1,
+      "start_vert": 29514,
+      "vert_count": 1788
+    },
+    {
+      "name": "CHC_SiliconeSock",
+      "rgb": [
+        0.141,
+        0.58,
+        0.675
+      ],
+      "quad_tint": false,
+      "spec": 0.18,
+      "chord_mm": 0.08,
+      "start_vert": 31302,
+      "vert_count": 7386
+    },
+    {
+      "name": "CHC_WireLeadA_Stub",
+      "rgb": [
+        0.78,
+        0.22,
+        0.18
+      ],
+      "quad_tint": false,
+      "spec": 0.2,
+      "chord_mm": 0.14,
+      "start_vert": 38688,
+      "vert_count": 1596
+    },
+    {
+      "name": "CHC_WireLeadB_Stub",
+      "rgb": [
+        0.22,
+        0.24,
+        0.27
+      ],
+      "quad_tint": false,
+      "spec": 0.2,
+      "chord_mm": 0.14,
+      "start_vert": 40284,
+      "vert_count": 1590
+    },
+    {
+      "name": "CHC_WireZipCollar",
+      "rgb": [
+        0.16,
+        0.175,
+        0.2
+      ],
+      "quad_tint": false,
+      "spec": 0.18,
+      "chord_mm": 0.14,
+      "start_vert": 41874,
+      "vert_count": 882
+    },
+    {
+      "name": "CHC_Heatbreak_Ti",
+      "rgb": [
+        0.68,
+        0.7,
+        0.74
+      ],
+      "quad_tint": false,
+      "spec": 0.55,
+      "chord_mm": 0.08,
+      "start_vert": 42756,
+      "vert_count": 678
+    },
+    {
+      "name": "CHC_Heatbreak_Cu",
+      "rgb": [
+        0.839,
+        0.549,
+        0.345
+      ],
+      "quad_tint": false,
+      "spec": 0.55,
+      "chord_mm": 0.08,
+      "start_vert": 43434,
+      "vert_count": 336
+    },
+    {
+      "name": "CHC_Heatsink",
+      "rgb": [
+        0.8,
+        0.824,
+        0.855
+      ],
+      "quad_tint": false,
+      "spec": 0.55,
+      "chord_mm": 0.1,
+      "start_vert": 43770,
+      "vert_count": 11286
+    },
+    {
+      "name": "CHC_PTFE_Collet",
+      "rgb": [
+        0.22,
+        0.25,
+        0.3
+      ],
+      "quad_tint": false,
+      "spec": 0.3,
+      "chord_mm": 0.1,
+      "start_vert": 55056,
+      "vert_count": 1344
+    },
+    {
+      "name": "CHC_Collet_Clip",
+      "rgb": [
+        0.18,
+        0.55,
+        0.82
+      ],
+      "quad_tint": false,
+      "spec": 0.3,
+      "chord_mm": 0.1,
+      "start_vert": 56400,
+      "vert_count": 336
+    },
+    {
+      "name": "TH_SCS_ThermalRing",
+      "rgb": [
+        0.81,
+        0.835,
+        0.865
+      ],
+      "quad_tint": false,
+      "spec": 0.58,
+      "chord_mm": 0.08,
+      "start_vert": 56736,
+      "vert_count": 7020
+    },
+    {
+      "name": "TH_CPAP_Duct",
+      "rgb": [
+        0.9,
+        0.388,
+        0.095
+      ],
+      "quad_tint": false,
+      "spec": 0.24,
+      "chord_mm": 0.1,
+      "start_vert": 63756,
+      "vert_count": 22116
+    },
+    {
+      "name": "Fan_Housing",
+      "rgb": [
+        0.188,
+        0.204,
+        0.235
+      ],
+      "quad_tint": false,
+      "spec": 0.18,
+      "chord_mm": 0.14,
+      "start_vert": 85872,
+      "vert_count": 8202
+    },
+    {
+      "name": "Fan_Rotor",
+      "rgb": [
+        0.3,
+        0.325,
+        0.365
+      ],
+      "quad_tint": false,
+      "spec": 0.22,
+      "chord_mm": 0.16,
+      "start_vert": 94074,
+      "vert_count": 4200
+    },
+    {
+      "name": "Fan_HubSticker",
+      "rgb": [
+        0.46,
+        0.49,
+        0.53
+      ],
+      "quad_tint": false,
+      "spec": 0.25,
+      "chord_mm": 0.16,
+      "start_vert": 98274,
+      "vert_count": 1842
+    },
+    {
+      "name": "Crossing_Lower_Deck",
+      "rgb": [
+        0.22,
+        0.255,
+        0.305
+      ],
+      "quad_tint": false,
+      "spec": 0.2,
+      "chord_mm": 0.14,
+      "start_vert": 100116,
+      "vert_count": 49002
+    },
+    {
+      "name": "Crossing_Upper_Deck",
+      "rgb": [
+        0.39,
+        0.435,
+        0.5
+      ],
+      "quad_tint": true,
+      "spec": 0.24,
+      "chord_mm": 0.14,
+      "start_vert": 149118,
+      "vert_count": 15606
+    },
+    {
+      "name": "Bolt_Crossing_0",
+      "rgb": [
+        0.18,
+        0.195,
+        0.22
+      ],
+      "quad_tint": false,
+      "spec": 0.45,
+      "chord_mm": 0.18,
+      "start_vert": 164724,
+      "vert_count": 1194
+    },
+    {
+      "name": "Bolt_Crossing_1",
+      "rgb": [
+        0.18,
+        0.195,
+        0.22
+      ],
+      "quad_tint": false,
+      "spec": 0.45,
+      "chord_mm": 0.18,
+      "start_vert": 165918,
+      "vert_count": 1194
+    },
+    {
+      "name": "Bolt_Crossing_2",
+      "rgb": [
+        0.18,
+        0.195,
+        0.22
+      ],
+      "quad_tint": false,
+      "spec": 0.45,
+      "chord_mm": 0.18,
+      "start_vert": 167112,
+      "vert_count": 1218
+    },
+    {
+      "name": "Bolt_Crossing_3",
+      "rgb": [
+        0.18,
+        0.195,
+        0.22
+      ],
+      "quad_tint": false,
+      "spec": 0.45,
+      "chord_mm": 0.18,
+      "start_vert": 168330,
+      "vert_count": 1206
+    },
+    {
+      "name": "Bolt_Goliath_0",
+      "rgb": [
+        0.18,
+        0.195,
+        0.22
+      ],
+      "quad_tint": false,
+      "spec": 0.45,
+      "chord_mm": 0.18,
+      "start_vert": 169536,
+      "vert_count": 666
+    },
+    {
+      "name": "Bolt_Goliath_1",
+      "rgb": [
+        0.18,
+        0.195,
+        0.22
+      ],
+      "quad_tint": false,
+      "spec": 0.45,
+      "chord_mm": 0.18,
+      "start_vert": 170202,
+      "vert_count": 660
+    },
+    {
+      "name": "Bolt_Goliath_2",
+      "rgb": [
+        0.18,
+        0.195,
+        0.22
+      ],
+      "quad_tint": false,
+      "spec": 0.45,
+      "chord_mm": 0.18,
+      "start_vert": 170862,
+      "vert_count": 666
+    },
+    {
+      "name": "Bolt_Goliath_3",
+      "rgb": [
+        0.18,
+        0.195,
+        0.22
+      ],
+      "quad_tint": false,
+      "spec": 0.45,
+      "chord_mm": 0.18,
+      "start_vert": 171528,
+      "vert_count": 666
+    },
+    {
+      "name": "Bolt_ThermEar_L",
+      "rgb": [
+        0.18,
+        0.195,
+        0.22
+      ],
+      "quad_tint": false,
+      "spec": 0.45,
+      "chord_mm": 0.18,
+      "start_vert": 172194,
+      "vert_count": 984
+    },
+    {
+      "name": "Bolt_ThermEar_R",
+      "rgb": [
+        0.18,
+        0.195,
+        0.22
+      ],
+      "quad_tint": false,
+      "spec": 0.45,
+      "chord_mm": 0.18,
+      "start_vert": 173178,
+      "vert_count": 978
+    },
+    {
+      "name": "Bolt_CPAPDuct_0",
+      "rgb": [
+        0.18,
+        0.195,
+        0.22
+      ],
+      "quad_tint": false,
+      "spec": 0.45,
+      "chord_mm": 0.18,
+      "start_vert": 174156,
+      "vert_count": 1170
+    },
+    {
+      "name": "Bolt_CPAPDuct_1",
+      "rgb": [
+        0.18,
+        0.195,
+        0.22
+      ],
+      "quad_tint": false,
+      "spec": 0.45,
+      "chord_mm": 0.18,
+      "start_vert": 175326,
+      "vert_count": 1170
+    },
+    {
+      "name": "Bolt_Fan2510_0",
+      "rgb": [
+        0.18,
+        0.195,
+        0.22
+      ],
+      "quad_tint": false,
+      "spec": 0.45,
+      "chord_mm": 0.18,
+      "start_vert": 176496,
+      "vert_count": 1236
+    },
+    {
+      "name": "Bolt_Fan2510_1",
+      "rgb": [
+        0.18,
+        0.195,
+        0.22
+      ],
+      "quad_tint": false,
+      "spec": 0.45,
+      "chord_mm": 0.18,
+      "start_vert": 177732,
+      "vert_count": 1230
+    },
+    {
+      "name": "Bolt_Fan2510_2",
+      "rgb": [
+        0.18,
+        0.195,
+        0.22
+      ],
+      "quad_tint": false,
+      "spec": 0.45,
+      "chord_mm": 0.18,
+      "start_vert": 178962,
+      "vert_count": 1236
+    },
+    {
+      "name": "Bolt_Fan2510_3",
+      "rgb": [
+        0.18,
+        0.195,
+        0.22
+      ],
+      "quad_tint": false,
+      "spec": 0.45,
+      "chord_mm": 0.18,
+      "start_vert": 180198,
+      "vert_count": 1224
+    }
+  ]
+}

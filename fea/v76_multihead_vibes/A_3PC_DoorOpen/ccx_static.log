@@ -1,0 +1,291 @@
+
+************************************************************
+
+CalculiX Version 2.21, Copyright(C) 1998-2023 Guido Dhondt
+CalculiX comes with ABSOLUTELY NO WARRANTY. This is free
+software, and you are welcome to redistribute it under
+certain conditions, see gpl.htm
+
+************************************************************
+
+You are using an executable made on Sat Jul 29 10:52:01 CEST 2023
+
+  The numbers below are estimated upper bounds
+
+  number of:
+
+   nodes:       112990
+   elements:        52160
+   one-dimensional elements:            0
+   two-dimensional elements:            0
+   integration points per element:            4
+   degrees of freedom per node:            3
+   layers per element:            1
+
+   distributed facial loads:            0
+   distributed volumetric loads:            0
+   concentrated loads:        37755
+   single point constraints:          300
+   multiple point constraints:            1
+   terms in all multiple point constraints:            1
+   tie constraints:          124
+   dependent nodes tied by cyclic constraints:            0
+   dependent nodes in pre-tension constraints:            0
+
+   sets:          394
+   terms in all sets:       279692
+
+   materials:           20
+   constants per material and temperature:            2
+   temperature points per material:            1
+   plastic data points per material:            0
+
+   orientations:            0
+   amplitudes:            7
+   data points in all amplitudes:            7
+   print requests:           48
+   transformations:            0
+   property cards:            0
+
+
+ STEP            1
+
+ Static analysis was selected
+
+ *WARNING in gentiedmpc: no tied MPC
+          generated for node        23845
+          no opposite master face
+          found; in-face tolerance:    5.2992151134645789E-002
+ *WARNING in gentiedmpc: no tied MPC
+          generated for node        23917
+          no opposite master face
+          found; in-face tolerance:    5.2992151134645789E-002
+ *WARNING in gentiedmpc: no tied MPC
+          generated for node        26785
+          no opposite master face
+          found; in-face tolerance:    5.2992151134645789E-002
+ *WARNING in gentiedmpc: no tied MPC
+          generated for node        26857
+          no opposite master face
+          found; in-face tolerance:    5.2992151134645789E-002
+ *WARNING in gentiedmpc: no tied MPC
+          generated for node        29744
+          no opposite master face
+          found; in-face tolerance:    5.2992151134645789E-002
+ *WARNING in gentiedmpc: no tied MPC
+          generated for node        29816
+          no opposite master face
+          found; in-face tolerance:    5.2992151134645789E-002
+ *WARNING in gentiedmpc: no tied MPC
+          generated for node        19359
+          no opposite master face
+          found; in-face tolerance:    5.2992151134645789E-002
+ *WARNING in gentiedmpc: no tied MPC
+          generated for node        32693
+          no opposite master face
+          found; in-face tolerance:    5.2992151134645789E-002
+ *WARNING in gentiedmpc: no tied MPC
+          generated for node        32765
+          no opposite master face
+          found; in-face tolerance:    5.2992151134645789E-002
+ *WARNING in gentiedmpc: no tied MPC
+          generated for node        19348
+          no opposite master face
+          found; in-face tolerance:    5.2992151134645789E-002
+ *WARNING in gentiedmpc: no tied MPC
+          generated for node        19371
+          no opposite master face
+          found; in-face tolerance:    5.2992151134645789E-002
+ *WARNING in gentiedmpc: no tied MPC
+          generated for node        19356
+          no opposite master face
+          found; in-face tolerance:    5.2992151134645789E-002
+ *WARNING in gentiedmpc: no tied MPC
+          generated for node        48186
+          no opposite master face
+          found; in-face tolerance:    5.2992151134645789E-002
+ *WARNING in gentiedmpc: no tied MPC
+          generated for node        55062
+          no opposite master face
+          found; in-face tolerance:    5.2992151134645789E-002
+ *WARNING in gentiedmpc: no tied MPC
+          generated for node        61939
+          no opposite master face
+          found; in-face tolerance:    5.2992151134645789E-002
+ *WARNING in gentiedmpc: no tied MPC
+          generated for node        68811
+          no opposite master face
+          found; in-face tolerance:    5.2992151134645789E-002
+ *WARNING in gentiedmpc: no tied MPC
+          generated for node        74878
+          no opposite master face
+          found; in-face tolerance:    5.2992151134645789E-002
+ *WARNING in gentiedmpc: no tied MPC
+          generated for node        74880
+          no opposite master face
+          found; in-face tolerance:    5.2992151134645789E-002
+ *WARNING in gentiedmpc: no tied MPC
+          generated for node        74990
+          no opposite master face
+          found; in-face tolerance:    5.2992151134645789E-002
+ *WARNING in gentiedmpc: no tied MPC
+          generated for node        87663
+          no opposite master face
+          found; in-face tolerance:    5.2992151134645789E-002
+ *WARNING in gentiedmpc: no tied MPC
+          generated for node        87665
+          no opposite master face
+          found; in-face tolerance:    5.2992151134645789E-002
+ *WARNING in gentiedmpc: no tied MPC
+          generated for node        87775
+          no opposite master face
+          found; in-face tolerance:    5.2992151134645789E-002
+ *WARNING in gentiedmpc: no tied MPC
+          generated for node       100450
+          no opposite master face
+          found; in-face tolerance:    5.2992151134645789E-002
+ *WARNING in gentiedmpc: no tied MPC
+          generated for node       100452
+          no opposite master face
+          found; in-face tolerance:    5.2992151134645789E-002
+ *WARNING in gentiedmpc: no tied MPC
+          generated for node       100562
+          no opposite master face
+          found; in-face tolerance:    5.2992151134645789E-002
+ *INFO in gentiedmpc:
+       failed nodes are stored in file
+       job_static_WarnNodeMissTiedContact.nam
+       This file can be loaded into
+       an active cgx-session by typing
+       read job_static_WarnNodeMissTiedContact.nam inp
+
+ Decascading the MPC's
+
+ Determining the structure of the matrix:
+ Using up to 12 cpu(s) for setting up the structure of the matrix.
+ number of equations
+ 337443
+ number of nonzero lower triangular matrix elements
+ 11496399
+
+ Using up to 12 cpu(s) for the stress calculation.
+
+ Using up to 12 cpu(s) for the symmetric stiffness/mass contributions.
+
+ Factoring the system of equations using the symmetric spooles solver
+ Using up to 12 cpu(s) for spooles.
+
+ Using up to 12 cpu(s) for the stress calculation.
+
+
+ STEP            2
+
+ Static analysis was selected
+
+ Determining the structure of the matrix:
+ Using up to 12 cpu(s) for setting up the structure of the matrix.
+ number of equations
+ 337443
+ number of nonzero lower triangular matrix elements
+ 11496399
+
+ Using up to 12 cpu(s) for the stress calculation.
+
+ Using up to 12 cpu(s) for the symmetric stiffness/mass contributions.
+
+ Factoring the system of equations using the symmetric spooles solver
+ Using up to 12 cpu(s) for spooles.
+
+ Using up to 12 cpu(s) for the stress calculation.
+
+
+ STEP            3
+
+ Static analysis was selected
+
+ Determining the structure of the matrix:
+ Using up to 12 cpu(s) for setting up the structure of the matrix.
+ number of equations
+ 337443
+ number of nonzero lower triangular matrix elements
+ 11496399
+
+ Using up to 12 cpu(s) for the stress calculation.
+
+ Using up to 12 cpu(s) for the symmetric stiffness/mass contributions.
+
+ Factoring the system of equations using the symmetric spooles solver
+ Using up to 12 cpu(s) for spooles.
+
+ Using up to 12 cpu(s) for the stress calculation.
+
+
+ STEP            4
+
+ Static analysis was selected
+
+ Determining the structure of the matrix:
+ Using up to 12 cpu(s) for setting up the structure of the matrix.
+ number of equations
+ 337443
+ number of nonzero lower triangular matrix elements
+ 11496399
+
+ Using up to 12 cpu(s) for the stress calculation.
+
+ Using up to 12 cpu(s) for the symmetric stiffness/mass contributions.
+
+ Factoring the system of equations using the symmetric spooles solver
+ Using up to 12 cpu(s) for spooles.
+
+ Using up to 12 cpu(s) for the stress calculation.
+
+
+ STEP            5
+
+ Static analysis was selected
+
+ Determining the structure of the matrix:
+ Using up to 12 cpu(s) for setting up the structure of the matrix.
+ number of equations
+ 337443
+ number of nonzero lower triangular matrix elements
+ 11496399
+
+ Using up to 12 cpu(s) for the stress calculation.
+
+ Using up to 12 cpu(s) for the symmetric stiffness/mass contributions.
+
+ Factoring the system of equations using the symmetric spooles solver
+ Using up to 12 cpu(s) for spooles.
+
+ Using up to 12 cpu(s) for the stress calculation.
+
+
+ STEP            6
+
+ Static analysis was selected
+
+ Determining the structure of the matrix:
+ Using up to 12 cpu(s) for setting up the structure of the matrix.
+ number of equations
+ 337443
+ number of nonzero lower triangular matrix elements
+ 11496399
+
+ Using up to 12 cpu(s) for the stress calculation.
+
+ Using up to 12 cpu(s) for the symmetric stiffness/mass contributions.
+
+ Factoring the system of equations using the symmetric spooles solver
+ Using up to 12 cpu(s) for spooles.
+
+ Using up to 12 cpu(s) for the stress calculation.
+
+
+ Job finished
+
+________________________________________
+
+Total CalculiX Time: 67.680046
+________________________________________

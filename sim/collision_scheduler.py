@@ -75,12 +75,22 @@ class SchedulerConfig:
     max_z_lead_layers: int = 1                 # Max layers any head may lead the slowest active head (1 = 0.25mm << 2.59mm bed clear!)
     z_step_s: float = 0.012                    # Independent Corner-Z 0.25 mm step time (s)
     profile_name: str = "slicer"               # "slicer" | "24v_30k" | "48v_45k" | "48v_60k"
+    # Adaptive Small vs Large Model Architecture:
+    #   "auto"                -> auto-classify footprint & seam density into small_speed / balanced / large_deterministic
+    #   "small_speed"         -> max speed enhancement (async Corner-Z, work-stealing, proactive seam interleaving)
+    #   "balanced"            -> hybrid 1-layer lookahead, conservative feed-mod, outer-biased wave
+    #   "large_deterministic" -> simplicity & predictability (layer-locked sync, outer-to-inner wave, zero work-stealing)
+    scale_mode: str = "manual"                 # "manual" (respect explicit flags) | "auto" | "small_speed" | "balanced" | "large_deterministic"
+    wave_order: str = "auto"                   # "auto" | "outer_first" | "seam_first"
+    enable_crossover_stealing: bool = True     # Allow work-stealing across seam in async mode
+    check_cantilever_arms: bool = True         # Also verify 1-DOF moving SendCutSend cantilever Z-truss arm clearance
 
 
 def preset_scheduler_config(
     profile: str = "slicer",
     *,
     async_z_pipeline: bool = False,
+    scale_mode: str = "manual",
 ) -> SchedulerConfig:
     """Return calibrated SchedulerConfig for a named Quadrinator hardware kinematics profile."""
     p = (profile or "slicer").strip().lower()
@@ -89,26 +99,169 @@ def preset_scheduler_config(
             profile_name="24v_30k",
             accel_mm_s2=30000.0, max_velocity_mm_s=650.0, travel_speed_mm_s=850.0, retreat_speed_mm_s=900.0,
             scv_mm_s=25.0, max_vol_flow_mm3_s=65.0, retract_overhead_s=0.014, layer_sync_overhead_s=0.018,
-            escape_horizon_s=0.05, check_dt_s=0.018, check_ds_mm=1.4, verify_dt_s=0.025,
-            async_z_pipeline=async_z_pipeline, z_step_s=0.015,
+            escape_horizon_s=0.05, check_dt_s=0.014, check_ds_mm=1.1, verify_dt_s=0.025,
+            async_z_pipeline=async_z_pipeline, z_step_s=0.015, scale_mode=scale_mode,
         )
     if p == "48v_45k":
         return SchedulerConfig(
             profile_name="48v_45k",
             accel_mm_s2=45000.0, max_velocity_mm_s=800.0, travel_speed_mm_s=1100.0, retreat_speed_mm_s=1150.0,
             scv_mm_s=35.0, max_vol_flow_mm3_s=75.0, retract_overhead_s=0.009, layer_sync_overhead_s=0.012,
-            escape_horizon_s=0.045, check_dt_s=0.016, check_ds_mm=1.4, verify_dt_s=0.025,
-            async_z_pipeline=async_z_pipeline, z_step_s=0.010,
+            escape_horizon_s=0.045, check_dt_s=0.012, check_ds_mm=1.1, verify_dt_s=0.025,
+            async_z_pipeline=async_z_pipeline, z_step_s=0.010, scale_mode=scale_mode,
         )
     if p == "48v_60k":
         return SchedulerConfig(
             profile_name="48v_60k",
             accel_mm_s2=60000.0, max_velocity_mm_s=950.0, travel_speed_mm_s=1250.0, retreat_speed_mm_s=1300.0,
             scv_mm_s=42.0, max_vol_flow_mm3_s=90.0, retract_overhead_s=0.008, layer_sync_overhead_s=0.010,
-            escape_horizon_s=0.04, check_dt_s=0.015, check_ds_mm=1.4, verify_dt_s=0.025,
-            async_z_pipeline=async_z_pipeline, z_step_s=0.008,
+            escape_horizon_s=0.04, check_dt_s=0.011, check_ds_mm=1.0, verify_dt_s=0.025,
+            async_z_pipeline=async_z_pipeline, z_step_s=0.008, scale_mode=scale_mode,
         )
-    return SchedulerConfig(profile_name="slicer", async_z_pipeline=async_z_pipeline)
+    return SchedulerConfig(profile_name="slicer", async_z_pipeline=async_z_pipeline, scale_mode=scale_mode)
+
+
+def classify_model_scale(
+    job: qs.SplitJobResult,
+    collider: tc.ToolheadCollider,
+) -> dict[str, Any]:
+    """Analyze model footprint, seam-corridor traffic density, and quadrant balance to
+    recommend the optimal Quadrinator execution architecture:
+      - `small_speed`: compact high-contention models (e.g. 60 mm 3DBenchy) -> Async Corner-Z
+        pipelining + aggressive seam interleaving + crossover stealing for peak speedup.
+      - `balanced`: medium models (95-150 mm) -> bounded 1-layer async + outer-biased wave.
+      - `large_deterministic`: large / full-bed models (>= 150 mm or low seam density) ->
+        layer-locked deterministic Outer-to-Inner Wave for simplicity, predictability,
+        thermal uniformity, and near-zero avoidance tax.
+    """
+    cx, cy = job.config.cx, job.config.cy
+    adj_safe = float(collider.static_metrics.get("adj_safe_sep_mm", 4.5))
+    corridor_r = float(job.config.max_reach_mm) + adj_safe + 2.0
+
+    min_x = min_y = 1e9
+    max_x = max_y = -1e9
+    tot_len = 0.0
+    seam_len = 0.0
+    quad_len = {1: 0.0, 2: 0.0, 3: 0.0, 4: 0.0}
+    n_paths = 0
+
+    for sl in job.layers:
+        for q in (1, 2, 3, 4):
+            for p in sl.quad_paths[q]:
+                n_paths += 1
+                for s in p.segments:
+                    if s.x0 < min_x: min_x = s.x0
+                    if s.x1 < min_x: min_x = s.x1
+                    if s.x0 > max_x: max_x = s.x0
+                    if s.x1 > max_x: max_x = s.x1
+                    if s.y0 < min_y: min_y = s.y0
+                    if s.y1 < min_y: min_y = s.y1
+                    if s.y0 > max_y: max_y = s.y0
+                    if s.y1 > max_y: max_y = s.y1
+                    seg_l = math.hypot(s.x1 - s.x0, s.y1 - s.y0)
+                    tot_len += seg_l
+                    quad_len[q] += seg_l
+                    mx = 0.5 * (s.x0 + s.x1)
+                    my = 0.5 * (s.y0 + s.y1)
+                    if abs(mx - cx) <= corridor_r or abs(my - cy) <= corridor_r:
+                        seam_len += seg_l
+
+    if max_x < min_x:
+        span_x = span_y = diag = 0.0
+    else:
+        span_x = max_x - min_x
+        span_y = max_y - min_y
+        diag = math.hypot(span_x, span_y)
+
+    seam_frac = (seam_len / tot_len) if tot_len > 1e-6 else 0.0
+    mean_q = (tot_len / 4.0) if tot_len > 1e-6 else 1.0
+    active_qs = sum(1 for v in quad_len.values() if v > 0.02 * tot_len)
+    imbalance = (max(quad_len.values()) / mean_q) if mean_q > 1e-6 else 1.0
+
+    # Classification thresholds tuned empirically across 1x..4x Benchy & multi-part plates
+    if seam_frac <= 0.04 and active_qs >= 2:
+        rec = "large_deterministic"
+        reason = (
+            f"Seam-isolated multi-quadrant plate ({seam_frac*100:.1f}% seam traffic across {active_qs} quads): "
+            "deterministic layer-locked Outer-to-Inner Wave delivers full parallel speed with zero contention."
+        )
+    elif diag >= 175.0 or (max(span_x, span_y) >= 145.0 and seam_frac <= 0.28):
+        rec = "large_deterministic"
+        reason = (
+            f"Large footprint ({span_x:.0f}x{span_y:.0f} mm, diag {diag:.0f} mm, {seam_frac*100:.1f}% seam traffic): "
+            "prioritizing simplicity, thermal consistency, and predictable Outer-to-Inner Wave sync."
+        )
+    elif diag <= 105.0 or seam_frac >= 0.42:
+        rec = "small_speed"
+        reason = (
+            f"Compact high-contention footprint ({span_x:.0f}x{span_y:.0f} mm, diag {diag:.0f} mm, "
+            f"{seam_frac*100:.1f}% seam traffic): prioritizing speed enhancement via Async Corner-Z & active interleaving."
+        )
+    else:
+        rec = "balanced"
+        reason = (
+            f"Medium footprint ({span_x:.0f}x{span_y:.0f} mm, diag {diag:.0f} mm, {seam_frac*100:.1f}% seam traffic): "
+            "hybrid 1-layer Async Corner-Z with outer-biased wave & conservative feed modulation."
+        )
+
+    return {
+        "recommended_mode": rec,
+        "reason": reason,
+        "span_x_mm": round(span_x, 1),
+        "span_y_mm": round(span_y, 1),
+        "diag_mm": round(diag, 1),
+        "seam_corridor_pct": round(seam_frac * 100.0, 1),
+        "active_quads": active_qs,
+        "work_imbalance_ratio": round(imbalance, 2),
+        "total_paths": n_paths,
+    }
+
+
+def resolve_scale_strategy(
+    job: qs.SplitJobResult,
+    collider: tc.ToolheadCollider,
+    cfg: SchedulerConfig,
+) -> tuple[SchedulerConfig, dict[str, Any]]:
+    """Resolve `cfg.scale_mode` into concrete execution parameters + telemetry metadata."""
+    cls = classify_model_scale(job, collider)
+    req_mode = (cfg.scale_mode or "manual").strip().lower()
+    if req_mode == "manual":
+        eff_mode = "manual_async" if cfg.async_z_pipeline else "manual_sync"
+        cls["requested_mode"] = "manual"
+        cls["effective_mode"] = eff_mode
+        return cfg, cls
+
+    eff_mode = cls["recommended_mode"] if req_mode == "auto" else req_mode
+    out = copy.copy(cfg)
+    out.scale_mode = eff_mode
+    if eff_mode == "small_speed":
+        out.async_z_pipeline = True
+        out.max_z_lead_layers = max(1, cfg.max_z_lead_layers)
+        out.wave_order = "seam_first"
+        out.enable_crossover_stealing = True
+        out.consolidate_tiny_layers = True
+        out.min_feed_scale = 0.45
+        out.feed_scale_candidates = (0.85, 0.70, 0.55, 0.45)
+    elif eff_mode == "large_deterministic":
+        out.async_z_pipeline = False
+        out.max_z_lead_layers = 0
+        out.wave_order = "outer_first"
+        out.enable_crossover_stealing = False
+        out.consolidate_tiny_layers = True
+        out.min_feed_scale = 0.70
+        out.feed_scale_candidates = (0.85, 0.70)
+    elif eff_mode == "balanced":
+        out.async_z_pipeline = True
+        out.max_z_lead_layers = 1
+        out.wave_order = "outer_first"
+        out.enable_crossover_stealing = True
+        out.consolidate_tiny_layers = True
+        out.min_feed_scale = 0.55
+        out.feed_scale_candidates = (0.85, 0.70, 0.55)
+
+    cls["requested_mode"] = req_mode
+    cls["effective_mode"] = eff_mode
+    return out, cls
 
 
 @dataclass(slots=True)
@@ -1261,12 +1414,51 @@ def schedule_layer(
                 },
             )
 
-    # --- Pre-classify all paths per quadrant ---
+    # --- Pre-classify all paths per quadrant + SAFE_OUTER zero-probe immunity + cached rel kinematics ---
+    max_broad_r = max(oracle.broad_r.values()) if oracle.broad_r else (adj_safe + 10.0)
+    # A path strictly inside q's own quadrant beyond `immune_r` from BOTH x=cx and y=cy
+    # cannot physically intersect ANY other quadrant head regardless of their positions!
+    immune_r = max(split_cfg.max_reach_mm, 10.0) + max_broad_r + 1.5
+    eff_dt_sync = min(cfg.check_dt_s, max(0.0045, 1.0 / max(250.0, cfg.retreat_speed_mm_s)))
+
+    def _pt_strictly_immune(q_id: int, px: float, py: float) -> bool:
+        if q_id == 1:
+            return (px - cx) > immune_r and (py - cy) > immune_r
+        if q_id == 2:
+            return (cx - px) > immune_r and (py - cy) > immune_r
+        if q_id == 3:
+            return (cx - px) > immune_r and (cy - py) > immune_r
+        return (px - cx) > immune_r and (cy - py) > immune_r
+
+    def _get_sync_kin(it: dict[str, Any], rev: bool, fs: float) -> tuple[Any, ...]:
+        key = (rev, fs)
+        kmap = it["kin"]
+        rk = kmap.get(key)
+        if rk is None:
+            rk = _compute_path_rel_kin(it["path"], rev, fs, cfg, 0.0)
+            kmap[key] = rk
+        return rk
+
     remaining: dict[int, list[dict[str, Any]]] = {}
     for q in (1, 2, 3, 4):
         items = []
         for orig_i, p in enumerate(sl.quad_paths[q]):
             tx, ty, d_seam = _path_seam_proximity(p, cx, cy, keepout_r)
+            p_min_x = p_min_y = 1e18
+            p_max_x = p_max_y = -1e18
+            for s in p.segments:
+                if s.x0 < p_min_x: p_min_x = s.x0
+                if s.x1 < p_min_x: p_min_x = s.x1
+                if s.x0 > p_max_x: p_max_x = s.x0
+                if s.x1 > p_max_x: p_max_x = s.x1
+                if s.y0 < p_min_y: p_min_y = s.y0
+                if s.y1 < p_min_y: p_min_y = s.y1
+                if s.y0 > p_max_y: p_max_y = s.y0
+                if s.y1 > p_max_y: p_max_y = s.y1
+            p_immune = (
+                _pt_strictly_immune(q, p_min_x, p_min_y)
+                and _pt_strictly_immune(q, p_max_x, p_max_y)
+            )
             items.append(
                 {
                     "path": p,
@@ -1277,6 +1469,9 @@ def schedule_layer(
                     "d_seam": d_seam,
                     "rank": _feature_priority_rank(p),
                     "closed": _path_is_closed_loop(p),
+                    "immune": p_immune,
+                    "bbox": (p_min_x, p_min_y, p_max_x, p_max_y),
+                    "kin": {},
                 }
             )
         remaining[q] = items
@@ -1334,14 +1529,19 @@ def schedule_layer(
         adj_busy = _adj_in_seam_now(q, t0)
         next_pi = len(out_paths[q])
 
-        # ---- TIER 1: Direct 100% speed out-of-phase spatial selection (ZERO stop!) ----
-        # Score candidates first so we test the most promising ones first (super fast!)
+        # ---- TIER 1: Direct 100% speed spatial selection (ZERO stop!) ----
+        # In `large_deterministic` ("outer_first" wave), ALWAYS finish SAFE_OUTER work first
+        # so all 4 heads sprint independently at 100% speed with zero contention, then converge
+        # cleanly on the seam in deterministic checkerboard order!
+        use_outer_wave = (cfg.wave_order == "outer_first")
         scored_cands: list[tuple[float, int, bool, dict[str, Any]]] = []
         for idx, item in enumerate(rem_q):
             p = item["path"]
             in_seam = item["in_seam"]
-            # Proactive seam-clearing vs safe-outer filler work!
-            if adj_busy:
+            if use_outer_wave:
+                # Deterministic Outer-to-Inner Wave: finish SAFE_OUTER first, then seam paths
+                zone_bonus = -20.0 if (not in_seam) else (+22.0 if adj_busy else +8.0)
+            elif adj_busy:
                 zone_bonus = -14.0 if (not in_seam) else +18.0
             else:
                 zone_bonus = -10.0 if in_seam else +4.0
@@ -1371,26 +1571,61 @@ def schedule_layer(
                 if n_seam >= 4: break
 
         chosen = None  # (idx, reverse, tactic, feed_scale, travel_moves, extrude_moves, p_cloned, t_p0, t_end)
+        cur_immune = _pt_strictly_immune(q, p_cur[0], p_cur[1])
+
+        def _probe_sync_cand(
+            item: dict[str, Any],
+            rev: bool,
+            fs: float,
+            tm: list[ScheduledMove],
+            t_p0: float,
+        ) -> tuple[bool, float, Any]:
+            rk = _get_sync_kin(item, rev, fs)
+            ext_dur = rk[0]
+            if cur_immune and item["immune"] and (not tm or all(_pt_strictly_immune(q, m.x0, m.y0) and _pt_strictly_immune(q, m.x1, m.y1) for m in tm)):
+                return True, t_p0 + ext_dur, rk
+            ts_s = _sample_candidate_moves(tm, eff_dt_sync, cfg.check_ds_mm) if tm else []
+            samps = ts_s + [(t_p0 + dt_r, rx, ry) for dt_r, rx, ry in rk[2]]
+            bx0, by0, bx1, by1 = item["bbox"]
+            for m in tm:
+                if m.x0 < bx0: bx0 = m.x0
+                if m.x1 < bx0: bx0 = m.x1
+                if m.x0 > bx1: bx1 = m.x0
+                if m.x1 > bx1: bx1 = m.x1
+                if m.y0 < by0: by0 = m.y0
+                if m.y1 < by0: by0 = m.y1
+                if m.y0 > by1: by1 = m.y0
+                if m.y1 > by1: by1 = m.y1
+            ok = _samples_collision_free(
+                q, samps, bx0, by0, bx1, by1,
+                committed_moves, cur_t, cur_xy, finished, park_xy, oracle, cfg,
+                check_escape_tail=True, escape_park_pt=park_xy[q],
+            )
+            return ok, t_p0 + ext_dur, rk
 
         for _sc, idx, rev, item in shortlist:
-            p_c = _clone_path_with_options(item["path"], reverse=rev, feed_scale=1.0)
-            tm, t_p0 = _build_travel_moves(q, t0, p_cur, p_c.start_xy, sl.z, cfg.travel_speed_mm_s, cfg.retract_overhead_s, accel_mm_s2=cfg.accel_mm_s2)
-            em, t_end = _build_extrude_moves(q, t_p0, p_c, next_pi, 1.0, cfg)
-            if _candidate_is_collision_free(q, tm + em, committed_moves, cur_t, cur_xy, finished, park_xy, oracle, cfg):
+            start_pt = item["path"].end_xy if rev else item["path"].start_xy
+            tm, t_p0 = _build_travel_moves(q, t0, p_cur, start_pt, sl.z, cfg.travel_speed_mm_s, cfg.retract_overhead_s, accel_mm_s2=cfg.accel_mm_s2)
+            ok, t_end, rk = _probe_sync_cand(item, rev, 1.0, tm, t_p0)
+            if ok:
+                p_c = _clone_path_with_options(item["path"], reverse=rev, feed_scale=1.0)
+                em, t_end = _materialize_extrude_moves(q, t_p0, sl.z, next_pi, 1.0, rk[1])
                 chosen = (idx, rev, "direct", 1.0, tm, em, p_c, t_p0, t_end)
                 break
 
         # ---- TIER 2A: Outward Dogleg Travel Detour (100% print speed, ZERO stop!) ----
         if chosen is None:
             for _sc, idx, rev, item in shortlist[:8]:
-                p_c = _clone_path_with_options(item["path"], reverse=rev, feed_scale=1.0)
-                for wp in _make_dogleg_waypoints(q, p_cur, p_c.start_xy, cx, cy, adj_safe):
+                start_pt = item["path"].end_xy if rev else item["path"].start_xy
+                for wp in _make_dogleg_waypoints(q, p_cur, start_pt, cx, cy, adj_safe):
                     tm, t_p0 = _build_travel_moves(
-                        q, t0, p_cur, p_c.start_xy, sl.z, cfg.travel_speed_mm_s, cfg.retract_overhead_s,
+                        q, t0, p_cur, start_pt, sl.z, cfg.travel_speed_mm_s, cfg.retract_overhead_s,
                         kind="dogleg", via=wp, note="cad_dogleg_detour", accel_mm_s2=cfg.accel_mm_s2,
                     )
-                    em, t_end = _build_extrude_moves(q, t_p0, p_c, next_pi, 1.0, cfg)
-                    if _candidate_is_collision_free(q, tm + em, committed_moves, cur_t, cur_xy, finished, park_xy, oracle, cfg):
+                    ok, _, rk = _probe_sync_cand(item, rev, 1.0, tm, t_p0)
+                    if ok:
+                        p_c = _clone_path_with_options(item["path"], reverse=rev, feed_scale=1.0)
+                        em, t_end = _materialize_extrude_moves(q, t_p0, sl.z, next_pi, 1.0, rk[1])
                         chosen = (idx, rev, "dogleg", 1.0, tm, em, p_c, t_p0, t_end)
                         break
                 if chosen is not None:
@@ -1399,31 +1634,35 @@ def schedule_layer(
         # ---- TIER 2B: Retracted Travel Pacing (100% print flow, ZERO stop, ZERO ooze!) ----
         if chosen is None:
             for _sc, idx, rev, item in shortlist[:6]:
-                p_c = _clone_path_with_options(item["path"], reverse=rev, feed_scale=1.0)
-                if math.hypot(p_c.start_xy[0] - p_cur[0], p_c.start_xy[1] - p_cur[1]) < 1.0:
+                start_pt = item["path"].end_xy if rev else item["path"].start_xy
+                if math.hypot(start_pt[0] - p_cur[0], start_pt[1] - p_cur[1]) < 1.0:
                     continue
                 for ts in cfg.travel_pace_scales:
                     tm, t_p0 = _build_travel_moves(
-                        q, t0, p_cur, p_c.start_xy, sl.z, cfg.travel_speed_mm_s * ts, cfg.retract_overhead_s,
+                        q, t0, p_cur, start_pt, sl.z, cfg.travel_speed_mm_s * ts, cfg.retract_overhead_s,
                         kind="travel", note=f"travel_pace_{int(ts*100)}pct", accel_mm_s2=cfg.accel_mm_s2,
                     )
-                    em, t_end = _build_extrude_moves(q, t_p0, p_c, next_pi, 1.0, cfg)
-                    if _candidate_is_collision_free(q, tm + em, committed_moves, cur_t, cur_xy, finished, park_xy, oracle, cfg):
+                    ok, _, rk = _probe_sync_cand(item, rev, 1.0, tm, t_p0)
+                    if ok:
+                        p_c = _clone_path_with_options(item["path"], reverse=rev, feed_scale=1.0)
+                        em, t_end = _materialize_extrude_moves(q, t_p0, sl.z, next_pi, 1.0, rk[1])
                         chosen = (idx, rev, "pace", 1.0, tm, em, p_c, t_p0, t_end)
                         break
                 if chosen is not None:
                     break
 
-        # ---- TIER 2C: Continuous Extrusion Feedrate Modulation (45%-85%, ZERO stop!) ----
+        # ---- TIER 2C: Continuous Extrusion Feedrate Modulation (ZERO stop!) ----
         if chosen is None:
             for _sc, idx, rev, item in shortlist[:6]:
+                start_pt = item["path"].end_xy if rev else item["path"].start_xy
                 for fs in cfg.feed_scale_candidates:
                     if fs < cfg.min_feed_scale - 1e-4:
                         continue
-                    p_c = _clone_path_with_options(item["path"], reverse=rev, feed_scale=fs)
-                    tm, t_p0 = _build_travel_moves(q, t0, p_cur, p_c.start_xy, sl.z, cfg.travel_speed_mm_s, cfg.retract_overhead_s, accel_mm_s2=cfg.accel_mm_s2)
-                    em, t_end = _build_extrude_moves(q, t_p0, p_c, next_pi, fs, cfg)
-                    if _candidate_is_collision_free(q, tm + em, committed_moves, cur_t, cur_xy, finished, park_xy, oracle, cfg):
+                    tm, t_p0 = _build_travel_moves(q, t0, p_cur, start_pt, sl.z, cfg.travel_speed_mm_s, cfg.retract_overhead_s, accel_mm_s2=cfg.accel_mm_s2)
+                    ok, _, rk = _probe_sync_cand(item, rev, fs, tm, t_p0)
+                    if ok:
+                        p_c = _clone_path_with_options(item["path"], reverse=rev, feed_scale=fs)
+                        em, t_end = _materialize_extrude_moves(q, t_p0, sl.z, next_pi, fs, rk[1])
                         chosen = (idx, rev, "feed_mod", fs, tm, em, p_c, t_p0, t_end)
                         break
                 if chosen is not None:
@@ -1487,7 +1726,10 @@ def schedule_layer(
             for probe_t in probes:
                 tm_p, tp0_p = _build_travel_moves(q, probe_t, park_xy[q], p_probe.start_xy, sl.z, cfg.travel_speed_mm_s, cfg.retract_overhead_s, accel_mm_s2=cfg.accel_mm_s2)
                 em_p, tend_p = _build_extrude_moves(q, tp0_p, p_probe, next_pi, 1.0, cfg)
-                if _candidate_is_collision_free(q, tm_p + em_p, committed_moves, cur_t, cur_xy, finished, park_xy, oracle, cfg):
+                if _candidate_is_collision_free(
+                    q, tm_p + em_p, committed_moves, cur_t, cur_xy, finished, park_xy, oracle, cfg,
+                    check_escape_tail=True, escape_park_pt=park_xy[q],
+                ):
                     dt_w = probe_t - t_park_start
                     committed_moves[q].append(
                         ScheduledMove(
@@ -1601,6 +1843,17 @@ def verify_scheduled_job(
     """
     margin = collider.cfg.safety_margin_mm
     pairs = ((1, 2), (2, 3), (3, 4), (4, 1), (1, 3), (2, 4))
+    # Exact per-pair asymmetric 3D CAD broad-phase boxes (never skips angled crossover approaches!)
+    ver_pad = margin + 2.5
+    pair_dbox: dict[tuple[int, int], tuple[float, float, float, float]] = {}
+    q_xy: dict[int, tuple[float, float, float, float]] = {}
+    for q in (1, 2, 3, 4):
+        bb = collider.quad_bboxes[q] if hasattr(collider, "quad_bboxes") else collider.quad_meshes[q].bbox()
+        q_xy[q] = (bb[0], bb[1], bb[3], bb[4])
+    for qa, qb in pairs:
+        ax0, ay0, ax1, ay1 = q_xy[qa]
+        bx0, by0, bx1, by1 = q_xy[qb]
+        pair_dbox[(qa, qb)] = (ax0 - bx1 - ver_pad, ax1 - bx0 + ver_pad, ay0 - by1 - ver_pad, ay1 - by0 + ver_pad)
     tip_prefilter = max(
         collider.static_metrics["adj_safe_sep_mm"],
         collider.static_metrics["diag_safe_sep_mm"],
@@ -1609,24 +1862,53 @@ def verify_scheduled_job(
     hard_crashes = 0
     margin_warns = 0
     min_clr = 1e9
+    min_cant_clr = 1e9
     events: list[dict[str, Any]] = []
 
     for sl in sched_layers:
         t_max = sl.duration_s
         if t_max <= 1e-4:
             continue
-        n_steps = max(8, min(160, int(math.ceil(t_max / sample_dt_s))))
+        # Linear cursor scan + un-capped exact dt <= sample_dt_s (never under-samples long layers!)
+        eff_dt = max(0.008, min(sample_dt_s, 0.03))
+        n_steps = max(8, min(8000, int(math.ceil(t_max / eff_dt))))
         layer_worst: Optional[dict[str, Any]] = None
+        cursors = {1: 0, 2: 0, 3: 0, 4: 0}
 
         for si in range(n_steps + 1):
             tq = t_max * si / n_steps
-            pos = {q: _sample_moves_at(sl.quad_moves[q], tq, sl.park_xy[q]) for q in (1, 2, 3, 4)}
+            pos: dict[int, tuple[float, float]] = {}
+            for q in (1, 2, 3, 4):
+                mvs = sl.quad_moves[q]
+                nm = len(mvs)
+                if nm == 0:
+                    pos[q] = sl.park_xy[q]
+                    continue
+                ci = cursors[q]
+                while ci + 1 < nm and mvs[ci].t1 < tq:
+                    ci += 1
+                cursors[q] = ci
+                mv = mvs[ci]
+                if tq <= mv.t0:
+                    pos[q] = (mv.x0, mv.y0)
+                elif tq >= mv.t1:
+                    pos[q] = (mv.x1, mv.y1)
+                else:
+                    u = (tq - mv.t0) / max(1e-9, mv.t1 - mv.t0)
+                    pos[q] = (mv.x0 + (mv.x1 - mv.x0) * u, mv.y0 + (mv.y1 - mv.y0) * u)
             for qa, qb in pairs:
                 pa, pb = pos[qa], pos[qb]
-                tip_d = math.hypot(pa[0] - pb[0], pa[1] - pb[1])
-                if tip_d > tip_prefilter:
+                dx = pb[0] - pa[0]
+                dy = pb[1] - pa[1]
+                dx0, dx1, dy0, dy1 = pair_dbox[(qa, qb)]
+                if dx < dx0 or dx > dx1 or dy < dy0 or dy > dy1:
                     continue
+                tip_d = math.hypot(dx, dy)
                 clr, wz = collider.pair_clearance(qa, pa, qb, pb, broad_cutoff=margin + 2.0)
+                if hasattr(collider, "cantilever_pair_clearance"):
+                    c_clr = collider.cantilever_pair_clearance(qa, pa, qb, pb)
+                    if c_clr < min_cant_clr:
+                        min_cant_clr = c_clr
                 if clr < min_clr:
                     min_clr = clr
                 if clr < margin:
@@ -1657,6 +1939,8 @@ def verify_scheduled_job(
     events.sort(key=lambda e: e["clearance_mm"])
     if min_clr > 1e8:
         min_clr = tip_prefilter
+    if min_cant_clr > 1e8:
+        min_cant_clr = 99.0
     bed_ok = collider.static_metrics["bed_clearance_pass"]
     if (not bed_ok) or hard_crashes > 0:
         verdict = "CRASH"
@@ -1672,6 +1956,7 @@ def verify_scheduled_job(
         "scheduled_crashes": hard_crashes,
         "scheduled_margin_warns": margin_warns,
         "min_scheduled_clearance_mm": round(min_clr, 2),
+        "min_cantilever_clearance_mm": round(min_cant_clr, 2),
         "layers_verified": len(sched_layers),
         "events": events[:max_events],
     }
@@ -1837,22 +2122,39 @@ def _schedule_job_async_pipeline(
                 break
         layer_park_xy.append(lp if lp_ok else dict(park_xy))
 
-    # Precompute EXACT 0.35 mm segment-cell Layer L-1 support dependencies (±0.35..0.52 mm = exact 1x bead footprint!)
-    # Eliminates false waits between adjacent non-overlapping walls while keeping 100% physical L-1 support!
+    # Precompute EXACT 0.35 mm segment-cell Layer L-1 cross-quadrant support dependencies!
+    # Fast-exact optimization: ONLY rasterize paths whose bbox enters the cross-quadrant reach band
+    # (abs(x - cx) <= overlap_band or abs(y - cy) <= overlap_band). Paths deep inside a quadrant's
+    # own territory can NEVER overlap a different quadrant's L-1 extrusion (10-20x faster on large parts!).
     cell_sz = 0.35
     inv_cell = 1.0 / cell_sz
+    overlap_band = max(split_cfg.max_reach_mm, 10.0) + 2.5
     uid_blocks_next: list[set[int]] = [set() for _ in range(uid_counter)]
     next_layer_dep_uids: list[dict[int, set[int]]] = [{1: set(), 2: set(), 3: set(), 4: set()} for _ in range(n_layers)]
     hypot = math.hypot
     floor = math.floor
 
+    def _in_cross_band(it_bbox: tuple[float, float, float, float]) -> bool:
+        return (
+            (it_bbox[0] <= cx + overlap_band and it_bbox[2] >= cx - overlap_band)
+            or (it_bbox[1] <= cy + overlap_band and it_bbox[3] >= cy - overlap_band)
+        )
+
     for L in range(1, n_layers):
         prev_grid: dict[tuple[int, int], list[tuple[int, int]]] = {}
         for po in (1, 2, 3, 4):
             for pit in layer_items[L - 1][po]:
+                if not _in_cross_band(pit["bbox"]):
+                    continue
                 puid = pit["uid"]
                 touched: set[tuple[int, int]] = set()
                 for s in pit["path"].segments:
+                    if (
+                        min(s.x0, s.x1) > cx + overlap_band or max(s.x0, s.x1) < cx - overlap_band
+                    ) and (
+                        min(s.y0, s.y1) > cy + overlap_band or max(s.y0, s.y1) < cy - overlap_band
+                    ):
+                        continue
                     sl_m = hypot(s.x1 - s.x0, s.y1 - s.y0)
                     ns = max(1, int(math.ceil(sl_m / 0.32)))
                     inv_n = 1.0 / ns
@@ -1873,8 +2175,12 @@ def _schedule_job_async_pipeline(
                     else:
                         lst.append(tag)
 
+        if not prev_grid:
+            continue
         for q in (1, 2, 3, 4):
             for it in layer_items[L][q]:
+                if not _in_cross_band(it["bbox"]):
+                    continue
                 dep_set: set[int] = set()
                 dep_qs_set: set[int] = set()
                 for s in it["path"].segments:
@@ -2089,7 +2395,7 @@ def _schedule_job_async_pipeline(
         priority_uids: Optional[set[int]] = None,
     ) -> bool:
         """Try stealing ONE legal path (within Rev 4.0 `max_reach_mm`) from an overloaded neighbor on Layer L."""
-        if steal_reach_lim <= 1.0 or consolidated_owners[L] is not None:
+        if not cfg.enable_crossover_stealing or steal_reach_lim <= 1.0 or consolidated_owners[L] is not None:
             return False
         donors = [
             o for o in (adj_x[q], adj_y[q])
@@ -2314,7 +2620,9 @@ def _schedule_job_async_pipeline(
             else:
                 blocker_bonus = 0.0
 
-            if adj_lagging_seam:
+            if cfg.wave_order == "outer_first" and (not b_qs):
+                zone_bonus = -18.0 if (not in_seam) else (+22.0 if (adj_lagging_seam or adj_busy) else +6.0)
+            elif adj_lagging_seam:
                 # Yield seam corridor to critical-path lagging adjacent head; stay busy in SAFE_OUTER!
                 zone_bonus = -18.0 if (not in_seam) else +22.0
             elif adj_busy:
@@ -2644,6 +2952,16 @@ def verify_global_schedule(
     """Independent un-cached 3D CAD SAT verification over a continuous global-clock schedule."""
     margin = collider.cfg.safety_margin_mm
     pairs = ((1, 2), (2, 3), (3, 4), (4, 1), (1, 3), (2, 4))
+    ver_pad = margin + 2.5
+    pair_dbox: dict[tuple[int, int], tuple[float, float, float, float]] = {}
+    q_xy: dict[int, tuple[float, float, float, float]] = {}
+    for q in (1, 2, 3, 4):
+        bb = collider.quad_bboxes[q] if hasattr(collider, "quad_bboxes") else collider.quad_meshes[q].bbox()
+        q_xy[q] = (bb[0], bb[1], bb[3], bb[4])
+    for qa, qb in pairs:
+        ax0, ay0, ax1, ay1 = q_xy[qa]
+        bx0, by0, bx1, by1 = q_xy[qb]
+        pair_dbox[(qa, qb)] = (ax0 - bx1 - ver_pad, ax1 - bx0 + ver_pad, ay0 - by1 - ver_pad, ay1 - by0 + ver_pad)
     tip_prefilter = max(collider.static_metrics["adj_safe_sep_mm"], collider.static_metrics["diag_safe_sep_mm"]) + 2.5
 
     hard_crashes = 0
@@ -2676,6 +2994,7 @@ def verify_global_schedule(
         return (mv.x0 + (mv.x1 - mv.x0) * u, mv.y0 + (mv.y1 - mv.y0) * u), mv.z
 
     ver_step = max(1, n_steps // 20)
+    min_cant_clr = 1e9
     for si in range(n_steps + 1):
         if progress_cb is not None and (si % ver_step == 0):
             progress_cb(f"Tier-4 Un-Cached 3D CAD Proof ({int(100 * si / max(1, n_steps))}%)", si / max(1, n_steps))
@@ -2685,10 +3004,18 @@ def verify_global_schedule(
             pos[q], zs[q] = _at(q, tq)
         for qa, qb in pairs:
             pa, pb = pos[qa], pos[qb]
-            tip_d = math.hypot(pa[0] - pb[0], pa[1] - pb[1])
-            if tip_d > tip_prefilter:
+            dx = pb[0] - pa[0]
+            dy = pb[1] - pa[1]
+            dx0, dx1, dy0, dy1 = pair_dbox[(qa, qb)]
+            if dx < dx0 or dx > dx1 or dy < dy0 or dy > dy1:
                 continue
-            clr, wz = collider.pair_clearance(qa, pa, qb, pb, broad_cutoff=margin + 2.0)
+            tip_d = math.hypot(dx, dy)
+            dz_ab = zs[qb] - zs[qa]
+            clr, wz = collider.pair_clearance(qa, pa, qb, pb, broad_cutoff=margin + 2.0, dz_ab=dz_ab)
+            if hasattr(collider, "cantilever_pair_clearance"):
+                c_clr = collider.cantilever_pair_clearance(qa, pa, qb, pb)
+                if c_clr < min_cant_clr:
+                    min_cant_clr = c_clr
             if clr < min_clr:
                 min_clr = clr
             if clr < margin:
@@ -2712,6 +3039,7 @@ def verify_global_schedule(
 
     events.sort(key=lambda e: e["clearance_mm"])
     if min_clr > 1e8: min_clr = tip_prefilter
+    if min_cant_clr > 1e8: min_cant_clr = 99.0
     bed_ok = collider.static_metrics["bed_clearance_pass"]
     verdict = "CRASH" if ((not bed_ok) or hard_crashes > 0) else ("MARGIN_WARN" if margin_warns > 0 else "PASS")
     return {
@@ -2721,12 +3049,121 @@ def verify_global_schedule(
         "scheduled_crashes": hard_crashes,
         "scheduled_margin_warns": margin_warns,
         "min_scheduled_clearance_mm": round(min_clr, 2),
+        "min_cantilever_clearance_mm": round(min_cant_clr, 2),
         "layers_verified": n_layers,
         "events": events[:max_events],
     }
 
 
-def pack_full_print_sim_payload(sched: ScheduleJobResult) -> dict[str, Any]:
+def compute_clearance_timeline(
+    sched: ScheduleJobResult,
+    collider: tc.ToolheadCollider,
+    max_samples: int = 900,
+) -> dict[str, Any]:
+    """Compute a compact CAD-true 3D closest-approach timeline across the entire print
+    for representative WebGL replay (exact 3D witness lines + live clearance HUD + scrubber markers!).
+    Each sample: [t_s, clr_mm, qa, qb, ax, ay, az, bx, by, bz].
+    """
+    dur = max(0.0, sched.total_duration_s)
+    if dur <= 1e-4:
+        return {"samples": [], "markers": [], "min_clearance_mm": 99.0}
+
+    pairs = ((1, 2), (2, 3), (3, 4), (4, 1), (1, 3), (2, 4))
+    n_steps = max(40, min(max_samples, int(math.ceil(dur / 0.12))))
+    cursors = {1: 0, 2: 0, 3: 0, 4: 0}
+    park_xy = sched.layers[0].park_xy if sched.layers else {1: (160.0, 160.0), 2: (96.0, 160.0), 3: (96.0, 96.0), 4: (160.0, 96.0)}
+
+    def _at(q: int, tq: float) -> tuple[tuple[float, float], float, str]:
+        mvs = sched.global_moves.get(q, [])
+        if not mvs:
+            return park_xy[q], 0.2, "park_wait"
+        ci = cursors[q]
+        nm = len(mvs)
+        while ci + 1 < nm and mvs[ci].t1 < tq:
+            ci += 1
+        cursors[q] = ci
+        mv = mvs[ci]
+        if tq <= mv.t0:
+            return (mv.x0, mv.y0), mv.z, mv.kind
+        if tq >= mv.t1:
+            return (mv.x1, mv.y1), mv.z, mv.kind
+        u = (tq - mv.t0) / max(1e-9, mv.t1 - mv.t0)
+        return (mv.x0 + (mv.x1 - mv.x0) * u, mv.y0 + (mv.y1 - mv.y0) * u), mv.z, mv.kind
+
+    samples: list[list[float]] = []
+    markers: list[dict[str, Any]] = []
+    global_min_clr = 999.0
+    closest_marker: Optional[dict[str, Any]] = None
+    last_park_t = -99.0
+    last_dogleg_t = -99.0
+
+    for si in range(n_steps + 1):
+        tq = dur * si / n_steps
+        pos: dict[int, tuple[float, float]] = {}
+        zs: dict[int, float] = {}
+        kinds: dict[int, str] = {}
+        for q in (1, 2, 3, 4):
+            pos[q], zs[q], kinds[q] = _at(q, tq)
+        best_pair: Optional[tuple[int, int, float]] = None
+        best_d = 30.0
+        for qa, qb in pairs:
+            pa, pb = pos[qa], pos[qb]
+            tip_d = math.hypot(pa[0] - pb[0], pa[1] - pb[1])
+            if tip_d > 55.0:
+                continue
+            dz_ab = zs[qb] - zs[qa]
+            d_fast, _ = collider.pair_clearance(qa, pa, qb, pb, broad_cutoff=best_d, dz_ab=dz_ab)
+            if d_fast < best_d:
+                best_d = d_fast
+                best_pair = (qa, qb, dz_ab)
+        best_det: Optional[dict[str, Any]] = None
+        if best_pair is not None:
+            qa, qb, _ = best_pair
+            best_det = collider.pair_clearance_detail(
+                qa, pos[qa], qb, pos[qb], z_a=zs[qa], z_b=zs[qb], broad_cutoff=max(1.5, best_d + 0.35),
+            )
+            best_d = best_det["clearance_mm"]
+        if best_det is not None:
+            pa3 = best_det["pt_a"]
+            pb3 = best_det["pt_b"]
+            samples.append([
+                round(tq, 3), round(best_d, 2), best_det["qa"], best_det["qb"],
+                pa3[0], pa3[1], pa3[2], pb3[0], pb3[1], pb3[2],
+            ])
+            if best_d < global_min_clr:
+                global_min_clr = best_d
+                closest_marker = {
+                    "t_s": round(tq, 3),
+                    "type": "closest_approach",
+                    "label": f"Min CAD Clr {best_d:.2f} mm (Q{best_det['qa']}-Q{best_det['qb']})",
+                    "clr_mm": round(best_d, 2),
+                }
+        else:
+            samples.append([round(tq, 3), 50.0, 0, 0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0])
+
+        # Record notable anti-crash maneuver markers for quick timeline scrubbing
+        if any(k == "park_wait" for k in kinds.values()) and (tq - last_park_t) > max(1.0, dur / 25.0):
+            if len(markers) < 28:
+                markers.append({"t_s": round(tq, 3), "type": "park_wait", "label": f"Safe-Park Wait @ {tq:.1f}s"})
+            last_park_t = tq
+        elif any(k == "dogleg" for k in kinds.values()) and (tq - last_dogleg_t) > max(1.0, dur / 25.0):
+            if len(markers) < 28:
+                markers.append({"t_s": round(tq, 3), "type": "dogleg", "label": f"CAD Dogleg Detour @ {tq:.1f}s"})
+            last_dogleg_t = tq
+
+    if closest_marker is not None:
+        markers.insert(0, closest_marker)
+    return {
+        "samples": samples,
+        "markers": markers[:30],
+        "min_clearance_mm": round(global_min_clr if global_min_clr < 500.0 else 50.0, 2),
+    }
+
+
+def pack_full_print_sim_payload(
+    sched: ScheduleJobResult,
+    collider: Optional[tc.ToolheadCollider] = None,
+) -> dict[str, Any]:
     """Pack compact continuous global-clock head trajectories + extrusion time-mesh metadata
     for smooth 60 FPS GPU Full-Print Simulation in `quad_viz.py`!
     Each trajectory keyframe is `[t, x, y, z, state]` (state: 0=travel, 1=extrude, 2=park_wait, 3=z_step).
@@ -2805,12 +3242,16 @@ def pack_full_print_sim_payload(sched: ScheduleJobResult) -> dict[str, Any]:
         if pts[-1][0] < round(ml.t1, 3):
             pts.append([round(ml.t1, 3), round(ml.x1, 2), round(ml.y1, 2), round(ml.z, 2), 2])
         trajs[str(q)] = pts
-    return {
+    payload: dict[str, Any] = {
         "total_duration_s": round(sched.total_duration_s, 3),
         "async_z_pipeline": sched.config.async_z_pipeline,
         "profile_name": sched.config.profile_name,
+        "scale_mode": sched.config.scale_mode,
         "trajectories": trajs,
     }
+    if collider is not None:
+        payload["clearance_timeline"] = compute_clearance_timeline(sched, collider)
+    return payload
 
 
 # ---------------------------------------------------------------------------
@@ -2825,7 +3266,8 @@ def schedule_job(
 ) -> ScheduleJobResult:
     """Compute a complete 3D CAD collision-avoided, zero-ooze schedule for all layers."""
     t0 = time.perf_counter()
-    cfg = sched_cfg or SchedulerConfig()
+    raw_cfg = sched_cfg or SchedulerConfig()
+    cfg, scale_info = resolve_scale_strategy(job, collider, raw_cfg)
     split_cfg = job.config
     target_margin = collider.cfg.safety_margin_mm + cfg.extra_margin_mm
     oracle = FastPairClearanceOracle(collider, target_margin_mm=target_margin)
@@ -2935,8 +3377,14 @@ def schedule_job(
     zero_stop_pct = (100.0 * zero_stop_paths / tot_paths) if tot_paths else 100.0
     orig_s = max(1.0, float(job.stats.get("est_single_nozzle_orig_s", total_par_s)))
 
+    # Compute hot-on-hot seam weld thermal delay & structural lap-joint toughness telemetry
+    seam_weld = compute_seam_weld_metrics(sched_layers, job, layer_offsets, cfg.async_z_pipeline)
+
     stats = {
         "profile_name": cfg.profile_name,
+        "scale_mode": scale_info.get("effective_mode", cfg.scale_mode),
+        "scale_classification": scale_info,
+        "wave_order": cfg.wave_order,
         "async_z_pipeline": cfg.async_z_pipeline,
         "async_z_early_steps": async_steps,
         "stolen_paths": stolen_paths,
@@ -2958,9 +3406,10 @@ def schedule_job(
         "schedule_elapsed_s": round(t_sched, 2),
         "verify_elapsed_s": round(t_ver, 2),
         "oracle_cache_size": len(oracle._cache),
+        "seam_weld": seam_weld,
     }
 
-    return ScheduleJobResult(
+    res_obj = ScheduleJobResult(
         layers=sched_layers,
         config=cfg,
         collider_metrics=dict(collider.static_metrics),
@@ -2970,6 +3419,174 @@ def schedule_job(
         total_duration_s=total_par_s,
         layer_offsets_s=layer_offsets,
     )
+    res_obj.stats["user_brief"] = build_user_print_brief(job, res_obj)
+    return res_obj
+
+
+def compute_seam_weld_metrics(
+    sched_layers: list[ScheduledLayer],
+    job: qs.SplitJobResult,
+    layer_offsets: list[float],
+    is_async: bool,
+) -> dict[str, Any]:
+    """Measure structural seam toughness & thermal weld continuity:
+      - `lap_joint_width_mm`: effective brick-wall staggered overlap span (2 * delta_mm)
+      - `median_weld_dt_s` / `p95_weld_dt_s`: time gap between opposite-side mating seam
+        deposits on the same layer (lower = hotter polymer chain fusion across the seam!)
+      - `seam_strength_grade`: plain-English engineering grade (`A+ Isolated` .. `C Narrow`)
+    """
+    cx, cy = job.config.cx, job.config.cy
+    delta = float(job.config.delta_mm)
+    band = max(4.0, delta + 2.5)
+    weld_dts: list[float] = []
+    adj_pairs = ((1, 2), (2, 3), (3, 4), (4, 1))
+
+    for idx_l, sc_l in enumerate(sched_layers):
+        off_t = 0.0 if is_async else (layer_offsets[idx_l] if idx_l < len(layer_offsets) else 0.0)
+        q_seam_ts: dict[int, list[float]] = {1: [], 2: [], 3: [], 4: []}
+        for q in (1, 2, 3, 4):
+            paths_q = sc_l.quad_paths.get(q, [])
+            times_q = sc_l.quad_path_times.get(q, [])
+            for p, (t0, t1) in zip(paths_q, times_q):
+                if not p.segments:
+                    continue
+                near = False
+                for s in p.segments:
+                    mx = 0.5 * (s.x0 + s.x1)
+                    my = 0.5 * (s.y0 + s.y1)
+                    if abs(mx - cx) <= band or abs(my - cy) <= band:
+                        near = True
+                        break
+                if near:
+                    q_seam_ts[q].append(off_t + 0.5 * (t0 + t1))
+        for qa, qb in adj_pairs:
+            ta_list = q_seam_ts[qa]
+            tb_list = q_seam_ts[qb]
+            if ta_list and tb_list:
+                # Representative mating delay between adjacent quadrants' seam passes on this layer
+                med_a = ta_list[len(ta_list) // 2]
+                med_b = tb_list[len(tb_list) // 2]
+                weld_dts.append(abs(med_a - med_b))
+
+    weld_dts.sort()
+    n_w = len(weld_dts)
+    med_dt = weld_dts[n_w // 2] if n_w else 0.0
+    p95_dt = weld_dts[min(n_w - 1, int(0.95 * n_w))] if n_w else 0.0
+    lap_w = round(2.0 * delta, 2)
+    tot_cuts = sum(sl.seam_cuts for sl in job.layers)
+    native_mode = str(job.stats.get("native_orca_mode", "") or "")
+    closed_islands = (native_mode == "interlock_islands") or (tot_cuts == 0)
+
+    if n_w == 0:
+        grade = "A+ Zero-Seam Isolated"
+        summary = "Parts are fully isolated inside dedicated quadrants (0 shared seams, 100% monolithic strength)."
+    elif closed_islands and lap_w >= 5.0 and med_dt <= 4.0:
+        grade = "A+ Tough Wide Lap-Joint (Hot Weld)"
+        summary = f"Closed brick-wall loops with {lap_w:.1f} mm lap joint & {med_dt:.1f}s hot-on-hot seam weld."
+    elif closed_islands and lap_w >= 2.5:
+        grade = "A Interlocked Closed Loops"
+        summary = f"0 cut outer walls; {lap_w:.1f} mm brick-wall stagger with {med_dt:.1f}s median seam weld delay."
+    elif lap_w >= 3.0 and med_dt <= 5.0:
+        grade = "A- Staggered Hot-Weld Seam"
+        summary = f"{lap_w:.1f} mm brick-wall stagger with {med_dt:.1f}s hot mating weld and scarf flow-fade."
+    else:
+        grade = "B Standard Staggered Seam"
+        summary = f"{lap_w:.1f} mm stagger ({tot_cuts} seam transitions, {med_dt:.1f}s median weld delay)."
+
+    return {
+        "lap_joint_width_mm": lap_w,
+        "seam_overlap_mm": round(float(job.config.overlap_mm), 2),
+        "closed_loop_islands": closed_islands,
+        "total_seam_cuts": tot_cuts,
+        "mating_layer_pairs": n_w,
+        "median_weld_dt_s": round(med_dt, 2),
+        "p95_weld_dt_s": round(p95_dt, 2),
+        "seam_strength_grade": grade,
+        "summary": summary,
+    }
+
+
+def build_user_print_brief(
+    job: qs.SplitJobResult,
+    sched: ScheduleJobResult,
+) -> dict[str, Any]:
+    """Generate a plain-English Slicer User Print Understanding & Collision Trust Brief."""
+    st = sched.stats
+    ver = sched.verification
+    cls = st.get("scale_classification", {})
+    weld = st.get("seam_weld", {})
+    eff_mode = st.get("scale_mode", "manual")
+    crashes = int(ver.get("scheduled_crashes", 0))
+    warns = int(ver.get("scheduled_margin_warns", 0))
+    min_clr = float(ver.get("min_scheduled_clearance_mm", 0.0))
+    cant_clr = float(ver.get("min_cantilever_clearance_mm", 99.0))
+    bed_ok = bool(ver.get("bed_clearance_pass", True))
+    model_cad = str(sched.collider_metrics.get("model_name", "CAD Toolhead"))
+
+    if crashes == 0 and bed_ok and warns == 0:
+        trust_badge = "CERTIFIED COLLISION-FREE"
+        trust_color = "pass"
+        trust_text = (
+            f"0 crashes across {ver.get('layers_verified', 0)} layers using {model_cad}. "
+            f"Tightest 3D CAD body clearance is {min_clr:.2f} mm (safety margin >= {ver.get('safety_margin_mm', 1.0):.1f} mm; "
+            f"cantilever arms >= {cant_clr:.1f} mm)."
+        )
+    elif crashes == 0 and bed_ok:
+        trust_badge = "NO CRASHES (TIGHT MARGIN)"
+        trust_color = "warn"
+        trust_text = f"0 hard crashes, but {warns} tight-margin passes down to {min_clr:.2f} mm. Click 'Min Clr' to inspect in 3D."
+    else:
+        trust_badge = "COLLISION DETECTED — DO NOT PRINT"
+        trust_color = "fail"
+        trust_text = f"{crashes} CAD collision(s) detected (min clearance {min_clr:.2f} mm). Increase safety margin or re-arrange."
+
+    if eff_mode == "small_speed":
+        strat_title = "High-Speed Shared Small Part"
+        strat_desc = (
+            f"Compact {cls.get('span_x_mm', 0):.0f}x{cls.get('span_y_mm', 0):.0f} mm footprint ({cls.get('seam_corridor_pct', 0):.0f}% seam traffic): "
+            "using Async Corner-Z pipelining, crossover work-stealing, and tiny-layer consolidation to maximize speed."
+        )
+    elif eff_mode == "large_deterministic":
+        strat_title = "Tough & Optimal Large Part (Outer-to-Inner Wave)"
+        strat_desc = (
+            f"Large/isolated {cls.get('span_x_mm', 0):.0f}x{cls.get('span_y_mm', 0):.0f} mm layout: "
+            "all 4 heads print outer walls/infill simultaneously at 100% flow, then converge hot-on-hot at the seam "
+            "with layer-locked sync for maximum seam toughness, thermal consistency, and predictability."
+        )
+    elif eff_mode == "balanced":
+        strat_title = "Balanced Medium Part"
+        strat_desc = (
+            f"Medium {cls.get('span_x_mm', 0):.0f}x{cls.get('span_y_mm', 0):.0f} mm part: "
+            "1-layer bounded Async Corner-Z with outer-biased wave ordering."
+        )
+    else:
+        strat_title = f"Custom Schedule ({eff_mode})"
+        strat_desc = "Running with explicit manual scheduler flags."
+
+    tips: list[str] = []
+    if float(cls.get("work_imbalance_ratio", 1.0)) > 1.25:
+        tips.append(
+            f"Quadrant work imbalance is {cls.get('work_imbalance_ratio'):.2f}x — click Smart Auto-Arrange to center/rotate or rebalance parts for faster prints."
+        )
+    if eff_mode == "large_deterministic" and float(weld.get("lap_joint_width_mm", 0.0)) < 5.0 and int(weld.get("mating_layer_pairs", 0)) > 0:
+        tips.append(
+            f"For maximum structural toughness on large parts, raise Stagger Delta to 3.0–3.5 mm (6–7 mm laminated lap joint; currently {weld.get('lap_joint_width_mm', 0):.1f} mm)."
+        )
+    if int(job.stats.get("reach_violation_count", 0)) > 0:
+        tips.append("Hardware reach violation detected (> 10 mm crossover). Enable Smart Crossover or native interlock_islands.")
+    if not tips:
+        tips.append("Optimal configuration: zero crashes, balanced quadrants, and strong staggered seams.")
+
+    return {
+        "trust_badge": trust_badge,
+        "trust_color": trust_color,
+        "trust_text": trust_text,
+        "strategy_title": strat_title,
+        "strategy_desc": strat_desc,
+        "seam_grade": weld.get("seam_strength_grade", "—"),
+        "seam_summary": weld.get("summary", ""),
+        "tips": tips,
+    }
 
 
 def apply_schedule_to_job(job: qs.SplitJobResult, sched: ScheduleJobResult) -> None:

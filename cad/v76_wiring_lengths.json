@@ -1,0 +1,121 @@
+{
+  "H-AC-IN": {
+    "cad_path_mm": 251.1,
+    "cad_pe_branch_mm": 210.9,
+    "current_rfq_mm": 280,
+    "recommended_cut_mm": 320
+  },
+  "H-ESTOP-SSR": {
+    "cad_leg_a_q1_to_estop_mm": 540.9,
+    "cad_leg_b_estop_to_ssr_mm": 157.9,
+    "cad_total_mm": 698.8,
+    "current_rfq_mm": 650,
+    "recommended_cut_mm": 820
+  },
+  "H-ESTOP-P2": {
+    "cad_path_mm": 575.5,
+    "current_rfq_mm": 450,
+    "recommended_cut_mm": 680
+  },
+  "H-CALIB-USB": {
+    "cad_path_mm": 628.4,
+    "current_rfq_mm": 400,
+    "recommended_cut_mm": 750
+  },
+  "H-Q1-AUX (Bed NTC)": {
+    "cad_path_mm": 340.6,
+    "current_stock_mm": 600,
+    "slack_mm": 259.4
+  },
+  "H-DC24-CPAP_N": {
+    "cad_path_mm": 1384.9,
+    "current_rfq_mm": 1600
+  },
+  "H-DC24-CPAP_S": {
+    "cad_path_mm": 1449.4,
+    "current_rfq_mm": 1600
+  },
+  "H-CPAP-PWM_N": {
+    "cad_path_mm": 981.4,
+    "current_rfq_mm": 1350
+  },
+  "H-Q-ENDSTOP_X": {
+    "cad_pigtail_mm": 149.7,
+    "cad_zflex_plus_drop_mm": 785.1,
+    "cad_total_mm": 934.8,
+    "current_rfq_mm": 1150
+  },
+  "H-Q-ENDSTOP_Y": {
+    "cad_pigtail_mm": 364.2,
+    "cad_zflex_plus_drop_mm": 785.1,
+    "cad_total_mm": 1149.3,
+    "current_rfq_mm": 1150,
+    "recommended_cut_mm": 1300
+  },
+  "H-CPAP-3PH-EXT": {
+    "cad_deck_span_mm": 23.8,
+    "current_rfq_mm": 450
+  },
+  "raw_segments_mm": {
+    "Wire_AC_BedRise": 134.9,
+    "Wire_AC_BedSSR": 16.0,
+    "Wire_AC_IN": 251.1,
+    "Wire_AC_IN_PE": 210.9,
+    "Wire_AC_PSU24": 16.7,
+    "Wire_AC_PSU48": 47.6,
+    "Wire_Bed_NTC": 340.6,
+    "Wire_CALIB_USB_S": 285.7,
+    "Wire_CALIB_USB_W": 342.1,
+    "Wire_CPAP_3PH_N": 23.8,
+    "Wire_CPAP_3PH_S": 23.8,
+    "Wire_CPAP_PWM_Drop_N": 516.7,
+    "Wire_CPAP_PWM_Drop_S": 516.7,
+    "Wire_CPAP_PWM_Top_N": 464.1,
+    "Wire_CPAP_PWM_Top_S": 464.1,
+    "Wire_CentralCAN_Q1": 217.2,
+    "Wire_CentralCAN_Q2": 337.0,
+    "Wire_CentralCAN_Q3": 443.9,
+    "Wire_CentralCAN_Q4": 276.7,
+    "Wire_CentralPWR_Q1": 250.1,
+    "Wire_CentralPWR_Q2": 185.9,
+    "Wire_CentralPWR_Q3": 286.0,
+    "Wire_CentralPWR_Q4": 350.1,
+    "Wire_DC24_CPAP_Drop_N": 473.8,
+    "Wire_DC24_CPAP_Drop_S": 473.8,
+    "Wire_DC24_CPAP_Top_N": 494.0,
+    "Wire_DC24_CPAP_Top_S": 494.0,
+    "Wire_DC24_CPAP_Under1_N": 261.7,
+    "Wire_DC24_CPAP_Under1_S": 237.6,
+    "Wire_DC24_CPAP_Under2_N": 152.2,
+    "Wire_DC24_CPAP_Under2_S": 240.8,
+    "Wire_DC24_Trunk": 30.8,
+    "Wire_DC48_Trunk": 55.5,
+    "Wire_ESTOP_P2_S": 313.7,
+    "Wire_ESTOP_P2_W": 261.2,
+    "Wire_ESTOP_SSR_A1": 301.3,
+    "Wire_ESTOP_SSR_A2": 238.6,
+    "Wire_ESTOP_SSR_B": 157.9,
+    "Wire_HQ_CAN": 267.5,
+    "Wire_HQ_EndstopX": 149.7,
+    "Wire_HQ_EndstopY": 364.2,
+    "Wire_HQ_Fan4010": 27.1,
+    "Wire_HQ_MotE_Drop": 682.0,
+    "Wire_HQ_MotE_Top": 227.8,
+    "Wire_HQ_MotX": 112.2,
+    "Wire_HQ_MotY": 251.8,
+    "Wire_HQ_MotZE": 593.9,
+    "Wire_HQ_MotZN": 322.6,
+    "Wire_HQ_PWR": 130.3,
+    "Wire_HQ_UMB_Drop": 555.4,
+    "Wire_HQ_UMB_Flex": 533.0,
+    "Wire_HQ_UMB_Shelf": 221.2,
+    "Wire_HQ_ZFlexDrop": 525.7,
+    "Wire_HQ_ZFlexMove": 259.4,
+    "Wire_LC1_North": 110.2,
+    "Wire_LC2_SW": 285.2,
+    "Wire_LC3_SE": 199.8,
+    "Wire_PE_BedBond": 87.1,
+    "Wire_USB_BedCam": 276.9,
+    "Wire_USB_Q1": 449.1
+  }
+}

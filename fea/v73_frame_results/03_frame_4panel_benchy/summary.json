@@ -1,0 +1,772 @@
+{
+  "n_nodes": 77741,
+  "n_elements": 36868,
+  "n_tie_joints": 100,
+  "joints": [
+    {
+      "name": "Seam_0_0",
+      "master_faces": 4,
+      "slave_nodes": 1,
+      "pos_tol_mm": 3.0
+    },
+    {
+      "name": "Seam_0_1",
+      "master_faces": 6,
+      "slave_nodes": 1,
+      "pos_tol_mm": 3.0
+    },
+    {
+      "name": "Seam_0_2",
+      "master_faces": 6,
+      "slave_nodes": 1,
+      "pos_tol_mm": 3.0
+    },
+    {
+      "name": "Seam_0_3",
+      "master_faces": 4,
+      "slave_nodes": 1,
+      "pos_tol_mm": 3.0
+    },
+    {
+      "name": "Seam_0_4",
+      "master_faces": 8,
+      "slave_nodes": 2,
+      "pos_tol_mm": 3.0
+    },
+    {
+      "name": "Seam_1_0",
+      "master_faces": 4,
+      "slave_nodes": 1,
+      "pos_tol_mm": 3.0
+    },
+    {
+      "name": "Seam_1_1",
+      "master_faces": 6,
+      "slave_nodes": 1,
+      "pos_tol_mm": 3.0
+    },
+    {
+      "name": "Seam_1_2",
+      "master_faces": 6,
+      "slave_nodes": 1,
+      "pos_tol_mm": 3.0
+    },
+    {
+      "name": "Seam_1_3",
+      "master_faces": 4,
+      "slave_nodes": 1,
+      "pos_tol_mm": 3.0
+    },
+    {
+      "name": "Seam_1_4",
+      "master_faces": 8,
+      "slave_nodes": 2,
+      "pos_tol_mm": 3.0
+    },
+    {
+      "name": "Seam_2_0",
+      "master_faces": 4,
+      "slave_nodes": 1,
+      "pos_tol_mm": 3.0
+    },
+    {
+      "name": "Seam_2_1",
+      "master_faces": 6,
+      "slave_nodes": 1,
+      "pos_tol_mm": 3.0
+    },
+    {
+      "name": "Seam_2_2",
+      "master_faces": 6,
+      "slave_nodes": 1,
+      "pos_tol_mm": 3.0
+    },
+    {
+      "name": "Seam_2_3",
+      "master_faces": 4,
+      "slave_nodes": 1,
+      "pos_tol_mm": 3.0
+    },
+    {
+      "name": "Seam_2_4",
+      "master_faces": 8,
+      "slave_nodes": 2,
+      "pos_tol_mm": 3.0
+    },
+    {
+      "name": "Seam_3_0",
+      "master_faces": 4,
+      "slave_nodes": 1,
+      "pos_tol_mm": 3.0
+    },
+    {
+      "name": "Seam_3_1",
+      "master_faces": 6,
+      "slave_nodes": 1,
+      "pos_tol_mm": 3.0
+    },
+    {
+      "name": "Seam_3_2",
+      "master_faces": 6,
+      "slave_nodes": 1,
+      "pos_tol_mm": 3.0
+    },
+    {
+      "name": "Seam_3_3",
+      "master_faces": 4,
+      "slave_nodes": 1,
+      "pos_tol_mm": 3.0
+    },
+    {
+      "name": "Seam_3_4",
+      "master_faces": 8,
+      "slave_nodes": 2,
+      "pos_tol_mm": 3.0
+    },
+    {
+      "name": "CrownBase_Q1_0",
+      "master_faces": 3,
+      "slave_nodes": 1,
+      "pos_tol_mm": 2.5
+    },
+    {
+      "name": "CrownBase_Q1_1",
+      "master_faces": 3,
+      "slave_nodes": 1,
+      "pos_tol_mm": 2.5
+    },
+    {
+      "name": "CrownHub_Q1_0",
+      "master_faces": 4,
+      "slave_nodes": 1,
+      "pos_tol_mm": 2.5
+    },
+    {
+      "name": "CrownHub_Q1_1",
+      "master_faces": 6,
+      "slave_nodes": 1,
+      "pos_tol_mm": 2.5
+    },
+    {
+      "name": "CrownBase_Q2_0",
+      "master_faces": 3,
+      "slave_nodes": 1,
+      "pos_tol_mm": 2.5
+    },
+    {
+      "name": "CrownBase_Q2_1",
+      "master_faces": 3,
+      "slave_nodes": 1,
+      "pos_tol_mm": 2.5
+    },
+    {
+      "name": "CrownHub_Q2_0",
+      "master_faces": 4,
+      "slave_nodes": 1,
+      "pos_tol_mm": 2.5
+    },
+    {
+      "name": "CrownHub_Q2_1",
+      "master_faces": 6,
+      "slave_nodes": 1,
+      "pos_tol_mm": 2.5
+    },
+    {
+      "name": "CrownBase_Q3_0",
+      "master_faces": 3,
+      "slave_nodes": 1,
+      "pos_tol_mm": 2.5
+    },
+    {
+      "name": "CrownBase_Q3_1",
+      "master_faces": 3,
+      "slave_nodes": 1,
+      "pos_tol_mm": 2.5
+    },
+    {
+      "name": "CrownHub_Q3_0",
+      "master_faces": 4,
+      "slave_nodes": 1,
+      "pos_tol_mm": 2.5
+    },
+    {
+      "name": "CrownHub_Q3_1",
+      "master_faces": 6,
+      "slave_nodes": 1,
+      "pos_tol_mm": 2.5
+    },
+    {
+      "name": "CrownBase_Q4_0",
+      "master_faces": 3,
+      "slave_nodes": 1,
+      "pos_tol_mm": 2.5
+    },
+    {
+      "name": "CrownBase_Q4_1",
+      "master_faces": 3,
+      "slave_nodes": 1,
+      "pos_tol_mm": 2.5
+    },
+    {
+      "name": "CrownHub_Q4_0",
+      "master_faces": 4,
+      "slave_nodes": 1,
+      "pos_tol_mm": 2.5
+    },
+    {
+      "name": "CrownHub_Q4_1",
+      "master_faces": 6,
+      "slave_nodes": 1,
+      "pos_tol_mm": 2.5
+    },
+    {
+      "name": "Panel_N_R_0",
+      "master_faces": 3,
+      "slave_nodes": 8,
+      "pos_tol_mm": 2.5
+    },
+    {
+      "name": "Panel_N_R_1",
+      "master_faces": 3,
+      "slave_nodes": 2,
+      "pos_tol_mm": 2.5
+    },
+    {
+      "name": "Panel_N_R_2",
+      "master_faces": 4,
+      "slave_nodes": 2,
+      "pos_tol_mm": 2.5
+    },
+    {
+      "name": "Panel_N_R_3",
+      "master_faces": 4,
+      "slave_nodes": 2,
+      "pos_tol_mm": 2.5
+    },
+    {
+      "name": "Panel_N_R_4",
+      "master_faces": 5,
+      "slave_nodes": 5,
+      "pos_tol_mm": 2.5
+    },
+    {
+      "name": "Panel_N_R_5",
+      "master_faces": 3,
+      "slave_nodes": 2,
+      "pos_tol_mm": 2.5
+    },
+    {
+      "name": "Panel_N_R_6",
+      "master_faces": 3,
+      "slave_nodes": 8,
+      "pos_tol_mm": 2.5
+    },
+    {
+      "name": "Panel_N_R_7",
+      "master_faces": 4,
+      "slave_nodes": 2,
+      "pos_tol_mm": 2.5
+    },
+    {
+      "name": "Panel_N_L_0",
+      "master_faces": 3,
+      "slave_nodes": 8,
+      "pos_tol_mm": 2.5
+    },
+    {
+      "name": "Panel_N_L_1",
+      "master_faces": 3,
+      "slave_nodes": 2,
+      "pos_tol_mm": 2.5
+    },
+    {
+      "name": "Panel_N_L_2",
+      "master_faces": 5,
+      "slave_nodes": 2,
+      "pos_tol_mm": 2.5
+    },
+    {
+      "name": "Panel_N_L_3",
+      "master_faces": 6,
+      "slave_nodes": 2,
+      "pos_tol_mm": 2.5
+    },
+    {
+      "name": "Panel_N_L_4",
+      "master_faces": 5,
+      "slave_nodes": 5,
+      "pos_tol_mm": 2.5
+    },
+    {
+      "name": "Panel_N_L_5",
+      "master_faces": 3,
+      "slave_nodes": 2,
+      "pos_tol_mm": 2.5
+    },
+    {
+      "name": "Panel_N_L_6",
+      "master_faces": 3,
+      "slave_nodes": 8,
+      "pos_tol_mm": 2.5
+    },
+    {
+      "name": "Panel_N_L_7",
+      "master_faces": 5,
+      "slave_nodes": 2,
+      "pos_tol_mm": 2.5
+    },
+    {
+      "name": "Panel_W_R_0",
+      "master_faces": 3,
+      "slave_nodes": 8,
+      "pos_tol_mm": 2.5
+    },
+    {
+      "name": "Panel_W_R_1",
+      "master_faces": 3,
+      "slave_nodes": 2,
+      "pos_tol_mm": 2.5
+    },
+    {
+      "name": "Panel_W_R_2",
+      "master_faces": 4,
+      "slave_nodes": 2,
+      "pos_tol_mm": 2.5
+    },
+    {
+      "name": "Panel_W_R_3",
+      "master_faces": 4,
+      "slave_nodes": 2,
+      "pos_tol_mm": 2.5
+    },
+    {
+      "name": "Panel_W_R_4",
+      "master_faces": 5,
+      "slave_nodes": 5,
+      "pos_tol_mm": 2.5
+    },
+    {
+      "name": "Panel_W_R_5",
+      "master_faces": 3,
+      "slave_nodes": 2,
+      "pos_tol_mm": 2.5
+    },
+    {
+      "name": "Panel_W_R_6",
+      "master_faces": 3,
+      "slave_nodes": 8,
+      "pos_tol_mm": 2.5
+    },
+    {
+      "name": "Panel_W_R_7",
+      "master_faces": 4,
+      "slave_nodes": 2,
+      "pos_tol_mm": 2.5
+    },
+    {
+      "name": "Panel_W_L_0",
+      "master_faces": 3,
+      "slave_nodes": 8,
+      "pos_tol_mm": 2.5
+    },
+    {
+      "name": "Panel_W_L_1",
+      "master_faces": 3,
+      "slave_nodes": 2,
+      "pos_tol_mm": 2.5
+    },
+    {
+      "name": "Panel_W_L_2",
+      "master_faces": 5,
+      "slave_nodes": 2,
+      "pos_tol_mm": 2.5
+    },
+    {
+      "name": "Panel_W_L_3",
+      "master_faces": 6,
+      "slave_nodes": 2,
+      "pos_tol_mm": 2.5
+    },
+    {
+      "name": "Panel_W_L_4",
+      "master_faces": 5,
+      "slave_nodes": 5,
+      "pos_tol_mm": 2.5
+    },
+    {
+      "name": "Panel_W_L_5",
+      "master_faces": 3,
+      "slave_nodes": 2,
+      "pos_tol_mm": 2.5
+    },
+    {
+      "name": "Panel_W_L_6",
+      "master_faces": 3,
+      "slave_nodes": 1,
+      "pos_tol_mm": 2.5
+    },
+    {
+      "name": "Panel_W_L_7",
+      "master_faces": 5,
+      "slave_nodes": 2,
+      "pos_tol_mm": 2.5
+    },
+    {
+      "name": "Panel_E_R_0",
+      "master_faces": 3,
+      "slave_nodes": 8,
+      "pos_tol_mm": 2.5
+    },
+    {
+      "name": "Panel_E_R_1",
+      "master_faces": 3,
+      "slave_nodes": 2,
+      "pos_tol_mm": 2.5
+    },
+    {
+      "name": "Panel_E_R_2",
+      "master_faces": 4,
+      "slave_nodes": 2,
+      "pos_tol_mm": 2.5
+    },
+    {
+      "name": "Panel_E_R_3",
+      "master_faces": 4,
+      "slave_nodes": 2,
+      "pos_tol_mm": 2.5
+    },
+    {
+      "name": "Panel_E_R_4",
+      "master_faces": 5,
+      "slave_nodes": 5,
+      "pos_tol_mm": 2.5
+    },
+    {
+      "name": "Panel_E_R_5",
+      "master_faces": 3,
+      "slave_nodes": 2,
+      "pos_tol_mm": 2.5
+    },
+    {
+      "name": "Panel_E_R_6",
+      "master_faces": 3,
+      "slave_nodes": 8,
+      "pos_tol_mm": 2.5
+    },
+    {
+      "name": "Panel_E_R_7",
+      "master_faces": 4,
+      "slave_nodes": 2,
+      "pos_tol_mm": 2.5
+    },
+    {
+      "name": "Panel_E_L_0",
+      "master_faces": 3,
+      "slave_nodes": 8,
+      "pos_tol_mm": 2.5
+    },
+    {
+      "name": "Panel_E_L_1",
+      "master_faces": 3,
+      "slave_nodes": 2,
+      "pos_tol_mm": 2.5
+    },
+    {
+      "name": "Panel_E_L_2",
+      "master_faces": 5,
+      "slave_nodes": 2,
+      "pos_tol_mm": 2.5
+    },
+    {
+      "name": "Panel_E_L_3",
+      "master_faces": 6,
+      "slave_nodes": 2,
+      "pos_tol_mm": 2.5
+    },
+    {
+      "name": "Panel_E_L_4",
+      "master_faces": 5,
+      "slave_nodes": 5,
+      "pos_tol_mm": 2.5
+    },
+    {
+      "name": "Panel_E_L_5",
+      "master_faces": 3,
+      "slave_nodes": 2,
+      "pos_tol_mm": 2.5
+    },
+    {
+      "name": "Panel_E_L_6",
+      "master_faces": 3,
+      "slave_nodes": 1,
+      "pos_tol_mm": 2.5
+    },
+    {
+      "name": "Panel_E_L_7",
+      "master_faces": 5,
+      "slave_nodes": 2,
+      "pos_tol_mm": 2.5
+    },
+    {
+      "name": "Panel_S_R_0",
+      "master_faces": 3,
+      "slave_nodes": 8,
+      "pos_tol_mm": 2.5
+    },
+    {
+      "name": "Panel_S_R_1",
+      "master_faces": 3,
+      "slave_nodes": 2,
+      "pos_tol_mm": 2.5
+    },
+    {
+      "name": "Panel_S_R_2",
+      "master_faces": 4,
+      "slave_nodes": 2,
+      "pos_tol_mm": 2.5
+    },
+    {
+      "name": "Panel_S_R_3",
+      "master_faces": 4,
+      "slave_nodes": 2,
+      "pos_tol_mm": 2.5
+    },
+    {
+      "name": "Panel_S_R_4",
+      "master_faces": 5,
+      "slave_nodes": 5,
+      "pos_tol_mm": 2.5
+    },
+    {
+      "name": "Panel_S_R_5",
+      "master_faces": 3,
+      "slave_nodes": 2,
+      "pos_tol_mm": 2.5
+    },
+    {
+      "name": "Panel_S_R_6",
+      "master_faces": 3,
+      "slave_nodes": 8,
+      "pos_tol_mm": 2.5
+    },
+    {
+      "name": "Panel_S_R_7",
+      "master_faces": 4,
+      "slave_nodes": 2,
+      "pos_tol_mm": 2.5
+    },
+    {
+      "name": "Panel_S_L_0",
+      "master_faces": 3,
+      "slave_nodes": 8,
+      "pos_tol_mm": 2.5
+    },
+    {
+      "name": "Panel_S_L_1",
+      "master_faces": 3,
+      "slave_nodes": 2,
+      "pos_tol_mm": 2.5
+    },
+    {
+      "name": "Panel_S_L_2",
+      "master_faces": 5,
+      "slave_nodes": 2,
+      "pos_tol_mm": 2.5
+    },
+    {
+      "name": "Panel_S_L_3",
+      "master_faces": 6,
+      "slave_nodes": 2,
+      "pos_tol_mm": 2.5
+    },
+    {
+      "name": "Panel_S_L_4",
+      "master_faces": 5,
+      "slave_nodes": 5,
+      "pos_tol_mm": 2.5
+    },
+    {
+      "name": "Panel_S_L_5",
+      "master_faces": 3,
+      "slave_nodes": 2,
+      "pos_tol_mm": 2.5
+    },
+    {
+      "name": "Panel_S_L_6",
+      "master_faces": 3,
+      "slave_nodes": 1,
+      "pos_tol_mm": 2.5
+    },
+    {
+      "name": "Panel_S_L_7",
+      "master_faces": 5,
+      "slave_nodes": 2,
+      "pos_tol_mm": 2.5
+    }
+  ],
+  "equilibrium": {
+    "F_applied_N": [
+      30.0,
+      0.0,
+      0.0
+    ],
+    "F_reaction_N": [
+      -29.917,
+      -0.006,
+      -0.001
+    ],
+    "force_err_pct": 0.278,
+    "M_applied_Nmm": [
+      0.0,
+      10766.4,
+      0.1
+    ],
+    "M_reaction_Nmm": [
+      -1.7,
+      -10708.7,
+      -0.4
+    ],
+    "moment_err_pct": 0.537
+  },
+  "u_max_mm": 0.3459,
+  "u_load_mean_mm": 0.0206,
+  "ux_load_mean_mm": 0.0201,
+  "first_mode_hz": 35.5,
+  "modes": [
+    {
+      "mode": 1,
+      "freq_hz": 35.5
+    },
+    {
+      "mode": 2,
+      "freq_hz": 38.33
+    },
+    {
+      "mode": 3,
+      "freq_hz": 39.15
+    },
+    {
+      "mode": 4,
+      "freq_hz": 43.44
+    }
+  ],
+  "parts": {
+    "Tower_Q1": {
+      "n_elements": 2062,
+      "mass_g": 1062.8,
+      "u_max_mm": 0.0694,
+      "ux_max_mm": 0.0693,
+      "vm_p99_MPa": 0.05,
+      "vm_max_MPa": 0.11,
+      "sf_p99": 790.21
+    },
+    "Tower_Q2": {
+      "n_elements": 2061,
+      "mass_g": 1062.8,
+      "u_max_mm": 0.0695,
+      "ux_max_mm": 0.0693,
+      "vm_p99_MPa": 0.05,
+      "vm_max_MPa": 0.12,
+      "sf_p99": 774.54
+    },
+    "Tower_Q3": {
+      "n_elements": 2062,
+      "mass_g": 1062.8,
+      "u_max_mm": 0.0695,
+      "ux_max_mm": 0.0693,
+      "vm_p99_MPa": 0.05,
+      "vm_max_MPa": 0.11,
+      "sf_p99": 779.08
+    },
+    "Tower_Q4": {
+      "n_elements": 2061,
+      "mass_g": 1062.8,
+      "u_max_mm": 0.0694,
+      "ux_max_mm": 0.0693,
+      "vm_p99_MPa": 0.05,
+      "vm_max_MPa": 0.12,
+      "sf_p99": 775.32
+    },
+    "Crown_Hub": {
+      "n_elements": 1093,
+      "mass_g": 387.9,
+      "u_max_mm": 0.0128,
+      "ux_max_mm": 0.0126,
+      "vm_p99_MPa": 0.01,
+      "vm_max_MPa": 0.02,
+      "sf_p99": 4731.31
+    },
+    "Crown_Arm_Q1": {
+      "n_elements": 653,
+      "mass_g": 256.1,
+      "u_max_mm": 0.0129,
+      "ux_max_mm": 0.0126,
+      "vm_p99_MPa": 0.05,
+      "vm_max_MPa": 0.1,
+      "sf_p99": 1359.87
+    },
+    "Crown_Arm_Q2": {
+      "n_elements": 654,
+      "mass_g": 256.1,
+      "u_max_mm": 0.0129,
+      "ux_max_mm": 0.0126,
+      "vm_p99_MPa": 0.05,
+      "vm_max_MPa": 0.1,
+      "sf_p99": 1373.22
+    },
+    "Crown_Arm_Q3": {
+      "n_elements": 654,
+      "mass_g": 256.1,
+      "u_max_mm": 0.0129,
+      "ux_max_mm": 0.0126,
+      "vm_p99_MPa": 0.05,
+      "vm_max_MPa": 0.1,
+      "sf_p99": 1359.79
+    },
+    "Crown_Arm_Q4": {
+      "n_elements": 653,
+      "mass_g": 256.1,
+      "u_max_mm": 0.0129,
+      "ux_max_mm": 0.0126,
+      "vm_p99_MPa": 0.05,
+      "vm_max_MPa": 0.1,
+      "sf_p99": 1373.97
+    },
+    "Panel_N": {
+      "n_elements": 6229,
+      "mass_g": 514.3,
+      "u_max_mm": 0.0115,
+      "ux_max_mm": 0.0052,
+      "vm_p99_MPa": 0.08,
+      "vm_max_MPa": 0.29,
+      "sf_p99": 780.18
+    },
+    "Panel_W": {
+      "n_elements": 6230,
+      "mass_g": 514.3,
+      "u_max_mm": 0.3459,
+      "ux_max_mm": 0.3459,
+      "vm_p99_MPa": 0.71,
+      "vm_max_MPa": 1.63,
+      "sf_p99": 84.03
+    },
+    "Panel_E": {
+      "n_elements": 6230,
+      "mass_g": 514.3,
+      "u_max_mm": 0.0665,
+      "ux_max_mm": 0.0664,
+      "vm_p99_MPa": 0.06,
+      "vm_max_MPa": 0.18,
+      "sf_p99": 930.59
+    },
+    "Panel_S": {
+      "n_elements": 6226,
+      "mass_g": 514.3,
+      "u_max_mm": 0.0115,
+      "ux_max_mm": 0.0052,
+      "vm_p99_MPa": 0.08,
+      "vm_max_MPa": 0.29,
+      "sf_p99": 780.09
+    }
+  }
+}

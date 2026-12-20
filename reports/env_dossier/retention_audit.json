@@ -1,64 +1,28 @@
 {
-  "sc_path": "C:\\Users\\RYAN-PERSONAL\\Engineering\\Quadrinator\\cad\\asm_quad_corner_module.sc",
+  "sc_path": "C:\\Engineering\\Quadrinator\\cad\\asm_quad_corner_module.sc",
   "pass": true,
-  "elapsed_s": 74.37,
+  "elapsed_s": 92.55,
   "counts": {
-    "total_bodies": 337,
-    "structural_bodies": 64,
-    "grounded_structural": 64,
+    "total_bodies": 374,
+    "structural_bodies": 77,
+    "grounded_structural": 77,
     "detached_structural": 0,
     "detached_islands": 0,
-    "fasteners_audited": 151,
+    "fasteners_audited": 185,
     "inserts_audited": 0,
-    "bolted_edges": 51,
-    "declared_edges": 21,
+    "bolted_edges": 58,
+    "declared_edges": 31,
     "critical": 0,
     "fail": 0,
-    "warn": 69
+    "warn": 80
   },
   "detached_islands": [],
   "findings": [
     {
       "severity": "WARN",
-      "code": "PARTIAL_FASTENER_SEAT",
-      "body": "Pin_IdlerX",
-      "message": "Fastener `Pin_IdlerX` head bearing ring only 0% supported (0/12 probes) at (14.0, 205.5, 73.3) \u2014 check counterbore breach or edge overhang!"
-    },
-    {
-      "severity": "WARN",
-      "code": "PARTIAL_FASTENER_SEAT",
-      "body": "Pin_IdlerY",
-      "message": "Fastener `Pin_IdlerY` head bearing ring only 0% supported (0/12 probes) at (205.5, 14.0, 180.3) \u2014 check counterbore breach or edge overhang!"
-    },
-    {
-      "severity": "WARN",
       "code": "UNUSED_ORPHAN_HOLE",
       "body": "Q1_Frame_Base",
-      "message": "Unoccupied concave bore \u00d88.3mm (len 4.2mm) on `Q1_Frame_Base` at (255.5, 2.1, -40.0) \u2014 no screw, insert, cable, COTS part, or declared function!"
-    },
-    {
-      "severity": "WARN",
-      "code": "UNUSED_ORPHAN_HOLE",
-      "body": "Q1_Frame_Base",
-      "message": "Unoccupied concave bore \u00d84.4mm (len 3.0mm) on `Q1_Frame_Base` at (224.0, 224.0, -77.5) \u2014 no screw, insert, cable, COTS part, or declared function!"
-    },
-    {
-      "severity": "WARN",
-      "code": "UNUSED_ORPHAN_HOLE",
-      "body": "Q1_Frame_Base",
-      "message": "Unoccupied concave bore \u00d86.9mm (len 9.5mm) on `Q1_Frame_Base` at (8.0, 141.0, -33.2) \u2014 no screw, insert, cable, COTS part, or declared function!"
-    },
-    {
-      "severity": "WARN",
-      "code": "UNUSED_ORPHAN_HOLE",
-      "body": "Q1_Frame_Base",
-      "message": "Unoccupied concave bore \u00d85.6mm (len 6.0mm) on `Q1_Frame_Base` at (132.0, 153.0, -79.0) \u2014 no screw, insert, cable, COTS part, or declared function!"
-    },
-    {
-      "severity": "WARN",
-      "code": "UNUSED_ORPHAN_HOLE",
-      "body": "Q1_Frame_Base",
-      "message": "Unoccupied concave bore \u00d85.4mm (len 14.0mm) on `Q1_Frame_Base` at (7.0, 255.5, -60.0) \u2014 no screw, insert, cable, COTS part, or declared function!"
+      "message": "Unoccupied concave bore \u00d85.4mm (len 14.0mm) on `Q1_Frame_Base` at (7.0, 255.5, 22.0) \u2014 no screw, insert, cable, COTS part, or declared function!"
     },
     {
       "severity": "WARN",
@@ -70,13 +34,13 @@
       "severity": "WARN",
       "code": "UNUSED_ORPHAN_HOLE",
       "body": "Q1_Frame_Base",
-      "message": "Unoccupied concave bore \u00d85.4mm (len 14.0mm) on `Q1_Frame_Base` at (7.0, 255.5, 22.0) \u2014 no screw, insert, cable, COTS part, or declared function!"
+      "message": "Unoccupied concave bore \u00d85.4mm (len 14.0mm) on `Q1_Frame_Base` at (7.0, 255.5, -60.0) \u2014 no screw, insert, cable, COTS part, or declared function!"
     },
     {
       "severity": "WARN",
       "code": "UNUSED_ORPHAN_HOLE",
       "body": "Q1_Frame_Base",
-      "message": "Unoccupied concave bore \u00d85.4mm (len 14.0mm) on `Q1_Frame_Base` at (255.5, 7.0, -60.0) \u2014 no screw, insert, cable, COTS part, or declared function!"
+      "message": "Unoccupied concave bore \u00d85.4mm (len 14.0mm) on `Q1_Frame_Base` at (255.5, 7.0, 22.0) \u2014 no screw, insert, cable, COTS part, or declared function!"
     },
     {
       "severity": "WARN",
@@ -88,79 +52,67 @@
       "severity": "WARN",
       "code": "UNUSED_ORPHAN_HOLE",
       "body": "Q1_Frame_Base",
-      "message": "Unoccupied concave bore \u00d85.4mm (len 14.0mm) on `Q1_Frame_Base` at (255.5, 7.0, 22.0) \u2014 no screw, insert, cable, COTS part, or declared function!"
+      "message": "Unoccupied concave bore \u00d85.4mm (len 14.0mm) on `Q1_Frame_Base` at (255.5, 7.0, -60.0) \u2014 no screw, insert, cable, COTS part, or declared function!"
+    },
+    {
+      "severity": "WARN",
+      "code": "UNUSED_ORPHAN_HOLE",
+      "body": "Q1_Frame_Base",
+      "message": "Unoccupied concave bore \u00d88.3mm (len 4.2mm) on `Q1_Frame_Base` at (255.5, 2.1, -40.0) \u2014 no screw, insert, cable, COTS part, or declared function!"
+    },
+    {
+      "severity": "WARN",
+      "code": "UNUSED_ORPHAN_HOLE",
+      "body": "Q1_Frame_Base",
+      "message": "Unoccupied concave bore \u00d85.6mm (len 6.0mm) on `Q1_Frame_Base` at (153.0, 132.0, -111.0) \u2014 no screw, insert, cable, COTS part, or declared function!"
+    },
+    {
+      "severity": "WARN",
+      "code": "UNUSED_ORPHAN_HOLE",
+      "body": "Q1_Frame_Base",
+      "message": "Unoccupied concave bore \u00d85.6mm (len 6.0mm) on `Q1_Frame_Base` at (132.0, 153.0, -111.0) \u2014 no screw, insert, cable, COTS part, or declared function!"
+    },
+    {
+      "severity": "WARN",
+      "code": "UNUSED_ORPHAN_HOLE",
+      "body": "Q1_Frame_Base",
+      "message": "Unoccupied concave bore \u00d84.4mm (len 3.0mm) on `Q1_Frame_Base` at (224.0, 224.0, -109.5) \u2014 no screw, insert, cable, COTS part, or declared function!"
+    },
+    {
+      "severity": "WARN",
+      "code": "UNUSED_ORPHAN_HOLE",
+      "body": "Q1_Frame_Base",
+      "message": "Unoccupied concave bore \u00d812.0mm (len 2.8mm) on `Q1_Frame_Base` at (44.0, 221.0, 7.5) \u2014 no screw, insert, cable, COTS part, or declared function!"
+    },
+    {
+      "severity": "WARN",
+      "code": "UNUSED_ORPHAN_HOLE",
+      "body": "Q1_Frame_Base",
+      "message": "Unoccupied concave bore \u00d812.0mm (len 2.9mm) on `Q1_Frame_Base` at (221.0, 44.0, 7.5) \u2014 no screw, insert, cable, COTS part, or declared function!"
+    },
+    {
+      "severity": "WARN",
+      "code": "UNUSED_ORPHAN_HOLE",
+      "body": "Q1_Frame_Base",
+      "message": "Unoccupied concave bore \u00d86.9mm (len 9.5mm) on `Q1_Frame_Base` at (8.0, 141.0, -33.2) \u2014 no screw, insert, cable, COTS part, or declared function!"
     },
     {
       "severity": "WARN",
       "code": "UNUSED_ORPHAN_HOLE",
       "body": "Q1_Corner_Tower",
-      "message": "Unoccupied concave bore \u00d84.7mm (len 6.5mm) on `Q1_Corner_Tower` at (14.0, 248.2, 362.5) \u2014 no screw, insert, cable, COTS part, or declared function!"
+      "message": "Unoccupied concave bore \u00d84.7mm (len 8.5mm) on `Q1_Corner_Tower` at (255.5, 40.0, 380.7) \u2014 no screw, insert, cable, COTS part, or declared function!"
     },
     {
       "severity": "WARN",
       "code": "UNUSED_ORPHAN_HOLE",
       "body": "Q1_Corner_Tower",
-      "message": "Unoccupied concave bore \u00d84.7mm (len 6.5mm) on `Q1_Corner_Tower` at (14.0, 248.2, 312.5) \u2014 no screw, insert, cable, COTS part, or declared function!"
+      "message": "Unoccupied concave bore \u00d84.7mm (len 8.3mm) on `Q1_Corner_Tower` at (255.5, 12.0, 380.8) \u2014 no screw, insert, cable, COTS part, or declared function!"
     },
     {
       "severity": "WARN",
       "code": "UNUSED_ORPHAN_HOLE",
       "body": "Q1_Corner_Tower",
-      "message": "Unoccupied concave bore \u00d84.7mm (len 6.5mm) on `Q1_Corner_Tower` at (14.0, 248.2, 262.5) \u2014 no screw, insert, cable, COTS part, or declared function!"
-    },
-    {
-      "severity": "WARN",
-      "code": "UNUSED_ORPHAN_HOLE",
-      "body": "Q1_Corner_Tower",
-      "message": "Unoccupied concave bore \u00d84.7mm (len 6.5mm) on `Q1_Corner_Tower` at (14.0, 248.2, 212.5) \u2014 no screw, insert, cable, COTS part, or declared function!"
-    },
-    {
-      "severity": "WARN",
-      "code": "UNUSED_ORPHAN_HOLE",
-      "body": "Q1_Corner_Tower",
-      "message": "Unoccupied concave bore \u00d84.7mm (len 6.5mm) on `Q1_Corner_Tower` at (14.0, 248.2, 162.5) \u2014 no screw, insert, cable, COTS part, or declared function!"
-    },
-    {
-      "severity": "WARN",
-      "code": "UNUSED_ORPHAN_HOLE",
-      "body": "Q1_Corner_Tower",
-      "message": "Unoccupied concave bore \u00d84.7mm (len 6.5mm) on `Q1_Corner_Tower` at (14.0, 248.2, 112.5) \u2014 no screw, insert, cable, COTS part, or declared function!"
-    },
-    {
-      "severity": "WARN",
-      "code": "UNUSED_ORPHAN_HOLE",
-      "body": "Q1_Corner_Tower",
-      "message": "Unoccupied concave bore \u00d84.7mm (len 6.5mm) on `Q1_Corner_Tower` at (248.3, 14.0, 362.5) \u2014 no screw, insert, cable, COTS part, or declared function!"
-    },
-    {
-      "severity": "WARN",
-      "code": "UNUSED_ORPHAN_HOLE",
-      "body": "Q1_Corner_Tower",
-      "message": "Unoccupied concave bore \u00d84.7mm (len 6.5mm) on `Q1_Corner_Tower` at (248.2, 14.0, 312.5) \u2014 no screw, insert, cable, COTS part, or declared function!"
-    },
-    {
-      "severity": "WARN",
-      "code": "UNUSED_ORPHAN_HOLE",
-      "body": "Q1_Corner_Tower",
-      "message": "Unoccupied concave bore \u00d84.7mm (len 6.5mm) on `Q1_Corner_Tower` at (248.2, 14.0, 262.5) \u2014 no screw, insert, cable, COTS part, or declared function!"
-    },
-    {
-      "severity": "WARN",
-      "code": "UNUSED_ORPHAN_HOLE",
-      "body": "Q1_Corner_Tower",
-      "message": "Unoccupied concave bore \u00d84.7mm (len 6.5mm) on `Q1_Corner_Tower` at (248.2, 14.0, 212.5) \u2014 no screw, insert, cable, COTS part, or declared function!"
-    },
-    {
-      "severity": "WARN",
-      "code": "UNUSED_ORPHAN_HOLE",
-      "body": "Q1_Corner_Tower",
-      "message": "Unoccupied concave bore \u00d84.7mm (len 6.5mm) on `Q1_Corner_Tower` at (248.3, 14.0, 162.5) \u2014 no screw, insert, cable, COTS part, or declared function!"
-    },
-    {
-      "severity": "WARN",
-      "code": "UNUSED_ORPHAN_HOLE",
-      "body": "Q1_Corner_Tower",
-      "message": "Unoccupied concave bore \u00d84.7mm (len 6.5mm) on `Q1_Corner_Tower` at (248.2, 14.0, 112.5) \u2014 no screw, insert, cable, COTS part, or declared function!"
+      "message": "Unoccupied concave bore \u00d86.9mm (len 9.8mm) on `Q1_Corner_Tower` at (261.1, 10.0, 374.0) \u2014 no screw, insert, cable, COTS part, or declared function!"
     },
     {
       "severity": "WARN",
@@ -172,31 +124,127 @@
       "severity": "WARN",
       "code": "UNUSED_ORPHAN_HOLE",
       "body": "Q1_Corner_Tower",
-      "message": "Unoccupied concave bore \u00d86.9mm (len 10.0mm) on `Q1_Corner_Tower` at (261.0, 10.0, 374.0) \u2014 no screw, insert, cable, COTS part, or declared function!"
+      "message": "Unoccupied concave bore \u00d86.0mm (len 3.2mm) on `Q1_Corner_Tower` at (261.7, 251.0, 334.2) \u2014 no screw, insert, cable, COTS part, or declared function!"
     },
     {
       "severity": "WARN",
       "code": "UNUSED_ORPHAN_HOLE",
       "body": "Q1_Corner_Tower",
-      "message": "Unoccupied concave bore \u00d85.4mm (len 16.0mm) on `Q1_Corner_Tower` at (258.5, 8.0, 340.0) \u2014 no screw, insert, cable, COTS part, or declared function!"
+      "message": "Unoccupied concave bore \u00d86.0mm (len 3.2mm) on `Q1_Corner_Tower` at (261.6, 235.0, 337.6) \u2014 no screw, insert, cable, COTS part, or declared function!"
     },
     {
       "severity": "WARN",
       "code": "UNUSED_ORPHAN_HOLE",
       "body": "Q1_Corner_Tower",
-      "message": "Unoccupied concave bore \u00d85.4mm (len 16.0mm) on `Q1_Corner_Tower` at (258.5, 8.0, 265.0) \u2014 no screw, insert, cable, COTS part, or declared function!"
+      "message": "Unoccupied concave bore \u00d86.0mm (len 3.2mm) on `Q1_Corner_Tower` at (261.7, 235.0, 288.1) \u2014 no screw, insert, cable, COTS part, or declared function!"
     },
     {
       "severity": "WARN",
       "code": "UNUSED_ORPHAN_HOLE",
       "body": "Q1_Corner_Tower",
-      "message": "Unoccupied concave bore \u00d85.4mm (len 16.0mm) on `Q1_Corner_Tower` at (258.5, 8.0, 190.0) \u2014 no screw, insert, cable, COTS part, or declared function!"
+      "message": "Unoccupied concave bore \u00d86.0mm (len 3.2mm) on `Q1_Corner_Tower` at (261.6, 251.0, 291.4) \u2014 no screw, insert, cable, COTS part, or declared function!"
     },
     {
       "severity": "WARN",
       "code": "UNUSED_ORPHAN_HOLE",
       "body": "Q1_Corner_Tower",
-      "message": "Unoccupied concave bore \u00d85.4mm (len 16.0mm) on `Q1_Corner_Tower` at (258.5, 8.0, 115.0) \u2014 no screw, insert, cable, COTS part, or declared function!"
+      "message": "Unoccupied concave bore \u00d86.0mm (len 3.2mm) on `Q1_Corner_Tower` at (261.7, 251.0, 241.9) \u2014 no screw, insert, cable, COTS part, or declared function!"
+    },
+    {
+      "severity": "WARN",
+      "code": "UNUSED_ORPHAN_HOLE",
+      "body": "Q1_Corner_Tower",
+      "message": "Unoccupied concave bore \u00d86.0mm (len 3.2mm) on `Q1_Corner_Tower` at (261.7, 235.0, 245.3) \u2014 no screw, insert, cable, COTS part, or declared function!"
+    },
+    {
+      "severity": "WARN",
+      "code": "UNUSED_ORPHAN_HOLE",
+      "body": "Q1_Corner_Tower",
+      "message": "Unoccupied concave bore \u00d86.0mm (len 3.2mm) on `Q1_Corner_Tower` at (261.6, 235.0, 195.7) \u2014 no screw, insert, cable, COTS part, or declared function!"
+    },
+    {
+      "severity": "WARN",
+      "code": "UNUSED_ORPHAN_HOLE",
+      "body": "Q1_Corner_Tower",
+      "message": "Unoccupied concave bore \u00d86.0mm (len 3.2mm) on `Q1_Corner_Tower` at (261.6, 251.0, 199.1) \u2014 no screw, insert, cable, COTS part, or declared function!"
+    },
+    {
+      "severity": "WARN",
+      "code": "UNUSED_ORPHAN_HOLE",
+      "body": "Q1_Corner_Tower",
+      "message": "Unoccupied concave bore \u00d86.0mm (len 3.2mm) on `Q1_Corner_Tower` at (261.7, 251.0, 149.6) \u2014 no screw, insert, cable, COTS part, or declared function!"
+    },
+    {
+      "severity": "WARN",
+      "code": "UNUSED_ORPHAN_HOLE",
+      "body": "Q1_Corner_Tower",
+      "message": "Unoccupied concave bore \u00d86.0mm (len 3.2mm) on `Q1_Corner_Tower` at (261.6, 235.0, 152.9) \u2014 no screw, insert, cable, COTS part, or declared function!"
+    },
+    {
+      "severity": "WARN",
+      "code": "UNUSED_ORPHAN_HOLE",
+      "body": "Q1_Corner_Tower",
+      "message": "Unoccupied concave bore \u00d86.0mm (len 3.2mm) on `Q1_Corner_Tower` at (261.6, 235.0, 103.4) \u2014 no screw, insert, cable, COTS part, or declared function!"
+    },
+    {
+      "severity": "WARN",
+      "code": "UNUSED_ORPHAN_HOLE",
+      "body": "Q1_Corner_Tower",
+      "message": "Unoccupied concave bore \u00d86.0mm (len 3.2mm) on `Q1_Corner_Tower` at (261.6, 251.0, 106.8) \u2014 no screw, insert, cable, COTS part, or declared function!"
+    },
+    {
+      "severity": "WARN",
+      "code": "UNUSED_ORPHAN_HOLE",
+      "body": "Q1_Corner_Tower",
+      "message": "Unoccupied concave bore \u00d84.7mm (len 8.3mm) on `Q1_Corner_Tower` at (12.0, 255.5, 380.8) \u2014 no screw, insert, cable, COTS part, or declared function!"
+    },
+    {
+      "severity": "WARN",
+      "code": "UNUSED_ORPHAN_HOLE",
+      "body": "Q1_Corner_Tower",
+      "message": "Unoccupied concave bore \u00d85.4mm (len 17.5mm) on `Q1_Corner_Tower` at (8.8, 258.5, 340.0) \u2014 no screw, insert, cable, COTS part, or declared function!"
+    },
+    {
+      "severity": "WARN",
+      "code": "UNUSED_ORPHAN_HOLE",
+      "body": "Q1_Corner_Tower",
+      "message": "Unoccupied concave bore \u00d85.4mm (len 17.5mm) on `Q1_Corner_Tower` at (8.8, 258.5, 265.0) \u2014 no screw, insert, cable, COTS part, or declared function!"
+    },
+    {
+      "severity": "WARN",
+      "code": "UNUSED_ORPHAN_HOLE",
+      "body": "Q1_Corner_Tower",
+      "message": "Unoccupied concave bore \u00d85.4mm (len 17.5mm) on `Q1_Corner_Tower` at (258.5, 8.8, 340.0) \u2014 no screw, insert, cable, COTS part, or declared function!"
+    },
+    {
+      "severity": "WARN",
+      "code": "UNUSED_ORPHAN_HOLE",
+      "body": "Q1_Corner_Tower",
+      "message": "Unoccupied concave bore \u00d85.4mm (len 17.5mm) on `Q1_Corner_Tower` at (258.5, 8.8, 265.0) \u2014 no screw, insert, cable, COTS part, or declared function!"
+    },
+    {
+      "severity": "WARN",
+      "code": "UNUSED_ORPHAN_HOLE",
+      "body": "Q1_Corner_Tower",
+      "message": "Unoccupied concave bore \u00d85.4mm (len 17.5mm) on `Q1_Corner_Tower` at (258.5, 8.8, 190.0) \u2014 no screw, insert, cable, COTS part, or declared function!"
+    },
+    {
+      "severity": "WARN",
+      "code": "UNUSED_ORPHAN_HOLE",
+      "body": "Q1_Corner_Tower",
+      "message": "Unoccupied concave bore \u00d85.4mm (len 17.5mm) on `Q1_Corner_Tower` at (258.5, 8.8, 115.0) \u2014 no screw, insert, cable, COTS part, or declared function!"
+    },
+    {
+      "severity": "WARN",
+      "code": "UNUSED_ORPHAN_HOLE",
+      "body": "Q1_Corner_Tower",
+      "message": "Unoccupied concave bore \u00d84.7mm (len 7.0mm) on `Q1_Corner_Tower` at (255.5, 112.0, 366.5) \u2014 no screw, insert, cable, COTS part, or declared function!"
+    },
+    {
+      "severity": "WARN",
+      "code": "UNUSED_ORPHAN_HOLE",
+      "body": "Q1_Corner_Tower",
+      "message": "Unoccupied concave bore \u00d84.7mm (len 7.0mm) on `Q1_Corner_Tower` at (255.5, 64.0, 366.5) \u2014 no screw, insert, cable, COTS part, or declared function!"
     },
     {
       "severity": "WARN",
@@ -207,38 +255,152 @@
     {
       "severity": "WARN",
       "code": "UNUSED_ORPHAN_HOLE",
-      "body": "Q1_BowdenExtBody",
-      "message": "Unoccupied concave bore \u00d86.2mm (len 6.0mm) on `Q1_BowdenExtBody` at (241.0, 223.0, 441.0) \u2014 no screw, insert, cable, COTS part, or declared function!"
+      "body": "Q1_Corner_Tower",
+      "message": "Unoccupied concave bore \u00d88.5mm (len 13.8mm) on `Q1_Corner_Tower` at (249.5, 259.1, 373.0) \u2014 no screw, insert, cable, COTS part, or declared function!"
     },
     {
       "severity": "WARN",
       "code": "UNUSED_ORPHAN_HOLE",
-      "body": "TH_CPAP_Duct",
-      "message": "Unoccupied concave bore \u00d84.4mm (len 10.0mm) on `TH_CPAP_Duct` at (37.6, 29.6, 50.3) \u2014 no screw, insert, cable, COTS part, or declared function!"
+      "body": "Q1_Corner_Tower",
+      "message": "Unoccupied concave bore \u00d85.4mm (len 17.5mm) on `Q1_Corner_Tower` at (8.8, 258.5, 115.0) \u2014 no screw, insert, cable, COTS part, or declared function!"
     },
     {
       "severity": "WARN",
       "code": "UNUSED_ORPHAN_HOLE",
-      "body": "TH_CPAP_Duct",
-      "message": "Unoccupied concave bore \u00d811.4mm (len 4.4mm) on `TH_CPAP_Duct` at (47.9, 17.1, 56.0) \u2014 no screw, insert, cable, COTS part, or declared function!"
+      "body": "Q1_Corner_Tower",
+      "message": "Unoccupied concave bore \u00d85.4mm (len 17.5mm) on `Q1_Corner_Tower` at (8.8, 258.5, 190.0) \u2014 no screw, insert, cable, COTS part, or declared function!"
+    },
+    {
+      "severity": "WARN",
+      "code": "UNUSED_ORPHAN_HOLE",
+      "body": "Q1_Corner_Tower",
+      "message": "Unoccupied concave bore \u00d86.0mm (len 3.2mm) on `Q1_Corner_Tower` at (251.0, 261.6, 334.2) \u2014 no screw, insert, cable, COTS part, or declared function!"
+    },
+    {
+      "severity": "WARN",
+      "code": "UNUSED_ORPHAN_HOLE",
+      "body": "Q1_Corner_Tower",
+      "message": "Unoccupied concave bore \u00d86.0mm (len 3.2mm) on `Q1_Corner_Tower` at (235.0, 261.6, 288.1) \u2014 no screw, insert, cable, COTS part, or declared function!"
+    },
+    {
+      "severity": "WARN",
+      "code": "UNUSED_ORPHAN_HOLE",
+      "body": "Q1_Corner_Tower",
+      "message": "Unoccupied concave bore \u00d86.0mm (len 3.2mm) on `Q1_Corner_Tower` at (235.0, 261.7, 337.6) \u2014 no screw, insert, cable, COTS part, or declared function!"
+    },
+    {
+      "severity": "WARN",
+      "code": "UNUSED_ORPHAN_HOLE",
+      "body": "Q1_Corner_Tower",
+      "message": "Unoccupied concave bore \u00d86.0mm (len 3.2mm) on `Q1_Corner_Tower` at (251.0, 261.6, 241.9) \u2014 no screw, insert, cable, COTS part, or declared function!"
+    },
+    {
+      "severity": "WARN",
+      "code": "UNUSED_ORPHAN_HOLE",
+      "body": "Q1_Corner_Tower",
+      "message": "Unoccupied concave bore \u00d86.0mm (len 3.2mm) on `Q1_Corner_Tower` at (251.0, 261.7, 291.4) \u2014 no screw, insert, cable, COTS part, or declared function!"
+    },
+    {
+      "severity": "WARN",
+      "code": "UNUSED_ORPHAN_HOLE",
+      "body": "Q1_Corner_Tower",
+      "message": "Unoccupied concave bore \u00d86.0mm (len 3.2mm) on `Q1_Corner_Tower` at (235.0, 261.7, 195.7) \u2014 no screw, insert, cable, COTS part, or declared function!"
+    },
+    {
+      "severity": "WARN",
+      "code": "UNUSED_ORPHAN_HOLE",
+      "body": "Q1_Corner_Tower",
+      "message": "Unoccupied concave bore \u00d86.0mm (len 3.2mm) on `Q1_Corner_Tower` at (235.0, 261.6, 245.3) \u2014 no screw, insert, cable, COTS part, or declared function!"
+    },
+    {
+      "severity": "WARN",
+      "code": "UNUSED_ORPHAN_HOLE",
+      "body": "Q1_Corner_Tower",
+      "message": "Unoccupied concave bore \u00d86.0mm (len 3.2mm) on `Q1_Corner_Tower` at (251.0, 261.6, 149.6) \u2014 no screw, insert, cable, COTS part, or declared function!"
+    },
+    {
+      "severity": "WARN",
+      "code": "UNUSED_ORPHAN_HOLE",
+      "body": "Q1_Corner_Tower",
+      "message": "Unoccupied concave bore \u00d86.0mm (len 3.2mm) on `Q1_Corner_Tower` at (251.0, 261.6, 199.1) \u2014 no screw, insert, cable, COTS part, or declared function!"
+    },
+    {
+      "severity": "WARN",
+      "code": "UNUSED_ORPHAN_HOLE",
+      "body": "Q1_Corner_Tower",
+      "message": "Unoccupied concave bore \u00d86.0mm (len 3.2mm) on `Q1_Corner_Tower` at (235.0, 261.6, 103.4) \u2014 no screw, insert, cable, COTS part, or declared function!"
+    },
+    {
+      "severity": "WARN",
+      "code": "UNUSED_ORPHAN_HOLE",
+      "body": "Q1_Corner_Tower",
+      "message": "Unoccupied concave bore \u00d86.0mm (len 3.2mm) on `Q1_Corner_Tower` at (235.0, 261.6, 152.9) \u2014 no screw, insert, cable, COTS part, or declared function!"
+    },
+    {
+      "severity": "WARN",
+      "code": "UNUSED_ORPHAN_HOLE",
+      "body": "Q1_Corner_Tower",
+      "message": "Unoccupied concave bore \u00d86.0mm (len 3.2mm) on `Q1_Corner_Tower` at (251.0, 261.6, 106.8) \u2014 no screw, insert, cable, COTS part, or declared function!"
+    },
+    {
+      "severity": "WARN",
+      "code": "UNUSED_ORPHAN_HOLE",
+      "body": "Q1_Corner_Tower",
+      "message": "Unoccupied concave bore \u00d84.7mm (len 8.5mm) on `Q1_Corner_Tower` at (40.0, 255.5, 380.7) \u2014 no screw, insert, cable, COTS part, or declared function!"
+    },
+    {
+      "severity": "WARN",
+      "code": "UNUSED_ORPHAN_HOLE",
+      "body": "Q1_ZThrust_Cap",
+      "message": "Unoccupied concave bore \u00d810.6mm (len 3.0mm) on `Q1_ZThrust_Cap` at (44.0, 221.0, 17.6) \u2014 no screw, insert, cable, COTS part, or declared function!"
+    },
+    {
+      "severity": "WARN",
+      "code": "UNUSED_ORPHAN_HOLE",
+      "body": "Q1_ZThrust_Cap (2)",
+      "message": "Unoccupied concave bore \u00d810.6mm (len 3.0mm) on `Q1_ZThrust_Cap (2)` at (221.0, 44.0, 17.6) \u2014 no screw, insert, cable, COTS part, or declared function!"
+    },
+    {
+      "severity": "WARN",
+      "code": "UNUSED_ORPHAN_HOLE",
+      "body": "Q1_LGantry_Box",
+      "message": "Unoccupied concave bore \u00d810.0mm (len 88.5mm) on `Q1_LGantry_Box` at (221.0, 44.0, 115.2) \u2014 no screw, insert, cable, COTS part, or declared function!"
+    },
+    {
+      "severity": "WARN",
+      "code": "UNUSED_ORPHAN_HOLE",
+      "body": "Q1_LGantry_Box",
+      "message": "Unoccupied concave bore \u00d87.0mm (len 5.1mm) on `Q1_LGantry_Box` at (168.5, 225.7, 110.3) \u2014 no screw, insert, cable, COTS part, or declared function!"
+    },
+    {
+      "severity": "WARN",
+      "code": "UNUSED_ORPHAN_HOLE",
+      "body": "Q1_LGantry_Box",
+      "message": "Unoccupied concave bore \u00d87.0mm (len 5.1mm) on `Q1_LGantry_Box` at (225.8, 168.5, 110.3) \u2014 no screw, insert, cable, COTS part, or declared function!"
+    },
+    {
+      "severity": "WARN",
+      "code": "UNUSED_ORPHAN_HOLE",
+      "body": "Q1_LGantry_Box",
+      "message": "Unoccupied concave bore \u00d87.0mm (len 5.1mm) on `Q1_LGantry_Box` at (225.8, 63.5, 110.3) \u2014 no screw, insert, cable, COTS part, or declared function!"
     },
     {
       "severity": "WARN",
       "code": "UNUSED_ORPHAN_HOLE",
       "body": "Crossing_Lower_Deck",
-      "message": "Unoccupied concave bore \u00d814.8mm (len 2.5mm) on `Crossing_Lower_Deck` at (48.4, 17.5, 57.0) \u2014 no screw, insert, cable, COTS part, or declared function!"
-    },
-    {
-      "severity": "WARN",
-      "code": "UNUSED_ORPHAN_HOLE",
-      "body": "Crossing_Lower_Deck",
-      "message": "Unoccupied concave bore \u00d811.4mm (len 9.4mm) on `Crossing_Lower_Deck` at (50.5, 19.6, 62.2) \u2014 no screw, insert, cable, COTS part, or declared function!"
+      "message": "Unoccupied concave bore \u00d88.2mm (len 4.0mm) on `Crossing_Lower_Deck` at (46.0, 17.0, 55.6) \u2014 no screw, insert, cable, COTS part, or declared function!"
     },
     {
       "severity": "WARN",
       "code": "UNUSED_ORPHAN_HOLE",
       "body": "Crossing_Upper_Deck",
-      "message": "Unoccupied concave bore \u00d812.0mm (len 23.0mm) on `Crossing_Upper_Deck` at (37.0, 10.5, 130.5) \u2014 no screw, insert, cable, COTS part, or declared function!"
+      "message": "Unoccupied concave bore \u00d82.8mm (len 6.0mm) on `Crossing_Upper_Deck` at (20.0, 56.0, 123.8) \u2014 no screw, insert, cable, COTS part, or declared function!"
+    },
+    {
+      "severity": "WARN",
+      "code": "UNUSED_ORPHAN_HOLE",
+      "body": "Crossing_Upper_Deck",
+      "message": "Unoccupied concave bore \u00d82.8mm (len 6.0mm) on `Crossing_Upper_Deck` at (20.0, 71.0, 123.8) \u2014 no screw, insert, cable, COTS part, or declared function!"
     },
     {
       "severity": "WARN",
@@ -256,13 +418,13 @@
       "severity": "WARN",
       "code": "UNUSED_ORPHAN_HOLE",
       "body": "Q1_JawCoupler_N",
-      "message": "Unoccupied concave bore \u00d85.1mm (len 13.5mm) on `Q1_JawCoupler_N` at (44.0, 221.0, -17.2) \u2014 no screw, insert, cable, COTS part, or declared function!"
+      "message": "Unoccupied concave bore \u00d85.1mm (len 9.4mm) on `Q1_JawCoupler_N` at (44.0, 221.0, -19.3) \u2014 no screw, insert, cable, COTS part, or declared function!"
     },
     {
       "severity": "WARN",
       "code": "UNUSED_ORPHAN_HOLE",
-      "body": "Q1_JawCoupler_N",
-      "message": "Unoccupied concave bore \u00d88.1mm (len 11.5mm) on `Q1_JawCoupler_N` at (44.0, 221.0, -4.8) \u2014 no screw, insert, cable, COTS part, or declared function!"
+      "body": "Q1_JawCoupler_N (2)",
+      "message": "Unoccupied concave bore \u00d88.1mm (len 9.4mm) on `Q1_JawCoupler_N (2)` at (44.0, 221.0, -3.7) \u2014 no screw, insert, cable, COTS part, or declared function!"
     },
     {
       "severity": "WARN",
@@ -273,14 +435,32 @@
     {
       "severity": "WARN",
       "code": "UNUSED_ORPHAN_HOLE",
-      "body": "Q1_JawCoupler_E",
-      "message": "Unoccupied concave bore \u00d85.2mm (len 13.5mm) on `Q1_JawCoupler_E` at (221.0, 44.0, -17.3) \u2014 no screw, insert, cable, COTS part, or declared function!"
+      "body": "Q1_ZBear608_N",
+      "message": "Unoccupied concave bore \u00d88.1mm (len 7.0mm) on `Q1_ZBear608_N` at (44.0, 221.0, 12.4) \u2014 no screw, insert, cable, COTS part, or declared function!"
+    },
+    {
+      "severity": "WARN",
+      "code": "UNUSED_ORPHAN_HOLE",
+      "body": "Q1_ZThrustF8_N",
+      "message": "Unoccupied concave bore \u00d88.1mm (len 5.0mm) on `Q1_ZThrustF8_N` at (44.0, 221.0, 21.6) \u2014 no screw, insert, cable, COTS part, or declared function!"
+    },
+    {
+      "severity": "WARN",
+      "code": "UNUSED_ORPHAN_HOLE",
+      "body": "Q1_ZCollar_N",
+      "message": "Unoccupied concave bore \u00d88.1mm (len 7.0mm) on `Q1_ZCollar_N` at (44.0, 221.0, 27.7) \u2014 no screw, insert, cable, COTS part, or declared function!"
     },
     {
       "severity": "WARN",
       "code": "UNUSED_ORPHAN_HOLE",
       "body": "Q1_JawCoupler_E",
-      "message": "Unoccupied concave bore \u00d88.1mm (len 11.5mm) on `Q1_JawCoupler_E` at (221.0, 44.0, -4.7) \u2014 no screw, insert, cable, COTS part, or declared function!"
+      "message": "Unoccupied concave bore \u00d85.2mm (len 9.4mm) on `Q1_JawCoupler_E` at (221.0, 44.0, -19.3) \u2014 no screw, insert, cable, COTS part, or declared function!"
+    },
+    {
+      "severity": "WARN",
+      "code": "UNUSED_ORPHAN_HOLE",
+      "body": "Q1_JawCoupler_E (2)",
+      "message": "Unoccupied concave bore \u00d88.1mm (len 9.4mm) on `Q1_JawCoupler_E (2)` at (221.0, 44.0, -3.7) \u2014 no screw, insert, cable, COTS part, or declared function!"
     },
     {
       "severity": "WARN",
@@ -291,146 +471,32 @@
     {
       "severity": "WARN",
       "code": "UNUSED_ORPHAN_HOLE",
-      "body": "MGN12_Rail",
-      "message": "Unoccupied concave bore \u00d83.5mm (len 3.5mm) on `MGN12_Rail` at (14.0, 243.2, 112.5) \u2014 no screw, insert, cable, COTS part, or declared function!"
+      "body": "Q1_ZBear608_E",
+      "message": "Unoccupied concave bore \u00d88.1mm (len 7.0mm) on `Q1_ZBear608_E` at (221.0, 44.0, 12.5) \u2014 no screw, insert, cable, COTS part, or declared function!"
     },
     {
       "severity": "WARN",
       "code": "UNUSED_ORPHAN_HOLE",
-      "body": "MGN12_Rail",
-      "message": "Unoccupied concave bore \u00d83.5mm (len 3.5mm) on `MGN12_Rail` at (14.0, 243.2, 162.5) \u2014 no screw, insert, cable, COTS part, or declared function!"
+      "body": "Q1_ZThrustF8_E",
+      "message": "Unoccupied concave bore \u00d88.1mm (len 5.0mm) on `Q1_ZThrustF8_E` at (221.0, 44.0, 21.6) \u2014 no screw, insert, cable, COTS part, or declared function!"
     },
     {
       "severity": "WARN",
       "code": "UNUSED_ORPHAN_HOLE",
-      "body": "MGN12_Rail",
-      "message": "Unoccupied concave bore \u00d83.5mm (len 3.5mm) on `MGN12_Rail` at (14.0, 243.2, 212.5) \u2014 no screw, insert, cable, COTS part, or declared function!"
+      "body": "Q1_ZCollar_E",
+      "message": "Unoccupied concave bore \u00d88.1mm (len 7.0mm) on `Q1_ZCollar_E` at (221.0, 44.0, 27.7) \u2014 no screw, insert, cable, COTS part, or declared function!"
     },
     {
       "severity": "WARN",
       "code": "UNUSED_ORPHAN_HOLE",
-      "body": "MGN12_Rail",
-      "message": "Unoccupied concave bore \u00d83.5mm (len 3.5mm) on `MGN12_Rail` at (14.0, 243.2, 262.5) \u2014 no screw, insert, cable, COTS part, or declared function!"
+      "body": "Q1_POMNut_E",
+      "message": "Unoccupied concave bore \u00d88.3mm (len 15.0mm) on `Q1_POMNut_E` at (221.0, 44.0, 155.0) \u2014 no screw, insert, cable, COTS part, or declared function!"
     },
     {
       "severity": "WARN",
       "code": "UNUSED_ORPHAN_HOLE",
-      "body": "MGN12_Rail",
-      "message": "Unoccupied concave bore \u00d83.5mm (len 3.5mm) on `MGN12_Rail` at (14.0, 243.2, 312.5) \u2014 no screw, insert, cable, COTS part, or declared function!"
-    },
-    {
-      "severity": "WARN",
-      "code": "UNUSED_ORPHAN_HOLE",
-      "body": "MGN12_Rail",
-      "message": "Unoccupied concave bore \u00d83.5mm (len 3.5mm) on `MGN12_Rail` at (14.0, 243.2, 362.5) \u2014 no screw, insert, cable, COTS part, or declared function!"
-    },
-    {
-      "severity": "WARN",
-      "code": "UNUSED_ORPHAN_HOLE",
-      "body": "MGN12_Rail",
-      "message": "Unoccupied concave bore \u00d86.0mm (len 4.5mm) on `MGN12_Rail` at (14.0, 239.3, 112.5) \u2014 no screw, insert, cable, COTS part, or declared function!"
-    },
-    {
-      "severity": "WARN",
-      "code": "UNUSED_ORPHAN_HOLE",
-      "body": "MGN12_Rail",
-      "message": "Unoccupied concave bore \u00d86.0mm (len 4.5mm) on `MGN12_Rail` at (14.0, 239.2, 162.5) \u2014 no screw, insert, cable, COTS part, or declared function!"
-    },
-    {
-      "severity": "WARN",
-      "code": "UNUSED_ORPHAN_HOLE",
-      "body": "MGN12_Rail",
-      "message": "Unoccupied concave bore \u00d86.0mm (len 4.5mm) on `MGN12_Rail` at (14.0, 239.3, 212.5) \u2014 no screw, insert, cable, COTS part, or declared function!"
-    },
-    {
-      "severity": "WARN",
-      "code": "UNUSED_ORPHAN_HOLE",
-      "body": "MGN12_Rail",
-      "message": "Unoccupied concave bore \u00d86.0mm (len 4.5mm) on `MGN12_Rail` at (14.0, 239.3, 262.5) \u2014 no screw, insert, cable, COTS part, or declared function!"
-    },
-    {
-      "severity": "WARN",
-      "code": "UNUSED_ORPHAN_HOLE",
-      "body": "MGN12_Rail",
-      "message": "Unoccupied concave bore \u00d86.0mm (len 4.5mm) on `MGN12_Rail` at (14.0, 239.2, 312.5) \u2014 no screw, insert, cable, COTS part, or declared function!"
-    },
-    {
-      "severity": "WARN",
-      "code": "UNUSED_ORPHAN_HOLE",
-      "body": "MGN12_Rail",
-      "message": "Unoccupied concave bore \u00d86.0mm (len 4.5mm) on `MGN12_Rail` at (14.0, 239.2, 362.5) \u2014 no screw, insert, cable, COTS part, or declared function!"
-    },
-    {
-      "severity": "WARN",
-      "code": "UNUSED_ORPHAN_HOLE",
-      "body": "MGN12_Rail (2)",
-      "message": "Unoccupied concave bore \u00d83.5mm (len 3.5mm) on `MGN12_Rail (2)` at (243.2, 14.0, 112.5) \u2014 no screw, insert, cable, COTS part, or declared function!"
-    },
-    {
-      "severity": "WARN",
-      "code": "UNUSED_ORPHAN_HOLE",
-      "body": "MGN12_Rail (2)",
-      "message": "Unoccupied concave bore \u00d83.5mm (len 3.5mm) on `MGN12_Rail (2)` at (243.2, 14.0, 162.5) \u2014 no screw, insert, cable, COTS part, or declared function!"
-    },
-    {
-      "severity": "WARN",
-      "code": "UNUSED_ORPHAN_HOLE",
-      "body": "MGN12_Rail (2)",
-      "message": "Unoccupied concave bore \u00d83.5mm (len 3.5mm) on `MGN12_Rail (2)` at (243.2, 14.0, 212.5) \u2014 no screw, insert, cable, COTS part, or declared function!"
-    },
-    {
-      "severity": "WARN",
-      "code": "UNUSED_ORPHAN_HOLE",
-      "body": "MGN12_Rail (2)",
-      "message": "Unoccupied concave bore \u00d83.5mm (len 3.5mm) on `MGN12_Rail (2)` at (243.2, 14.0, 262.5) \u2014 no screw, insert, cable, COTS part, or declared function!"
-    },
-    {
-      "severity": "WARN",
-      "code": "UNUSED_ORPHAN_HOLE",
-      "body": "MGN12_Rail (2)",
-      "message": "Unoccupied concave bore \u00d83.5mm (len 3.5mm) on `MGN12_Rail (2)` at (243.2, 14.0, 312.5) \u2014 no screw, insert, cable, COTS part, or declared function!"
-    },
-    {
-      "severity": "WARN",
-      "code": "UNUSED_ORPHAN_HOLE",
-      "body": "MGN12_Rail (2)",
-      "message": "Unoccupied concave bore \u00d83.5mm (len 3.5mm) on `MGN12_Rail (2)` at (243.2, 14.0, 362.5) \u2014 no screw, insert, cable, COTS part, or declared function!"
-    },
-    {
-      "severity": "WARN",
-      "code": "UNUSED_ORPHAN_HOLE",
-      "body": "MGN12_Rail (2)",
-      "message": "Unoccupied concave bore \u00d86.0mm (len 4.5mm) on `MGN12_Rail (2)` at (239.3, 14.0, 112.5) \u2014 no screw, insert, cable, COTS part, or declared function!"
-    },
-    {
-      "severity": "WARN",
-      "code": "UNUSED_ORPHAN_HOLE",
-      "body": "MGN12_Rail (2)",
-      "message": "Unoccupied concave bore \u00d86.0mm (len 4.5mm) on `MGN12_Rail (2)` at (239.2, 14.0, 162.5) \u2014 no screw, insert, cable, COTS part, or declared function!"
-    },
-    {
-      "severity": "WARN",
-      "code": "UNUSED_ORPHAN_HOLE",
-      "body": "MGN12_Rail (2)",
-      "message": "Unoccupied concave bore \u00d86.0mm (len 4.5mm) on `MGN12_Rail (2)` at (239.2, 14.0, 212.5) \u2014 no screw, insert, cable, COTS part, or declared function!"
-    },
-    {
-      "severity": "WARN",
-      "code": "UNUSED_ORPHAN_HOLE",
-      "body": "MGN12_Rail (2)",
-      "message": "Unoccupied concave bore \u00d86.0mm (len 4.5mm) on `MGN12_Rail (2)` at (239.3, 14.0, 262.5) \u2014 no screw, insert, cable, COTS part, or declared function!"
-    },
-    {
-      "severity": "WARN",
-      "code": "UNUSED_ORPHAN_HOLE",
-      "body": "MGN12_Rail (2)",
-      "message": "Unoccupied concave bore \u00d86.0mm (len 4.5mm) on `MGN12_Rail (2)` at (239.2, 14.0, 312.5) \u2014 no screw, insert, cable, COTS part, or declared function!"
-    },
-    {
-      "severity": "WARN",
-      "code": "UNUSED_ORPHAN_HOLE",
-      "body": "MGN12_Rail (2)",
-      "message": "Unoccupied concave bore \u00d86.0mm (len 4.5mm) on `MGN12_Rail (2)` at (239.2, 14.0, 362.5) \u2014 no screw, insert, cable, COTS part, or declared function!"
+      "body": "BMG_Body",
+      "message": "Unoccupied concave bore \u00d84.4mm (len 48.0mm) on `BMG_Body` at (156.1, 238.0, 418.0) \u2014 no screw, insert, cable, COTS part, or declared function!"
     }
   ],
   "load_paths": [
@@ -468,6 +534,20 @@
       "detail": "2x screw(s): Bolt_DoorThumb_L, Bolt_DoorThumb_R"
     },
     {
+      "body": "Q1_ZThrust_Cap",
+      "depth": 1,
+      "parent": "Q1_Frame_Base",
+      "kind": "BOLTED",
+      "detail": "2x screw(s): Bolt_ZCapN_0, Bolt_ZCapN_1"
+    },
+    {
+      "body": "Q1_ZThrust_Cap (2)",
+      "depth": 1,
+      "parent": "Q1_Frame_Base",
+      "kind": "BOLTED",
+      "detail": "2x screw(s): Bolt_ZCapE_0, Bolt_ZCapE_1"
+    },
+    {
       "body": "QuadMCU_PCB",
       "depth": 1,
       "parent": "Q1_Frame_Base",
@@ -486,21 +566,21 @@
       "depth": 2,
       "parent": "Q1_Corner_Tower",
       "kind": "BOLTED",
-      "detail": "6x screw(s): Bolt_MGN12N_0, Bolt_MGN12N_1, Bolt_MGN12N_2, Bolt_MGN12N_3..."
+      "detail": "12x screw(s): Bolt_MGN12N_0, Bolt_MGN12N_1, Bolt_MGN12N_2, Bolt_MGN12N_3..."
     },
     {
       "body": "MGN12_Rail (2)",
       "depth": 2,
       "parent": "Q1_Corner_Tower",
       "kind": "BOLTED",
-      "detail": "6x screw(s): Bolt_MGN12E_0, Bolt_MGN12E_1, Bolt_MGN12E_2, Bolt_MGN12E_3..."
+      "detail": "12x screw(s): Bolt_MGN12E_0, Bolt_MGN12E_1, Bolt_MGN12E_2, Bolt_MGN12E_3..."
     },
     {
       "body": "MGN12_Rail (3)",
       "depth": 2,
       "parent": "Q1_Corner_Tower",
       "kind": "BOLTED",
-      "detail": "6x screw(s): Bolt_MGN12NE_0, Bolt_MGN12NE_1, Bolt_MGN12NE_2, Bolt_MGN12NE_3..."
+      "detail": "12x screw(s): Bolt_MGN12NE_0, Bolt_MGN12NE_1, Bolt_MGN12NE_2, Bolt_MGN12NE_3..."
     },
     {
       "body": "NEMA17_Shaft (3)",
@@ -524,11 +604,46 @@
       "detail": "4x screw(s): Bolt_BowdenBase_0, Bolt_BowdenBase_1, Bolt_BowdenBase_2, Bolt_BowdenBase_3"
     },
     {
+      "body": "Q1_ZBear608_E",
+      "depth": 2,
+      "parent": "Q1_ZThrust_Cap (2)",
+      "kind": "DECLARED_CAPTIVE_BEARING_STACK",
+      "detail": ""
+    },
+    {
+      "body": "Q1_ZBear608_N",
+      "depth": 2,
+      "parent": "Q1_ZThrust_Cap",
+      "kind": "DECLARED_CAPTIVE_BEARING_STACK",
+      "detail": ""
+    },
+    {
+      "body": "Q1_ZThrustF8_E",
+      "depth": 2,
+      "parent": "Q1_ZThrust_Cap (2)",
+      "kind": "DECLARED_CAPTIVE_BEARING_STACK",
+      "detail": ""
+    },
+    {
+      "body": "Q1_ZThrustF8_N",
+      "depth": 2,
+      "parent": "Q1_ZThrust_Cap",
+      "kind": "DECLARED_CAPTIVE_BEARING_STACK",
+      "detail": ""
+    },
+    {
       "body": "SCS_Frame_TiePlate",
       "depth": 2,
       "parent": "Q1_Corner_Tower",
       "kind": "BOLTED",
       "detail": "2x screw(s): Bolt_TiePlateN_0, Bolt_TiePlateN_1"
+    },
+    {
+      "body": "BMG_Body",
+      "depth": 3,
+      "parent": "Q1_BowdenExtBody",
+      "kind": "BOLTED",
+      "detail": "4x screw(s): Bolt_BowdenMot_0, Bolt_BowdenMot_1, Bolt_BowdenMot_2, Bolt_BowdenMot_3"
     },
     {
       "body": "MGN12H_SteelCore",
@@ -559,13 +674,6 @@
       "detail": "4x screw(s): Bolt_BowdenMot_0, Bolt_BowdenMot_1, Bolt_BowdenMot_2, Bolt_BowdenMot_3"
     },
     {
-      "body": "Q1_Bowden_PTFEBoss",
-      "depth": 3,
-      "parent": "Q1_BowdenExtBody",
-      "kind": "DECLARED_FACTORY_THREAD",
-      "detail": ""
-    },
-    {
       "body": "Q1_JawCoupler_E",
       "depth": 3,
       "parent": "NEMA17_Shaft (4)",
@@ -576,6 +684,27 @@
       "body": "Q1_JawCoupler_N",
       "depth": 3,
       "parent": "NEMA17_Shaft (3)",
+      "kind": "DECLARED_FACTORY_THREAD",
+      "detail": ""
+    },
+    {
+      "body": "Q1_ZCollar_E",
+      "depth": 3,
+      "parent": "Q1_ZThrustF8_E",
+      "kind": "DECLARED_CAPTIVE_BEARING_STACK",
+      "detail": ""
+    },
+    {
+      "body": "Q1_ZCollar_N",
+      "depth": 3,
+      "parent": "Q1_ZThrustF8_N",
+      "kind": "DECLARED_CAPTIVE_BEARING_STACK",
+      "detail": ""
+    },
+    {
+      "body": "BMG_PC4_M10",
+      "depth": 4,
+      "parent": "BMG_Body",
       "kind": "DECLARED_FACTORY_THREAD",
       "detail": ""
     },
@@ -610,14 +739,14 @@
     {
       "body": "Q1_Leadscrew_E",
       "depth": 4,
-      "parent": "Q1_JawCoupler_E",
+      "parent": "Q1_ZCollar_E",
       "kind": "DECLARED_FACTORY_THREAD",
       "detail": ""
     },
     {
       "body": "Q1_Leadscrew_N",
       "depth": 4,
-      "parent": "Q1_JawCoupler_N",
+      "parent": "Q1_ZCollar_N",
       "kind": "DECLARED_FACTORY_THREAD",
       "detail": ""
     },
@@ -633,14 +762,14 @@
       "depth": 5,
       "parent": "Q1_LGantry_Box",
       "kind": "BOLTED",
-      "detail": "5x screw(s): Bolt_MGN9N_0, Bolt_MGN9N_1, Bolt_MGN9N_2, Bolt_MGN9N_3..."
+      "detail": "10x screw(s): Bolt_MGN9N_0, Bolt_MGN9N_1, Bolt_MGN9N_2, Bolt_MGN9N_3..."
     },
     {
       "body": "MGN9_Rail_H (2)",
       "depth": 5,
       "parent": "Q1_LGantry_Box",
       "kind": "BOLTED",
-      "detail": "5x screw(s): Bolt_MGN9E_0, Bolt_MGN9E_1, Bolt_MGN9E_2, Bolt_MGN9E_3..."
+      "detail": "10x screw(s): Bolt_MGN9E_0, Bolt_MGN9E_1, Bolt_MGN9E_2, Bolt_MGN9E_3..."
     },
     {
       "body": "NEMA17_FrontCap",
@@ -671,18 +800,32 @@
       "detail": "2x screw(s): Bolt_OmronE_0, Bolt_OmronE_1"
     },
     {
+      "body": "Q1_JawCoupler_E (2)",
+      "depth": 5,
+      "parent": "Q1_JawSpider_E",
+      "kind": "DECLARED_FACTORY_SEAL",
+      "detail": ""
+    },
+    {
+      "body": "Q1_JawCoupler_N (2)",
+      "depth": 5,
+      "parent": "Q1_JawSpider_N",
+      "kind": "DECLARED_FACTORY_SEAL",
+      "detail": ""
+    },
+    {
       "body": "Q1_POMNut_E",
       "depth": 5,
-      "parent": "Q1_Leadscrew_E",
-      "kind": "DECLARED_FACTORY_THREAD",
-      "detail": ""
+      "parent": "Q1_LGantry_Box",
+      "kind": "BOLTED",
+      "detail": "4x screw(s): Bolt_POMBoltE_0, Bolt_POMBoltE_1, Bolt_POMBoltE_2, Bolt_POMBoltE_3"
     },
     {
       "body": "Q1_POMNut_N",
       "depth": 5,
-      "parent": "Q1_Leadscrew_N",
-      "kind": "DECLARED_FACTORY_THREAD",
-      "detail": ""
+      "parent": "Q1_LGantry_Box",
+      "kind": "BOLTED",
+      "detail": "4x screw(s): Bolt_POMBoltN_0, Bolt_POMBoltN_1, Bolt_POMBoltN_2, Bolt_POMBoltN_3"
     },
     {
       "body": "SCS_MotorShim",
@@ -853,11 +996,11 @@
       "detail": "4x screw(s): Bolt_CrossMGN9CUp_0, Bolt_CrossMGN9CUp_1, Bolt_CrossMGN9CUp_2, Bolt_CrossMGN9CUp_3"
     },
     {
-      "body": "Fan_Housing",
+      "body": "THPCB_Board",
       "depth": 12,
-      "parent": "Crossing_Lower_Deck",
+      "parent": "Crossing_Upper_Deck",
       "kind": "BOLTED",
-      "detail": "4x screw(s): Bolt_Fan2510_0, Bolt_Fan2510_1, Bolt_Fan2510_2, Bolt_Fan2510_3"
+      "detail": "2x screw(s): Bolt_THPCB_0, Bolt_THPCB_1"
     },
     {
       "body": "TH_CPAP_Duct",
@@ -865,6 +1008,13 @@
       "parent": "Crossing_Lower_Deck",
       "kind": "BOLTED",
       "detail": "2x screw(s): Bolt_CPAPDuct_0, Bolt_CPAPDuct_1"
+    },
+    {
+      "body": "TH_FanShroud",
+      "depth": 12,
+      "parent": "Crossing_Lower_Deck",
+      "kind": "BOLTED",
+      "detail": "2x screw(s): Bolt_ThermEar_L, Bolt_ThermEar_R"
     },
     {
       "body": "TH_SCS_ThermalRing",
@@ -879,6 +1029,13 @@
       "parent": "TH_SCS_ThermalRing",
       "kind": "BOLTED",
       "detail": "4x screw(s): Bolt_Goliath_0, Bolt_Goliath_1, Bolt_Goliath_2, Bolt_Goliath_3"
+    },
+    {
+      "body": "Fan_Housing",
+      "depth": 13,
+      "parent": "TH_FanShroud",
+      "kind": "BOLTED",
+      "detail": "4x screw(s): Bolt_Fan2510_0, Bolt_Fan2510_1, Bolt_Fan2510_2, Bolt_Fan2510_3"
     }
   ]
 }

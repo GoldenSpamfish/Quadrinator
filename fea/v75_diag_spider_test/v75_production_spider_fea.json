@@ -1,0 +1,45 @@
+{
+  "provenance": "EXACT production cutout-lightened FEA twins (3x CornerArm windows, 2x MidArch windows + flat Z=426 M5 pads, Hub \u00d844 bore), CalculiX C3D10, 8.0 kg moving mass, 30 N sway",
+  "open_front_3pc": {
+    "f1_hz": 65.9,
+    "modes_hz": [],
+    "ux_top_um": 10.3,
+    "u_max_um": 17.5,
+    "tow_max_um": 17.5,
+    "k_n_mm": 2912.6,
+    "vm_max_mpa": null,
+    "n_nodes": 108633,
+    "n_elements": 49885,
+    "f_err_pct": 0.248,
+    "m_err_pct": 0.684
+  },
+  "monocoque_4pc": {
+    "f1_hz": 78.51,
+    "modes_hz": [],
+    "ux_top_um": 5.4,
+    "u_max_um": 12.3,
+    "tow_max_um": 12.3,
+    "k_n_mm": 5555.6,
+    "vm_max_mpa": null,
+    "n_nodes": 121420,
+    "n_elements": 56117,
+    "f_err_pct": 0.637,
+    "m_err_pct": 0.572
+  },
+  "baseline_rev75_solid_diag": {
+    "open_front_3pc_hz": 66.49,
+    "open_front_3pc_um": 10.2,
+    "monocoque_4pc_hz": 84.06,
+    "monocoque_4pc_um": 5.0
+  },
+  "baseline_rev74_portal": {
+    "open_front_3pc_hz": 57.35,
+    "open_front_3pc_um": 11.5,
+    "monocoque_4pc_hz": 69.51,
+    "monocoque_4pc_um": 5.7
+  },
+  "baseline_rev72_open": {
+    "f1_hz": 23.8,
+    "ux_top_um": 55.4
+  }
+}

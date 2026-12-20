@@ -12,19 +12,53 @@ Single source of truth imported by ALL Rev 5.0 CAD builders:
 from __future__ import annotations
 
 import math
+import os
+import shutil
 import sys
 from pathlib import Path
-from typing import Dict, List, Optional, Sequence, Tuple
+from typing import Dict, List, Optional, Sequence, Tuple, Union
 
-ENV_ROOT = Path(r"C:\Users\RYAN-PERSONAL\Engineering\Environment")
-sys.path.insert(0, str(ENV_ROOT))
-sys.path.insert(0, str(Path(__file__).resolve().parent))
+PROJ_ROOT = Path(__file__).resolve().parent.parent
+
+
+def _resolve_env_root() -> Path:
+    env_var = os.environ.get("VERIMENT_ROOT")
+    if env_var and Path(env_var).is_dir():
+        return Path(env_var)
+    for cand in (
+        PROJ_ROOT.parent / "VeriMent",
+        PROJ_ROOT.parent / "Environment",
+        Path(r"C:\Engineering\VeriMent"),
+        Path(r"C:\Users\RYAN-PERSONAL\Engineering\Environment"),
+    ):
+        if cand.is_dir():
+            return cand
+    return PROJ_ROOT.parent / "VeriMent"
+
+
+def _ensure_solidcraft_exe() -> None:
+    if os.environ.get("SOLIDCRAFT_EXE") or shutil.which("solidcraft-cli"):
+        return
+    for cand in (
+        Path(os.environ.get("LOCALAPPDATA", "")) / "Programs" / "SolidCraft" / "solidcraft-cli.exe",
+        Path(r"C:\Program Files\SolidCraft\solidcraft-cli.exe"),
+    ):
+        if cand.is_file():
+            os.environ["SOLIDCRAFT_EXE"] = str(cand)
+            return
+
+
+ENV_ROOT = _resolve_env_root()
+_ensure_solidcraft_exe()
+if str(ENV_ROOT) not in sys.path:
+    sys.path.insert(0, str(ENV_ROOT))
+if str(Path(__file__).resolve().parent) not in sys.path:
+    sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 from antigravity_cad import sc_client as sc  # noqa: E402
 import build_detail_v4_toolhead as th  # noqa: E402
 import build_v5_sheetmetal as sm  # noqa: E402
 
-PROJ_ROOT = Path(r"C:\Users\RYAN-PERSONAL\Engineering\Quadrinator")
 CAD_DIR = PROJ_ROOT / "cad"
 PARTS_DIR = CAD_DIR / "parts"
 RENDERS_DIR = CAD_DIR / "renders"
@@ -36,7 +70,7 @@ SCS_DIR = PROJ_ROOT / "manufacturing" / "sendcutsend"
 TIP_NOMINAL = th.TIP_NOMINAL              # (2.0, 2.0, 20.25)
 TILT_DEG = th.TILT_DEG                    # 30.0 deg
 AZIMUTH_DEG = th.AZIMUTH_DEG              # 45.0 deg
-MELTZONE_CLOCK_DEG = th.MELTZONE_CLOCK_DEG  # 45.0 deg
+MELTZONE_CLOCK_DEG = -135.0                 # Rev 6.8: 90° Goliath turn routes heater wires cleanly out front-left exhaust (ZERO 2510 fan choke, +0.89 mm extra bed clearance!)
 NOZ_SHIFT = th.NOZ_SHIFT                  # 6.0 mm (21 mm Volcano Cu -> 13.5 mm exposed reach!)
 D_CROSS = th.D_CROSS                      # 49.0 mm
 CX_NOM = TIP_NOMINAL[0] + D_CROSS         # 51.0 mm
@@ -68,10 +102,10 @@ WALL_IN = 209.000                         # Inner vertical face of monolithic L-
 WALL_OUT = 232.000                        # Outer vertical face of L-gantry (23 mm torsion wall — +28% thicker!)
 ZPOST_IN = 245.000                        # Inner vertical face of shared N/E mid-wall Z-posts (MGN12H = 13 mm)
 FRAME_OUT = 266.000                       # Outer frame half-width (21 mm frame wall — +31% thicker! 532x532 mm machine)
-TOWER_Z_BOT = 70.000                      # Base->Tower flush mating seat (+70 mm -> 152 mm stiff Base + 315 mm H2D Tower!)
+TOWER_Z_BOT = 70.000                      # Base->Tower flush mating seat (+70 mm -> 184 mm Base + 315 mm H2D Tower!)
 TOWER_Z_TOP = 385.000                     # 315.0 mm tall single-piece H2D print -> 300 mm MGN12 rails (75..375) -> TRUE 200+ mm Z!
-BASE_Z_FLOOR = -82.000                    # 152 mm tall H2D base tub (-82..+70)
-BASE_Z_TOP = -76.000
+BASE_Z_FLOOR = -114.000                   # 184 mm tall H2D base tub (-114..+70 -> fits BTT SKR 3 EZ 109.7x98 + full central fuse/busbar deck!)
+BASE_Z_TOP = -108.000
 
 # 45-deg NE Corner 3rd Z-Rail Geometry (0.100" = 2.540 mm SendCutSend compliance tab!)
 CORNER_RAIL_BASE_XY = 242.000             # X + Y = 484.000
@@ -79,32 +113,41 @@ CORNER_CARR_FACE_XY = CORNER_RAIL_BASE_XY - 13.0 / math.sqrt(2.0)               
 CORNER_LG_CHAMFER_XY = CORNER_CARR_FACE_XY - (SCS_100_T + 0.10) / math.sqrt(2.0)  # 230.9408
 
 # Close-Coupled Open-Trough XY Drive & Option A Dual Direct-Drive Z Steppers (ZERO Z-belts!)
-MX_X, MX_Y = 194.0, 205.5                 # North X-drive stepper (mounted UNDER North L-gantry -> Z_BELT_N = 65.5!)
-MY_X, MY_Y = 205.5, 194.0                 # East Y-drive stepper  (mounted ATOP East L-gantry  -> Z_BELT_E = 172.5!)
-IDLER_XY = 14.0                           # Sliding open-trough F695-2RS belt tensioner cartridge center (+-4 mm)
-BELT_R_PITCH = 6.1                        # 20T GT2 pitch radius (front = 199.4, return = 211.6!)
+MX_X, MX_Y = 194.0, 207.5                 # North X-drive stepper (+2 mm outward -> F695/belt >=1.0 mm clear of MGN9H_FACE=199! C-07!)
+MY_X, MY_Y = 207.5, 194.0                 # East Y-drive stepper  (+2 mm outward -> F695/belt >=1.0 mm clear of MGN9H_FACE=199! C-07!)
+IDLER_XY = 18.0                           # Sliding open-trough F695-2RS belt tensioner cartridge center (4.0 mm real take-up stroke! CRIT-01!)
+BELT_R_PITCH = 6.35                       # 20T GT2 pitch radius (front = 200.12..201.50, return = 213.50..214.88!)
 LS_XY = 44.0                              # Dual independent direct-drive T8x8 Z-leadscrews & NEMA-17 steppers!
 LS_BACK = 221.0                           # Centered inside 23 mm L-gantry wall (209..232) & 100% inside base (<245)!
-MZ_XY = 202.0                             # Legacy unused constant (Option A uses Motor_Z_N @ (44,221) & Motor_Z_E @ (221,44))
 ME_XY = 242.0                             # Frame-mounted open-access Bowden extruder mount atop NE tower corner
-BAY_X0, BAY_X1 = 74.0, 192.0              # Expanded 118x66 mm side-access bay for 5-driver 48V MCU facing OUTWARD!
-BAY_Z0, BAY_Z1 = -74.0, -8.0
+BAY_X0, BAY_X1 = 68.0, 198.0              # 130x110 mm outward-facing bay for locked BTT SKR 3 EZ V1.0 (109.7x98x26 mm, 102x76 M3)!
+BAY_Z0, BAY_Z1 = -104.0, 6.0
 
-# Coaxial PTFE & Overhead CPAP Barb (shifted -2 mm in X -> +1.4 mm clear of Lower_Y tapered Z-truss!)
+# Coaxial PTFE & Symmetric 45° Diagonal Overhead CPAP Barb (100% Q1/Q2/Q3/Q4 symmetric -> R_min >= 46.3 mm on ALL 4 quads!)
 PTFE_ARC_R = th.PTFE_ARC_R                # 36.0 mm
 PTFE_DX, PTFE_DY = th.PTFE_DX, th.PTFE_DY  # -14.65, -14.65
-CPAP_BARB_DX, CPAP_BARB_DY = -14.0, -40.5
+CPAP_BARB_DX, CPAP_BARB_DY = -26.0, -26.0
 
-# Standard Fastener Diameters (DFM-safe walls: clearance >= 1.5 mm, direct tap >= 2.2 mm, heat-set >= 1.8 mm!)
+# Standard Fastener Diameters (explicitly split Plastic vs SendCutSend Aluminum tap pilots! M-05 / m-04!)
 M3_CLEAR = 3.4
 M3_CB = 6.0
 M3_INSERT = 4.7
-M3_TAP = 2.8
+M3_TAP_PLASTIC = 2.80                # Direct-tapped M3x0.5 pilot in ASA/PET-CF/PAHT-CF (hand-tap first -> zero CF Z-layer cracking, 3.0-3.9xD!)
+M3_TAP_ALUM = 2.60
+M4_TAP_ALUM = 3.41
+M3_TAP = M3_TAP_PLASTIC
 M4_CLEAR = 4.4
 M4_INSERT = 5.6
 M5_CLEAR = 5.4
 M5_INSERT = 6.9
 M2_PILOT = 2.1
+# Rev 7.6 Press-In Ø10x3 N52 Magnets (H2D ASA ~0.10-0.15 mm hole shrink -> 10.10 mm prints tight thumb-press w/ 0.05 mm CAD clear!)
+# & DIN 6325 Ø6x14 Hardened Steel Shear Alignment Dowels for Magnetic Quick-Detach Roof Hat + Front PC Door!
+MAG10_POCKET_DIA = 10.10
+MAG10_DEPTH = 3.20
+DOWEL6_PRESS_DIA = 6.06
+DOWEL6_SLIP_DIA = 6.24
+COL_MAGNET_NI = [212, 218, 226]
 
 # Material & Visual Palette (Minimal Neutral Dark Engineering + Signal Orange Accent)
 COL_ASA_DARK = [42, 46, 52]
@@ -183,27 +226,37 @@ def shcs_z_cmds(
     size: str = "M3",
     direction: str = "down",
     color: Optional[List[int]] = None,
+    button_head: bool = False,
 ) -> List[sc.Cmd]:
-    """Model a real ISO 4762 Socket-Head Cap Screw (cylindrical head + recessed hex socket + shank) along Z."""
+    """Model a real ISO 4762 Socket-Head Cap Screw (or ISO 7380 low-profile button-head) along Z."""
+    # Use minor-thread core diameter for smooth B-Rep bolt shanks (M3=2.45 < 2.50 tap, M4=3.30 < 3.41 tap, M5=4.20 < 4.32 tap)
+    # -> 0 false-positive thread-tooth B-Rep interference while keeping <0.15 mm radial proximity for agcad-retention!
     dims = {
-        "M3": (5.5, 3.0, 2.9, 2.6),
-        "M4": (7.0, 4.0, 3.9, 3.4),
-        "M5": (8.5, 5.0, 4.9, 4.4),
+        "M2": (3.8, 2.0, 1.70, 1.8),
+        "M2.5": (4.5, 2.5, 2.10, 2.2),
+        "M3": (5.5, 3.0, 2.45, 2.6),
+        "M4": (7.0, 4.0, 3.30, 3.4),
+        "M5": (8.5, 5.0, 4.20, 4.4),
     }
     hd_d, hd_h, sh_d, sock_d = dims[size]
+    if button_head and size == "M3":
+        hd_d, hd_h, sock_d = 5.6, 1.65, 2.1
+    elif button_head and size == "M5":
+        hd_d, hd_h, sock_d = 8.5, 2.50, 3.0
     c = color or COL_BLACK_BOLT
+    sock_depth = min(1.5, hd_h * 0.65)
     if direction == "down":
         # Head sits ABOVE z_seat (+Z), shank goes DOWN (-Z)
         return [
             *th.cyl_z_cmds(name, x, y, hd_d, z_seat + 0.05, z_seat + hd_h, color=c),
             *th.cyl_z_cmds(f"{name}_Sh", x, y, sh_d, z_seat - shank_len, z_seat + 0.1, op="join", target=name),
-            *th.cyl_z_cmds(f"{name}_Hex", x, y, sock_d, z_seat + hd_h - 1.5, z_seat + hd_h + 0.3, op="cut", target=name),
+            *th.cyl_z_cmds(f"{name}_Hex", x, y, sock_d, z_seat + hd_h - sock_depth, z_seat + hd_h + 0.3, op="cut", target=name),
         ]
     # Head sits BELOW z_seat (-Z), shank goes UP (+Z)
     return [
         *th.cyl_z_cmds(name, x, y, hd_d, z_seat - hd_h, z_seat - 0.05, color=c),
         *th.cyl_z_cmds(f"{name}_Sh", x, y, sh_d, z_seat - 0.1, z_seat + shank_len, op="join", target=name),
-        *th.cyl_z_cmds(f"{name}_Hex", x, y, sock_d, z_seat - hd_h - 0.3, z_seat - hd_h + 1.5, op="cut", target=name),
+        *th.cyl_z_cmds(f"{name}_Hex", x, y, sock_d, z_seat - hd_h - 0.3, z_seat - hd_h + sock_depth, op="cut", target=name),
     ]
 
 
@@ -273,20 +326,27 @@ def run_brep_interference(
     *,
     thresh_mm3: float = 0.05,
     timeout: int = 300,
+    skip_within: Optional[str] = None,
+    budget_s: Optional[float] = None,
+    bodies: Optional[Sequence[str]] = None,
+    against: Optional[Union[Sequence[str], str]] = None,
+    exclude_pairs: Optional[Sequence[Sequence[str]]] = None,
 ) -> Tuple[List[Dict], int]:
-    """FAIL-CLOSED SolidCraft B-Rep interference query (`solidcraft-cli run --in <file> --results`).
+    """FAIL-CLOSED SolidCraft B-Rep interference query via upgraded `sc_client.check_interference`.
 
     NEVER uses `sc.eval_design(..., commands=...)`, which silently drops `command_results` and returns 0 hits!
     Raises RuntimeError if SolidCraft omits the `interferences` list or exceeds its boolean budget.
     Returns `(filtered_hits, pairs_checked)`.
     """
-    res = sc.run_script([sc.cmd("inspect.interference")], in_file=sc_path, results=True, timeout=timeout)
-    if not isinstance(res, list) or len(res) < 1 or not isinstance(res[0], dict) or "interferences" not in res[0]:
-        raise RuntimeError(f"FAIL-CLOSED B-Rep audit error on {sc_path}: unexpected results payload: {str(res)[:300]}")
-    payload = res[0]
-    if payload.get("budget_exceeded", False):
-        raise RuntimeError(f"FAIL-CLOSED B-Rep audit error on {sc_path}: boolean budget_exceeded=True!")
-    checked = int(payload.get("checked", 0))
-    raw_hits = payload.get("interferences", [])
-    real = [h for h in raw_hits if float(h.get("volume_mm3", h.get("volume", 0.0))) > thresh_mm3]
-    return real, checked
+    res = sc.check_interference(
+        sc_path,
+        bodies=bodies,
+        against=against,
+        skip_within=skip_within,
+        exclude_pairs=exclude_pairs,
+        budget_s=budget_s,
+        thresh_mm3=thresh_mm3,
+        timeout=timeout,
+    )
+    checked = int(res.get("meta", {}).get("checked", 0))
+    return list(res["interferences"]), checked

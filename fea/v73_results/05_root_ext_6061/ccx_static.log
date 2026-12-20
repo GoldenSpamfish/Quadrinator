@@ -1,0 +1,234 @@
+
+************************************************************
+
+CalculiX Version 2.21, Copyright(C) 1998-2023 Guido Dhondt
+CalculiX comes with ABSOLUTELY NO WARRANTY. This is free
+software, and you are welcome to redistribute it under
+certain conditions, see gpl.htm
+
+************************************************************
+
+You are using an executable made on Sat Jul 29 10:52:01 CEST 2023
+
+  The numbers below are estimated upper bounds
+
+  number of:
+
+   nodes:        68854
+   elements:        34344
+   one-dimensional elements:            0
+   two-dimensional elements:            0
+   integration points per element:            4
+   degrees of freedom per node:            3
+   layers per element:            1
+
+   distributed facial loads:            0
+   distributed volumetric loads:            0
+   concentrated loads:         3418
+   single point constraints:          165
+   multiple point constraints:            1
+   terms in all multiple point constraints:            1
+   tie constraints:           18
+   dependent nodes tied by cyclic constraints:            0
+   dependent nodes in pre-tension constraints:            0
+
+   sets:           60
+   terms in all sets:       173562
+
+   materials:            4
+   constants per material and temperature:            2
+   temperature points per material:            1
+   plastic data points per material:            0
+
+   orientations:            0
+   amplitudes:            2
+   data points in all amplitudes:            2
+   print requests:            1
+   transformations:            0
+   property cards:            0
+
+
+ STEP            1
+
+ Static analysis was selected
+
+ *WARNING in gentiedmpc: no tied MPC
+          generated for node        22164
+          no opposite master face
+          found; in-face tolerance:    8.3385541712577473E-003
+ *WARNING in gentiedmpc: no tied MPC
+          generated for node        22166
+          no opposite master face
+          found; in-face tolerance:    8.3385541712577473E-003
+ *WARNING in gentiedmpc: no tied MPC
+          generated for node        22169
+          no opposite master face
+          found; in-face tolerance:    8.3385541712577473E-003
+ *WARNING in gentiedmpc: no tied MPC
+          generated for node        22252
+          no opposite master face
+          found; in-face tolerance:    8.3385541712577473E-003
+ *WARNING in gentiedmpc: no tied MPC
+          generated for node        22254
+          no opposite master face
+          found; in-face tolerance:    8.3385541712577473E-003
+ *WARNING in gentiedmpc: no tied MPC
+          generated for node        22352
+          no opposite master face
+          found; in-face tolerance:    8.3385541712577473E-003
+ *WARNING in gentiedmpc: no tied MPC
+          generated for node        22363
+          no opposite master face
+          found; in-face tolerance:    8.3385541712577473E-003
+ *WARNING in gentiedmpc: no tied MPC
+          generated for node        22364
+          no opposite master face
+          found; in-face tolerance:    8.3385541712577473E-003
+ *WARNING in gentiedmpc: no tied MPC
+          generated for node        22186
+          no opposite master face
+          found; in-face tolerance:    8.3385541712577473E-003
+ *WARNING in gentiedmpc: no tied MPC
+          generated for node        22188
+          no opposite master face
+          found; in-face tolerance:    8.3385541712577473E-003
+ *WARNING in gentiedmpc: no tied MPC
+          generated for node        22189
+          no opposite master face
+          found; in-face tolerance:    8.3385541712577473E-003
+ *WARNING in gentiedmpc: no tied MPC
+          generated for node        22263
+          no opposite master face
+          found; in-face tolerance:    8.3385541712577473E-003
+ *WARNING in gentiedmpc: no tied MPC
+          generated for node        22271
+          no opposite master face
+          found; in-face tolerance:    8.3385541712577473E-003
+ *WARNING in gentiedmpc: no tied MPC
+          generated for node        22281
+          no opposite master face
+          found; in-face tolerance:    8.3385541712577473E-003
+ *WARNING in gentiedmpc: no tied MPC
+          generated for node        22353
+          no opposite master face
+          found; in-face tolerance:    8.3385541712577473E-003
+ *WARNING in gentiedmpc: no tied MPC
+          generated for node        22365
+          no opposite master face
+          found; in-face tolerance:    8.3385541712577473E-003
+ *WARNING in gentiedmpc: no tied MPC
+          generated for node        43216
+          no opposite master face
+          found; in-face tolerance:    8.3385541712577473E-003
+ *WARNING in gentiedmpc: no tied MPC
+          generated for node        43508
+          no opposite master face
+          found; in-face tolerance:    8.3385541712577473E-003
+ *WARNING in gentiedmpc: no tied MPC
+          generated for node        43510
+          no opposite master face
+          found; in-face tolerance:    8.3385541712577473E-003
+ *WARNING in gentiedmpc: no tied MPC
+          generated for node        43791
+          no opposite master face
+          found; in-face tolerance:    8.3385541712577473E-003
+ *WARNING in gentiedmpc: no tied MPC
+          generated for node        43793
+          no opposite master face
+          found; in-face tolerance:    8.3385541712577473E-003
+ *WARNING in gentiedmpc: no tied MPC
+          generated for node        41397
+          no opposite master face
+          found; in-face tolerance:    8.3385541712577473E-003
+ *WARNING in gentiedmpc: no tied MPC
+          generated for node        41398
+          no opposite master face
+          found; in-face tolerance:    8.3385541712577473E-003
+ *WARNING in gentiedmpc: no tied MPC
+          generated for node        41610
+          no opposite master face
+          found; in-face tolerance:    8.3385541712577473E-003
+ *WARNING in gentiedmpc: no tied MPC
+          generated for node        42593
+          no opposite master face
+          found; in-face tolerance:    8.3385541712577473E-003
+ *WARNING in gentiedmpc: no tied MPC
+          generated for node        45068
+          no opposite master face
+          found; in-face tolerance:    8.3385541712577473E-003
+ *WARNING in gentiedmpc: no tied MPC
+          generated for node        43810
+          no opposite master face
+          found; in-face tolerance:    8.3385541712577473E-003
+ *WARNING in gentiedmpc: no tied MPC
+          generated for node        44565
+          no opposite master face
+          found; in-face tolerance:    8.3385541712577473E-003
+ *WARNING in gentiedmpc: no tied MPC
+          generated for node        45153
+          no opposite master face
+          found; in-face tolerance:    8.3385541712577473E-003
+ *WARNING in gentiedmpc: no tied MPC
+          generated for node        45512
+          no opposite master face
+          found; in-face tolerance:    8.3385541712577473E-003
+ *WARNING in gentiedmpc: no tied MPC
+          generated for node        41903
+          no opposite master face
+          found; in-face tolerance:    8.3385541712577473E-003
+ *WARNING in gentiedmpc: no tied MPC
+          generated for node        41915
+          no opposite master face
+          found; in-face tolerance:    8.3385541712577473E-003
+ *WARNING in gentiedmpc: no tied MPC
+          generated for node        42201
+          no opposite master face
+          found; in-face tolerance:    8.3385541712577473E-003
+ *WARNING in gentiedmpc: no tied MPC
+          generated for node        42202
+          no opposite master face
+          found; in-face tolerance:    8.3385541712577473E-003
+ *WARNING in gentiedmpc: no tied MPC
+          generated for node        43109
+          no opposite master face
+          found; in-face tolerance:    8.3385541712577473E-003
+ *WARNING in gentiedmpc: no tied MPC
+          generated for node        44453
+          no opposite master face
+          found; in-face tolerance:    8.3385541712577473E-003
+ *WARNING in gentiedmpc: no tied MPC
+          generated for node        44795
+          no opposite master face
+          found; in-face tolerance:    8.3385541712577473E-003
+ *INFO in gentiedmpc:
+       failed nodes are stored in file
+       job_static_WarnNodeMissTiedContact.nam
+       This file can be loaded into
+       an active cgx-session by typing
+       read job_static_WarnNodeMissTiedContact.nam inp
+
+ Decascading the MPC's
+
+ Determining the structure of the matrix:
+ Using up to 12 cpu(s) for setting up the structure of the matrix.
+ number of equations
+ 205203
+ number of nonzero lower triangular matrix elements
+ 7349736
+
+ Using up to 12 cpu(s) for the stress calculation.
+
+ Using up to 12 cpu(s) for the symmetric stiffness/mass contributions.
+
+ Factoring the system of equations using the symmetric spooles solver
+ Using up to 12 cpu(s) for spooles.
+
+ Using up to 12 cpu(s) for the stress calculation.
+
+
+ Job finished
+
+________________________________________
+
+Total CalculiX Time: 9.835458
+________________________________________

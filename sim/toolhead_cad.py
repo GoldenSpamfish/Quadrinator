@@ -175,20 +175,19 @@ def generate_builtin_chc_xl_mesh() -> TriangleMesh:
 
 
 DEFAULT_REV4_STL_PATH = _SIM_DIR.parent / "cad" / "exports" / "toolhead_rev4_moving.stl"
+DEFAULT_REV5_STL_PATH = _SIM_DIR.parent / "cad" / "exports" / "toolhead_rev5_moving.stl"
+DEFAULT_REV7_STL_PATH = _SIM_DIR.parent / "cad" / "exports" / "toolhead_rev7_moving.stl"
 
 
-def load_actual_rev4_toolhead() -> Optional[tuple[TriangleMesh, list[dict[str, Any]], float]]:
-    """Load the actual Mechanical Rev 4.0 moving toolhead B-Rep export (30° Volcano +
-    Dual-Web PPA-CF Saddle + Hollow Orange CPAP Duct + 2510 Fan + 2-Piece Interlocking Crossing)
-    from `cad/exports/toolhead_rev4_moving.stl` + `.meta.json` if present.
-    Returns `(mesh, material_groups, design_tilt_deg)` or `None` if export doesn't exist.
-    """
-    stl_p = DEFAULT_REV4_STL_PATH
+def _load_exported_toolhead(
+    stl_p: Path,
+    default_name: str,
+) -> Optional[tuple[TriangleMesh, list[dict[str, Any]], float]]:
     if not stl_p.exists():
         return None
     meta_p = stl_p.with_suffix(".meta.json")
     groups: list[dict[str, Any]] = []
-    model_name = "Quadrinator Rev 4.0 CAD (30° Volcano)"
+    model_name = default_name
     design_tilt = 30.0
     if meta_p.exists():
         try:
@@ -200,6 +199,45 @@ def load_actual_rev4_toolhead() -> Optional[tuple[TriangleMesh, list[dict[str, A
             pass
     mesh = load_stl_bytes(stl_p.read_bytes(), name=model_name)
     return mesh, groups, design_tilt
+
+
+def load_actual_rev7_toolhead() -> Optional[tuple[TriangleMesh, list[dict[str, Any]], float]]:
+    """Load the live Mechanical Rev 7.1 Unified Monoblock moving toolhead B-Rep export
+    (30° Volcano + Integrated CPAP Monoblock + 2510 Fan Shroud + Breakout PCB + Bolts)
+    from `cad/exports/toolhead_rev7_moving.stl` + `.meta.json` if present.
+    """
+    return _load_exported_toolhead(
+        DEFAULT_REV7_STL_PATH,
+        "Quadrinator Rev 7.1 Monoblock CAD (30° Volcano + Integrated CPAP + PCB)",
+    )
+
+
+def load_actual_rev5_toolhead() -> Optional[tuple[TriangleMesh, list[dict[str, Any]], float]]:
+    """Load the Mechanical Rev 5.x moving toolhead B-Rep export."""
+    return _load_exported_toolhead(
+        DEFAULT_REV5_STL_PATH,
+        "Quadrinator Rev 5.x Live B-Rep CAD (30° Volcano + Monolith)",
+    )
+
+
+def load_actual_rev4_toolhead() -> Optional[tuple[TriangleMesh, list[dict[str, Any]], float]]:
+    """Load the Mechanical Rev 4.0 moving toolhead B-Rep export."""
+    return _load_exported_toolhead(
+        DEFAULT_REV4_STL_PATH,
+        "Quadrinator Rev 4.0 CAD (30° Volcano)",
+    )
+
+
+def load_latest_toolhead(prefer_rev5: bool = True) -> Optional[tuple[TriangleMesh, list[dict[str, Any]], float]]:
+    """Load the newest available CAD B-Rep moving toolhead (Rev 7.1 -> Rev 5.x -> Rev 4.0)."""
+    if prefer_rev5:
+        r7 = load_actual_rev7_toolhead()
+        if r7 is not None:
+            return r7
+        r5 = load_actual_rev5_toolhead()
+        if r5 is not None:
+            return r5
+    return load_actual_rev4_toolhead()
 
 
 # ---------------------------------------------------------------------------
@@ -342,7 +380,7 @@ def rotate_mesh_z(mesh: TriangleMesh, az_deg: float) -> TriangleMesh:
 
 def pack_toolhead_webgl_binary(
     canonical_tilted: TriangleMesh,
-    max_tris: int = 60000,
+    max_tris: int = 160000,
     crease_angle_deg: float = 38.0,
 ) -> bytes:
     """Pack canonical tilted mesh into little-endian Float32 buffer: per vertex (x, y, z, nx, ny, nz).
@@ -495,34 +533,71 @@ def _outer_simplify_convex_hull(
     return pts
 
 
+def _build_adaptive_z_edges(z_min: float, z_max: float, num_slabs: int) -> list[float]:
+    """Build non-uniform Z-slab boundaries: high resolution (0.75 mm) in the critical
+    0..18 mm nozzle/sock/CPAP duct zone where adjacent heads pass closely, medium (2.5 mm)
+    in 18..50 mm, and coarse (8.0 mm) above 50 mm. Falls back to uniform for short meshes.
+    """
+    span = z_max - z_min
+    if span <= 20.0 or num_slabs < 12:
+        dz = span / max(1, num_slabs)
+        return [z_min + i * dz for i in range(num_slabs + 1)]
+    edges: list[float] = [z_min]
+    z = z_min
+    while z < z_max - 1e-4:
+        rel = z - z_min
+        if rel < 18.0:
+            step = 0.75
+        elif rel < 50.0:
+            step = 2.5
+        else:
+            step = 8.0
+        z = min(z_max, z + step)
+        edges.append(z)
+    return edges
+
+
 def _slice_mesh_into_z_slabs(
     mesh: TriangleMesh,
     z_min: float,
     z_max: float,
     num_slabs: int,
+    adaptive_z: bool = True,
 ) -> list[dict[str, Any]]:
     """Slice 3D triangles across horizontal Z slabs (capturing vertices AND edge-plane crossings)
     and compute tight 2D convex hull + bounding disc for each slab.
     """
     if z_max <= z_min + 1e-4:
         return []
-    dz = (z_max - z_min) / num_slabs
-    slab_pts: list[list[tuple[float, float]]] = [[] for _ in range(num_slabs)]
+    if adaptive_z:
+        z_edges = _build_adaptive_z_edges(z_min, z_max, num_slabs)
+    else:
+        dz = (z_max - z_min) / max(1, num_slabs)
+        z_edges = [z_min + i * dz for i in range(num_slabs + 1)]
+    n_sl = len(z_edges) - 1
+    slab_pts: list[list[tuple[float, float]]] = [[] for _ in range(n_sl)]
+
+    import bisect
+
+    def _slab_of(zv: float) -> int:
+        idx = bisect.bisect_right(z_edges, zv) - 1
+        if idx < 0:
+            return 0
+        if idx >= n_sl:
+            return n_sl - 1
+        return idx
 
     for a, b, c in mesh.triangles:
         tz0 = min(a[2], b[2], c[2])
         tz1 = max(a[2], b[2], c[2])
-        s0 = max(0, int(math.floor((tz0 - z_min) / dz)))
-        s1 = min(num_slabs - 1, int(math.floor((tz1 - z_min) / dz)))
-        # Add vertices directly to their containing slabs
+        s0 = _slab_of(tz0)
+        s1 = _slab_of(tz1)
         for v in (a, b, c):
-            si = max(0, min(num_slabs - 1, int(math.floor((v[2] - z_min) / dz))))
-            slab_pts[si].append((v[0], v[1]))
-        # Intersect edges with every slab boundary plane between s0..s1 (exact for tall sparse triangles!)
+            slab_pts[_slab_of(v[2])].append((v[0], v[1]))
         if s1 > s0:
             edges = ((a, b), (b, c), (c, a))
             for s in range(s0 + 1, s1 + 1):
-                zp = z_min + s * dz
+                zp = z_edges[s]
                 for p0, p1 in edges:
                     if (p0[2] - zp) * (p1[2] - zp) <= 0.0 and abs(p1[2] - p0[2]) > 1e-9:
                         t = (zp - p0[2]) / (p1[2] - p0[2])
@@ -532,7 +607,7 @@ def _slice_mesh_into_z_slabs(
                             slab_pts[s].append(pt)
 
     slabs: list[dict[str, Any]] = []
-    for s in range(num_slabs):
+    for s in range(n_sl):
         pts = slab_pts[s]
         if not pts:
             continue
@@ -540,7 +615,6 @@ def _slice_mesh_into_z_slabs(
         cx = sum(p[0] for p in hull) / len(hull)
         cy = sum(p[1] for p in hull) / len(hull)
         rad = max(math.hypot(p[0] - cx, p[1] - cy) for p in hull)
-        # Precompute outward edge normals for fast SAT
         normals: list[tuple[float, float]] = []
         nh = len(hull)
         if nh >= 2:
@@ -550,14 +624,15 @@ def _slice_mesh_into_z_slabs(
                 ex, ey = p1[0] - p0[0], p1[1] - p0[1]
                 el = math.hypot(ex, ey)
                 if el > 1e-9:
-                    # CCW hull -> outward normal is (ey, -ex) / el
                     normals.append((ey / el, -ex / el))
+        z0_s = z_edges[s]
+        z1_s = z_edges[s + 1]
         slabs.append(
             {
                 "slab_idx": s,
-                "z0": z_min + s * dz,
-                "z1": z_min + (s + 1) * dz,
-                "z_mid": z_min + (s + 0.5) * dz,
+                "z0": z0_s,
+                "z1": z1_s,
+                "z_mid": 0.5 * (z0_s + z1_s),
                 "hull": hull,
                 "normals": normals,
                 "cx": cx,
@@ -797,10 +872,15 @@ class ToolheadCollider:
         q_b: int,
         pos_b: tuple[float, float],
         broad_cutoff: float = 8.0,
+        dz_ab: float = 0.0,
     ) -> tuple[float, float]:
-        """Return (min_signed_clearance_mm, worst_z_rel_mm) between toolhead q_a at pos_a and q_b at pos_b."""
+        """Return (min_signed_clearance_mm, worst_z_rel_mm) between toolhead q_a at pos_a
+        and q_b at pos_b (with optional vertical offset `dz_ab = z_b - z_a` for Async Corner-Z).
+        """
         dx_ab = pos_b[0] - pos_a[0]
         dy_ab = pos_b[1] - pos_a[1]
+        if abs(dz_ab) > 0.05:
+            return self._pair_clearance_dz(q_a, dx_ab, dy_ab, q_b, dz_ab, broad_cutoff)
         best_d = 1e9
         worst_z = 0.0
         hypot = math.hypot
@@ -922,6 +1002,221 @@ class ToolheadCollider:
                 best_d = limit
                 worst_z = z_mid
         return best_d, worst_z
+
+    def _pair_clearance_dz(
+        self,
+        q_a: int,
+        dx_ab: float,
+        dy_ab: float,
+        q_b: int,
+        dz_ab: float,
+        broad_cutoff: float = 8.0,
+    ) -> tuple[float, float]:
+        """Exact Z-shifted slab clearance when toolhead B is offset vertically by `dz_ab = z_b - z_a`."""
+        slabs_a = self.quad_slabs[q_a]
+        slabs_b = self.quad_slabs[q_b]
+        best_d = 1e9
+        worst_z = 0.0
+        hypot = math.hypot
+        for sa in slabs_a:
+            za0, za1 = sa["z0"], sa["z1"]
+            for sb in slabs_b:
+                zb0 = sb["z0"] + dz_ab
+                zb1 = sb["z1"] + dz_ab
+                if zb1 <= za0 or zb0 >= za1:
+                    continue
+                lb = hypot(dx_ab + sb["cx"] - sa["cx"], dy_ab + sb["cy"] - sa["cy"]) - (sa["rad"] + sb["rad"])
+                if lb >= best_d or lb > broad_cutoff:
+                    if lb < best_d:
+                        best_d = lb
+                        worst_z = 0.5 * (max(za0, zb0) + min(za1, zb1))
+                    continue
+                lim = best_d if best_d < broad_cutoff else broad_cutoff
+                d = _convex_poly_signed_distance(
+                    sa["hull"], sa["normals"], (0.0, 0.0),
+                    sb["hull"], sb["normals"], (dx_ab, dy_ab),
+                    early_exit_gt=lim,
+                )
+                if d < best_d:
+                    best_d = d
+                    worst_z = 0.5 * (max(za0, zb0) + min(za1, zb1))
+        return best_d, worst_z
+
+    def pair_clearance_detail(
+        self,
+        q_a: int,
+        pos_a: tuple[float, float],
+        q_b: int,
+        pos_b: tuple[float, float],
+        z_a: float = 0.0,
+        z_b: float = 0.0,
+        broad_cutoff: float = 40.0,
+    ) -> dict[str, Any]:
+        """Exact 3D CAD closest-approach detail between toolhead q_a and q_b, returning
+        minimum signed clearance (mm), contact Z height, and world-space 3D closest points
+        `(pt_a, pt_b)` for live 3D anti-crash laser visualization & evasion gradient computation.
+        """
+        dx_ab = pos_b[0] - pos_a[0]
+        dy_ab = pos_b[1] - pos_a[1]
+        dz_ab = z_b - z_a
+        slabs_a = self.quad_slabs[q_a]
+        slabs_b = self.quad_slabs[q_b]
+        best_d = 1e9
+        best_z = z_a
+        best_pa = (pos_a[0], pos_a[1], z_a)
+        best_pb = (pos_b[0], pos_b[1], z_b)
+        hypot = math.hypot
+
+        pairs_to_check: list[tuple[dict[str, Any], dict[str, Any], float]] = []
+        if abs(dz_ab) <= 0.05:
+            smap_b = self.quad_slab_map[q_b]
+            for sa in slabs_a:
+                sb = smap_b.get(sa["slab_idx"])
+                if sb is not None:
+                    pairs_to_check.append((sa, sb, z_a + sa["z_mid"]))
+        else:
+            for sa in slabs_a:
+                za0, za1 = sa["z0"], sa["z1"]
+                for sb in slabs_b:
+                    zb0 = sb["z0"] + dz_ab
+                    zb1 = sb["z1"] + dz_ab
+                    if zb1 > za0 and zb0 < za1:
+                        pairs_to_check.append((sa, sb, z_a + 0.5 * (max(za0, zb0) + min(za1, zb1))))
+
+        for sa, sb, z_world in pairs_to_check:
+            lb = hypot(dx_ab + sb["cx"] - sa["cx"], dy_ab + sb["cy"] - sa["cy"]) - (sa["rad"] + sb["rad"])
+            lim_now = best_d if best_d < broad_cutoff else broad_cutoff
+            if lb >= lim_now:
+                continue
+            ha = sa["hull"]
+            hb = sb["hull"]
+            # Fast SAT lower bound before exact witness search
+            max_sep = -1e18
+            exited = False
+            for nx, ny in sa["normals"] + sb["normals"]:
+                min_a = min(p[0] * nx + p[1] * ny for p in ha)
+                max_a = max(p[0] * nx + p[1] * ny for p in ha)
+                sh = dx_ab * nx + dy_ab * ny
+                min_b = min(p[0] * nx + p[1] * ny for p in hb) + sh
+                max_b = max(p[0] * nx + p[1] * ny for p in hb) + sh
+                sep = max(min_b - max_a, min_a - max_b)
+                if sep > max_sep:
+                    max_sep = sep
+                    if sep >= lim_now:
+                        exited = True
+                        break
+            if exited:
+                continue
+            if max_sep <= 0.0:
+                best_d = max_sep
+                best_z = z_world
+                mx = 0.5 * (pos_a[0] + sa["cx"] + pos_b[0] + sb["cx"])
+                my = 0.5 * (pos_a[1] + sa["cy"] + pos_b[1] + sb["cy"])
+                best_pa = (mx, my, z_world)
+                best_pb = (mx, my, z_world)
+                continue
+            # Find exact closest witness point pair (pa_loc in A-frame, pb_loc in B-frame)
+            w_d2 = lim_now * lim_now
+            found_w = False
+            w_pa = (sa["cx"], sa["cy"])
+            w_pb = (sb["cx"], sb["cy"])
+            na, nb = len(ha), len(hb)
+            for pax, pay in ha:
+                px, py = pax - dx_ab, pay - dy_ab
+                for j in range(nb):
+                    bx0, by0 = hb[j]
+                    bx1, by1 = hb[(j + 1) % nb]
+                    edx, edy = bx1 - bx0, by1 - by0
+                    l2 = edx * edx + edy * edy
+                    t = 0.0 if l2 < 1e-12 else max(0.0, min(1.0, ((px - bx0) * edx + (py - by0) * edy) / l2))
+                    cx_b, cy_b = bx0 + t * edx, by0 + t * edy
+                    d2 = (px - cx_b) ** 2 + (py - cy_b) ** 2
+                    if d2 < w_d2:
+                        w_d2 = d2
+                        w_pa = (pax, pay)
+                        w_pb = (cx_b, cy_b)
+                        found_w = True
+            for pbx, pby in hb:
+                px, py = pbx + dx_ab, pby + dy_ab
+                for i in range(na):
+                    ax0, ay0 = ha[i]
+                    ax1, ay1 = ha[(i + 1) % na]
+                    edx, edy = ax1 - ax0, ay1 - ay0
+                    l2 = edx * edx + edy * edy
+                    t = 0.0 if l2 < 1e-12 else max(0.0, min(1.0, ((px - ax0) * edx + (py - ay0) * edy) / l2))
+                    cx_a, cy_a = ax0 + t * edx, ay0 + t * edy
+                    d2 = (px - cx_a) ** 2 + (py - cy_a) ** 2
+                    if d2 < w_d2:
+                        w_d2 = d2
+                        w_pa = (cx_a, cy_a)
+                        w_pb = (pbx, pby)
+                        found_w = True
+            if found_w:
+                d_exact = math.sqrt(w_d2)
+                if d_exact < best_d:
+                    best_d = d_exact
+                    best_z = z_world
+                    best_pa = (pos_a[0] + w_pa[0], pos_a[1] + w_pa[1], z_world)
+                    best_pb = (pos_b[0] + w_pb[0], pos_b[1] + w_pb[1], z_world)
+
+        return {
+            "clearance_mm": round(best_d, 3) if best_d < 1e8 else round(broad_cutoff, 3),
+            "contact_z_mm": round(best_z, 2),
+            "pt_a": [round(best_pa[0], 2), round(best_pa[1], 2), round(best_pa[2], 2)],
+            "pt_b": [round(best_pb[0], 2), round(best_pb[1], 2), round(best_pb[2], 2)],
+            "qa": q_a,
+            "qb": q_b,
+        }
+
+    def cantilever_pair_clearance(
+        self,
+        q_a: int,
+        pos_a: tuple[float, float],
+        q_b: int,
+        pos_b: tuple[float, float],
+        bed_cx: float = 128.0,
+        bed_cy: float = 128.0,
+        d_cross: float = 49.0,
+        beam_half_w: float = 6.0,
+        arm_wall_dist: float = 200.0,
+    ) -> float:
+        """Exact 1-DOF moving SendCutSend cantilever Z-truss beam clearance (mm).
+
+        Each quadrant has:
+          - Lower Y-moving beam (Z = 52..94 mm above tip): spans along X from outer X-wall to crossing X_tip + sx*d_cross - sx*47
+          - Upper X-moving beam (Z = 104..146 mm above tip): spans along Y from outer Y-wall to crossing Y_tip + sy*d_cross - sy*47
+        Returns minimum clearance across same-tier (lower-vs-lower and upper-vs-upper) beams.
+        """
+        signs = {1: (1.0, 1.0), 2: (-1.0, 1.0), 3: (-1.0, -1.0), 4: (1.0, -1.0)}
+        sxa, sya = signs[q_a]
+        sxb, syb = signs[q_b]
+        # Beam tips extend inward to within ~4 mm of nominal crossing offset (cad/v5_common.py CANT_TIP=4.0)
+        # Crossing center = pos + (sx*d_cross, sy*d_cross); cantilever tip sits at pos + (sx*4.0, sy*4.0)
+        def _rect_sep(ax0: float, ax1: float, ay0: float, ay1: float,
+                      bx0: float, bx1: float, by0: float, by1: float) -> float:
+            dx = max(0.0, max(bx0 - ax1, ax0 - bx1))
+            dy = max(0.0, max(by0 - ay1, ay0 - by1))
+            if dx > 0.0 or dy > 0.0:
+                return math.hypot(dx, dy)
+            return -min(min(ax1, bx1) - max(ax0, bx0), min(ay1, by1) - max(ay0, by0))
+
+        # Lower Y-moving beams (oriented along X, translating in Y at cy = pos_y + sy*d_cross)
+        def _lower_box(pos: tuple[float, float], sx: float, sy: float) -> tuple[float, float, float, float]:
+            cy_b = pos[1] + sy * d_cross
+            x_tip = pos[0] + sx * 4.0
+            x_wall = bed_cx + sx * arm_wall_dist
+            return (min(x_tip, x_wall), max(x_tip, x_wall), cy_b - beam_half_w, cy_b + beam_half_w)
+
+        # Upper X-moving beams (oriented along Y, translating in X at cx = pos_x + sx*d_cross)
+        def _upper_box(pos: tuple[float, float], sx: float, sy: float) -> tuple[float, float, float, float]:
+            cx_b = pos[0] + sx * d_cross
+            y_tip = pos[1] + sy * 4.0
+            y_wall = bed_cy + sy * arm_wall_dist
+            return (cx_b - beam_half_w, cx_b + beam_half_w, min(y_tip, y_wall), max(y_tip, y_wall))
+
+        d_low = _rect_sep(*_lower_box(pos_a, sxa, sya), *_lower_box(pos_b, sxb, syb))
+        d_up = _rect_sep(*_upper_box(pos_a, sxa, sya), *_upper_box(pos_b, sxb, syb))
+        return min(d_low, d_up)
 
     def _binary_search_min_sep(
         self,

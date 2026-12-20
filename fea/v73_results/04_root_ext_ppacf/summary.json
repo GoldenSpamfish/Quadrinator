@@ -1,0 +1,207 @@
+{
+  "n_nodes": 68854,
+  "n_elements": 34344,
+  "n_tie_joints": 18,
+  "joints": [
+    {
+      "name": "M4_RB_ZT_0",
+      "master_faces": 24,
+      "slave_nodes": 16,
+      "pos_tol_mm": 1.2
+    },
+    {
+      "name": "M4_RB_ZT_1",
+      "master_faces": 21,
+      "slave_nodes": 13,
+      "pos_tol_mm": 1.2
+    },
+    {
+      "name": "M4_ZT_Plug_0",
+      "master_faces": 31,
+      "slave_nodes": 19,
+      "pos_tol_mm": 1.2
+    },
+    {
+      "name": "M4_ZT_Plug_1",
+      "master_faces": 36,
+      "slave_nodes": 18,
+      "pos_tol_mm": 1.2
+    },
+    {
+      "name": "M4_ZT_Plug_2",
+      "master_faces": 35,
+      "slave_nodes": 16,
+      "pos_tol_mm": 1.2
+    },
+    {
+      "name": "M4_ZT_Plug_3",
+      "master_faces": 16,
+      "slave_nodes": 13,
+      "pos_tol_mm": 1.2
+    },
+    {
+      "name": "M3_ZT_Rail_0",
+      "master_faces": 42,
+      "slave_nodes": 32,
+      "pos_tol_mm": 1.2
+    },
+    {
+      "name": "M3_ZT_Rail_1",
+      "master_faces": 44,
+      "slave_nodes": 24,
+      "pos_tol_mm": 1.2
+    },
+    {
+      "name": "M3_ZT_Rail_2",
+      "master_faces": 39,
+      "slave_nodes": 39,
+      "pos_tol_mm": 1.2
+    },
+    {
+      "name": "M3_ZT_Rail_3",
+      "master_faces": 41,
+      "slave_nodes": 34,
+      "pos_tol_mm": 1.2
+    },
+    {
+      "name": "M3_ZT_Rail_4",
+      "master_faces": 42,
+      "slave_nodes": 42,
+      "pos_tol_mm": 1.2
+    },
+    {
+      "name": "M3_ZT_Rail_5",
+      "master_faces": 18,
+      "slave_nodes": 33,
+      "pos_tol_mm": 1.2
+    },
+    {
+      "name": "M3_RB_Saddle_MGN9H_0",
+      "master_faces": 33,
+      "slave_nodes": 35,
+      "pos_tol_mm": 1.2
+    },
+    {
+      "name": "M3_RB_Saddle_MGN9H_1",
+      "master_faces": 33,
+      "slave_nodes": 31,
+      "pos_tol_mm": 1.2
+    },
+    {
+      "name": "M3_RB_Saddle_MGN9H_2",
+      "master_faces": 36,
+      "slave_nodes": 33,
+      "pos_tol_mm": 1.2
+    },
+    {
+      "name": "M3_RB_Saddle_MGN9H_3",
+      "master_faces": 33,
+      "slave_nodes": 31,
+      "pos_tol_mm": 1.2
+    },
+    {
+      "name": "M3_Shelf_Saddle_0",
+      "master_faces": 45,
+      "slave_nodes": 1,
+      "pos_tol_mm": 1.2
+    },
+    {
+      "name": "M3_Shelf_Saddle_1",
+      "master_faces": 16,
+      "slave_nodes": 5,
+      "pos_tol_mm": 1.2
+    }
+  ],
+  "equilibrium": {
+    "F_applied_N": [
+      15.0,
+      0.0,
+      -5.0
+    ],
+    "F_reaction_N": [
+      -15.0,
+      0.0,
+      5.0
+    ],
+    "force_err_pct": 0.001,
+    "M_applied_Nmm": [
+      -122.7,
+      1655.3,
+      -368.0
+    ],
+    "M_reaction_Nmm": [
+      128.1,
+      -1655.2,
+      383.1
+    ],
+    "moment_err_pct": 0.943
+  },
+  "u_max_mm": 0.4203,
+  "u_load_mean_mm": 0.3674,
+  "ux_load_mean_mm": 0.3663,
+  "first_mode_hz": 61.63,
+  "modes": [
+    {
+      "mode": 1,
+      "freq_hz": 61.63
+    },
+    {
+      "mode": 2,
+      "freq_hz": 101.14
+    },
+    {
+      "mode": 3,
+      "freq_hz": 717.72
+    },
+    {
+      "mode": 4,
+      "freq_hz": 799.26
+    },
+    {
+      "mode": 5,
+      "freq_hz": 1260.37
+    },
+    {
+      "mode": 6,
+      "freq_hz": 1694.34
+    }
+  ],
+  "parts": {
+    "SCS_Root_Bracket": {
+      "n_elements": 1706,
+      "mass_g": 8.7,
+      "u_max_mm": 0.0187,
+      "ux_max_mm": 0.0125,
+      "vm_p99_MPa": 17.41,
+      "vm_max_MPa": 34.21,
+      "sf_p99": 11.09
+    },
+    "ZTruss_RootPlug": {
+      "n_elements": 8918,
+      "mass_g": 13.9,
+      "u_max_mm": 0.0375,
+      "ux_max_mm": 0.0367,
+      "vm_p99_MPa": 4.61,
+      "vm_max_MPa": 11.69,
+      "sf_p99": 16.25
+    },
+    "SCS_ZTruss_Beam": {
+      "n_elements": 10041,
+      "mass_g": 43.2,
+      "u_max_mm": 0.4171,
+      "ux_max_mm": 0.4152,
+      "vm_p99_MPa": 9.2,
+      "vm_max_MPa": 21.37,
+      "sf_p99": 20.98
+    },
+    "MGN9_Steel_Rail": {
+      "n_elements": 13679,
+      "mass_g": 87.7,
+      "u_max_mm": 0.4203,
+      "ux_max_mm": 0.4185,
+      "vm_p99_MPa": 11.6,
+      "vm_max_MPa": 15.97,
+      "sf_p99": 38.79
+    }
+  }
+}

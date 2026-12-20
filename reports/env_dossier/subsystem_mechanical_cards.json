@@ -10,10 +10,10 @@
     "backend": "windows-native",
     "margin": 0.0,
     "confidence_note": "Guards against silent loosening of safety factors, thermal ceilings, HDT, or required control modes.",
-    "elapsed_s": 0.001,
-    "cache_key": "ebd80137d039726a",
+    "elapsed_s": 0.007,
+    "cache_key": "32339bd9182f695c",
     "cached": false,
-    "timestamp_utc": "2026-12-13T21:13:54.048581+00:00",
+    "timestamp_utc": "2026-12-17T09:40:15.760406+00:00",
     "metrics": [
       {
         "name": "Hard Safety Floor Violations",
@@ -41,7 +41,7 @@
       },
       {
         "name": "Snapshot SHA-256 (12)",
-        "value": "4ff55539c3d8",
+        "value": "9767f810b16c",
         "unit": "",
         "limit": null,
         "margin": null,
@@ -59,7 +59,7 @@
       },
       {
         "entity": "retention_declared_joints",
-        "message": "21 non-bolted declared_joint(s) in retention_config.json are not yet pinned in `requirements.lock.json`.",
+        "message": "34 non-bolted declared_joint(s) in retention_config.json are not yet pinned in `requirements.lock.json`.",
         "severity": "WARN",
         "location_xyz_mm": null,
         "suggested_fix": "Review the Declared Joints Quarantine table in readiness_dossier.html and run `env-lock.exe system.yaml`.",
@@ -68,14 +68,130 @@
     ],
     "artifacts": [],
     "raw": {
-      "lock_path": "C:\\Users\\RYAN-PERSONAL\\Engineering\\Quadrinator\\requirements.lock.json",
+      "lock_path": "C:\\Engineering\\Quadrinator\\requirements.lock.json",
       "lock_state": "ABSENT",
       "floor_violations": 0,
       "loosened_count": 0,
       "changed_count": 0,
-      "current_sha256": "4ff55539c3d848cadaa9b3be1da561ec52bcee9cec9ee07d89c84faed4e76f5a",
-      "declared_joints_count": 21,
-      "declared_joints_sha256": "747fbb937d07f3a07207d88129799312500d72ef0f2c781f7d956bcd6c772fee"
+      "current_sha256": "9767f810b16c62cdad3ff584eb954e33e34a83b371a9c0ae7698e036007b7504",
+      "declared_joints_count": 34,
+      "declared_joints_sha256": "899d3491cafbc6ad88be363f7529e2b97eb26696e2547b8c57f2a87cffdb5e96"
+    }
+  },
+  {
+    "check_id": "sys.independent_adversarial_critic",
+    "title": "Independent Adversarial Hardware Critic Gate (Read-Only Subagent)",
+    "discipline": "assembly",
+    "tier": 1,
+    "status": "FAIL",
+    "summary": "Independent read-only critic (51 total): 2 open CRITICAL, 3 open MAJOR, 6 open MINOR, 40 resolved.",
+    "solver": "env.adversarial_critic_gate",
+    "backend": "windows-native",
+    "margin": -2.0,
+    "confidence_note": "Fresh independent read-only subagent review required before Gate-1 hardware spend (0 open CRITICAL allowed).",
+    "elapsed_s": 0.008,
+    "cache_key": "76a67d1aea7f16a8",
+    "cached": false,
+    "timestamp_utc": "2026-12-17T09:40:15.778405+00:00",
+    "metrics": [
+      {
+        "name": "Open CRITICAL Defects",
+        "value": 2,
+        "unit": "",
+        "limit": "0",
+        "margin": -2.0,
+        "status": "FAIL"
+      },
+      {
+        "name": "Open MAJOR Defects",
+        "value": 3,
+        "unit": "",
+        "limit": "0",
+        "margin": null,
+        "status": "WARN"
+      },
+      {
+        "name": "Resolved / Waived",
+        "value": 40,
+        "unit": "",
+        "limit": null,
+        "margin": null,
+        "status": "PASS"
+      },
+      {
+        "name": "Independent Read-Only",
+        "value": "YES",
+        "unit": "",
+        "limit": "YES",
+        "margin": null,
+        "status": "PASS"
+      },
+      {
+        "name": "Ledger Freshness",
+        "value": "FRESH",
+        "unit": "",
+        "limit": "FRESH",
+        "margin": null,
+        "status": "PASS"
+      }
+    ],
+    "culprits": [
+      {
+        "entity": "CRIT-05 (manufacturing/sendcutsend/02_scs_ztruss_beam_dfm_report.json)",
+        "message": "[CRITICAL] SendCutSend Z-Truss beam (Qty 8) single tapered aerospace triangle cutout FAILS Gate S7 Table-2 non-circular window rule (6.92 mm < 13.97 mm, sendcutsend_order_ready=false) @ manufacturing/sendcutsend/02_scs_ztruss_beam_dfm_report.json; cad/build_v5_sheetmetal.py:190-225 | Evidence: OPEN in Rev 7.1 (awaiting explicit user decision to waive vs revert to round holes). Fresh SendCutSend DFM reports (all 7 refreshed 2026-12-16 06:43:16..06:44:41, strictly after all .step/.sc builds, and 02_scs_ztruss_beam.stl parity confirmed at 16,207.7 vs 16,205.5 mm\u00b3) confirm 6/7 SCS parts are ORDER-READY: YES (bed_spider, corner_flex_tab, frame_tie_plate, motor_shim, thermal_ring = PASS_WITH_WARNINGS [flat parts]; root_bracket = PASS 9/9), while 02_scs_ztruss_beam_dfm_report.json remains verdict='FAIL', sendcutsend_order_ready=false, counts={CRIT:0, FAIL:1, WARN:0, PASS:8} because the tapered triangle window sits 6.92-6.93 mm from bend lines (passing physical 5.994 mm Half-Die width, but failing SendCutSend Table-2 non-circular window minimum 13.97 mm).",
+        "severity": "FAIL",
+        "location_xyz_mm": null,
+        "suggested_fix": "Either revert 02_scs_ztruss_beam.sc web lightening to Gate-S7 compliant round holes (\u00d8 <= 13.2 mm) for 7/7 automated ORDER-READY: YES, OR confirm with SendCutSend engineering and record explicit human approval (WAIVED_BY_HUMAN) accepting bend-zone distortion risk.",
+        "contribution_pct": null
+      },
+      {
+        "entity": "NEW-MAJ-02 (fea/fast_voxel_results/fea_voxel_rev71_5g.json)",
+        "message": "[MAJOR] Extreme 5.0G sprint nozzle-tip deflection regressed +11.1% to 0.0651 mm (> 0.050 mm), total bolt-preload vm_p99 is 41.02 MPa, and CalculiX case 2 / voxel modal still simplify hanging 82 g inertia @ fea/fast_voxel_results/fea_voxel_rev71_5g.json:9-19; fea/run_fast_toolhead_fea.py:96,294-297; fea/run_v51_fea.py:37,96-108 | Evidence: OPEN in Rev 7.1 (non-blocking for locked 2.04G spec, tracked for high-G sprint headroom & solver fidelity). While locked 2.0G spec PASSES cleanly (0.02832 mm <= 0.050 mm), widening the Z=113 mm CPAP throat reduced crown bending stiffness: (1) 2.0G u_tip rose +14.7% (0.02469 -> 0.02832 mm) and extreme 5.0G peak sprint (fea_voxel_rev71_5g.json, F=5.739 N, M=102.55 N*mm) rose +11.1% from 0.05864 -> 0.06512 mm (> 0.050 mm, u_tip_pass=false, ceiling_tilt=0.0365 deg); (2) total preload+operating stress reports sigma_vm_p99=41.02 MPa (sigma_vm_max=115.5 MPa at Hex8 bolt patches), which gives SF=2.07x vs 85 MPa yield in run_fast_toolhead_fea.py:96 but 1.83x (< 2.0) vs the 75 MPa PPA-CF yield used in run_v51_fea.py:37 (material yield mismatch across scripts); (3) CalculiX case 2 (run_v51_fea.py:96-108) still tests bare single-body Lower Deck without Upper Deck/dowels or hanging 82 g hotend mass, and voxel modal eigsh (run_fast_toolhead_fea.py:295-297, f1=267.17 Hz) lumps the 82 g mass directly onto the ceiling mount nodes without the 23 mm hanging CG lever-arm rotational inertia (Rayleigh check from static 1G sway still estimates f1_loaded ~150+ Hz >> 100 Hz).",
+        "severity": "WARN",
+        "location_xyz_mm": null,
+        "suggested_fix": "Sync PPA-CF yield_MPa consistently across run_v51_fea.py and run_fast_toolhead_fea.py; verify whether 41 MPa preload p99 is a mesh-refined bolt-washer artifact or warrants washer/insert boss thickening; add a rigid remote mass element at p_hang_cg for exact coupled modal f1; if 5.0G sprint <= 0.050 mm is desired beyond the locked 2.04G spec, stiffen the Z=100..114 crown bridge.",
+        "contribution_pct": null
+      },
+      {
+        "entity": "V75-CRIT-10 (manufacturing/sendcutsend/02_scs_ztruss_beam_dfm_report.json)",
+        "message": "[CRITICAL] CRIT-05 STILL OPEN: 02_scs_ztruss_beam FAILS SendCutSend Gate S7 (6.92 < 13.97 mm) pending user waiver vs round holes (STL staleness resolved) @ manufacturing/sendcutsend/02_scs_ztruss_beam_dfm_report.json; manufacturing/stl/02_scs_ztruss_beam.stl | Evidence: OPEN (human-decision gate only; STL parity fixed in Rev 7.5). Fresh manufacturing/stl/02_scs_ztruss_beam.stl matches the 6-hole Rev 7.5 beam (WT=True). Gate S7 Table-2 non-circular window rule (6.92 < 13.97 mm, passing physical 5.994 mm Half-Die) remains honestly OPEN awaiting user decision (waive vs revert to round holes).",
+        "severity": "FAIL",
+        "location_xyz_mm": null,
+        "suggested_fix": "User decision: waive CRIT-05 as WAIVED_BY_HUMAN or revert 02_scs_ztruss_beam cutout to Gate-S7 round holes.",
+        "contribution_pct": null
+      },
+      {
+        "entity": "V75-MAJ-04 (fea/v75_diag_spider_test/v75_production_spider_fea.json)",
+        "message": "[MAJOR] Top Spider FEA twin overstates hub volume +11.1% & tower mass 1.74x, ties 36 joints on single nodes, exceeds 0.1% equilibrium (0.25-0.68%), and docstrings cite 84.06 vs 78.51 Hz @ fea/v75_diag_spider_test/v75_production_spider_fea.json; cad/build_v5_frame.py:502,504,600,688 | Evidence: OPEN (non-blocking Tier-2 FEA tie-patch mesh refinement backlog). fea_prod_cutout_hub V=+11.1% vs STL, 36 joints had slave_nodes=1, equilibrium 0.25-0.68%; production stiffness gain (+32% 3-PC / +27.6% 4-PC) is already large-margin and docstrings in PROJECT_STATE.md/Walkthrough report honest 65.90/78.51 Hz.",
+        "severity": "WARN",
+        "location_xyz_mm": null,
+        "suggested_fix": "Refine FEA tie patch mesh density (slave_nodes >= 4-8, F_err <= 0.1%) in future Tier-2 sweep.",
+        "contribution_pct": null
+      },
+      {
+        "entity": "V75-MAJ-08 (fea/run_fast_toolhead_fea.py)",
+        "message": "[MAJOR] NEW-MAJ-02 STILL OPEN: 5.0G sprint tip deflection (0.0651 > 0.050), 75 vs 85 MPa PPA-CF yield mismatch, and lumped 82 g mass BC untouched @ fea/run_fast_toolhead_fea.py:96,294-297; fea/run_v51_fea.py:37 | Evidence: OPEN (non-blocking Tier-2 sprint headroom backlog; locked 2.04G spec PASSES at 0.02832 mm <= 0.050 mm).",
+        "severity": "WARN",
+        "location_xyz_mm": null,
+        "suggested_fix": "Sync PPA-CF yield_MPa consistently across scripts (85 MPa Bambu PPA-CF datasheet) in future Tier-2 sweep.",
+        "contribution_pct": null
+      }
+    ],
+    "artifacts": [
+      {
+        "label": "Adversarial Critic Ledger JSON",
+        "path": "C:\\Engineering\\Quadrinator\\reports\\adversarial_critic_ledger.json",
+        "kind": "json"
+      }
+    ],
+    "raw": {
+      "ledger_path": "C:\\Engineering\\Quadrinator\\reports\\adversarial_critic_ledger.json",
+      "reviewer_mode": "independent_read_only_subagent",
+      "stale": false,
+      "open_critical": 2,
+      "open_major": 3,
+      "open_minor": 6,
+      "resolved": 40
     }
   },
   {
@@ -83,24 +199,24 @@
     "title": "Artifact Provenance, Freshness & CAD/KiCad Cross-Verification",
     "discipline": "assembly",
     "tier": 1,
-    "status": "PASS",
-    "summary": "Audited 0 ingested report(s) (0 stale, 0 critical), 0 cross-domain physics parity checks (0 mismatch), 0 direct CAD/KiCad ground-truth checks (0 issue), 0 hidden KiCad waiver(s).",
+    "status": "FAIL",
+    "summary": "Audited 10 ingested report(s) (10 stale, 9 critical), 0 cross-domain physics parity checks (0 mismatch), 1 direct CAD/KiCad ground-truth checks (0 issue), 0 hidden KiCad waiver(s).",
     "solver": "env.integrity_audit",
     "backend": "windows-native",
-    "margin": 1.0,
+    "margin": -9.0,
     "confidence_note": "Verifies reports are fresher than CAD/KiCad source edits and cross-checks system.yaml against real CAD bodies & placed KiCad symbols.",
-    "elapsed_s": 2.792,
-    "cache_key": "be311e8aa1ac2129",
+    "elapsed_s": 7.328,
+    "cache_key": "15c46316f8f5c602",
     "cached": false,
-    "timestamp_utc": "2026-12-13T21:13:56.844403+00:00",
+    "timestamp_utc": "2026-12-17T09:40:23.119006+00:00",
     "metrics": [
       {
         "name": "Stale Critical Reports",
-        "value": 0,
+        "value": 9,
         "unit": "",
         "limit": "0",
-        "margin": 1.0,
-        "status": "PASS"
+        "margin": -9.0,
+        "status": "FAIL"
       },
       {
         "name": "Cross-Domain Parity Checks",
@@ -112,7 +228,7 @@
       },
       {
         "name": "Direct CAD/KiCad Ground-Truth",
-        "value": "0/0",
+        "value": "1/1",
         "unit": "",
         "limit": "100%",
         "margin": null,
@@ -135,78 +251,169 @@
         "status": "PASS"
       }
     ],
-    "culprits": [],
+    "culprits": [
+      {
+        "entity": "StaleSendCutSend:02_scs_bed_spider_dfm_report.json",
+        "message": "STALE SENDCUTSEND DFM REPORT: `02_scs_bed_spider_dfm_report.json` predates `02_scs_frame_tie_plate_5052_0080in.step` by 55.1 min!",
+        "severity": "FAIL",
+        "location_xyz_mm": null,
+        "suggested_fix": "Re-run `agcad-sheetmetal` on `02_scs_frame_tie_plate_5052_0080in.step`.",
+        "contribution_pct": null
+      },
+      {
+        "entity": "StaleSendCutSend:02_scs_corner_flex_tab_dfm_report.json",
+        "message": "STALE SENDCUTSEND DFM REPORT: `02_scs_corner_flex_tab_dfm_report.json` predates `02_scs_frame_tie_plate_5052_0080in.step` by 55.2 min!",
+        "severity": "FAIL",
+        "location_xyz_mm": null,
+        "suggested_fix": "Re-run `agcad-sheetmetal` on `02_scs_frame_tie_plate_5052_0080in.step`.",
+        "contribution_pct": null
+      },
+      {
+        "entity": "StaleSendCutSend:02_scs_frame_tie_plate_dfm_report.json",
+        "message": "STALE SENDCUTSEND DFM REPORT: `02_scs_frame_tie_plate_dfm_report.json` predates `02_scs_frame_tie_plate_5052_0080in.step` by 55.1 min!",
+        "severity": "FAIL",
+        "location_xyz_mm": null,
+        "suggested_fix": "Re-run `agcad-sheetmetal` on `02_scs_frame_tie_plate_5052_0080in.step`.",
+        "contribution_pct": null
+      },
+      {
+        "entity": "StaleSendCutSend:02_scs_motor_shim_dfm_report.json",
+        "message": "STALE SENDCUTSEND DFM REPORT: `02_scs_motor_shim_dfm_report.json` predates `02_scs_frame_tie_plate_5052_0080in.step` by 55.2 min!",
+        "severity": "FAIL",
+        "location_xyz_mm": null,
+        "suggested_fix": "Re-run `agcad-sheetmetal` on `02_scs_frame_tie_plate_5052_0080in.step`.",
+        "contribution_pct": null
+      },
+      {
+        "entity": "StaleSendCutSend:02_scs_root_bracket_dfm_report.json",
+        "message": "STALE SENDCUTSEND DFM REPORT: `02_scs_root_bracket_dfm_report.json` predates `02_scs_frame_tie_plate_5052_0080in.step` by 55.3 min!",
+        "severity": "FAIL",
+        "location_xyz_mm": null,
+        "suggested_fix": "Re-run `agcad-sheetmetal` on `02_scs_frame_tie_plate_5052_0080in.step`.",
+        "contribution_pct": null
+      },
+      {
+        "entity": "StaleSendCutSend:02_scs_thermal_ring_dfm_report.json",
+        "message": "STALE SENDCUTSEND DFM REPORT: `02_scs_thermal_ring_dfm_report.json` predates `02_scs_frame_tie_plate_5052_0080in.step` by 55.3 min!",
+        "severity": "FAIL",
+        "location_xyz_mm": null,
+        "suggested_fix": "Re-run `agcad-sheetmetal` on `02_scs_frame_tie_plate_5052_0080in.step`.",
+        "contribution_pct": null
+      },
+      {
+        "entity": "StaleSendCutSend:02_scs_ztruss_beam_dfm_report.json",
+        "message": "STALE SENDCUTSEND DFM REPORT: `02_scs_ztruss_beam_dfm_report.json` predates `02_scs_frame_tie_plate_5052_0080in.step` by 55.4 min!",
+        "severity": "FAIL",
+        "location_xyz_mm": null,
+        "suggested_fix": "Re-run `agcad-sheetmetal` on `02_scs_frame_tie_plate_5052_0080in.step`.",
+        "contribution_pct": null
+      },
+      {
+        "entity": "StaleCFD:cfd_v51_summary.json",
+        "message": "STALE CFD SUMMARY: `cfd_v51_summary.json` predates CAD `asm_quad_corner_module.sc` by 21.4 hr!",
+        "severity": "FAIL",
+        "location_xyz_mm": null,
+        "suggested_fix": "Re-run OpenFOAM CFD on the latest exported CAD geometry.",
+        "contribution_pct": null
+      },
+      {
+        "entity": "StaleFEA:fea_v51_summary.json",
+        "message": "STALE FEA SUMMARY: `fea_v51_summary.json` predates CAD `asm_quad_corner_module.sc` by 21.3 hr!",
+        "severity": "FAIL",
+        "location_xyz_mm": null,
+        "suggested_fix": "Re-run FEA on the current CAD geometry.",
+        "contribution_pct": null
+      }
+    ],
     "artifacts": [
       {
         "label": "Anti-Cheat Provenance & Parity Dashboard",
-        "path": "C:\\Users\\RYAN-PERSONAL\\Engineering\\Quadrinator\\reports\\env_dossier\\integrity_provenance_audit.png",
+        "path": "C:\\Engineering\\Quadrinator\\reports\\env_dossier\\integrity_provenance_audit.png",
         "kind": "image"
       }
     ],
     "raw": {
       "pillars": {
-        "CAD Provenance": "PASS",
+        "CAD Provenance": "FAIL",
         "EDA Provenance": "PASS",
         "Physics Parity": "PASS",
         "CAD/KiCad Truth": "PASS"
       },
-      "stale_reports": [],
+      "stale_reports": [
+        {
+          "report": "sendcutsend:02_scs_bed_spider_dfm_report.json",
+          "file": "02_scs_bed_spider_dfm_report.json",
+          "newer_source": "02_scs_frame_tie_plate_5052_0080in.step",
+          "lag_s": 3304.4,
+          "severity": "FAIL"
+        },
+        {
+          "report": "sendcutsend:02_scs_corner_flex_tab_dfm_report.json",
+          "file": "02_scs_corner_flex_tab_dfm_report.json",
+          "newer_source": "02_scs_frame_tie_plate_5052_0080in.step",
+          "lag_s": 3311.3,
+          "severity": "FAIL"
+        },
+        {
+          "report": "sendcutsend:02_scs_frame_tie_plate_dfm_report.json",
+          "file": "02_scs_frame_tie_plate_dfm_report.json",
+          "newer_source": "02_scs_frame_tie_plate_5052_0080in.step",
+          "lag_s": 3307.7,
+          "severity": "FAIL"
+        },
+        {
+          "report": "sendcutsend:02_scs_motor_shim_dfm_report.json",
+          "file": "02_scs_motor_shim_dfm_report.json",
+          "newer_source": "02_scs_frame_tie_plate_5052_0080in.step",
+          "lag_s": 3314.3,
+          "severity": "FAIL"
+        },
+        {
+          "report": "sendcutsend:02_scs_root_bracket_dfm_report.json",
+          "file": "02_scs_root_bracket_dfm_report.json",
+          "newer_source": "02_scs_frame_tie_plate_5052_0080in.step",
+          "lag_s": 3320.0,
+          "severity": "FAIL"
+        },
+        {
+          "report": "sendcutsend:02_scs_thermal_ring_dfm_report.json",
+          "file": "02_scs_thermal_ring_dfm_report.json",
+          "newer_source": "02_scs_frame_tie_plate_5052_0080in.step",
+          "lag_s": 3317.0,
+          "severity": "FAIL"
+        },
+        {
+          "report": "sendcutsend:02_scs_ztruss_beam_dfm_report.json",
+          "file": "02_scs_ztruss_beam_dfm_report.json",
+          "newer_source": "02_scs_frame_tie_plate_5052_0080in.step",
+          "lag_s": 3324.0,
+          "severity": "FAIL"
+        },
+        {
+          "report": "cfd:cfd_v51_summary.json",
+          "file": "cfd_v51_summary.json",
+          "newer_source": "asm_quad_corner_module.sc",
+          "lag_s": 77058.5,
+          "severity": "FAIL"
+        },
+        {
+          "report": "checkMesh:case_v51_cad_hose",
+          "file": "log.checkMesh",
+          "newer_source": "asm_quad_corner_module.sc",
+          "lag_s": 77365.9,
+          "severity": "WARN"
+        },
+        {
+          "report": "fea:fea_v51_summary.json",
+          "file": "fea_v51_summary.json",
+          "newer_source": "asm_quad_corner_module.sc",
+          "lag_s": 76806.1,
+          "severity": "FAIL"
+        }
+      ],
       "excluded_eda_waivers": 0,
       "kicad_placed_count": 0
     }
-  },
-  {
-    "check_id": "mech.sketch_hygiene",
-    "title": "Sketch Hygiene (0 Fix / 0 DOF / 0 Custom Planes)",
-    "discipline": "dfm",
-    "tier": 1,
-    "status": "PASS",
-    "summary": "Audited 270 sketches across 12 part files (Fix=0, DOF!=0=0, custom_planes=0).",
-    "solver": "cad_adapters.solidcraft.sketch_audit",
-    "backend": "windows-native",
-    "margin": 1.0,
-    "confidence_note": "",
-    "elapsed_s": 22.967,
-    "cache_key": "7044c774328ceaf1",
-    "cached": false,
-    "timestamp_utc": "2026-12-13T21:14:19.820672+00:00",
-    "metrics": [
-      {
-        "name": "Sketches Audited",
-        "value": 270,
-        "unit": "",
-        "limit": null,
-        "margin": null,
-        "status": "PASS"
-      },
-      {
-        "name": "Hidden Fix Points",
-        "value": 0,
-        "unit": "",
-        "limit": "0",
-        "margin": 1.0,
-        "status": "PASS"
-      },
-      {
-        "name": "Non-Zero DOF Sketches",
-        "value": 0,
-        "unit": "",
-        "limit": "0",
-        "margin": 1.0,
-        "status": "PASS"
-      },
-      {
-        "name": "Floating Custom Planes",
-        "value": 0,
-        "unit": "",
-        "limit": "0",
-        "margin": 1.0,
-        "status": "PASS"
-      }
-    ],
-    "culprits": [],
-    "artifacts": [],
-    "raw": {}
   },
   {
     "check_id": "mech.retention_graph",
@@ -214,27 +421,27 @@
     "discipline": "assembly",
     "tier": 1,
     "status": "WARN",
-    "summary": "Audited 64 structural bodies (64/64 grounded, 0 detached), 151 fasteners & 72 joint links: 0 FAIL, 69 WARN; declared joints proof: 21/21 PASS (0 FAIL).",
+    "summary": "Audited 77 structural bodies (77/77 grounded, 0 detached), 185 fasteners & 89 joint links: 0 FAIL, 80 WARN; declared joints proof: 34/34 PASS (0 FAIL).",
     "solver": "cad_adapters.solidcraft.retention_audit + retention_joint_proof",
     "backend": "windows-native",
     "margin": -1.0,
     "confidence_note": "",
-    "elapsed_s": 58.104,
-    "cache_key": "7044c774328ceaf1",
+    "elapsed_s": 115.323,
+    "cache_key": "22e863a6c4499e93",
     "cached": false,
-    "timestamp_utc": "2026-12-13T21:15:53.058316+00:00",
+    "timestamp_utc": "2026-12-17T09:42:18.453560+00:00",
     "metrics": [
       {
         "name": "Structural Bodies Grounded",
-        "value": "64/64",
+        "value": "77/77",
         "unit": "",
-        "limit": "64/64",
+        "limit": "77/77",
         "margin": 1.0,
         "status": "PASS"
       },
       {
         "name": "Fasteners Audited",
-        "value": 151,
+        "value": 185,
         "unit": "",
         "limit": null,
         "margin": null,
@@ -242,7 +449,7 @@
       },
       {
         "name": "Verified Joint Links",
-        "value": 72,
+        "value": 89,
         "unit": "",
         "limit": null,
         "margin": null,
@@ -258,7 +465,7 @@
       },
       {
         "name": "Warnings",
-        "value": 69,
+        "value": 80,
         "unit": "",
         "limit": "0",
         "margin": 0.0,
@@ -266,65 +473,17 @@
       },
       {
         "name": "Declared Joints B-Rep Proof",
-        "value": "21/21 OK",
+        "value": "34/34 OK",
         "unit": "",
-        "limit": "21/21 backed",
+        "limit": "34/34 backed",
         "margin": 1.0,
         "status": "PASS"
       }
     ],
     "culprits": [
       {
-        "entity": "Pin_IdlerX",
-        "message": "Fastener `Pin_IdlerX` head bearing ring only 0% supported (0/12 probes) at (14.0, 205.5, 73.3) \u2014 check counterbore breach or edge overhang!",
-        "severity": "WARN",
-        "location_xyz_mm": null,
-        "suggested_fix": null,
-        "contribution_pct": null
-      },
-      {
-        "entity": "Pin_IdlerY",
-        "message": "Fastener `Pin_IdlerY` head bearing ring only 0% supported (0/12 probes) at (205.5, 14.0, 180.3) \u2014 check counterbore breach or edge overhang!",
-        "severity": "WARN",
-        "location_xyz_mm": null,
-        "suggested_fix": null,
-        "contribution_pct": null
-      },
-      {
         "entity": "Q1_Frame_Base",
-        "message": "Unoccupied concave bore \u00d88.3mm (len 4.2mm) on `Q1_Frame_Base` at (255.5, 2.1, -40.0) \u2014 no screw, insert, cable, COTS part, or declared function!",
-        "severity": "WARN",
-        "location_xyz_mm": null,
-        "suggested_fix": null,
-        "contribution_pct": null
-      },
-      {
-        "entity": "Q1_Frame_Base",
-        "message": "Unoccupied concave bore \u00d84.4mm (len 3.0mm) on `Q1_Frame_Base` at (224.0, 224.0, -77.5) \u2014 no screw, insert, cable, COTS part, or declared function!",
-        "severity": "WARN",
-        "location_xyz_mm": null,
-        "suggested_fix": null,
-        "contribution_pct": null
-      },
-      {
-        "entity": "Q1_Frame_Base",
-        "message": "Unoccupied concave bore \u00d86.9mm (len 9.5mm) on `Q1_Frame_Base` at (8.0, 141.0, -33.2) \u2014 no screw, insert, cable, COTS part, or declared function!",
-        "severity": "WARN",
-        "location_xyz_mm": null,
-        "suggested_fix": null,
-        "contribution_pct": null
-      },
-      {
-        "entity": "Q1_Frame_Base",
-        "message": "Unoccupied concave bore \u00d85.6mm (len 6.0mm) on `Q1_Frame_Base` at (132.0, 153.0, -79.0) \u2014 no screw, insert, cable, COTS part, or declared function!",
-        "severity": "WARN",
-        "location_xyz_mm": null,
-        "suggested_fix": null,
-        "contribution_pct": null
-      },
-      {
-        "entity": "Q1_Frame_Base",
-        "message": "Unoccupied concave bore \u00d85.4mm (len 14.0mm) on `Q1_Frame_Base` at (7.0, 255.5, -60.0) \u2014 no screw, insert, cable, COTS part, or declared function!",
+        "message": "Unoccupied concave bore \u00d85.4mm (len 14.0mm) on `Q1_Frame_Base` at (7.0, 255.5, 22.0) \u2014 no screw, insert, cable, COTS part, or declared function!",
         "severity": "WARN",
         "location_xyz_mm": null,
         "suggested_fix": null,
@@ -340,7 +499,23 @@
       },
       {
         "entity": "Q1_Frame_Base",
-        "message": "Unoccupied concave bore \u00d85.4mm (len 14.0mm) on `Q1_Frame_Base` at (7.0, 255.5, 22.0) \u2014 no screw, insert, cable, COTS part, or declared function!",
+        "message": "Unoccupied concave bore \u00d85.4mm (len 14.0mm) on `Q1_Frame_Base` at (7.0, 255.5, -60.0) \u2014 no screw, insert, cable, COTS part, or declared function!",
+        "severity": "WARN",
+        "location_xyz_mm": null,
+        "suggested_fix": null,
+        "contribution_pct": null
+      },
+      {
+        "entity": "Q1_Frame_Base",
+        "message": "Unoccupied concave bore \u00d85.4mm (len 14.0mm) on `Q1_Frame_Base` at (255.5, 7.0, 22.0) \u2014 no screw, insert, cable, COTS part, or declared function!",
+        "severity": "WARN",
+        "location_xyz_mm": null,
+        "suggested_fix": null,
+        "contribution_pct": null
+      },
+      {
+        "entity": "Q1_Frame_Base",
+        "message": "Unoccupied concave bore \u00d85.4mm (len 14.0mm) on `Q1_Frame_Base` at (255.5, 7.0, -20.0) \u2014 no screw, insert, cable, COTS part, or declared function!",
         "severity": "WARN",
         "location_xyz_mm": null,
         "suggested_fix": null,
@@ -353,24 +528,111 @@
         "location_xyz_mm": null,
         "suggested_fix": null,
         "contribution_pct": null
+      },
+      {
+        "entity": "Q1_Frame_Base",
+        "message": "Unoccupied concave bore \u00d88.3mm (len 4.2mm) on `Q1_Frame_Base` at (255.5, 2.1, -40.0) \u2014 no screw, insert, cable, COTS part, or declared function!",
+        "severity": "WARN",
+        "location_xyz_mm": null,
+        "suggested_fix": null,
+        "contribution_pct": null
+      },
+      {
+        "entity": "Q1_Frame_Base",
+        "message": "Unoccupied concave bore \u00d85.6mm (len 6.0mm) on `Q1_Frame_Base` at (153.0, 132.0, -111.0) \u2014 no screw, insert, cable, COTS part, or declared function!",
+        "severity": "WARN",
+        "location_xyz_mm": null,
+        "suggested_fix": null,
+        "contribution_pct": null
+      },
+      {
+        "entity": "Q1_Frame_Base",
+        "message": "Unoccupied concave bore \u00d85.6mm (len 6.0mm) on `Q1_Frame_Base` at (132.0, 153.0, -111.0) \u2014 no screw, insert, cable, COTS part, or declared function!",
+        "severity": "WARN",
+        "location_xyz_mm": null,
+        "suggested_fix": null,
+        "contribution_pct": null
+      },
+      {
+        "entity": "Q1_Frame_Base",
+        "message": "Unoccupied concave bore \u00d84.4mm (len 3.0mm) on `Q1_Frame_Base` at (224.0, 224.0, -109.5) \u2014 no screw, insert, cable, COTS part, or declared function!",
+        "severity": "WARN",
+        "location_xyz_mm": null,
+        "suggested_fix": null,
+        "contribution_pct": null
       }
     ],
     "artifacts": [],
     "raw": {
       "declared_joint_audit": {
-        "total_declared_joints": 21,
-        "passed": 21,
+        "total_declared_joints": 34,
+        "passed": 34,
         "failed": 0,
         "warned": 0,
         "meshes_verified": true,
         "pass": true,
         "joints": [
           {
-            "a": "Q1_BowdenExtBody",
-            "b": "Q1_Bowden_PTFEBoss",
+            "a": "BMG_Body",
+            "b": "BMG_PC4_M10",
             "mechanism": "factory_thread",
             "force_source": "Coaxial Thread / Seal (`factory_thread`)",
-            "proof_summary": "gap=0.00 mm (<=1.0 mm) | coaxial overlap=1.0 mm (0.11\u00d7\u00d8)",
+            "proof_summary": "gap=0.05 mm (<=1.0 mm) | coaxial overlap=0.0 mm (0.00\u00d7\u00d8)",
+            "status": "PASS",
+            "code": "VERIFIED",
+            "locked": false,
+            "note": ""
+          },
+          {
+            "a": "Crossing_Upper_Deck",
+            "b": "TH_PC4_M10",
+            "mechanism": "factory_thread",
+            "force_source": "Coaxial Thread / Seal (`factory_thread`)",
+            "proof_summary": "gap=0.03 mm (<=1.0 mm) | coaxial overlap=11.8 mm (1.09\u00d7\u00d8)",
+            "status": "PASS",
+            "code": "VERIFIED",
+            "locked": false,
+            "note": ""
+          },
+          {
+            "a": "Crossing_Lower_Deck",
+            "b": "Dowel_CrossShear_0",
+            "mechanism": "captive_bearing_stack",
+            "force_source": "B-Rep 6-Dir Escape Proof (`captive_bearing_stack`)",
+            "proof_summary": "Captured on Z-axis (6/6 dirs blocked; hits={'+Z': 19, '-Z': 19})",
+            "status": "PASS",
+            "code": "VERIFIED",
+            "locked": false,
+            "note": ""
+          },
+          {
+            "a": "Crossing_Lower_Deck",
+            "b": "Dowel_CrossShear_1",
+            "mechanism": "captive_bearing_stack",
+            "force_source": "B-Rep 6-Dir Escape Proof (`captive_bearing_stack`)",
+            "proof_summary": "Captured on X-axis (6/6 dirs blocked; hits={'+X': 18, '-X': 18})",
+            "status": "PASS",
+            "code": "VERIFIED",
+            "locked": false,
+            "note": ""
+          },
+          {
+            "a": "Q1_Leadscrew_N",
+            "b": "Q1_ZCollar_N",
+            "mechanism": "factory_thread",
+            "force_source": "Coaxial Thread / Seal (`factory_thread`)",
+            "proof_summary": "gap=0.07 mm (<=1.0 mm) | coaxial overlap=8.0 mm (0.50\u00d7\u00d8)",
+            "status": "PASS",
+            "code": "VERIFIED",
+            "locked": false,
+            "note": ""
+          },
+          {
+            "a": "Q1_Leadscrew_E",
+            "b": "Q1_ZCollar_E",
+            "mechanism": "factory_thread",
+            "force_source": "Coaxial Thread / Seal (`factory_thread`)",
+            "proof_summary": "gap=0.07 mm (<=1.0 mm) | coaxial overlap=8.0 mm (0.50\u00d7\u00d8)",
             "status": "PASS",
             "code": "VERIFIED",
             "locked": false,
@@ -458,7 +720,7 @@
             "b": "NEMA17_Shaft",
             "mechanism": "factory_seal",
             "force_source": "Coaxial Thread / Seal (`factory_seal`)",
-            "proof_summary": "gap=0.00 mm (<=1.0 mm) | coaxial overlap=9.2 mm (1.84\u00d7\u00d8)",
+            "proof_summary": "gap=0.19 mm (<=1.0 mm) | coaxial overlap=9.2 mm (1.84\u00d7\u00d8)",
             "status": "PASS",
             "code": "VERIFIED",
             "locked": false,
@@ -469,7 +731,7 @@
             "b": "NEMA17_Shaft (2)",
             "mechanism": "factory_seal",
             "force_source": "Coaxial Thread / Seal (`factory_seal`)",
-            "proof_summary": "gap=0.00 mm (<=1.0 mm) | coaxial overlap=9.2 mm (1.84\u00d7\u00d8)",
+            "proof_summary": "gap=0.19 mm (<=1.0 mm) | coaxial overlap=9.2 mm (1.84\u00d7\u00d8)",
             "status": "PASS",
             "code": "VERIFIED",
             "locked": false,
@@ -480,7 +742,7 @@
             "b": "NEMA17_Shaft (3)",
             "mechanism": "factory_seal",
             "force_source": "Coaxial Thread / Seal (`factory_seal`)",
-            "proof_summary": "gap=0.00 mm (<=1.0 mm) | coaxial overlap=9.2 mm (1.84\u00d7\u00d8)",
+            "proof_summary": "gap=0.19 mm (<=1.0 mm) | coaxial overlap=9.2 mm (1.84\u00d7\u00d8)",
             "status": "PASS",
             "code": "VERIFIED",
             "locked": false,
@@ -491,7 +753,7 @@
             "b": "NEMA17_Shaft (4)",
             "mechanism": "factory_seal",
             "force_source": "Coaxial Thread / Seal (`factory_seal`)",
-            "proof_summary": "gap=0.00 mm (<=1.0 mm) | coaxial overlap=9.2 mm (1.84\u00d7\u00d8)",
+            "proof_summary": "gap=0.19 mm (<=1.0 mm) | coaxial overlap=9.2 mm (1.84\u00d7\u00d8)",
             "status": "PASS",
             "code": "VERIFIED",
             "locked": false,
@@ -502,7 +764,7 @@
             "b": "NEMA17_Shaft (5)",
             "mechanism": "factory_seal",
             "force_source": "Coaxial Thread / Seal (`factory_seal`)",
-            "proof_summary": "gap=0.00 mm (<=1.0 mm) | coaxial overlap=9.2 mm (1.84\u00d7\u00d8)",
+            "proof_summary": "gap=0.19 mm (<=1.0 mm) | coaxial overlap=9.2 mm (1.84\u00d7\u00d8)",
             "status": "PASS",
             "code": "VERIFIED",
             "locked": false,
@@ -513,7 +775,7 @@
             "b": "Q1_JawCoupler_N",
             "mechanism": "factory_thread",
             "force_source": "Coaxial Thread / Seal (`factory_thread`)",
-            "proof_summary": "gap=0.07 mm (<=1.0 mm) | coaxial overlap=12.9 mm (0.68\u00d7\u00d8)",
+            "proof_summary": "gap=0.07 mm (<=1.0 mm) | coaxial overlap=9.4 mm (0.49\u00d7\u00d8)",
             "status": "PASS",
             "code": "VERIFIED",
             "locked": false,
@@ -524,18 +786,62 @@
             "b": "Q1_JawSpider_N",
             "mechanism": "factory_seal",
             "force_source": "Coaxial Thread / Seal (`factory_seal`)",
-            "proof_summary": "gap=0.00 mm (<=1.0 mm) | coaxial overlap=6.0 mm (0.31\u00d7\u00d8)",
+            "proof_summary": "gap=0.10 mm (<=1.0 mm) | coaxial overlap=0.0 mm (0.00\u00d7\u00d8)",
             "status": "PASS",
             "code": "VERIFIED",
             "locked": false,
             "note": ""
           },
           {
-            "a": "Q1_JawCoupler_N",
+            "a": "Q1_JawSpider_N",
+            "b": "Q1_JawCoupler_N (2)",
+            "mechanism": "factory_seal",
+            "force_source": "Coaxial Thread / Seal (`factory_seal`)",
+            "proof_summary": "gap=0.10 mm (<=1.0 mm) | coaxial overlap=0.0 mm (0.00\u00d7\u00d8)",
+            "status": "PASS",
+            "code": "VERIFIED",
+            "locked": false,
+            "note": ""
+          },
+          {
+            "a": "Q1_JawCoupler_N (2)",
             "b": "Q1_Leadscrew_N",
             "mechanism": "factory_thread",
             "force_source": "Coaxial Thread / Seal (`factory_thread`)",
-            "proof_summary": "gap=0.08 mm (<=1.0 mm) | coaxial overlap=11.0 mm (1.38\u00d7\u00d8)",
+            "proof_summary": "gap=0.07 mm (<=1.0 mm) | coaxial overlap=9.3 mm (1.16\u00d7\u00d8)",
+            "status": "PASS",
+            "code": "VERIFIED",
+            "locked": false,
+            "note": ""
+          },
+          {
+            "a": "Q1_ZThrust_Cap",
+            "b": "Q1_ZBear608_N",
+            "mechanism": "captive_bearing_stack",
+            "force_source": "B-Rep 6-Dir Escape Proof (`captive_bearing_stack`)",
+            "proof_summary": "Captured on Z-axis (6/6 dirs blocked; hits={'+Z': 18, '-Z': 18})",
+            "status": "PASS",
+            "code": "VERIFIED",
+            "locked": false,
+            "note": ""
+          },
+          {
+            "a": "Q1_ZThrust_Cap",
+            "b": "Q1_ZThrustF8_N",
+            "mechanism": "captive_bearing_stack",
+            "force_source": "B-Rep 6-Dir Escape Proof (`captive_bearing_stack`)",
+            "proof_summary": "Captured on Z-axis (6/6 dirs blocked; hits={'+Z': 17, '-Z': 17})",
+            "status": "PASS",
+            "code": "VERIFIED",
+            "locked": false,
+            "note": ""
+          },
+          {
+            "a": "Q1_ZThrustF8_N",
+            "b": "Q1_ZCollar_N",
+            "mechanism": "captive_bearing_stack",
+            "force_source": "B-Rep 6-Dir Escape Proof (`captive_bearing_stack`)",
+            "proof_summary": "Captured on Z-axis (6/6 dirs blocked; hits={'+Z': 19, '-Z': 19})",
             "status": "PASS",
             "code": "VERIFIED",
             "locked": false,
@@ -546,7 +852,7 @@
             "b": "Q1_POMNut_N",
             "mechanism": "factory_thread",
             "force_source": "Coaxial Thread / Seal (`factory_thread`)",
-            "proof_summary": "gap=0.15 mm (<=1.0 mm) | coaxial overlap=15.0 mm (0.63\u00d7\u00d8)",
+            "proof_summary": "gap=0.15 mm (<=1.0 mm) | coaxial overlap=10.5 mm (0.46\u00d7\u00d8)",
             "status": "PASS",
             "code": "VERIFIED",
             "locked": false,
@@ -557,7 +863,7 @@
             "b": "Q1_JawCoupler_E",
             "mechanism": "factory_thread",
             "force_source": "Coaxial Thread / Seal (`factory_thread`)",
-            "proof_summary": "gap=0.07 mm (<=1.0 mm) | coaxial overlap=12.9 mm (0.68\u00d7\u00d8)",
+            "proof_summary": "gap=0.07 mm (<=1.0 mm) | coaxial overlap=9.4 mm (0.49\u00d7\u00d8)",
             "status": "PASS",
             "code": "VERIFIED",
             "locked": false,
@@ -568,18 +874,62 @@
             "b": "Q1_JawSpider_E",
             "mechanism": "factory_seal",
             "force_source": "Coaxial Thread / Seal (`factory_seal`)",
-            "proof_summary": "gap=0.00 mm (<=1.0 mm) | coaxial overlap=6.0 mm (0.31\u00d7\u00d8)",
+            "proof_summary": "gap=0.10 mm (<=1.0 mm) | coaxial overlap=0.0 mm (0.00\u00d7\u00d8)",
             "status": "PASS",
             "code": "VERIFIED",
             "locked": false,
             "note": ""
           },
           {
-            "a": "Q1_JawCoupler_E",
+            "a": "Q1_JawSpider_E",
+            "b": "Q1_JawCoupler_E (2)",
+            "mechanism": "factory_seal",
+            "force_source": "Coaxial Thread / Seal (`factory_seal`)",
+            "proof_summary": "gap=0.10 mm (<=1.0 mm) | coaxial overlap=0.0 mm (0.00\u00d7\u00d8)",
+            "status": "PASS",
+            "code": "VERIFIED",
+            "locked": false,
+            "note": ""
+          },
+          {
+            "a": "Q1_JawCoupler_E (2)",
             "b": "Q1_Leadscrew_E",
             "mechanism": "factory_thread",
             "force_source": "Coaxial Thread / Seal (`factory_thread`)",
-            "proof_summary": "gap=0.07 mm (<=1.0 mm) | coaxial overlap=11.0 mm (1.38\u00d7\u00d8)",
+            "proof_summary": "gap=0.07 mm (<=1.0 mm) | coaxial overlap=9.3 mm (1.16\u00d7\u00d8)",
+            "status": "PASS",
+            "code": "VERIFIED",
+            "locked": false,
+            "note": ""
+          },
+          {
+            "a": "Q1_ZThrust_Cap (2)",
+            "b": "Q1_ZBear608_E",
+            "mechanism": "captive_bearing_stack",
+            "force_source": "B-Rep 6-Dir Escape Proof (`captive_bearing_stack`)",
+            "proof_summary": "Captured on Z-axis (6/6 dirs blocked; hits={'+Z': 20, '-Z': 20})",
+            "status": "PASS",
+            "code": "VERIFIED",
+            "locked": false,
+            "note": ""
+          },
+          {
+            "a": "Q1_ZThrust_Cap (2)",
+            "b": "Q1_ZThrustF8_E",
+            "mechanism": "captive_bearing_stack",
+            "force_source": "B-Rep 6-Dir Escape Proof (`captive_bearing_stack`)",
+            "proof_summary": "Captured on Z-axis (6/6 dirs blocked; hits={'+Z': 19, '-Z': 19})",
+            "status": "PASS",
+            "code": "VERIFIED",
+            "locked": false,
+            "note": ""
+          },
+          {
+            "a": "Q1_ZThrustF8_E",
+            "b": "Q1_ZCollar_E",
+            "mechanism": "captive_bearing_stack",
+            "force_source": "B-Rep 6-Dir Escape Proof (`captive_bearing_stack`)",
+            "proof_summary": "Captured on Z-axis (6/6 dirs blocked; hits={'+Z': 20, '-Z': 20})",
             "status": "PASS",
             "code": "VERIFIED",
             "locked": false,
@@ -590,7 +940,7 @@
             "b": "Q1_POMNut_E",
             "mechanism": "factory_thread",
             "force_source": "Coaxial Thread / Seal (`factory_thread`)",
-            "proof_summary": "gap=0.15 mm (<=1.0 mm) | coaxial overlap=15.0 mm (0.62\u00d7\u00d8)",
+            "proof_summary": "gap=0.15 mm (<=1.0 mm) | coaxial overlap=10.7 mm (0.47\u00d7\u00d8)",
             "status": "PASS",
             "code": "VERIFIED",
             "locked": false,
@@ -605,20 +955,20 @@
     "title": "3D Thin-Wall, Knife-Edge & Sharp-Corner Audit",
     "discipline": "dfm",
     "tier": 1,
-    "status": "WARN",
-    "summary": "Audited 13 fabricated bodies via 3D ray-casting + mesh dihedral check (0 FAIL, 9 WARN): worst min_wall=1.59 mm, total acute knife-edges (<38\u00b0)=0.1 mm, major exposed sharp ridges=41227 mm.",
+    "status": "FAIL",
+    "summary": "Audited 28 fabricated bodies via 3D ray-casting + mesh dihedral check (8 FAIL, 18 WARN): worst min_wall=1.38 mm, total acute knife-edges (<38\u00b0)=4.6 mm, major exposed sharp ridges=70498 mm.",
     "solver": "solvers.thin_wall_audit",
     "backend": "windows-native",
-    "margin": 0.06,
-    "confidence_note": "Vectorized M\u00f6ller-Trumbore ray-cast (6000 pts/body) + tuned dihedral audit (<38\u00b0 hard, 38\u201355\u00b0 w/ thin wall; 11/13 bodies from incremental content-hash cache).",
-    "elapsed_s": 6.16,
-    "cache_key": "aa82b392a0c92a12",
+    "margin": -0.08,
+    "confidence_note": "Vectorized M\u00f6ller-Trumbore ray-cast (6000 pts/body) + tuned dihedral audit (<38\u00b0 hard, 38\u201355\u00b0 w/ thin wall; 19/28 bodies from incremental content-hash cache).",
+    "elapsed_s": 26.616,
+    "cache_key": "70186ff47b8f9c7f",
     "cached": false,
-    "timestamp_utc": "2026-12-13T21:15:59.232513+00:00",
+    "timestamp_utc": "2026-12-17T09:42:45.089181+00:00",
     "metrics": [
       {
         "name": "Bodies Audited",
-        "value": 13,
+        "value": 28,
         "unit": "",
         "limit": null,
         "margin": null,
@@ -626,23 +976,23 @@
       },
       {
         "name": "Worst Min Wall",
-        "value": "1.59 mm",
+        "value": "1.38 mm",
         "unit": "",
         "limit": ">= 1.5 mm",
-        "margin": 0.06,
-        "status": "WARN"
+        "margin": -0.08,
+        "status": "FAIL"
       },
       {
         "name": "Acute Knife-Edges",
-        "value": 0.1,
+        "value": 4.6,
         "unit": "mm",
         "limit": "<= 12 mm/part",
-        "margin": 0.99,
-        "status": "PASS"
+        "margin": 0.62,
+        "status": "WARN"
       },
       {
         "name": "Major Exposed Sharp Ridges",
-        "value": 41227.1,
+        "value": 70497.8,
         "unit": "mm",
         "limit": null,
         "margin": null,
@@ -650,7 +1000,7 @@
       },
       {
         "name": "FAIL / WARN Bodies",
-        "value": "0 / 9",
+        "value": "8 / 18",
         "unit": "",
         "limit": "0 FAIL",
         "margin": null,
@@ -659,8 +1009,72 @@
     ],
     "culprits": [
       {
+        "entity": "Q1_LGantry_Box",
+        "message": "unsupported_flat_ceiling=15824mm\u00b2 (n_z<-0.95 @ Z=71.0mm)",
+        "severity": "FAIL",
+        "location_xyz_mm": null,
+        "suggested_fix": "Thicken local wall to >= 2.0 mm, chamfer/split unsupported flat ceilings (45\u00b0 bridge or print-orientation flip), and add rolling fillets (R >= 1.5 mm).",
+        "contribution_pct": null
+      },
+      {
+        "entity": "Q1_Frame_Base",
+        "message": "unsupported_flat_ceiling=10252mm\u00b2 (n_z<-0.95 @ Z=-35.0mm)",
+        "severity": "FAIL",
+        "location_xyz_mm": null,
+        "suggested_fix": "Thicken local wall to >= 2.0 mm, chamfer/split unsupported flat ceilings (45\u00b0 bridge or print-orientation flip), and add rolling fillets (R >= 1.5 mm).",
+        "contribution_pct": null
+      },
+      {
+        "entity": "Q1_Corner_Tower",
+        "message": "unsupported_flat_ceiling=9292mm\u00b2 (n_z<-0.95 @ Z=363.0mm)",
+        "severity": "FAIL",
+        "location_xyz_mm": null,
+        "suggested_fix": "Thicken local wall to >= 2.0 mm, chamfer/split unsupported flat ceilings (45\u00b0 bridge or print-orientation flip), and add rolling fillets (R >= 1.5 mm).",
+        "contribution_pct": null
+      },
+      {
+        "entity": "Crown_Arch_Arm",
+        "message": "unsupported_flat_ceiling=10168mm\u00b2 (n_z<-0.95 @ Z=478.0mm)",
+        "severity": "FAIL",
+        "location_xyz_mm": null,
+        "suggested_fix": "Thicken local wall to >= 2.0 mm, chamfer/split unsupported flat ceilings (45\u00b0 bridge or print-orientation flip), and add rolling fillets (R >= 1.5 mm).",
+        "contribution_pct": null
+      },
+      {
+        "entity": "Crown_Mid_Arch",
+        "message": "unsupported_flat_ceiling=7417mm\u00b2 (n_z<-0.95 @ Z=478.0mm)",
+        "severity": "FAIL",
+        "location_xyz_mm": null,
+        "suggested_fix": "Thicken local wall to >= 2.0 mm, chamfer/split unsupported flat ceilings (45\u00b0 bridge or print-orientation flip), and add rolling fillets (R >= 1.5 mm).",
+        "contribution_pct": null
+      },
+      {
+        "entity": "Crown_Center_Hub",
+        "message": "unsupported_flat_ceiling=10001mm\u00b2 (n_z<-0.95 @ Z=496.0mm)",
+        "severity": "FAIL",
+        "location_xyz_mm": null,
+        "suggested_fix": "Thicken local wall to >= 2.0 mm, chamfer/split unsupported flat ceilings (45\u00b0 bridge or print-orientation flip), and add rolling fillets (R >= 1.5 mm).",
+        "contribution_pct": null
+      },
+      {
+        "entity": "Spool_Arm_QD",
+        "message": "min_wall=1.50mm (crit=0, fail=9 @ [13.0, 0.1, 38.0])",
+        "severity": "FAIL",
+        "location_xyz_mm": null,
+        "suggested_fix": "Thicken local wall to >= 2.0 mm, chamfer/split unsupported flat ceilings (45\u00b0 bridge or print-orientation flip), and add rolling fillets (R >= 1.5 mm).",
+        "contribution_pct": null
+      },
+      {
+        "entity": "Spool_Bench_Stand",
+        "message": "unsupported_flat_ceiling=3823mm\u00b2 (n_z<-0.95 @ Z=146.0mm)",
+        "severity": "FAIL",
+        "location_xyz_mm": null,
+        "suggested_fix": "Thicken local wall to >= 2.0 mm, chamfer/split unsupported flat ceilings (45\u00b0 bridge or print-orientation flip), and add rolling fillets (R >= 1.5 mm).",
+        "contribution_pct": null
+      },
+      {
         "entity": "Crossing_Lower_Deck",
-        "message": "min_wall=1.60mm (< 2.0mm target); unfilleted sharp exterior ridges=4379mm",
+        "message": "min_wall=1.52mm (< 2.0mm target); minor knife_edge=4.6mm; unfilleted sharp exterior ridges=948mm; flat_ceiling_overhang=1886mm\u00b2 @ Z=114.0mm",
         "severity": "WARN",
         "location_xyz_mm": null,
         "suggested_fix": "Break exposed 90-deg handling corners with R=1.2-2.5mm fillets or chamfers.",
@@ -668,39 +1082,39 @@
       },
       {
         "entity": "Crossing_Upper_Deck",
-        "message": "min_wall=1.70mm (< 2.0mm target); unfilleted sharp exterior ridges=2494mm",
+        "message": "min_wall=1.75mm (< 2.0mm target); unfilleted sharp exterior ridges=864mm",
         "severity": "WARN",
         "location_xyz_mm": null,
         "suggested_fix": "Break exposed 90-deg handling corners with R=1.2-2.5mm fillets or chamfers.",
         "contribution_pct": null
       },
       {
-        "entity": "TH_CPAP_Duct",
-        "message": "min_wall=1.59mm (< 2.0mm target); unfilleted sharp exterior ridges=2208mm",
+        "entity": "TH_FanShroud",
+        "message": "min_wall=1.56mm (< 2.0mm target); unfilleted sharp exterior ridges=809mm",
         "severity": "WARN",
         "location_xyz_mm": null,
         "suggested_fix": "Break exposed 90-deg handling corners with R=1.2-2.5mm fillets or chamfers.",
         "contribution_pct": null
       },
       {
-        "entity": "Q1_LGantry_Box",
-        "message": "min_wall=1.77mm (< 2.0mm target); unfilleted sharp exterior ridges=9634mm",
+        "entity": "CPAP_Y_Body",
+        "message": "min_wall=1.67mm (< 2.0mm target); unfilleted sharp exterior ridges=1145mm; flat_ceiling_overhang=438mm\u00b2 @ Z=410.5mm",
         "severity": "WARN",
         "location_xyz_mm": null,
         "suggested_fix": "Break exposed 90-deg handling corners with R=1.2-2.5mm fillets or chamfers.",
         "contribution_pct": null
       },
       {
-        "entity": "Q1_Frame_Base",
-        "message": "unfilleted sharp exterior ridges=8738mm",
+        "entity": "Tensioner_Cartridge_Body",
+        "message": "min_wall=1.65mm (< 2.0mm target); unfilleted sharp exterior ridges=701mm",
         "severity": "WARN",
         "location_xyz_mm": null,
         "suggested_fix": "Break exposed 90-deg handling corners with R=1.2-2.5mm fillets or chamfers.",
         "contribution_pct": null
       },
       {
-        "entity": "Q1_Corner_Tower",
-        "message": "unfilleted sharp exterior ridges=8033mm",
+        "entity": "Q1_ElecDoor_Bezel",
+        "message": "unfilleted sharp exterior ridges=1038mm",
         "severity": "WARN",
         "location_xyz_mm": null,
         "suggested_fix": "Break exposed 90-deg handling corners with R=1.2-2.5mm fillets or chamfers.",
@@ -710,18 +1124,18 @@
     "artifacts": [
       {
         "label": "3D Thin-Wall & Knife-Edge Diagnostic Chart",
-        "path": "C:\\Users\\RYAN-PERSONAL\\Engineering\\Quadrinator\\reports\\env_dossier\\thin_wall_sharp_edges.png",
+        "path": "C:\\Engineering\\Quadrinator\\reports\\env_dossier\\thin_wall_sharp_edges.png",
         "kind": "image"
       }
     ],
     "raw": {
-      "parts_audited": 13,
-      "fail_parts": 0,
-      "warn_parts": 9,
-      "min_wall_mm": 1.591,
-      "total_knife_edge_mm": 0.1,
-      "max_part_knife_edge_mm": 0.1,
-      "total_major_sharp_edge_mm": 41227.1
+      "parts_audited": 28,
+      "fail_parts": 8,
+      "warn_parts": 18,
+      "min_wall_mm": 1.376,
+      "total_knife_edge_mm": 4.6,
+      "max_part_knife_edge_mm": 4.6,
+      "total_major_sharp_edge_mm": 70497.8
     }
   }
 ]

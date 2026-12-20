@@ -7,7 +7,7 @@
     "WARN": 1,
     "PASS": 6
   },
-  "step_file": "C:\\Users\\RYAN-PERSONAL\\Engineering\\Quadrinator\\manufacturing\\sendcutsend\\02_scs_bed_spider_5052_0187in.step",
+  "step_file": "C:\\Engineering\\Quadrinator\\manufacturing\\sendcutsend\\02_scs_bed_spider_5052_0187in.step",
   "dxf_file": null,
   "material": "5052 Aluminum",
   "thickness_in": 0.187,

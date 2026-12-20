@@ -1,14 +1,14 @@
 {
   "project_id": "quadrinator",
   "domain": "general",
-  "verdict": "CONDITIONAL_GO",
-  "verdict_reason": "0 blockers, 2 PASS / 3 WARN, but 5 required Gate-1 check(s) remain UNVERIFIED. Safe for Gate-2 Bench HITL electronics if blind spots are accepted.",
-  "gate1_pass_count": 2,
-  "gate1_marginal_count": 3,
-  "gate1_fail_count": 0,
-  "gate1_unverified_count": 5,
-  "gate1_total_required": 10,
-  "coverage_pct": 50.0,
+  "verdict": "NO_GO",
+  "verdict_reason": "3 required Gate-1 CDR check(s) FAILED \u2014 resolve blockers before ordering hardware.",
+  "gate1_pass_count": 0,
+  "gate1_marginal_count": 2,
+  "gate1_fail_count": 3,
+  "gate1_unverified_count": 6,
+  "gate1_total_required": 11,
+  "coverage_pct": 45.5,
   "items": [
     {
       "check_id": "sys.requirements_integrity",
@@ -28,9 +28,20 @@
       "tier": 1,
       "gate": "gate1_cdr",
       "required": true,
-      "status": "PASS",
+      "status": "FAIL",
       "solver_available": true,
       "rationale": "Rejects stale CAD/KiCad JSON reports predating source edits and cross-checks system.yaml against real CAD bodies, KiCad schematics, and cross-domain conservation laws."
+    },
+    {
+      "check_id": "sys.independent_adversarial_critic",
+      "title": "Independent Adversarial Hardware Critic Gate (Read-Only Subagent)",
+      "discipline": "assembly",
+      "tier": 1,
+      "gate": "gate1_cdr",
+      "required": true,
+      "status": "FAIL",
+      "solver_available": true,
+      "rationale": "Mandatory fresh read-only independent critic review hunting fail-open test harnesses, missing mechanisms, thermal clearances, mass-BC errors, and skewed CFD meshes before hardware spend (0 open CRITICAL required)."
     },
     {
       "check_id": "mech.sketch_hygiene",
@@ -39,7 +50,7 @@
       "tier": 1,
       "gate": "gate1_cdr",
       "required": true,
-      "status": "PASS",
+      "status": "UNVERIFIED",
       "solver_available": true,
       "rationale": "Eliminates brittle CAD rebuilds and silent parametric drift."
     },
@@ -61,20 +72,20 @@
       "tier": 1,
       "gate": "gate1_cdr",
       "required": true,
-      "status": "WARN",
+      "status": "FAIL",
       "solver_available": true,
       "rationale": "Ray-casts 3D meshes to catch sub-1.5mm thin walls, grazing Z-fighting slivers, acute <55-deg razor knife-edges, and sharp unfilleted exterior corners before fabrication."
     },
     {
       "check_id": "mech.seam_protrusion_and_macro_audit",
-      "title": "3D Seam-Protrusion, Void-Intrusion & Macro Contact-Sheet Audit",
+      "title": "3D Seam-Protrusion, Geometry-Transition & Macro Contact-Sheet Audit",
       "discipline": "dfm",
       "tier": 1,
       "gate": "gate1_cdr",
       "required": false,
       "status": "UNVERIFIED",
       "solver_available": true,
-      "rationale": "Detects buried-loft underside root caps, boolean pocket intrusions, envelope overhangs, and FEA seam notch spikes, and renders a 6-tile close-up macro contact sheet."
+      "rationale": "Detects buried-loft underside root caps, boolean pocket intrusions, envelope overhangs, FEA seam notch spikes, and 4 blind boolean/loft transition defect classes (misaligned step crescents, acute grazing pinches, choppy sliver patches, sharp unfilleted roots), and renders a 6-tile close-up macro contact sheet."
     },
     {
       "check_id": "mech.mate_continuity",

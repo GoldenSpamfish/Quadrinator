@@ -6,6 +6,7 @@
 #include <utility>
 #include <vector>
 
+#include "Arrange.hpp"
 #include "ExPolygon.hpp"
 #include "ExtrusionEntity.hpp"
 #include "ExtrusionEntityCollection.hpp"
@@ -40,8 +41,12 @@ struct LayerSplitPlane {
     size_t  layer_id          = 0;
 };
 
-// Human-readable enum name for G-code metadata comments.
+// Human-readable enum names for G-code metadata comments.
 const char* seam_mode_name(QuadrinatorSeamMode mode);
+const char* scale_mode_name(QuadrinatorScaleMode mode);
+
+// Resolve `quadrinator_scale_mode` (`auto` classifies part footprint into small_speed / balanced / large_deterministic).
+QuadrinatorScaleMode resolve_scale_mode(const PrintObject &obj);
 
 // Deterministic, thread-safe per-layer split plane computation (bed + object-local coords).
 LayerSplitPlane compute_layer_split(const Layer &layer);
@@ -80,6 +85,36 @@ std::vector<std::pair<uint8_t, ExPolygon>> split_fill_expolygon(
     const Surface   &surface_meta,
     const ExPolygon &expoly,
     size_t           idx_salt = 0);
+
+// Compact 3D print-work sample in an ArrangePolygon's local (pre-rotation, pre-translation) frame.
+// Used by Smart Auto-Arrange to balance TRUE 3D shared-Z layer makespan across Q1..Q4 instead of flat 2D area!
+struct ArrangeWorkSample {
+    float x_mm{ 0.0f };
+    float y_mm{ 0.0f };
+    float z_mm{ 0.0f };
+    float w{ 0.0f };
+};
+
+struct ArrangeWorkProfile {
+    std::vector<ArrangeWorkSample> samples;
+    double z_max_mm{ 0.0 };
+    double total_work{ 0.0 };
+};
+
+// Native C++ Smart Auto-Arrange for Desktop OrcaSlicer (triggered on Arrange `A` when quadrinator_enable=1):
+//   - 1 part: rotates & centers around (cx, cy) minimizing 3D shared-Z 4-quadrant makespan!
+//   - 2 parts: collaborative 2+2 seam-straddling (Q1+Q2 & Q3+Q4) balancing 3D Z-slab work 50/50% per pair!
+//   - 3 parts: collaborative 2+1+1 (heaviest 3D part straddles Q1/Q2, others in Q3 & Q4)!
+//   - Spanning hero + small companion(s): centers hero on (cx, cy) & places companions in lightest quadrant(s)!
+//   - 4+ parts: shared-Z 12-slab makespan LPT + 1-move/2-swap packing into Q1..Q4 with >= 6 mm seam keepout!
+// Returns true if all items were cleanly arranged on plate 0; false to fall back to stock arranger.
+bool smart_arrange_polygons(
+    arrangement::ArrangePolygons          &items,
+    const DynamicPrintConfig              &global_config,
+    const Points                          &bedpts,
+    coord_t                                min_obj_dist = 0,
+    bool                                   allow_rotations = true,
+    const std::vector<ArrangeWorkProfile> *work_profiles = nullptr);
 
 } // namespace Quadrinator
 } // namespace Slic3r

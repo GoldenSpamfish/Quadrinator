@@ -128,8 +128,9 @@ def pack_full_print_mesh4d_binary(job: qs.SplitJobResult, sched: cs.ScheduleJobR
             if not m.extrude:
                 continue
             meta = meta_lookup.get((round(m.z, 3), q, m.path_idx), default_meta)
-            ts = float(m.t0)
-            pack_into(buf, off, m.x0, m.y0, m.z, ts, meta, m.x1, m.y1, m.z, ts, meta)
+            t_start = float(m.t0)
+            t_end = float(max(m.t0, m.t1))
+            pack_into(buf, off, m.x0, m.y0, m.z, t_start, meta, m.x1, m.y1, m.z, t_end, meta)
             off += 40
     return bytes(buf)
 
@@ -412,13 +413,13 @@ class VizSession:
             smart_crossover=True,
             auto_place=False,
         )
-        # 3D Toolhead CAD & Collision State: auto-load actual Mechanical Rev 4.0 B-Rep export
-        # (30° Volcano + Dual-Web PPA-CF Saddle + Hollow Orange CPAP Duct + 2510 Fan + 2-Piece Crossing)
-        rev4 = tc.load_actual_rev4_toolhead()
-        if rev4 is not None:
-            self.toolhead_mesh, self.toolhead_groups, rev4_tilt = rev4
+        # 3D Toolhead CAD & Collision State: auto-load live Mechanical Rev 5.x B-Rep export
+        # (fallback to Rev 4.0 or built-in parametric CHC XL if export missing).
+        latest_cad = tc.load_latest_toolhead(prefer_rev5=True)
+        if latest_cad is not None:
+            self.toolhead_mesh, self.toolhead_groups, cad_tilt = latest_cad
             self.toolhead_cfg = tc.ToolheadConfig(
-                tilt_deg=rev4_tilt, design_tilt_deg=rev4_tilt, safety_margin_mm=1.0, num_z_slabs=32
+                tilt_deg=cad_tilt, design_tilt_deg=cad_tilt, safety_margin_mm=1.0, num_z_slabs=32
             )
         else:
             self.toolhead_mesh = tc.generate_builtin_chc_xl_mesh()
@@ -429,6 +430,7 @@ class VizSession:
         self.schedule: Optional[cs.ScheduleJobResult] = None
         self.hardware_profile: str = "48v_45k"
         self.async_z_pipeline: bool = True
+        self.scale_mode: str = "auto"
         self.fullsim_mesh_bytes: bytes = b""
         self.fullsim_info: Optional[dict[str, Any]] = None
         self.progress_msg: str = ""
@@ -513,7 +515,27 @@ class VizSession:
 
     def _apply_cad_patch_unlocked(self, patch: dict[str, Any]) -> None:
         rebuild = False
-        if patch.get("reset_rev4"):
+        if patch.get("reset_rev7"):
+            rev7 = tc.load_actual_rev7_toolhead()
+            if rev7 is not None:
+                self.toolhead_mesh, self.toolhead_groups, rev7_tilt = rev7
+                self.toolhead_cfg.design_tilt_deg = rev7_tilt
+                self.toolhead_cfg.tilt_deg = rev7_tilt
+                self.toolhead_cfg.tip_offset_mm = (0.0, 0.0, 0.0)
+                self.toolhead_cfg.pre_rot_deg = (0.0, 0.0, 0.0)
+                self.toolhead_cfg.scale = 1.0
+                rebuild = True
+        elif patch.get("reset_rev5"):
+            rev5 = tc.load_actual_rev5_toolhead()
+            if rev5 is not None:
+                self.toolhead_mesh, self.toolhead_groups, rev5_tilt = rev5
+                self.toolhead_cfg.design_tilt_deg = rev5_tilt
+                self.toolhead_cfg.tilt_deg = rev5_tilt
+                self.toolhead_cfg.tip_offset_mm = (0.0, 0.0, 0.0)
+                self.toolhead_cfg.pre_rot_deg = (0.0, 0.0, 0.0)
+                self.toolhead_cfg.scale = 1.0
+                rebuild = True
+        elif patch.get("reset_rev4"):
             rev4 = tc.load_actual_rev4_toolhead()
             if rev4 is not None:
                 self.toolhead_mesh, self.toolhead_groups, rev4_tilt = rev4
@@ -561,6 +583,8 @@ class VizSession:
             self.hardware_profile = str(patch["hardware_profile"])
         if "async_z_pipeline" in patch:
             self.async_z_pipeline = bool(patch["async_z_pipeline"])
+        if "scale_mode" in patch:
+            self.scale_mode = str(patch["scale_mode"])
         if rebuild:
             self._set_progress("Rebuilding 3D Toolhead Z-Slab Collider...", 2.0, "CAD")
             self.collider = tc.ToolheadCollider(self.toolhead_mesh, c)
@@ -571,7 +595,11 @@ class VizSession:
         self.fullsim_mesh_bytes = b""
         self.fullsim_info = None
         gc.collect()
-        sched_cfg = cs.preset_scheduler_config(self.hardware_profile, async_z_pipeline=self.async_z_pipeline)
+        sched_cfg = cs.preset_scheduler_config(
+            self.hardware_profile,
+            async_z_pipeline=self.async_z_pipeline,
+            scale_mode=self.scale_mode,
+        )
         pack_cut = pct_start + 0.90 * (pct_end - pct_start)
         self._set_progress(f"Scheduling Zero-Ooze Avoidance [{self.hardware_profile}]...", pct_start, stage_sched, t0=t0)
         self.schedule = cs.schedule_job(
@@ -604,7 +632,7 @@ class VizSession:
     def build_fullsim_info(self) -> Optional[dict[str, Any]]:
         if self.schedule is None:
             return None
-        payload = cs.pack_full_print_sim_payload(self.schedule)
+        payload = cs.pack_full_print_sim_payload(self.schedule, collider=self.collider)
         payload["verdict"] = self.schedule.verification["verdict"]
         payload["crashes"] = self.schedule.verification["scheduled_crashes"]
         payload["min_clr_mm"] = self.schedule.verification["min_scheduled_clearance_mm"]
@@ -626,6 +654,7 @@ class VizSession:
                 "safety_margin_mm": c.safety_margin_mm,
                 "hardware_profile": self.hardware_profile,
                 "async_z_pipeline": self.async_z_pipeline,
+                "scale_mode": self.scale_mode,
             },
             "audit": self.collision_audit,
             "avoidance": (
@@ -634,6 +663,74 @@ class VizSession:
             ),
             "has_fullsim": self.fullsim_info is not None and len(self.fullsim_mesh_bytes) > 0,
         }
+
+    def arrange_plate_models(
+        self,
+        items: list[tuple[str, bytes]],
+        *,
+        clone_count: int = 1,
+        patch: Optional[dict[str, Any]] = None,
+    ) -> dict[str, Any]:
+        """Smart-arrange 1 or N raw STL/OBJ models (centering 1 part for Q1-Q4 balance OR
+        assigning N parts to dedicated seam-isolated quadrants), export a combined plate STL,
+        slice via Quadrinator-Orca C++ (`arrange=False` to preserve exact placement!), and run
+        Rev 7.1 CAD collision avoidance + 4D sim.
+        """
+        import auto_arrange as aa
+        with self.lock:
+            t0 = time.perf_counter()
+            if patch:
+                self._apply_split_patch_unlocked(patch)
+                self._apply_cad_patch_unlocked(patch)
+            self._set_progress("Profiling parts for Smart Quadrant Arrange...", 4.0, "ARRANGE", t0=t0)
+            parts: list[aa.PartInput] = []
+            pid = 0
+            for fname, raw_b in items:
+                mesh = tc.load_cad_bytes(raw_b, fname)
+                for ci in range(max(1, clone_count)):
+                    nm = f"{Path(fname).stem}_{ci+1}" if clone_count > 1 else Path(fname).stem
+                    parts.append(aa.profile_mesh_part(mesh, part_id=pid, name=nm))
+                    pid += 1
+            acfg = aa.ArrangeConfig(
+                bed_x=self.cfg.bed_x, bed_y=self.cfg.bed_y,
+                cx=self.cfg.cx, cy=self.cfg.cy,
+                seam_clearance_mm=max(6.0, self.cfg.delta_mm + 4.5),
+            )
+            plan = aa.arrange_parts(parts, acfg)
+            with tempfile.TemporaryDirectory(prefix="quad_plate_") as td:
+                plate_stl = Path(td) / "arranged_plate.stl"
+                aa.export_arranged_plate_stl(parts, plan, plate_stl)
+                plate_bytes = plate_stl.read_bytes()
+            self.raw_model_bytes = plate_bytes
+            self.raw_model_name = f"arranged_{len(parts)}parts.stl"
+            self.source_name = self.raw_model_name
+            self.is_3mf = False
+            if ob is not None and ob.is_available():
+                opts = ob.OrcaSliceOptions(
+                    seam_mode=self.orca_seam_mode,
+                    scale_mode=self.scale_mode if self.scale_mode != "manual" else "auto",
+                    cx=self.cfg.cx, cy=self.cfg.cy,
+                    delta_mm=self.cfg.delta_mm,
+                    stagger_pattern=self.cfg.stagger_pattern,
+                    max_reach_mm=self.cfg.max_reach_mm,
+                    overlap_mm=self.cfg.overlap_mm,
+                    preset=self.orca_preset,
+                    arrange=False,  # Preserve our exact Quadrinator quadrant packing!
+                )
+                gcode_text, info = ob.slice_model_bytes(
+                    plate_bytes, self.raw_model_name, opts=opts,
+                    progress_cb=lambda m, f: self._set_progress(m, 10.0 + 28.0 * f, "ORCA C++ SLICE", t0=t0),
+                )
+                self.orca_info = info
+                lines = gcode_text.splitlines()
+                self._set_progress("Parsing Native C++ Quad G-code...", 40.0, "PARSE", t0=t0)
+                self.parsed = qs.parse_gcode_file(lines, self.cfg)
+                self.job = qs.split_gcode(self.parsed, self.cfg)
+                out = self._run_avoidance_unlocked(t0, pct_start=45.0, pct_end=100.0)
+                out["arrange_plan"] = plan.to_dict()
+                return out
+            self._set_progress("", 0.0, "")
+            return {"arrange_plan": plan.to_dict(), "sliced": False}
 
     def load_toolhead_bytes(self, data: bytes, filename: str, auto_tip: bool = True) -> dict[str, Any]:
         with self.lock:
@@ -652,7 +749,25 @@ class VizSession:
 
     def update_toolhead_config(self, patch: dict[str, Any]) -> dict[str, Any]:
         with self.lock:
-            if patch.get("reset_rev4"):
+            if patch.get("reset_rev7"):
+                rev7 = tc.load_actual_rev7_toolhead()
+                if rev7 is not None:
+                    self.toolhead_mesh, self.toolhead_groups, rev7_tilt = rev7
+                    self.toolhead_cfg.design_tilt_deg = rev7_tilt
+                    self.toolhead_cfg.tilt_deg = rev7_tilt
+                    self.toolhead_cfg.tip_offset_mm = (0.0, 0.0, 0.0)
+                    self.toolhead_cfg.pre_rot_deg = (0.0, 0.0, 0.0)
+                    self.toolhead_cfg.scale = 1.0
+            elif patch.get("reset_rev5"):
+                rev5 = tc.load_actual_rev5_toolhead()
+                if rev5 is not None:
+                    self.toolhead_mesh, self.toolhead_groups, rev5_tilt = rev5
+                    self.toolhead_cfg.design_tilt_deg = rev5_tilt
+                    self.toolhead_cfg.tilt_deg = rev5_tilt
+                    self.toolhead_cfg.tip_offset_mm = (0.0, 0.0, 0.0)
+                    self.toolhead_cfg.pre_rot_deg = (0.0, 0.0, 0.0)
+                    self.toolhead_cfg.scale = 1.0
+            elif patch.get("reset_rev4"):
                 rev4 = tc.load_actual_rev4_toolhead()
                 if rev4 is not None:
                     self.toolhead_mesh, self.toolhead_groups, rev4_tilt = rev4
@@ -683,6 +798,8 @@ class VizSession:
                 self.hardware_profile = str(patch["hardware_profile"])
             if "async_z_pipeline" in patch:
                 self.async_z_pipeline = bool(patch["async_z_pipeline"])
+            if "scale_mode" in patch:
+                self.scale_mode = str(patch["scale_mode"])
             self.collider = tc.ToolheadCollider(self.toolhead_mesh, c)
             self.collision_audit = None
             self.schedule = None
@@ -1185,7 +1302,7 @@ INDEX_HTML = r"""<!DOCTYPE html>
   <div class="hdr-right">
     <span class="badge pass" id="modeChip" title="Server connection status">LIVE</span>
     <span class="file-chip" id="fileChip">No file loaded</span>
-    <input type="file" id="fileInput" accept=".stl,.obj,.step,.stp,.3mf,.gcode,.gco" style="display:none" />
+    <input type="file" id="fileInput" accept=".stl,.obj,.step,.stp,.3mf,.gcode,.gco" multiple style="display:none" />
     <button id="btnUpload">Open .stl / .3mf / .gcode</button>
     <button id="btnExportP1S" class="primary">Export P1S Print</button>
     <button id="btnExportBundle">Export 4-Quad .zip</button>
@@ -1214,6 +1331,11 @@ INDEX_HTML = r"""<!DOCTYPE html>
           </select>
         </div>
         <label class="chk" title="Automatically run Slice/Split + Zero-Ooze Collision Avoidance whenever you open or drop a file"><input type="checkbox" id="chkAutoProcess" checked />Auto-Process on File Load</label>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:4px;margin-top:2px;">
+          <button id="btnSmartArrange" class="sm" title="Select 1 or more STLs/OBJs to Smart Center or Pack into Q1-Q4">Smart Arrange STLs</button>
+          <button id="btnClone4" class="sm" title="Clone loaded STL x4 into Q1, Q2, Q3, Q4 (Zero-Seam 4x Speed!)">Clone ×4 → Q1–Q4</button>
+        </div>
+        <div class="mono" id="arrangeNote" style="font-size:10.5px;color:var(--muted);line-height:1.35;"></div>
       </div>
     </div>
 
@@ -1273,17 +1395,29 @@ INDEX_HTML = r"""<!DOCTYPE html>
       <div class="sec-h">
         <span>Toolhead CAD &amp; Collision</span>
         <div style="display:flex;gap:3px;">
-          <button id="btnRev4Cad" class="sm" title="Load actual Mechanical Rev 4.0 B-Rep CAD (30° Volcano + Dual-Web + CPAP + Crossing)">Rev4 CAD</button>
-          <button id="btnResetCad" class="sm" title="Load bare parametric 35° Ref_CHC_XL">35° Param</button>
+          <button id="btnRev7Cad" class="sm primary" title="Load live Mechanical Rev 7.1 Monoblock B-Rep CAD (Volcano + Integrated CPAP + PCB + Shroud)">Rev7</button>
+          <button id="btnRev5Cad" class="sm" title="Load Mechanical Rev 5.x B-Rep CAD">Rev5</button>
+          <button id="btnRev4Cad" class="sm" title="Load Mechanical Rev 4.0 B-Rep CAD">Rev4</button>
+          <button id="btnResetCad" class="sm" title="Load bare parametric 35° Ref_CHC_XL">35°</button>
         </div>
       </div>
       <div class="sec-b">
-        <div class="mono" id="cadName" style="font-size:11px;color:var(--text);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">Quadrinator Rev 4.0 CAD</div>
+        <div class="mono" id="cadName" style="font-size:11px;color:var(--text);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">Quadrinator Rev 7.1 Monoblock CAD</div>
         <input type="file" id="cadFileInput" accept=".stl,.obj" style="display:none" />
         <button id="btnUploadCad" style="width:100%;">Upload Nozzle CAD (.stl / .obj)</button>
         <div class="row"><label>Outward Tilt (°)</label><input type="number" id="cTilt" step="1" min="0" max="55" value="30" /></div>
         <div class="row"><label>Safety Margin (mm)</label><input type="number" id="cMargin" step="0.2" min="0" max="10" value="1.0" /></div>
         <div class="row"><label>Pre-Rot Z (°)</label><input type="number" id="cRotZ" step="15" min="-180" max="180" value="0" /></div>
+        <div class="row">
+          <label>Scale Strategy</label>
+          <select id="cScaleMode" title="Adaptive strategy: Small Speed (Async Corner-Z) vs Large Deterministic (Outer-to-Inner Wave)">
+            <option value="auto" selected>Auto (Adaptive)</option>
+            <option value="small_speed">Small · Max Speed</option>
+            <option value="balanced">Medium · Balanced</option>
+            <option value="large_deterministic">Large · Deterministic</option>
+            <option value="manual">Manual Flags</option>
+          </select>
+        </div>
         <div class="row">
           <label>Speed Profile</label>
           <select id="cHwProfile">
@@ -1350,8 +1484,11 @@ INDEX_HTML = r"""<!DOCTYPE html>
       <label class="chk"><input type="checkbox" id="chk3dSeam" checked />Seam</label>
       <label class="chk"><input type="checkbox" id="chk3dPiers" checked />Piers</label>
       <label class="chk"><input type="checkbox" id="chk3dHeads" checked />CAD Heads</label>
-      <label class="chk" title="Show real Rev 4.0 material colors vs solid Q1-Q4 tint"><input type="checkbox" id="chk3dMat" checked />CAD Colors</label>
+      <label class="chk" title="Show moving 1-DOF SendCutSend cantilever Z-truss arms"><input type="checkbox" id="chk3dArms" checked />Cantilevers</label>
+      <label class="chk" title="Show live 3D CAD closest-approach clearance vector line"><input type="checkbox" id="chk3dLaser" checked />CAD Laser</label>
+      <label class="chk" title="Show real CAD material colors vs solid Q1-Q4 tint"><input type="checkbox" id="chk3dMat" checked />CAD Colors</label>
       <label class="chk" title="Semi-transparent X-ray CAD heads (opaque solid by default)"><input type="checkbox" id="chk3dGhost" />Ghost</label>
+      <button class="sm" id="btnJumpMinClr" title="Jump 4D playback directly to closest CAD approach">Min Clr</button>
       <span style="border-left:1px solid var(--border);height:16px;margin:0 2px"></span>
       <button class="sm primary" id="btnPlay3d" title="Spacebar to Play/Pause">▶ Play</button>
       <select id="simMode3d" title="Full-print global physics simulation vs single-layer inspection">
@@ -1449,8 +1586,15 @@ INDEX_HTML = r"""<!DOCTYPE html>
     </div>
   </section>
 
-  <!-- RIGHT SIDEBAR: LIVE METRICS & LEGEND -->
+  <!-- RIGHT SIDEBAR: PRINT UNDERSTANDING, TRUST & METRICS -->
   <aside class="sidebar sidebar-right">
+    <div class="sec">
+      <div class="sec-h"><span>Print Trust &amp; Strategy</span><span id="trustBadge" class="badge pass">READY</span></div>
+      <div class="sec-b" id="trustBody" style="gap:5px;font-size:11.5px;line-height:1.4;">
+        <div style="color:var(--muted)">Load a model and click <b>Process &amp; Simulate</b> to certify 0 collisions and inspect seam strategy.</div>
+      </div>
+    </div>
+
     <div class="sec">
       <div class="sec-h"><span>Legend</span></div>
       <div class="sec-b" style="gap:3px;">
@@ -1639,6 +1783,7 @@ async function fetchInitial() {
       uploadFullSimToGL();
       document.getElementById('simMode3d').value = 'fullsim';
       document.getElementById('rngPlay3d').value = 10000;
+      renderTrustCard(TOOLHEAD_INFO);
     } else {
       document.getElementById('simMode3d').value = 'parallel';
     }
@@ -1663,6 +1808,7 @@ async function fetchInitial() {
     await applyOverview(ov, false);
   }
   await fetchFullSim();
+  renderTrustCard(TOOLHEAD_INFO);
 }
 
 function formatClockMMSS(sec) {
@@ -1752,9 +1898,61 @@ function applyToolheadInfo(info) {
     ${aud ? `<span class="k">3D Crashes</span><span class="v" style="color:${aud.interlocked_crashes ? 'var(--err)' : 'var(--pier)'}">${aud.interlocked_crashes} (min ${aud.min_interlocked_clearance_mm}mm)</span>
     <span class="k">Blind Crashes</span><span class="v">${aud.blind_crashes} (min ${aud.min_blind_clearance_mm}mm)</span>` : ''}
   `;
+  renderTrustCard(info);
   renderCollisionTable();
   draw3D();
   draw2D();
+}
+
+function renderTrustCard(info) {
+  const tb = document.getElementById('trustBody');
+  const badge = document.getElementById('trustBadge');
+  if (!tb || !badge) return;
+  const av = info && info.avoidance;
+  const brief = av && av.user_brief;
+  if (!brief) {
+    badge.className = 'badge'; badge.textContent = 'UNVERIFIED';
+    tb.innerHTML = '<div style="color:var(--muted)">Click <b>Process &amp; Simulate</b> to run Rev 7.1 CAD collision proof &amp; seam weld analysis.</div>';
+    return;
+  }
+  badge.className = 'badge ' + (brief.trust_color === 'pass' ? 'pass' : 'warn');
+  badge.textContent = brief.trust_badge;
+  const weld = av.seam_weld || {};
+  const tipsHtml = (brief.tips || []).map(t => `<div style="color:var(--muted);font-size:11px;">• ${t}</div>`).join('');
+  tb.innerHTML = `
+    <div style="font-weight:700;color:var(--accent)">${brief.strategy_title}</div>
+    <div style="color:var(--text)">${brief.strategy_desc}</div>
+    <div style="padding-top:4px;border-top:1px solid var(--border);color:${brief.trust_color === 'pass' ? 'var(--pier)' : 'var(--err)'}"><b>CAD Proof:</b> ${brief.trust_text}</div>
+    <div style="padding-top:4px;border-top:1px solid var(--border);"><b>Seam Strength:</b> <span style="color:var(--rib)">${brief.seam_grade}</span><br/><span style="color:var(--muted)">${brief.seam_summary}</span></div>
+    ${tipsHtml ? `<div style="padding-top:4px;border-top:1px solid var(--border);">${tipsHtml}</div>` : ''}
+    <div id="trustMarkers" class="jump-bar" style="margin-top:4px;"></div>
+  `;
+  const mkWrap = document.getElementById('trustMarkers');
+  if (mkWrap && FULLSIM_INFO && FULLSIM_INFO.clearance_timeline && FULLSIM_INFO.clearance_timeline.markers) {
+    mkWrap.innerHTML = FULLSIM_INFO.clearance_timeline.markers.slice(0, 5).map((mk, idx) =>
+      `<button class="jump-btn" data-ts="${mk.t_s}" style="${idx===0 ? 'border-color:var(--accent);color:var(--accent);' : ''}">${mk.type==='closest_approach' ? '★ Min Clr ' + mk.clr_mm + 'mm' : mk.label}</button>`
+    ).join('');
+    mkWrap.querySelectorAll('button').forEach((btn, idx) => {
+      btn.onclick = () => {
+        stopPlayback();
+        fullSimTime = parseFloat(btn.dataset.ts) || 0;
+        document.getElementById('simMode3d').value = 'fullsim';
+        document.getElementById('rngPlay3d').value = Math.round((fullSimTime / Math.max(0.1, FULLSIM_INFO.total_duration_s)) * 10000);
+        if (idx === 0) {
+          const cs = sampleCadClearanceAt(fullSimTime);
+          if (cs && cs[2] > 0) {
+            cam3d.tx = 0.5 * (cs[4] + cs[7]);
+            cam3d.ty = 0.5 * (cs[5] + cs[8]);
+            cam3d.tz = 0.5 * (cs[6] + cs[9]);
+            cam3d.dist = 115;
+            cam3d.yaw = -1.15; cam3d.pitch = 0.42;
+          }
+        }
+        showTab('3d');
+        draw3D();
+      };
+    });
+  }
 }
 
 function renderCollisionTable() {
@@ -1962,12 +2160,13 @@ let gl = null, glProg = null, glBeadProg = null, glHeadProg = null;
 let glVbo = null, glFullSimVbo = null, glGridVbo = null, glHeadVbo = null, glActiveVbo = null, glGridCount = 0;
 let glBeadChunks = null, glBeadKey = '';
 let glFullBeadChunks = null, glFullBeadKey = '';
-let glActBeadVbo = null, glActBeadIbo = null;
+let glActBeadVbo = null, glActBeadIbo = null, glOverlayVbo = null;
 
 function initGL() {
   gl = glCanvas.getContext('webgl', { antialias: true, preserveDrawingBuffer: false });
   if (!gl) return;
   const vsSrc = `
+    precision highp float;
     attribute vec3 aPos;
     attribute float aLayer;
     attribute float aMeta;
@@ -1977,6 +2176,7 @@ function initGL() {
     uniform float uColorMode;
     uniform float uShowPiers;
     varying vec4 vCol;
+    varying float vTime;
     void main() {
       float m = aMeta;
       float viol = floor(m / 64.0);
@@ -1984,13 +2184,15 @@ function initGL() {
       float kind = floor(m / 8.0);
       float quad = m - kind * 8.0;
 
-      bool visible = (aLayer >= uMinL - 0.001 && aLayer <= uMaxL + 0.001);
+      bool visible = (aLayer >= uMinL - 1.5 && aLayer <= uMaxL + 1.5);
       if (kind > 4.5 && uShowPiers < 0.5) visible = false;
       if (!visible) {
         gl_Position = vec4(2.0, 2.0, 2.0, 1.0);
         vCol = vec4(0.0);
+        vTime = -99999.0;
         return;
       }
+      vTime = aLayer;
       gl_Position = uMVP * vec4(aPos, 1.0);
 
       vec3 qCol = vec3(0.95, 0.42, 0.11); // Q1 orange
@@ -2020,10 +2222,13 @@ function initGL() {
     }
   `;
   const fsSrc = `
-    precision mediump float;
+    precision highp float;
+    uniform float uMinL;
+    uniform float uMaxL;
     varying vec4 vCol;
+    varying float vTime;
     void main() {
-      if (vCol.a < 0.01) discard;
+      if (vCol.a < 0.01 || vTime < uMinL - 0.001 || vTime > uMaxL + 0.001) discard;
       gl_FragColor = vCol;
     }
   `;
@@ -2031,12 +2236,22 @@ function initGL() {
     const s = gl.createShader(type);
     gl.shaderSource(s, src);
     gl.compileShader(s);
+    if (!gl.getShaderParameter(s, gl.COMPILE_STATUS)) {
+      console.error('WebGL shader compile error:', gl.getShaderInfoLog(s));
+    }
     return s;
   };
-  glProg = gl.createProgram();
-  gl.attachShader(glProg, compile(gl.VERTEX_SHADER, vsSrc));
-  gl.attachShader(glProg, compile(gl.FRAGMENT_SHADER, fsSrc));
-  gl.linkProgram(glProg);
+  const linkProg = (vs, fs, tag) => {
+    const p = gl.createProgram();
+    gl.attachShader(p, compile(gl.VERTEX_SHADER, vs));
+    gl.attachShader(p, compile(gl.FRAGMENT_SHADER, fs));
+    gl.linkProgram(p);
+    if (!gl.getProgramParameter(p, gl.LINK_STATUS)) {
+      console.error('WebGL link error (' + tag + '):', gl.getProgramInfoLog(p));
+    }
+    return p;
+  };
+  glProg = linkProg(vsSrc, fsSrc, 'glProg');
   glVbo = gl.createBuffer();
   glFullSimVbo = gl.createBuffer();
   glGridVbo = gl.createBuffer();
@@ -2044,9 +2259,11 @@ function initGL() {
   glActiveVbo = gl.createBuffer();
   glActBeadVbo = gl.createBuffer();
   glActBeadIbo = gl.createBuffer();
+  glOverlayVbo = gl.createBuffer();
 
   // Dedicated Shaded 3D Volumetric Slicer-Bead shader (Bambu Studio / OrcaSlicer glossy extruded tubes!)
   const bVs = `
+    precision highp float;
     attribute vec3 aPos;
     attribute vec3 aNorm;
     attribute float aLayer;
@@ -2058,6 +2275,7 @@ function initGL() {
     uniform float uShowPiers;
     varying vec4 vCol;
     varying vec3 vNorm;
+    varying float vTime;
     void main() {
       float m = aMeta;
       float viol = floor(m / 64.0);
@@ -2065,14 +2283,16 @@ function initGL() {
       float kind = floor(m / 8.0);
       float quad = m - kind * 8.0;
 
-      bool visible = (aLayer >= uMinL - 0.001 && aLayer <= uMaxL + 0.001);
+      bool visible = (aLayer >= uMinL - 1.5 && aLayer <= uMaxL + 1.5);
       if (kind > 4.5 && uShowPiers < 0.5) visible = false;
       if (!visible) {
         gl_Position = vec4(2.0, 2.0, 2.0, 1.0);
         vCol = vec4(0.0);
         vNorm = vec3(0.0, 0.0, 1.0);
+        vTime = -99999.0;
         return;
       }
+      vTime = aLayer;
       gl_Position = uMVP * vec4(aPos, 1.0);
       vNorm = aNorm;
 
@@ -2100,11 +2320,14 @@ function initGL() {
     }
   `;
   const bFs = `
-    precision mediump float;
+    precision highp float;
+    uniform float uMinL;
+    uniform float uMaxL;
     varying vec4 vCol;
     varying vec3 vNorm;
+    varying float vTime;
     void main() {
-      if (vCol.a < 0.01) discard;
+      if (vCol.a < 0.01 || vTime < uMinL - 0.001 || vTime > uMaxL + 0.001) discard;
       vec3 n = normalize(vNorm);
       vec3 l1 = normalize(vec3(0.45, 0.35, 0.82));
       vec3 l2 = normalize(vec3(-0.65, -0.45, 0.32));
@@ -2114,10 +2337,7 @@ function initGL() {
       gl_FragColor = vec4(vCol.rgb * min(diff, 1.15) + vec3(spec), 1.0);
     }
   `;
-  glBeadProg = gl.createProgram();
-  gl.attachShader(glBeadProg, compile(gl.VERTEX_SHADER, bVs));
-  gl.attachShader(glBeadProg, compile(gl.FRAGMENT_SHADER, bFs));
-  gl.linkProgram(glBeadProg);
+  glBeadProg = linkProg(bVs, bFs, 'glBeadProg');
 
   // Dedicated 3-Point Studio Blinn-Phong 3D Toolhead CAD shader (smooth crease normals + specular sheen)
   const hVs = `
@@ -2216,8 +2436,8 @@ function buildBeadBuffersFromRaw(rawF32, segStart, segCount, widthMm, heightMm) 
 
   for (let s = 0; s < segCount; s++) {
     const ri = (segStart + s) * 10;
-    const x0 = rawF32[ri], y0 = rawF32[ri + 1], z = rawF32[ri + 2], lf = rawF32[ri + 3], meta = rawF32[ri + 4];
-    const x1 = rawF32[ri + 5], y1 = rawF32[ri + 6];
+    const x0 = rawF32[ri], y0 = rawF32[ri + 1], z = rawF32[ri + 2], lf0 = rawF32[ri + 3], meta = rawF32[ri + 4];
+    const x1 = rawF32[ri + 5], y1 = rawF32[ri + 6], lf1 = rawF32[ri + 8];
     const dx = x1 - x0, dy = y1 - y0;
     const len = Math.hypot(dx, dy);
     if (len < 1e-4) continue;
@@ -2232,16 +2452,16 @@ function buildBeadBuffersFromRaw(rawF32, segStart, segCount, widthMm, heightMm) 
     const ntrx = px * 0.34, ntry = py * 0.34, ntrz = 0.94;
     const nrx = px * 0.94, nry = py * 0.94, nrz = 0.25;
 
-    // Start ring (0..3)
-    vArr[vo++]=sx0-px*hw;    vArr[vo++]=sy0-py*hw;    vArr[vo++]=zb; vArr[vo++]=nlx;  vArr[vo++]=nly;  vArr[vo++]=nlz;  vArr[vo++]=lf; vArr[vo++]=meta;
-    vArr[vo++]=sx0-px*hwTop; vArr[vo++]=sy0-py*hwTop; vArr[vo++]=z;  vArr[vo++]=ntlx; vArr[vo++]=ntly; vArr[vo++]=ntlz; vArr[vo++]=lf; vArr[vo++]=meta;
-    vArr[vo++]=sx0+px*hwTop; vArr[vo++]=sy0+py*hwTop; vArr[vo++]=z;  vArr[vo++]=ntrx; vArr[vo++]=ntry; vArr[vo++]=ntrz; vArr[vo++]=lf; vArr[vo++]=meta;
-    vArr[vo++]=sx0+px*hw;    vArr[vo++]=sy0+py*hw;    vArr[vo++]=zb; vArr[vo++]=nrx;  vArr[vo++]=nry;  vArr[vo++]=nrz;  vArr[vo++]=lf; vArr[vo++]=meta;
-    // End ring (4..7)
-    vArr[vo++]=sx1-px*hw;    vArr[vo++]=sy1-py*hw;    vArr[vo++]=zb; vArr[vo++]=nlx;  vArr[vo++]=nly;  vArr[vo++]=nlz;  vArr[vo++]=lf; vArr[vo++]=meta;
-    vArr[vo++]=sx1-px*hwTop; vArr[vo++]=sy1-py*hwTop; vArr[vo++]=z;  vArr[vo++]=ntlx; vArr[vo++]=ntly; vArr[vo++]=ntlz; vArr[vo++]=lf; vArr[vo++]=meta;
-    vArr[vo++]=sx1+px*hwTop; vArr[vo++]=sy1+py*hwTop; vArr[vo++]=z;  vArr[vo++]=ntrx; vArr[vo++]=ntry; vArr[vo++]=ntrz; vArr[vo++]=lf; vArr[vo++]=meta;
-    vArr[vo++]=sx1+px*hw;    vArr[vo++]=sy1+py*hw;    vArr[vo++]=zb; vArr[vo++]=nrx;  vArr[vo++]=nry;  vArr[vo++]=nrz;  vArr[vo++]=lf; vArr[vo++]=meta;
+    // Start ring (0..3) stamped with t0 (lf0) -> smooth continuous extrusion under nozzle tip!
+    vArr[vo++]=sx0-px*hw;    vArr[vo++]=sy0-py*hw;    vArr[vo++]=zb; vArr[vo++]=nlx;  vArr[vo++]=nly;  vArr[vo++]=nlz;  vArr[vo++]=lf0; vArr[vo++]=meta;
+    vArr[vo++]=sx0-px*hwTop; vArr[vo++]=sy0-py*hwTop; vArr[vo++]=z;  vArr[vo++]=ntlx; vArr[vo++]=ntly; vArr[vo++]=ntlz; vArr[vo++]=lf0; vArr[vo++]=meta;
+    vArr[vo++]=sx0+px*hwTop; vArr[vo++]=sy0+py*hwTop; vArr[vo++]=z;  vArr[vo++]=ntrx; vArr[vo++]=ntry; vArr[vo++]=ntrz; vArr[vo++]=lf0; vArr[vo++]=meta;
+    vArr[vo++]=sx0+px*hw;    vArr[vo++]=sy0+py*hw;    vArr[vo++]=zb; vArr[vo++]=nrx;  vArr[vo++]=nry;  vArr[vo++]=nrz;  vArr[vo++]=lf0; vArr[vo++]=meta;
+    // End ring (4..7) stamped with t1 (lf1)
+    vArr[vo++]=sx1-px*hw;    vArr[vo++]=sy1-py*hw;    vArr[vo++]=zb; vArr[vo++]=nlx;  vArr[vo++]=nly;  vArr[vo++]=nlz;  vArr[vo++]=lf1; vArr[vo++]=meta;
+    vArr[vo++]=sx1-px*hwTop; vArr[vo++]=sy1-py*hwTop; vArr[vo++]=z;  vArr[vo++]=ntlx; vArr[vo++]=ntly; vArr[vo++]=ntlz; vArr[vo++]=lf1; vArr[vo++]=meta;
+    vArr[vo++]=sx1+px*hwTop; vArr[vo++]=sy1+py*hwTop; vArr[vo++]=z;  vArr[vo++]=ntrx; vArr[vo++]=ntry; vArr[vo++]=ntrz; vArr[vo++]=lf1; vArr[vo++]=meta;
+    vArr[vo++]=sx1+px*hw;    vArr[vo++]=sy1+py*hw;    vArr[vo++]=zb; vArr[vo++]=nrx;  vArr[vo++]=nry;  vArr[vo++]=nrz;  vArr[vo++]=lf1; vArr[vo++]=meta;
 
     // 3 quads (Left bevel, Top flat, Right bevel) = 6 triangles
     iArr[io++]=vBase+0; iArr[io++]=vBase+4; iArr[io++]=vBase+5;
@@ -2528,10 +2748,31 @@ function buildActiveLayer3DBuffer(ld, frac, mode) {
   return { data: f, count: f.length / 5 };
 }
 
-function checkLiveHeadCollisions(qPos) {
+function sampleCadClearanceAt(tNow) {
+  if (!FULLSIM_INFO || !FULLSIM_INFO.clearance_timeline || !FULLSIM_INFO.clearance_timeline.samples) return null;
+  const arr = FULLSIM_INFO.clearance_timeline.samples;
+  if (!arr.length) return null;
+  if (tNow <= arr[0][0]) return arr[0];
+  if (tNow >= arr[arr.length - 1][0]) return arr[arr.length - 1];
+  let lo = 0, hi = arr.length - 1;
+  while (lo < hi - 1) {
+    const mid = (lo + hi) >> 1;
+    if (arr[mid][0] <= tNow) lo = mid; else hi = mid;
+  }
+  return (Math.abs(arr[lo][0] - tNow) <= Math.abs(arr[hi][0] - tNow)) ? arr[lo] : arr[hi];
+}
+
+function checkLiveHeadCollisions(qPos, cadSample) {
   const colliding = new Set();
   let minTip = 999, worstPair = null;
-  if (!TOOLHEAD_INFO) return { colliding, minTip, worstPair };
+  if (cadSample && cadSample[2] > 0) {
+    const clr = cadSample[1];
+    const qa = cadSample[2], qb = cadSample[3];
+    const margin = (TOOLHEAD_INFO && TOOLHEAD_INFO.config) ? TOOLHEAD_INFO.config.safety_margin_mm : 1.0;
+    if (clr < margin) { colliding.add(qa); colliding.add(qb); }
+    return { colliding, minTip: clr, worstPair: [qa, qb, clr, margin], cadExact: true, cadSample };
+  }
+  if (!TOOLHEAD_INFO) return { colliding, minTip, worstPair, cadExact: false };
   const m = TOOLHEAD_INFO.metrics;
   const pairs = [[1,2,true],[2,3,true],[3,4,true],[4,1,true],[1,3,false],[2,4,false]];
   for (const [qa, qb, isAdj] of pairs) {
@@ -2541,7 +2782,7 @@ function checkLiveHeadCollisions(qPos) {
     if (d < minTip) { minTip = d; worstPair = [qa, qb, d, lim]; }
     if (d < lim) { colliding.add(qa); colliding.add(qb); }
   }
-  return { colliding, minTip, worstPair };
+  return { colliding, minTip, worstPair, cadExact: false };
 }
 
 function uploadMeshToGL() {
@@ -2562,14 +2803,15 @@ function rebuildGridBuffer() {
   const pushLine = (x0, y0, z0, x1, y1, z1, meta) => {
     arr.push(x0, y0, z0, -1, meta, x1, y1, z1, -1, meta);
   };
-  // Bed grid 0..256 step 16mm (normal dim)
+  // Bed grid 0..256 step 16mm (normal dim) + clean 256x256 Quadrinator outer perimeter
   for (let g = 0; g <= 256; g += 16) {
     pushLine(g, 0, 0, g, 256, 0, 1);
     pushLine(0, g, 0, 256, g, 0, 1);
   }
-  // Cutter exclusion zone X<20, Y<30 (red violation tag)
-  pushLine(0, 30, 0.1, 20, 30, 0.1, 65);
-  pushLine(20, 0, 0.1, 20, 30, 0.1, 65);
+  pushLine(0, 0, 0.1, 256, 0, 0.1, 2);
+  pushLine(256, 0, 0.1, 256, 256, 0.1, 2);
+  pushLine(256, 256, 0.1, 0, 256, 0.1, 2);
+  pushLine(0, 256, 0.1, 0, 0, 0.1, 2);
   // Vertical seam planes at (cx, cy) and ±delta
   if (document.getElementById('chk3dSeam').checked) {
     const b = OVERVIEW.part_bbox;
@@ -2772,11 +3014,12 @@ function draw3D() {
     }
   }
 
-  // 3) Draw Shaded 3D CAD Toolheads (opaque depth-correct w/ backface culling by default; optional Ghost X-ray)
+  // 3) Draw Shaded 3D CAD Toolheads + Moving 1-DOF Cantilever Z-Truss Arms + Live CAD Clearance Laser!
   if (glHeadProg && HEAD_VERT_COUNT > 0 && document.getElementById('chk3dHeads').checked && OVERVIEW) {
     const zBase = (OVERVIEW.layers[hiL] ? OVERVIEW.layers[hiL].z : 0.2);
     const qPos = fullSimOn ? sampleFullSimHeadsAt(fullSimTime) : sampleQuadPositionsAtFrac(ldTop, playFrac, simMode3d);
-    const colInfo = (fullSimOn || simMode3d === 'parallel') ? checkLiveHeadCollisions(qPos) : { colliding: new Set(), worstPair: null };
+    const cadSample = fullSimOn ? sampleCadClearanceAt(fullSimTime) : null;
+    const colInfo = (fullSimOn || simMode3d === 'parallel') ? checkLiveHeadCollisions(qPos, cadSample) : { colliding: new Set(), worstPair: null, cadExact: false };
     const useCadMat = !!(document.getElementById('chk3dMat').checked && TOOLHEAD_INFO && TOOLHEAD_INFO.groups && TOOLHEAD_INFO.groups.length);
     const ghostOn = !!document.getElementById('chk3dGhost').checked;
 
@@ -2847,14 +3090,107 @@ function draw3D() {
     gl.disableVertexAttribArray(haPos);
     gl.disableVertexAttribArray(haNorm);
 
+    // 4) Draw 8 Moving 1-DOF SendCutSend Cantilever Z-Truss Arms + Exact 3D CAD Closest-Approach Laser Vector!
+    const ovLines = [];
+    const pushOv = (x0, y0, z0, x1, y1, z1, meta) => { ovLines.push(x0, y0, z0, 0, meta, x1, y1, z1, 0, meta); };
+    if (document.getElementById('chk3dArms') && document.getElementById('chk3dArms').checked) {
+      const signs = { 1: [1, 1], 2: [-1, 1], 3: [-1, -1], 4: [1, -1] };
+      const c_ov = OVERVIEW.config;
+      for (const q of drawList) {
+        const st = (!fullSimOn && simMode3d === 'p1s') ? qPos[0] : qPos[q];
+        const pt = st.xy;
+        const zTip = fullSimOn ? st.z : (zBase + (st.active && !st.extruding ? 0.6 : 0.0));
+        const [sx, sy] = signs[q];
+        const xCross = pt[0] + sx * 49.0;
+        const yCross = pt[1] + sy * 49.0;
+        const xWall = c_ov.cx + sx * 195.0;
+        const yWall = c_ov.cy + sy * 195.0;
+        const xTipArm = pt[0] + sx * 4.0;
+        const yTipArm = pt[1] + sy * 4.0;
+        // Lower Y-moving Z-truss arm (Z = zTip + 52..94mm)
+        const zl0 = zTip + 52.0, zl1 = zTip + 84.0;
+        pushOv(xTipArm, yCross, zl0, xWall, yCross, zl0, q);
+        pushOv(xTipArm, yCross, zl1, xWall, yCross, zl1, q);
+        pushOv(xTipArm, yCross, zl0, xTipArm, yCross, zl1, q);
+        pushOv(xCross, yCross, zl0, xCross, yCross, zl1, q);
+        // Upper X-moving Z-truss arm (Z = zTip + 104..136mm)
+        const zu0 = zTip + 104.0, zu1 = zTip + 136.0;
+        pushOv(xCross, yTipArm, zu0, xCross, yWall, zu0, q);
+        pushOv(xCross, yTipArm, zu1, xCross, yWall, zu1, q);
+        pushOv(xCross, yTipArm, zu0, xCross, yTipArm, zu1, q);
+        pushOv(xCross, yCross, zu0, xCross, yCross, zu1, q);
+      }
+    }
+    const laserLines = [];
+    const pushLaser = (x0, y0, z0, x1, y1, z1, meta) => { laserLines.push(x0, y0, z0, 0, meta, x1, y1, z1, 0, meta); };
+    if (cadSample && cadSample[2] > 0 && document.getElementById('chk3dLaser') && document.getElementById('chk3dLaser').checked) {
+      const clr = cadSample[1];
+      // Meta color: red (<1.2mm warning), gold (1.2-4mm close), bright emerald (>4mm plenty)
+      const lMeta = clr < 1.2 ? 65 : (clr < 4.0 ? (3 + 24) : (1 + 40));
+      const [ax, ay, az, bx, by, bz] = [cadSample[4], cadSample[5], cadSample[6], cadSample[7], cadSample[8], cadSample[9]];
+      // Multi-strand laser beam so it reads crisply at any DPI
+      for (const d of [0, -0.14, 0.14]) {
+        pushLaser(ax, ay, az + d, bx, by, bz + d, lMeta);
+        pushLaser(ax + d, ay, az, bx + d, by, bz, lMeta);
+      }
+      // 3D diamond beacons at exact CAD witness points A and B
+      const cr = 1.9;
+      for (const [px, py, pz] of [[ax, ay, az], [bx, by, bz]]) {
+        pushLaser(px - cr, py, pz, px + cr, py, pz, lMeta);
+        pushLaser(px, py - cr, pz, px, py + cr, pz, lMeta);
+        pushLaser(px, py, pz - cr, px, py, pz + cr, lMeta);
+        pushLaser(px - cr, py, pz, px, py, pz + cr, lMeta);
+        pushLaser(px + cr, py, pz, px, py, pz + cr, lMeta);
+        pushLaser(px - cr, py, pz, px, py, pz - cr, lMeta);
+        pushLaser(px + cr, py, pz, px, py, pz - cr, lMeta);
+      }
+      // Vertical sight-line beacon rising from midpoint so user spots exact gap even when zoomed out
+      const mx = 0.5 * (ax + bx), my = 0.5 * (ay + by), mz = 0.5 * (az + bz);
+      pushLaser(mx, my, mz, mx, my, mz + 32.0, lMeta);
+      pushLaser(mx - 2.5, my, mz + 32.0, mx + 2.5, my, mz + 32.0, lMeta);
+      pushLaser(mx, my - 2.5, mz + 32.0, mx, my + 2.5, mz + 32.0, lMeta);
+    }
+    if ((ovLines.length > 0 || laserLines.length > 0) && glOverlayVbo) {
+      gl.useProgram(glProg);
+      gl.uniformMatrix4fv(gl.getUniformLocation(glProg, 'uMVP'), false, mvp);
+      gl.uniform1f(gl.getUniformLocation(glProg, 'uMinL'), -1.0);
+      gl.uniform1f(gl.getUniformLocation(glProg, 'uMaxL'), 1.0);
+      gl.uniform1f(gl.getUniformLocation(glProg, 'uColorMode'), 1.0);
+      gl.uniform1f(gl.getUniformLocation(glProg, 'uShowPiers'), 1.0);
+      gl.bindBuffer(gl.ARRAY_BUFFER, glOverlayVbo);
+      gl.enableVertexAttribArray(aPos);
+      gl.enableVertexAttribArray(aLayer);
+      gl.enableVertexAttribArray(aMeta);
+      gl.vertexAttribPointer(aPos, 3, gl.FLOAT, false, 20, 0);
+      gl.vertexAttribPointer(aLayer, 1, gl.FLOAT, false, 20, 12);
+      gl.vertexAttribPointer(aMeta, 1, gl.FLOAT, false, 20, 16);
+      if (ovLines.length > 0) {
+        const ovF = new Float32Array(ovLines);
+        gl.bufferData(gl.ARRAY_BUFFER, ovF, gl.DYNAMIC_DRAW);
+        gl.drawArrays(gl.LINES, 0, ovF.length / 5);
+      }
+      if (laserLines.length > 0) {
+        // X-ray draw on top of opaque CAD heads so the exact closest-approach witness vector is never occluded!
+        gl.disable(gl.DEPTH_TEST);
+        const lzF = new Float32Array(laserLines);
+        gl.bufferData(gl.ARRAY_BUFFER, lzF, gl.DYNAMIC_DRAW);
+        gl.drawArrays(gl.LINES, 0, lzF.length / 5);
+        gl.enable(gl.DEPTH_TEST);
+      }
+      gl.disableVertexAttribArray(aPos);
+      gl.disableVertexAttribArray(aLayer);
+      gl.disableVertexAttribArray(aMeta);
+    }
+
     if (fullSimOn) {
       const prof = FULLSIM_INFO.profile_name || 'slicer';
-      const asyncTag = FULLSIM_INFO.async_z_pipeline ? 'ASYNC ±1L' : 'SYNC';
-      const zStr = `Z=[Q1:${qPos[1].zLayer.toFixed(2)} Q2:${qPos[2].zLayer.toFixed(2)} Q3:${qPos[3].zLayer.toFixed(2)} Q4:${qPos[4].zLayer.toFixed(2)}]mm`;
-      const sepStr = colInfo.worstPair
-        ? ` · Min tip sep Q${colInfo.worstPair[0]}↔Q${colInfo.worstPair[1]}: ${colInfo.worstPair[2].toFixed(2)}mm (safe ≥ ${colInfo.worstPair[3].toFixed(2)}mm)`
-        : '';
-      document.getElementById('statusLeft').textContent = `FULL-PRINT SIM [${prof} · ${asyncTag}] · ${zStr}${sepStr}`;
+      const sMode = FULLSIM_INFO.scale_mode || (FULLSIM_INFO.async_z_pipeline ? 'small_speed' : 'large_deterministic');
+      const stNames = ['TRV', 'EXT', 'PRK', 'Z++'];
+      const qHud = [1, 2, 3, 4].map(q => `Q${q}:${stNames[qPos[q].state] || 'IDL'}(Z${qPos[q].zLayer.toFixed(1)})`).join(' ');
+      const clrHud = (cadSample && cadSample[2] > 0)
+        ? ` · CAD Min Clr Q${cadSample[2]}↔Q${cadSample[3]}: ${cadSample[1].toFixed(2)}mm @ Z=${cadSample[6].toFixed(1)}mm`
+        : ' · CAD Clr > 45mm (SAFE)';
+      document.getElementById('statusLeft').textContent = `4D CAD REPLAY [${prof} · ${sMode}] · ${qHud}${clrHud}`;
     } else if (colInfo.worstPair) {
       const [qa, qb, d, lim] = colInfo.worstPair;
       const msg = d < lim
@@ -3662,6 +3998,7 @@ function collectAllParams() {
     pre_rot_deg: [0, 0, parseFloat(document.getElementById('cRotZ').value) || 0],
     hardware_profile: document.getElementById('cHwProfile').value,
     async_z_pipeline: document.getElementById('cAsyncZ').checked,
+    scale_mode: document.getElementById('cScaleMode') ? document.getElementById('cScaleMode').value : 'auto',
   };
 }
 
@@ -3680,6 +4017,7 @@ async function doProcessAll() {
     await fetchToolhead();
     await applyOverview(data.overview, false);
     await fetchFullSim();
+    renderTrustCard(TOOLHEAD_INFO);
     fullSimTime = 0.0;
     document.getElementById('rngPlay3d').value = 0;
     showTab('3d');
@@ -3746,13 +4084,92 @@ async function uploadFile(file) {
     setBusy(false);
   }
 }
+async function arrangePlateFiles(files, cloneCount = 1) {
+  stopPlayback();
+  setBusy(true, `SMART ARRANGING ${files.length * cloneCount} PART(S) INTO Q1–Q4 + SLICING...`);
+  try {
+    const items = [];
+    for (const f of files) {
+      const ab = await f.arrayBuffer();
+      const bytes = new Uint8Array(ab);
+      let bin = '';
+      for (let i = 0; i < bytes.length; i += 8192) bin += String.fromCharCode(...bytes.subarray(i, i + 8192));
+      items.push({ name: f.name, b64: btoa(bin) });
+    }
+    const res = await fetch('/api/arrange-plate', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ items, clone_count: cloneCount, patch: collectAllParams() }),
+    });
+    if (!res.ok) throw new Error(await res.text());
+    const data = await res.json();
+    if (data.arrange_plan) {
+      const ap = data.arrange_plan;
+      document.getElementById('arrangeNote').textContent =
+        `${ap.mode}: ${ap.seam_isolated_parts} isolated, ${ap.spanning_parts} spanning · balance ${ap.balance_efficiency_pct}% (${ap.theoretical_speedup_x}x)`;
+    }
+    if (data.overview && data.toolhead) {
+      applyToolheadInfo(data.toolhead);
+      await applyOverview(data.overview, false);
+      await fetchFullSim();
+      renderTrustCard(TOOLHEAD_INFO);
+      fullSimTime = 0.0;
+      document.getElementById('rngPlay3d').value = 0;
+      showTab('3d');
+      draw3D();
+    }
+  } catch (err) {
+    alert('Smart Arrange failed: ' + err.message);
+  } finally { setBusy(false); }
+}
 document.getElementById('btnUpload').onclick = () => document.getElementById('fileInput').click();
-document.getElementById('fileInput').onchange = e => { if (e.target.files[0]) uploadFile(e.target.files[0]); };
+document.getElementById('fileInput').onchange = e => {
+  const fl = Array.from(e.target.files || []);
+  if (fl.length > 1) arrangePlateFiles(fl, 1);
+  else if (fl.length === 1) uploadFile(fl[0]);
+};
+if (document.getElementById('btnSmartArrange')) {
+  document.getElementById('btnSmartArrange').onclick = () => document.getElementById('fileInput').click();
+}
+if (document.getElementById('btnClone4')) {
+  document.getElementById('btnClone4').onclick = async () => {
+    stopPlayback();
+    setBusy(true, 'CLONING MODEL ×4 INTO DEDICATED Q1–Q4 QUADRANTS...');
+    try {
+      const res = await fetch('/api/arrange-plate', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ clone_current: 4, patch: collectAllParams() }),
+      });
+      if (!res.ok) throw new Error(await res.text());
+      const data = await res.json();
+      if (data.arrange_plan) {
+        const ap = data.arrange_plan;
+        document.getElementById('arrangeNote').textContent =
+          `4× Isolated Plate: balance ${ap.balance_efficiency_pct}% (${ap.theoretical_speedup_x}x, 0 seam cuts!)`;
+      }
+      if (data.overview && data.toolhead) {
+        applyToolheadInfo(data.toolhead);
+        await applyOverview(data.overview, false);
+        await fetchFullSim();
+        renderTrustCard(TOOLHEAD_INFO);
+        fullSimTime = 0.0;
+        document.getElementById('rngPlay3d').value = 0;
+        showTab('3d');
+        draw3D();
+      }
+    } catch (err) {
+      alert('Clone ×4 failed (load an STL/OBJ first): ' + err.message);
+    } finally { setBusy(false); }
+  };
+}
 window.addEventListener('dragover', e => { e.preventDefault(); document.getElementById('dropOverlay').style.display = 'flex'; });
 window.addEventListener('dragleave', e => { if (e.target.id === 'dropOverlay') document.getElementById('dropOverlay').style.display = 'none'; });
 window.addEventListener('drop', e => {
   e.preventDefault(); document.getElementById('dropOverlay').style.display = 'none';
-  if (e.dataTransfer.files[0]) uploadFile(e.dataTransfer.files[0]);
+  const fl = Array.from(e.dataTransfer.files || []);
+  if (fl.length > 1) arrangePlateFiles(fl, 1);
+  else if (fl.length === 1) uploadFile(fl[0]);
 });
 
 // Toolhead CAD upload, config & 3D collision audit buttons
@@ -3780,11 +4197,14 @@ async function applyCadConfig(opts = {}) {
     const body = {
       reset_builtin: !!opts.resetBuiltin,
       reset_rev4: !!opts.resetRev4,
+      reset_rev5: !!opts.resetRev5,
+      reset_rev7: !!opts.resetRev7,
       tilt_deg: parseFloat(document.getElementById('cTilt').value),
       safety_margin_mm: parseFloat(document.getElementById('cMargin').value),
       pre_rot_deg: [0, 0, parseFloat(document.getElementById('cRotZ').value) || 0],
       hardware_profile: document.getElementById('cHwProfile').value,
       async_z_pipeline: document.getElementById('cAsyncZ').checked,
+      scale_mode: document.getElementById('cScaleMode') ? document.getElementById('cScaleMode').value : 'auto',
     };
     const res = await fetch('/api/toolhead/config', {
       method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body),
@@ -3799,12 +4219,53 @@ async function applyCadConfig(opts = {}) {
   } finally { setBusy(false); }
 }
 document.getElementById('btnApplyCad').onclick = () => applyCadConfig({});
+if (document.getElementById('btnRev7Cad')) {
+  document.getElementById('btnRev7Cad').onclick = () => {
+    document.getElementById('cTilt').value = 30;
+    document.getElementById('cRotZ').value = 0;
+    document.getElementById('cMargin').value = 1.0;
+    applyCadConfig({ resetRev7: true });
+  };
+}
+if (document.getElementById('btnRev5Cad')) {
+  document.getElementById('btnRev5Cad').onclick = () => {
+    document.getElementById('cTilt').value = 30;
+    document.getElementById('cRotZ').value = 0;
+    document.getElementById('cMargin').value = 1.0;
+    applyCadConfig({ resetRev5: true });
+  };
+}
 document.getElementById('btnRev4Cad').onclick = () => {
   document.getElementById('cTilt').value = 30;
   document.getElementById('cRotZ').value = 0;
   document.getElementById('cMargin').value = 1.0;
   applyCadConfig({ resetRev4: true });
 };
+if (document.getElementById('chk3dArms')) document.getElementById('chk3dArms').onchange = draw3D;
+if (document.getElementById('chk3dLaser')) document.getElementById('chk3dLaser').onchange = draw3D;
+if (document.getElementById('btnJumpMinClr')) {
+  document.getElementById('btnJumpMinClr').onclick = () => {
+    if (!FULLSIM_INFO || !FULLSIM_INFO.clearance_timeline || !FULLSIM_INFO.clearance_timeline.markers || !FULLSIM_INFO.clearance_timeline.markers.length) return;
+    stopPlayback();
+    const m0 = FULLSIM_INFO.clearance_timeline.markers[0];
+    fullSimTime = m0.t_s;
+    document.getElementById('simMode3d').value = 'fullsim';
+    document.getElementById('rngPlay3d').value = Math.round((fullSimTime / Math.max(0.1, FULLSIM_INFO.total_duration_s)) * 10000);
+    const cs = sampleCadClearanceAt(fullSimTime);
+    if (cs && cs[2] > 0) {
+      cam3d.tx = 0.5 * (cs[4] + cs[7]);
+      cam3d.ty = 0.5 * (cs[5] + cs[8]);
+      cam3d.tz = 0.5 * (cs[6] + cs[9]);
+      cam3d.dist = 115;
+    } else {
+      cam3d.tx = OVERVIEW.config.cx; cam3d.ty = OVERVIEW.config.cy;
+      cam3d.tz = 22.0;
+      cam3d.dist = 135;
+    }
+    cam3d.yaw = -1.15; cam3d.pitch = 0.42;
+    draw3D();
+  };
+}
 document.getElementById('btnResetCad').onclick = () => {
   document.getElementById('cTilt').value = 35;
   document.getElementById('cRotZ').value = 0;
@@ -3841,6 +4302,7 @@ document.getElementById('btnRunAvoid').onclick = async () => {
     applyToolheadInfo(data.toolhead);
     await applyOverview(data.overview, false);
     await fetchFullSim();
+    renderTrustCard(TOOLHEAD_INFO);
     fullSimTime = 0.0;
     document.getElementById('rngPlay3d').value = 0;
     showTab('3d');
@@ -3969,6 +4431,22 @@ def make_handler(session: VizSession):
                     self._send_json(session.update_toolhead_config(patch))
                 elif path == "/api/toolhead/audit":
                     self._send_json(session.run_collision_audit())
+                elif path == "/api/arrange-plate":
+                    req_j = json.loads(body.decode("utf-8")) if body else {}
+                    patch = req_j.get("patch")
+                    clone_cur = int(req_j.get("clone_current", 0))
+                    if clone_cur > 0:
+                        if not session.raw_model_bytes or not session.raw_model_name.lower().endswith((".stl", ".obj")):
+                            raise RuntimeError("Load an .stl or .obj model first to use Clone x4.")
+                        items = [(session.raw_model_name, session.raw_model_bytes)]
+                        out = session.arrange_plate_models(items, clone_count=clone_cur, patch=patch)
+                    else:
+                        raw_items = req_j.get("items", [])
+                        if not raw_items:
+                            raise RuntimeError("No STL/OBJ items provided for Smart Arrange.")
+                        items = [(str(it["name"]), base64.b64decode(it["b64"])) for it in raw_items]
+                        out = session.arrange_plate_models(items, clone_count=int(req_j.get("clone_count", 1)), patch=patch)
+                    self._send_json(out)
                 elif path == "/api/toolhead/avoid":
                     patch = json.loads(body.decode("utf-8")) if body else {}
                     self._send_json(

@@ -1,0 +1,18 @@
+{
+  "generator": "QuadSlicer Native C++ Collision Engine",
+  "cad_model": "Rev 7.1 Monoblock CAD (Live B-Rep)",
+  "verdict": "PASS",
+  "trust_badge": "CERTIFIED COLLISION-FREE",
+  "crashes": 0,
+  "margin_warns": 0,
+  "min_cad_clr_mm": 1.50,
+  "min_cantilever_clr_mm": 62.32,
+  "scale_mode": "large_deterministic",
+  "single_nozzle_s": 5163.66,
+  "parallel_s": 2926.06,
+  "speedup_x": 1.76,
+  "zero_stop_pct": 100.00,
+  "park_waits": 266,
+  "quad_balance_pct": 56.90,
+  "files": ["q1.gcode", "q2.gcode", "q3.gcode", "q4.gcode"]
+}

@@ -1,0 +1,897 @@
+{
+  "schema_version": 2,
+  "updated_utc": "2026-12-16T20:57:16Z",
+  "parts": {
+    "01_top_crown_arch": {
+      "part": "01_top_crown_arch",
+      "sc_file": "cad\\parts\\01_top_crown_arch.sc",
+      "sc_sha256": "22a26646cc4290e7",
+      "attempt_count": 1,
+      "score_history": [
+        96
+      ],
+      "min_wall_history": [
+        99.0
+      ],
+      "last_regressions": [],
+      "last_scanned_utc": "2026-12-16T20:56:51Z",
+      "last_report": {
+        "part": "01_top_crown_arch",
+        "sc_file": "cad\\parts\\01_top_crown_arch.sc",
+        "stl_file": "reports\\cad_qa_v74b\\_stl_cache\\01_top_crown_arch.stl",
+        "process": "fdm",
+        "is_sheetmetal": false,
+        "verdict": "FAIL",
+        "gate_decision": "NEEDS_VISION_REVIEW",
+        "pathology_score": 96,
+        "metrics": {
+          "watertight": true,
+          "triangles": 41360,
+          "volume_cm3": 201.07,
+          "extents_mm": [
+            232.9,
+            232.9,
+            83.0
+          ],
+          "bed_face": "+Z (inverted) ov=0.03%",
+          "min_wall_mm": 99.0,
+          "thin_crit": 0,
+          "thin_fail": 0,
+          "knife_edge_mm": 0.0,
+          "flat_ceiling_mm2": 4160.7,
+          "dfm_counts": {
+            "CRIT": 0,
+            "FAIL": 14,
+            "WARN": 0
+          },
+          "sharp_90_len_mm": 65.2,
+          "total_feat_len_mm": 1296.9,
+          "sharp_ratio_pct": 5.0
+        },
+        "findings": [
+          {
+            "code": "INCONSISTENT_PARTIAL_FILLET",
+            "severity": "FAIL",
+            "xyz_mm": [
+              231.3,
+              251.2,
+              452.2
+            ],
+            "normal": [
+              -0.657,
+              0.73,
+              -0.187
+            ],
+            "feature_size_mm": 6.5,
+            "summary": "Partial fillet break at (231.3, 251.2, 452.2): R2.2 mm fillet terminates abruptly into unfilleted 15.3 mm sharp 90\u00b0 exte"
+          },
+          {
+            "code": "INCONSISTENT_PARTIAL_FILLET",
+            "severity": "FAIL",
+            "xyz_mm": [
+              251.2,
+              231.3,
+              452.2
+            ],
+            "normal": [
+              0.707,
+              -0.707,
+              0.0
+            ],
+            "feature_size_mm": 6.5,
+            "summary": "Partial fillet break at (251.2, 231.3, 452.2): R2.2 mm fillet terminates abruptly into unfilleted 15.3 mm sharp 90\u00b0 exte"
+          },
+          {
+            "code": "INCONSISTENT_PARTIAL_FILLET",
+            "severity": "FAIL",
+            "xyz_mm": [
+              231.3,
+              251.2,
+              467.5
+            ],
+            "normal": [
+              -0.707,
+              0.707,
+              0.0
+            ],
+            "feature_size_mm": 6.5,
+            "summary": "Partial fillet break at (231.3, 251.2, 467.5): R1.5 mm fillet terminates abruptly into unfilleted 15.3 mm sharp 90\u00b0 exte"
+          },
+          {
+            "code": "INCONSISTENT_PARTIAL_FILLET",
+            "severity": "FAIL",
+            "xyz_mm": [
+              251.2,
+              231.3,
+              467.5
+            ],
+            "normal": [
+              0.707,
+              -0.707,
+              0.0
+            ],
+            "feature_size_mm": 6.5,
+            "summary": "Partial fillet break at (251.2, 231.3, 467.5): R1.5 mm fillet terminates abruptly into unfilleted 15.3 mm sharp 90\u00b0 exte"
+          },
+          {
+            "code": "MISALIGNED_STEP_CRESCENT",
+            "severity": "FAIL",
+            "xyz_mm": [
+              236.0,
+              257.5,
+              403.0
+            ],
+            "normal": [
+              0.187,
+              0.982,
+              0.033
+            ],
+            "feature_size_mm": 7.5,
+            "summary": "MISALIGNED_STEP_CRESCENT (len=28.9mm, ang=-91.2deg)"
+          },
+          {
+            "code": "MISALIGNED_STEP_CRESCENT",
+            "severity": "FAIL",
+            "xyz_mm": [
+              258.3,
+              236.0,
+              403.0
+            ],
+            "normal": [
+              -0.982,
+              0.187,
+              0.0
+            ],
+            "feature_size_mm": 7.5,
+            "summary": "MISALIGNED_STEP_CRESCENT (len=24.3mm, ang=-91.2deg)"
+          },
+          {
+            "code": "UNFILLETED_INTERIOR_CORNER",
+            "severity": "FAIL",
+            "xyz_mm": [
+              247.3,
+              235.2,
+              439.2
+            ],
+            "normal": [
+              -0.707,
+              -0.707,
+              -0.0
+            ],
+            "feature_size_mm": 6.5,
+            "summary": "Unfilleted concave interior corner (18.5 mm long, 90\u00b0 groove) at (247.3, 235.2, 439.2) \u2014 fillet interior corners FIRST!"
+          },
+          {
+            "code": "UNFILLETED_INTERIOR_CORNER",
+            "severity": "FAIL",
+            "xyz_mm": [
+              235.2,
+              247.3,
+              439.2
+            ],
+            "normal": [
+              -0.707,
+              -0.707,
+              0.0
+            ],
+            "feature_size_mm": 6.5,
+            "summary": "Unfilleted concave interior corner (18.5 mm long, 90\u00b0 groove) at (235.2, 247.3, 439.2) \u2014 fillet interior corners FIRST!"
+          },
+          {
+            "code": "UNFILLETED_INTERIOR_CORNER",
+            "severity": "FAIL",
+            "xyz_mm": [
+              241.2,
+              241.2,
+              428.0
+            ],
+            "normal": [
+              0.0,
+              0.0,
+              -1.0
+            ],
+            "feature_size_mm": 6.5,
+            "summary": "Unfilleted concave interior corner (13.0 mm long, 90\u00b0 groove) at (241.2, 241.2, 428.0) \u2014 fillet interior corners FIRST!"
+          },
+          {
+            "code": "SHARP_UNFILLETED_ROOT",
+            "severity": "WARN",
+            "xyz_mm": [
+              241.2,
+              241.3,
+              446.3
+            ],
+            "normal": [
+              -0.707,
+              0.707,
+              0.0
+            ],
+            "feature_size_mm": 7.5,
+            "summary": "SHARP_UNFILLETED_ROOT (len=103.4mm, ang=-93.0deg)"
+          },
+          {
+            "code": "SHARP_UNFILLETED_ROOT",
+            "severity": "WARN",
+            "xyz_mm": [
+              202.1,
+              202.1,
+              450.0
+            ],
+            "normal": [
+              -0.707,
+              -0.707,
+              0.0
+            ],
+            "feature_size_mm": 7.5,
+            "summary": "SHARP_UNFILLETED_ROOT (len=17.3mm, ang=-92.0deg)"
+          }
+        ],
+        "suppressed_false_positives": [],
+        "elapsed_s": 9.0
+      },
+      "vision_review": null,
+      "gate_status": "DISPATCH_VISION_CRITIC"
+    },
+    "01_top_crown_mid_arch": {
+      "part": "01_top_crown_mid_arch",
+      "sc_file": "cad\\parts\\01_top_crown_mid_arch.sc",
+      "sc_sha256": "fe524dabb0c6f1ef",
+      "attempt_count": 1,
+      "score_history": [
+        56
+      ],
+      "min_wall_history": [
+        99.0
+      ],
+      "last_regressions": [],
+      "last_scanned_utc": "2026-12-16T20:57:00Z",
+      "last_report": {
+        "part": "01_top_crown_mid_arch",
+        "sc_file": "cad\\parts\\01_top_crown_mid_arch.sc",
+        "stl_file": "reports\\cad_qa_v74b\\_stl_cache\\01_top_crown_mid_arch.stl",
+        "process": "fdm",
+        "is_sheetmetal": false,
+        "verdict": "FAIL",
+        "gate_decision": "NEEDS_VISION_REVIEW",
+        "pathology_score": 56,
+        "metrics": {
+          "watertight": true,
+          "triangles": 48842,
+          "volume_cm3": 210.61,
+          "extents_mm": [
+            136.0,
+            206.6,
+            83.0
+          ],
+          "bed_face": "+Z (inverted) ov=0.01%",
+          "min_wall_mm": 99.0,
+          "thin_crit": 0,
+          "thin_fail": 0,
+          "knife_edge_mm": 0.0,
+          "flat_ceiling_mm2": 4613.9,
+          "dfm_counts": {
+            "CRIT": 0,
+            "FAIL": 8,
+            "WARN": 0
+          },
+          "sharp_90_len_mm": 16.1,
+          "total_feat_len_mm": 768.2,
+          "sharp_ratio_pct": 2.1
+        },
+        "findings": [
+          {
+            "code": "MISALIGNED_STEP_CRESCENT",
+            "severity": "FAIL",
+            "xyz_mm": [
+              -58.0,
+              255.5,
+              403.0
+            ],
+            "normal": [
+              0.187,
+              -0.981,
+              -0.053
+            ],
+            "feature_size_mm": 7.5,
+            "summary": "MISALIGNED_STEP_CRESCENT (len=28.9mm, ang=-93.3deg)"
+          },
+          {
+            "code": "MISALIGNED_STEP_CRESCENT",
+            "severity": "FAIL",
+            "xyz_mm": [
+              59.2,
+              254.3,
+              403.0
+            ],
+            "normal": [
+              -0.776,
+              0.631,
+              0.0
+            ],
+            "feature_size_mm": 7.5,
+            "summary": "MISALIGNED_STEP_CRESCENT (len=17.9mm, ang=-93.3deg)"
+          },
+          {
+            "code": "UNFILLETED_INTERIOR_CORNER",
+            "severity": "FAIL",
+            "xyz_mm": [
+              0.0,
+              245.0,
+              437.5
+            ],
+            "normal": [
+              0.0,
+              -1.0,
+              0.0
+            ],
+            "feature_size_mm": 6.5,
+            "summary": "Unfilleted concave interior corner (18.0 mm long, 90\u00b0 groove) at (0.0, 245.0, 437.5) \u2014 fillet interior corners FIRST!"
+          },
+          {
+            "code": "UNFILLETED_INTERIOR_CORNER",
+            "severity": "FAIL",
+            "xyz_mm": [
+              9.0,
+              245.0,
+              443.0
+            ],
+            "normal": [
+              1.0,
+              0.0,
+              -0.0
+            ],
+            "feature_size_mm": 6.5,
+            "summary": "Unfilleted concave interior corner (11.0 mm long, 90\u00b0 groove) at (9.0, 245.0, 443.0) \u2014 fillet interior corners FIRST!"
+          },
+          {
+            "code": "UNFILLETED_INTERIOR_CORNER",
+            "severity": "FAIL",
+            "xyz_mm": [
+              -9.0,
+              245.0,
+              443.0
+            ],
+            "normal": [
+              -1.0,
+              0.0,
+              0.0
+            ],
+            "feature_size_mm": 6.5,
+            "summary": "Unfilleted concave interior corner (11.0 mm long, 90\u00b0 groove) at (-9.0, 245.0, 443.0) \u2014 fillet interior corners FIRST!"
+          },
+          {
+            "code": "SHARP_UNFILLETED_ROOT",
+            "severity": "WARN",
+            "xyz_mm": [
+              -0.0,
+              245.0,
+              445.3
+            ],
+            "normal": [
+              -0.0,
+              -0.0,
+              -1.0
+            ],
+            "feature_size_mm": 7.5,
+            "summary": "SHARP_UNFILLETED_ROOT (len=70.8mm, ang=-95.4deg)"
+          },
+          {
+            "code": "SHARP_UNFILLETED_ROOT",
+            "severity": "WARN",
+            "xyz_mm": [
+              0.0,
+              210.0,
+              450.0
+            ],
+            "normal": [
+              0.0,
+              0.0,
+              -1.0
+            ],
+            "feature_size_mm": 7.5,
+            "summary": "SHARP_UNFILLETED_ROOT (len=21.0mm, ang=-90.0deg)"
+          }
+        ],
+        "suppressed_false_positives": [],
+        "elapsed_s": 8.6
+      },
+      "vision_review": null,
+      "gate_status": "DISPATCH_VISION_CRITIC"
+    },
+    "01_crown_center_hub": {
+      "part": "01_crown_center_hub",
+      "sc_file": "cad\\parts\\01_crown_center_hub.sc",
+      "sc_sha256": "706630e847229765",
+      "attempt_count": 1,
+      "score_history": [
+        103
+      ],
+      "min_wall_history": [
+        99.0
+      ],
+      "last_regressions": [],
+      "last_scanned_utc": "2026-12-16T20:57:10Z",
+      "last_report": {
+        "part": "01_crown_center_hub",
+        "sc_file": "cad\\parts\\01_crown_center_hub.sc",
+        "stl_file": "reports\\cad_qa_v74b\\_stl_cache\\01_crown_center_hub.stl",
+        "process": "fdm",
+        "is_sheetmetal": false,
+        "verdict": "FAIL",
+        "gate_decision": "NEEDS_VISION_REVIEW",
+        "pathology_score": 103,
+        "metrics": {
+          "watertight": true,
+          "triangles": 63318,
+          "volume_cm3": 391.95,
+          "extents_mm": [
+            214.0,
+            214.0,
+            28.0
+          ],
+          "bed_face": "+Z (inverted) ov=0.0%",
+          "min_wall_mm": 99.0,
+          "thin_crit": 0,
+          "thin_fail": 0,
+          "knife_edge_mm": 0.0,
+          "flat_ceiling_mm2": 10001.4,
+          "dfm_counts": {
+            "CRIT": 0,
+            "FAIL": 16,
+            "WARN": 0
+          },
+          "sharp_90_len_mm": 439.5,
+          "total_feat_len_mm": 1839.6,
+          "sharp_ratio_pct": 23.9
+        },
+        "findings": [
+          {
+            "code": "MISALIGNED_STEP_CRESCENT",
+            "severity": "FAIL",
+            "xyz_mm": [
+              66.5,
+              -66.5,
+              473.9
+            ],
+            "normal": [
+              -0.836,
+              0.549,
+              0.0
+            ],
+            "feature_size_mm": 7.5,
+            "summary": "MISALIGNED_STEP_CRESCENT (len=23.2mm, ang=-92.7deg)"
+          },
+          {
+            "code": "MISALIGNED_STEP_CRESCENT",
+            "severity": "FAIL",
+            "xyz_mm": [
+              -66.5,
+              -66.5,
+              473.9
+            ],
+            "normal": [
+              0.833,
+              0.547,
+              -0.084
+            ],
+            "feature_size_mm": 7.5,
+            "summary": "MISALIGNED_STEP_CRESCENT (len=23.2mm, ang=-92.7deg)"
+          },
+          {
+            "code": "UNFILLETED_INTERIOR_CORNER",
+            "severity": "FAIL",
+            "xyz_mm": [
+              -59.3,
+              -0.0,
+              468.1
+            ],
+            "normal": [
+              -0.0,
+              0.0,
+              -1.0
+            ],
+            "feature_size_mm": 6.5,
+            "summary": "Unfilleted concave interior corner (42.5 mm long, 90\u00b0 groove) at (-59.3, -0.0, 468.1) \u2014 fillet interior corners FIRST!"
+          },
+          {
+            "code": "UNFILLETED_INTERIOR_CORNER",
+            "severity": "FAIL",
+            "xyz_mm": [
+              -0.0,
+              59.3,
+              468.1
+            ],
+            "normal": [
+              0.0,
+              0.0,
+              -1.0
+            ],
+            "feature_size_mm": 6.5,
+            "summary": "Unfilleted concave interior corner (42.5 mm long, 90\u00b0 groove) at (-0.0, 59.3, 468.1) \u2014 fillet interior corners FIRST!"
+          },
+          {
+            "code": "UNFILLETED_INTERIOR_CORNER",
+            "severity": "FAIL",
+            "xyz_mm": [
+              59.3,
+              0.0,
+              468.1
+            ],
+            "normal": [
+              0.0,
+              0.0,
+              -1.0
+            ],
+            "feature_size_mm": 6.5,
+            "summary": "Unfilleted concave interior corner (42.5 mm long, 90\u00b0 groove) at (59.3, 0.0, 468.1) \u2014 fillet interior corners FIRST!"
+          },
+          {
+            "code": "UNFILLETED_INTERIOR_CORNER",
+            "severity": "FAIL",
+            "xyz_mm": [
+              0.0,
+              -59.3,
+              468.1
+            ],
+            "normal": [
+              0.0,
+              0.0,
+              -1.0
+            ],
+            "feature_size_mm": 6.5,
+            "summary": "Unfilleted concave interior corner (42.5 mm long, 90\u00b0 groove) at (0.0, -59.3, 468.1) \u2014 fillet interior corners FIRST!"
+          },
+          {
+            "code": "UNFILLETED_INTERIOR_CORNER",
+            "severity": "FAIL",
+            "xyz_mm": [
+              -41.9,
+              -41.9,
+              468.1
+            ],
+            "normal": [
+              -0.0,
+              0.0,
+              -1.0
+            ],
+            "feature_size_mm": 6.5,
+            "summary": "Unfilleted concave interior corner (42.5 mm long, 90\u00b0 groove) at (-41.9, -41.9, 468.1) \u2014 fillet interior corners FIRST!"
+          },
+          {
+            "code": "UNFILLETED_INTERIOR_CORNER",
+            "severity": "FAIL",
+            "xyz_mm": [
+              -41.9,
+              41.9,
+              468.1
+            ],
+            "normal": [
+              -0.707,
+              0.707,
+              0.0
+            ],
+            "feature_size_mm": 6.5,
+            "summary": "Unfilleted concave interior corner (42.5 mm long, 90\u00b0 groove) at (-41.9, 41.9, 468.1) \u2014 fillet interior corners FIRST!"
+          },
+          {
+            "code": "UNFILLETED_INTERIOR_CORNER",
+            "severity": "FAIL",
+            "xyz_mm": [
+              41.9,
+              41.9,
+              468.1
+            ],
+            "normal": [
+              -0.0,
+              0.0,
+              -1.0
+            ],
+            "feature_size_mm": 6.5,
+            "summary": "Unfilleted concave interior corner (42.5 mm long, 90\u00b0 groove) at (41.9, 41.9, 468.1) \u2014 fillet interior corners FIRST!"
+          },
+          {
+            "code": "UNFILLETED_INTERIOR_CORNER",
+            "severity": "FAIL",
+            "xyz_mm": [
+              41.9,
+              -41.9,
+              468.1
+            ],
+            "normal": [
+              0.0,
+              0.0,
+              -1.0
+            ],
+            "feature_size_mm": 6.5,
+            "summary": "Unfilleted concave interior corner (42.5 mm long, 90\u00b0 groove) at (41.9, -41.9, 468.1) \u2014 fillet interior corners FIRST!"
+          },
+          {
+            "code": "SHARP_UNFILLETED_ROOT",
+            "severity": "WARN",
+            "xyz_mm": [
+              0.9,
+              0.7,
+              468.0
+            ],
+            "normal": [
+              -0.768,
+              -0.64,
+              -0.031
+            ],
+            "feature_size_mm": 7.5,
+            "summary": "SHARP_UNFILLETED_ROOT (len=390.2mm, ang=-91.1deg)"
+          }
+        ],
+        "suppressed_false_positives": [],
+        "elapsed_s": 10.7
+      },
+      "vision_review": null,
+      "gate_status": "DISPATCH_VISION_CRITIC"
+    },
+    "01_ztruss_root_plug": {
+      "part": "01_ztruss_root_plug",
+      "sc_file": "cad\\parts\\01_ztruss_root_plug.sc",
+      "sc_sha256": "7a5ef80eb124699b",
+      "attempt_count": 1,
+      "score_history": [
+        130
+      ],
+      "min_wall_history": [
+        0.903
+      ],
+      "last_regressions": [],
+      "last_scanned_utc": "2026-12-16T20:57:16Z",
+      "last_report": {
+        "part": "01_ztruss_root_plug",
+        "sc_file": "cad\\parts\\01_ztruss_root_plug.sc",
+        "stl_file": "reports\\cad_qa_v74b\\_stl_cache\\01_ztruss_root_plug.stl",
+        "process": "fdm",
+        "is_sheetmetal": false,
+        "verdict": "FAIL",
+        "gate_decision": "RETRY_REQUIRED",
+        "pathology_score": 130,
+        "metrics": {
+          "watertight": true,
+          "triangles": 61700,
+          "volume_cm3": 11.95,
+          "extents_mm": [
+            28.9,
+            31.9,
+            26.1
+          ],
+          "bed_face": "+Y (rear down) ov=0.0%",
+          "min_wall_mm": 0.903,
+          "thin_crit": 0,
+          "thin_fail": 18,
+          "knife_edge_mm": 0.0,
+          "flat_ceiling_mm2": 166.8,
+          "dfm_counts": {
+            "CRIT": 0,
+            "FAIL": 9,
+            "WARN": 1
+          },
+          "sharp_90_len_mm": 108.3,
+          "total_feat_len_mm": 385.2,
+          "sharp_ratio_pct": 28.1
+        },
+        "findings": [
+          {
+            "code": "INCONSISTENT_PARTIAL_FILLET",
+            "severity": "FAIL",
+            "xyz_mm": [
+              5.7,
+              196.4,
+              101.9
+            ],
+            "normal": [
+              0.0,
+              0.707,
+              0.707
+            ],
+            "feature_size_mm": 6.5,
+            "summary": "Partial fillet break at (5.7, 196.4, 101.9): R1.5 mm fillet terminates abruptly into unfilleted 31.5 mm sharp 90\u00b0 exteri"
+          },
+          {
+            "code": "INCONSISTENT_PARTIAL_FILLET",
+            "severity": "FAIL",
+            "xyz_mm": [
+              7.4,
+              196.4,
+              75.8
+            ],
+            "normal": [
+              0.0,
+              0.707,
+              -0.707
+            ],
+            "feature_size_mm": 6.5,
+            "summary": "Partial fillet break at (7.4, 196.4, 75.8): R1.5 mm fillet terminates abruptly into unfilleted 30.3 mm sharp 90\u00b0 exterio"
+          },
+          {
+            "code": "INCONSISTENT_PARTIAL_FILLET",
+            "severity": "FAIL",
+            "xyz_mm": [
+              7.4,
+              166.2,
+              100.2
+            ],
+            "normal": [
+              0.999,
+              -0.045,
+              0.0
+            ],
+            "feature_size_mm": 6.5,
+            "summary": "Partial fillet break at (7.4, 166.2, 100.2): R1.2 mm fillet terminates abruptly into unfilleted 30.7 mm sharp 90\u00b0 exteri"
+          },
+          {
+            "code": "INCONSISTENT_PARTIAL_FILLET",
+            "severity": "FAIL",
+            "xyz_mm": [
+              -5.5,
+              184.5,
+              75.8
+            ],
+            "normal": [
+              -0.998,
+              -0.058,
+              -0.0
+            ],
+            "feature_size_mm": 6.5,
+            "summary": "Partial fillet break at (-5.5, 184.5, 75.8): R2.0 mm fillet terminates abruptly into unfilleted 18.0 mm sharp 90\u00b0 exteri"
+          },
+          {
+            "code": "INCONSISTENT_PARTIAL_FILLET",
+            "severity": "FAIL",
+            "xyz_mm": [
+              -5.5,
+              184.5,
+              101.9
+            ],
+            "normal": [
+              -0.998,
+              -0.058,
+              -0.0
+            ],
+            "feature_size_mm": 6.5,
+            "summary": "Partial fillet break at (-5.5, 184.5, 101.9): R2.0 mm fillet terminates abruptly into unfilleted 18.0 mm sharp 90\u00b0 exter"
+          },
+          {
+            "code": "INCONSISTENT_PARTIAL_FILLET",
+            "severity": "FAIL",
+            "xyz_mm": [
+              -5.5,
+              166.5,
+              75.8
+            ],
+            "normal": [
+              -1.0,
+              0.0,
+              0.0
+            ],
+            "feature_size_mm": 6.5,
+            "summary": "Partial fillet break at (-5.5, 166.5, 75.8): R1.5 mm fillet terminates abruptly into unfilleted 18.0 mm sharp 90\u00b0 exteri"
+          },
+          {
+            "code": "INCONSISTENT_PARTIAL_FILLET",
+            "severity": "FAIL",
+            "xyz_mm": [
+              -5.5,
+              166.5,
+              101.9
+            ],
+            "normal": [
+              -1.0,
+              0.0,
+              0.0
+            ],
+            "feature_size_mm": 6.5,
+            "summary": "Partial fillet break at (-5.5, 166.5, 101.9): R1.5 mm fillet terminates abruptly into unfilleted 18.0 mm sharp 90\u00b0 exter"
+          },
+          {
+            "code": "INCONSISTENT_PARTIAL_FILLET",
+            "severity": "FAIL",
+            "xyz_mm": [
+              -11.3,
+              189.1,
+              99.0
+            ],
+            "normal": [
+              -0.061,
+              -0.998,
+              -0.01
+            ],
+            "feature_size_mm": 6.5,
+            "summary": "Partial fillet break at (-11.3, 189.1, 99.0): R2.5 mm fillet terminates abruptly into unfilleted 8.2 mm sharp 90\u00b0 exteri"
+          },
+          {
+            "code": "MISALIGNED_STEP_CRESCENT",
+            "severity": "FAIL",
+            "xyz_mm": [
+              -0.5,
+              189.4,
+              97.3
+            ],
+            "normal": [
+              -0.353,
+              -0.001,
+              -0.936
+            ],
+            "feature_size_mm": 7.5,
+            "summary": "MISALIGNED_STEP_CRESCENT (len=25.0mm, ang=-91.7deg)"
+          },
+          {
+            "code": "MISALIGNED_STEP_CRESCENT",
+            "severity": "FAIL",
+            "xyz_mm": [
+              -0.8,
+              189.1,
+              80.8
+            ],
+            "normal": [
+              -0.961,
+              -0.0,
+              -0.276
+            ],
+            "feature_size_mm": 7.5,
+            "summary": "MISALIGNED_STEP_CRESCENT (len=18.2mm, ang=-91.7deg)"
+          },
+          {
+            "code": "THIN_HOLE_WALL",
+            "severity": "FAIL",
+            "xyz_mm": [
+              -1.0,
+              170.3,
+              99.8
+            ],
+            "normal": [
+              0.0,
+              -0.0,
+              1.0
+            ],
+            "feature_size_mm": 6.0,
+            "summary": "THIN_HOLE_WALL: Thin wall around circular hole/counterbore (F18, \u00d85.60 mm): min radial ligament 1.23 mm < 1.5 mm (clearance) at (-1.0, 170.3, 99.8).",
+            "fix_hint": "Shift bore/insert >= 1.6 mm inward from outer fillet/pocket, or shorten blind insert depth."
+          },
+          {
+            "code": "THIN_WALL_HOTSPOT",
+            "severity": "FAIL",
+            "xyz_mm": [
+              2.4,
+              187.3,
+              82.0
+            ],
+            "normal": [
+              1.0,
+              0.0,
+              0.0
+            ],
+            "feature_size_mm": 6.0,
+            "summary": "Thin wall 0.90 mm (3 samples)!",
+            "fix_hint": "Thicken local wall/web to >= 1.65 mm (>= 4 FDM perimeters) so thin_wall_audit hits 0 fail samples."
+          },
+          {
+            "code": "THIN_WALL_HOTSPOT",
+            "severity": "FAIL",
+            "xyz_mm": [
+              -16.9,
+              196.8,
+              97.4
+            ],
+            "normal": [
+              -0.045,
+              -0.012,
+              -0.999
+            ],
+            "feature_size_mm": 6.0,
+            "summary": "Thin wall 1.18 mm (2 samples)!",
+            "fix_hint": "Thicken local wall/web to >= 1.65 mm (>= 4 FDM perimeters) so thin_wall_audit hits 0 fail samples."
+          }
+        ],
+        "suppressed_false_positives": [],
+        "elapsed_s": 6.0
+      },
+      "vision_review": null,
+      "gate_status": "RETRY_FIX"
+    }
+  }
+}

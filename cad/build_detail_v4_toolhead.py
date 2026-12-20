@@ -14,16 +14,26 @@ Every custom part is exported to its own clean bottom-up `.sc` file under `cad/p
 from __future__ import annotations
 
 import math
+import os
+import shutil
 import sys
 from pathlib import Path
 from typing import List, Sequence, Tuple
 
-ENV_ROOT = Path(r"C:\Users\RYAN-PERSONAL\Engineering\Environment")
-sys.path.insert(0, str(ENV_ROOT))
+PROJ_ROOT = Path(__file__).resolve().parent.parent
+ENV_ROOT = Path(os.environ.get("VERIMENT_ROOT", "")) if os.environ.get("VERIMENT_ROOT") else next(
+    (p for p in (PROJ_ROOT.parent / "VeriMent", PROJ_ROOT.parent / "Environment") if p.is_dir()),
+    PROJ_ROOT.parent / "VeriMent",
+)
+if not os.environ.get("SOLIDCRAFT_EXE") and not shutil.which("solidcraft-cli"):
+    _sc_local = Path(os.environ.get("LOCALAPPDATA", "")) / "Programs" / "SolidCraft" / "solidcraft-cli.exe"
+    if _sc_local.is_file():
+        os.environ["SOLIDCRAFT_EXE"] = str(_sc_local)
+if str(ENV_ROOT) not in sys.path:
+    sys.path.insert(0, str(ENV_ROOT))
 
 from antigravity_cad import sc_client as sc  # noqa: E402
 
-PROJ_ROOT = Path(r"C:\Users\RYAN-PERSONAL\Engineering\Quadrinator")
 CAD_DIR = PROJ_ROOT / "cad"
 PARTS_DIR = CAD_DIR / "parts"
 RENDERS_DIR = CAD_DIR / "renders"

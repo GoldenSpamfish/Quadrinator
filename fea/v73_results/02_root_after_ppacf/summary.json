@@ -1,0 +1,183 @@
+{
+  "n_nodes": 68952,
+  "n_elements": 34549,
+  "n_tie_joints": 14,
+  "joints": [
+    {
+      "name": "M4_RB_ZT_0",
+      "master_faces": 24,
+      "slave_nodes": 16,
+      "pos_tol_mm": 1.2
+    },
+    {
+      "name": "M4_RB_ZT_1",
+      "master_faces": 21,
+      "slave_nodes": 13,
+      "pos_tol_mm": 1.2
+    },
+    {
+      "name": "M4_ZT_Plug_0",
+      "master_faces": 31,
+      "slave_nodes": 23,
+      "pos_tol_mm": 1.2
+    },
+    {
+      "name": "M4_ZT_Plug_1",
+      "master_faces": 36,
+      "slave_nodes": 18,
+      "pos_tol_mm": 1.2
+    },
+    {
+      "name": "M4_ZT_Plug_2",
+      "master_faces": 35,
+      "slave_nodes": 16,
+      "pos_tol_mm": 1.2
+    },
+    {
+      "name": "M3_ZT_Rail_0",
+      "master_faces": 42,
+      "slave_nodes": 32,
+      "pos_tol_mm": 1.2
+    },
+    {
+      "name": "M3_ZT_Rail_1",
+      "master_faces": 44,
+      "slave_nodes": 24,
+      "pos_tol_mm": 1.2
+    },
+    {
+      "name": "M3_ZT_Rail_2",
+      "master_faces": 39,
+      "slave_nodes": 39,
+      "pos_tol_mm": 1.2
+    },
+    {
+      "name": "M3_ZT_Rail_3",
+      "master_faces": 41,
+      "slave_nodes": 34,
+      "pos_tol_mm": 1.2
+    },
+    {
+      "name": "M3_ZT_Rail_4",
+      "master_faces": 42,
+      "slave_nodes": 42,
+      "pos_tol_mm": 1.2
+    },
+    {
+      "name": "M3_RB_Saddle_MGN9H_0",
+      "master_faces": 33,
+      "slave_nodes": 20,
+      "pos_tol_mm": 1.2
+    },
+    {
+      "name": "M3_RB_Saddle_MGN9H_1",
+      "master_faces": 33,
+      "slave_nodes": 17,
+      "pos_tol_mm": 1.2
+    },
+    {
+      "name": "M3_RB_Saddle_MGN9H_2",
+      "master_faces": 36,
+      "slave_nodes": 14,
+      "pos_tol_mm": 1.2
+    },
+    {
+      "name": "M3_RB_Saddle_MGN9H_3",
+      "master_faces": 33,
+      "slave_nodes": 18,
+      "pos_tol_mm": 1.2
+    }
+  ],
+  "equilibrium": {
+    "F_applied_N": [
+      15.0,
+      0.0,
+      -5.0
+    ],
+    "F_reaction_N": [
+      -15.0,
+      0.0,
+      5.0
+    ],
+    "force_err_pct": 0.001,
+    "M_applied_Nmm": [
+      -124.7,
+      1654.9,
+      -374.0
+    ],
+    "M_reaction_Nmm": [
+      124.7,
+      -1654.9,
+      374.0
+    ],
+    "moment_err_pct": 0.0
+  },
+  "u_max_mm": 1.1906,
+  "u_load_mean_mm": 1.052,
+  "ux_load_mean_mm": 1.0502,
+  "first_mode_hz": 37.88,
+  "modes": [
+    {
+      "mode": 1,
+      "freq_hz": 37.88
+    },
+    {
+      "mode": 2,
+      "freq_hz": 80.12
+    },
+    {
+      "mode": 3,
+      "freq_hz": 439.53
+    },
+    {
+      "mode": 4,
+      "freq_hz": 697.43
+    },
+    {
+      "mode": 5,
+      "freq_hz": 1017.25
+    },
+    {
+      "mode": 6,
+      "freq_hz": 1569.83
+    }
+  ],
+  "parts": {
+    "SCS_Root_Bracket": {
+      "n_elements": 1735,
+      "mass_g": 8.7,
+      "u_max_mm": 0.019,
+      "ux_max_mm": 0.0163,
+      "vm_p99_MPa": 24.12,
+      "vm_max_MPa": 44.32,
+      "sf_p99": 8.0
+    },
+    "ZTruss_RootPlug": {
+      "n_elements": 8882,
+      "mass_g": 12.5,
+      "u_max_mm": 0.0291,
+      "ux_max_mm": 0.0286,
+      "vm_p99_MPa": 5.94,
+      "vm_max_MPa": 21.46,
+      "sf_p99": 12.63
+    },
+    "SCS_ZTruss_Beam": {
+      "n_elements": 10189,
+      "mass_g": 43.2,
+      "u_max_mm": 1.1642,
+      "ux_max_mm": 1.1604,
+      "vm_p99_MPa": 41.95,
+      "vm_max_MPa": 86.28,
+      "sf_p99": 4.6
+    },
+    "MGN9_Steel_Rail": {
+      "n_elements": 13743,
+      "mass_g": 87.7,
+      "u_max_mm": 1.1906,
+      "ux_max_mm": 1.187,
+      "vm_p99_MPa": 7.83,
+      "vm_max_MPa": 41.46,
+      "sf_p99": 57.47
+    }
+  }
+}

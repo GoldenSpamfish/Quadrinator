@@ -21,19 +21,30 @@ from __future__ import annotations
 
 import json
 import math
+import os
+import shutil
 import subprocess
 import sys
 from pathlib import Path
 from typing import Dict, List, Tuple
 
-ENV_ROOT = Path(r"C:\Users\RYAN-PERSONAL\Engineering\Environment")
-sys.path.insert(0, str(ENV_ROOT))
-sys.path.insert(0, str(Path(__file__).resolve().parent))
+PROJ_ROOT = Path(__file__).resolve().parent.parent
+ENV_ROOT = Path(os.environ.get("VERIMENT_ROOT", "")) if os.environ.get("VERIMENT_ROOT") else next(
+    (p for p in (PROJ_ROOT.parent / "VeriMent", PROJ_ROOT.parent / "Environment") if p.is_dir()),
+    PROJ_ROOT.parent / "VeriMent",
+)
+if not os.environ.get("SOLIDCRAFT_EXE") and not shutil.which("solidcraft-cli"):
+    _sc_local = Path(os.environ.get("LOCALAPPDATA", "")) / "Programs" / "SolidCraft" / "solidcraft-cli.exe"
+    if _sc_local.is_file():
+        os.environ["SOLIDCRAFT_EXE"] = str(_sc_local)
+if str(ENV_ROOT) not in sys.path:
+    sys.path.insert(0, str(ENV_ROOT))
+if str(Path(__file__).resolve().parent) not in sys.path:
+    sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 from antigravity_cad import sc_client as sc  # noqa: E402
 import build_detail_v4_toolhead as th  # noqa: E402
 
-PROJ_ROOT = Path(r"C:\Users\RYAN-PERSONAL\Engineering\Quadrinator")
 CAD_DIR = PROJ_ROOT / "cad"
 PARTS_DIR = CAD_DIR / "parts"
 SCS_DIR = PROJ_ROOT / "manufacturing" / "sendcutsend"
@@ -171,20 +182,22 @@ def build_scs_ztruss_beam_v5() -> Tuple[Path, Path]:
         (U_RET_ROOT, BEAM_Y_END + 2.0),
     ]
 
-    # 9x HIWIN MGN9 rail M3 tapped pilot holes (Ø2.60 mm @ exact 20 mm pitch: Y=14..174 mm)
-    rail_m3_pts = [(0.0, 14.0 + 20.0 * i) for i in range(9)]
-    # 6x Progressive Taper-Matched Neutral-Axis Lightening Holes!
-    # Every hole sits dead-center between Bend #1 (Z=104) & sloped Bend #2 (Z_bot(Y)) with >= 6.4 mm flat margin (> 5.994 mm Half-Die!)
-    light_specs = [
-        (24.0,  4.2),
-        (48.0,  5.8),
-        (72.0,  7.4),
-        (96.0,  9.0),
-        (120.0, 10.6),
-        (144.0, 12.0),
+    # Rev 7.5 Every-Other-Hole + Both Root Saddle Tie-Ins: 6x HIWIN MGN9 M3 tapped pilot holes (Ø2.60 mm @ Y=10, 50, 90, 130, 170, 190 -> -32 SCS taps!)
+    rail_m3_pts = [(0.0, y) for y in (10.0, 50.0, 90.0, 130.0, 170.0, 190.0)]
+    # 4x M4 tapped pilot holes (Ø3.41 mm) in vertical web (2x Root Bracket @ Y=187.8 + 2x CNC Root Saddle @ Y=180.5 & Y=171.5 -> 16.3 mm moment span!)
+    web_m4_yz = [(RB_M4_Y, RB_M4_WS[0]), (RB_M4_Y, RB_M4_WS[1]), (180.5, 88.000), (171.5, 88.000)]
+
+    # Single bold tapered aerospace triangle cutout along the web (`Y = 74..160 mm`) — >= 8.0 mm solid web margin to forward M4 @ Y=171.5!
+    # Generous R2.8 mm laser-cut corners staying >= 6.8 mm clear of BOTH bend lines (> 5.994 mm Half-Die press-brake V-die!).
+    def _z_bot_tri(yy: float) -> float:
+        return (z_tip - dz_taper * ((yy - CANT_TIP) / dy)) + 8.30
+
+    z_top_tri = Z_LOW_RAIL_BOT - 8.30  # 95.70 mm (>= 6.8 mm > 5.994 mm Half-Die from top bend line!)
+    web_tri_yz = [
+        (74.0, 0.5 * (_z_bot_tri(74.0) + z_top_tri)),  # Sleek tapered forward apex pointing toward cantilever tip
+        (160.0, _z_bot_tri(160.0)),                    # Wide root bottom corner (>= 8.0 mm clear of Y=171.5 M4 & >= 6.8 mm from bend!)
+        (160.0, z_top_tri),                            # Wide root top corner (>= 6.8 mm from top bend line!)
     ]
-    # 3x M4 tapped pilot holes (Ø3.41 mm) in vertical web (2x Root Bracket @ Y=187.8 + 1x PA-CF Shear Plug @ Y=168.0!)
-    web_m4_yz = [(RB_M4_Y, RB_M4_WS[0]), (RB_M4_Y, RB_M4_WS[1]), (168.0, 88.000)]
 
     cmds: List[sc.Cmd] = [
         sc.new_component("SCS_ZTruss_Beam_5052_0080", parent="root", activate=True, grounded=True),
@@ -206,15 +219,11 @@ def build_scs_ztruss_beam_v5() -> Tuple[Path, Path]:
         *th.box_cmds("ZTruss_TrimTip", U_WEB_IN - 2.0, U_RET_ROOT + 4.0, CANT_TIP - 16.0, CANT_TIP, Z_LOW_STIFF_BOT - 8.0, Z_LOW_RAIL_BOT, op="cut", target="SCS_ZTruss_Beam"),
         *th.poly_z_cmds("ZTruss_FlangeTaper", flange_trim_xy, Z_LOW_STIFF_BOT - 4.0, Z_LOW_RAIL_BOT - 4.0, radii=0.0, op="cut", target="SCS_ZTruss_Beam"),
         sc.assign_appearance(color=th.COL_ALUM_SCS, bodies=["SCS_ZTruss_Beam"]),
-        # Step E: Rail M3 tapped pilot holes & 3x M4 web root pilot holes
+        # Step E: Rail M3 tapped pilot holes, 3x M4 web root pilot holes & single bold tapered triangle cutout!
         *th.multi_hole_z_cmds("ZTruss_RailM3Tap", rail_m3_pts, TAP_M3_PILOT, Z_LOW_RAIL_BOT - 3.5, Z_LOW_RAIL_BOT + 1.0, target="SCS_ZTruss_Beam"),
         *th.multi_hole_x_cmds("ZTruss_WebM4Tap", U_WEB_IN - 1.0, U_WEB_OUT + 1.0, web_m4_yz, TAP_M4_PILOT, target="SCS_ZTruss_Beam"),
+        *th.poly_x_cmds("ZTruss_WebTriCut", web_tri_yz, U_WEB_IN - 1.0, U_WEB_OUT + 1.0, radii=2.8, op="cut", target="SCS_ZTruss_Beam"),
     ]
-    # Step F: Progressive taper-matched circular lightening holes along sloped neutral axis!
-    for idx, (yh, dh) in enumerate(light_specs):
-        z_bot_y = z_tip - dz_taper * ((yh - CANT_TIP) / dy)
-        z_mid_y = 0.5 * (Z_LOW_RAIL_BOT + z_bot_y)
-        cmds.extend(th.cyl_x_cmds(f"ZTruss_LightH{idx}", U_WEB_IN - 1.0, U_WEB_OUT + 1.0, yh, z_mid_y, dh, op="cut", target="SCS_ZTruss_Beam"))
 
     sc.run_script(cmds, save_file=out_sc, out_files=[out_step], force_overwrite=True)
     return out_sc, out_step
@@ -243,31 +252,33 @@ def build_scs_root_bracket_v5() -> Tuple[Path, Path]:
     ]
     l_radii = [0.0, SCS_080_ROUT, 0.0, 0.0, SCS_080_RIN, 0.0]
 
-    # Sculpted single-profile coplanar Flange A extension (Z = 60.0 .. 100.5) with R4.0 re-entrant fillets & R2.5 outer fillets!
-    # Flange A top block sits at u in [-25.436, +11.564], Z in [76.0, 100.5].
-    # Close-coupled belt-clamp lobe drops cleanly from Z=76.0 -> 60.0 at u in [-18.5, +3.5] (+8.0 mm back from bend!)
+    # Sculpted single-profile coplanar Flange A extension (Z = 56.5 .. 111.0) with:
+    #   - Close-coupled belt-clamp lobe (u in [-17.0, -3.5], Z = 56.5..76.0) straddling 6 mm belt at u=-10.0, Z_belt +- 5.2 (`C-07`!)
+    #   - Integral Omron D2F-L rigid homing striker tab (u in [-4.0, +8.0], Z = 100.5..111.0, strictly u<=8.0 clear of bend! `C-10`!)
     ear_pts_xz = [
         (-25.436, 76.0),
-        (-18.5,   76.0),   # R4.0 smooth transition into belt lobe!
-        (-18.5,   60.0),   # R2.5 outer corner
-        (+3.5,    60.0),   # R2.5 outer corner
-        (+3.5,    76.0),   # R4.0 smooth re-entrant stress-relief fillet into MGN9H flange!
-        (+8.5,    76.0),
-        (+8.5,    82.0),
-        (-25.436, 82.0),
+        (-17.0,   76.0),   # R4.0 smooth transition into belt lobe!
+        (-17.0,   56.5),   # R2.5 outer corner (>= 3.8 mm below lower M3 @ 60.3!)
+        (-3.5,    56.5),   # R2.5 outer corner (clears LG_Motor_Bracket @ +128 mm!)
+        (-3.5,    76.0),   # R4.0 smooth re-entrant fillet into MGN9H flange!
+        (+8.0,    76.0),
+        (+8.0,   111.0),   # Top Omron D2F-L rigid striker ear (u=+8.0 reaches X=185.0 @ +128 mm!)
+        (-4.0,   111.0),
+        (-4.0,   100.5),
+        (-25.436, 100.5),
     ]
-    ear_radii = [0.0, 4.0, 2.5, 2.5, 4.0, 0.0, 0.0, 0.0]
+    ear_radii = [0.0, 4.0, 2.5, 2.5, 4.0, 0.0, 2.0, 2.0, 3.0, 0.0]
 
     # Holes on Flange A (perpendicular to Y):
     # 4x HIWIN MGN9H M3 clearance holes (16x15 mm centered on u=-9.0, w=88.25 -> d_flat_edge = 9.47 mm!)
-    # + 2x M3 close-coupled GT2 belt-clamp clearance holes at w = Z_BELT_N_CTR (65.5), u = -13.0 & -4.0 (d_flat_edge = 12.47 mm!)
+    # + 2x M3 GT2 belt-clamp clearance holes STRADDLING the 6 mm belt at w = Z_BELT_N_CTR +- 5.2 (60.3 & 70.7 mm, u=-10.0 -> ZERO cord piercing!)
     flange_a_m3 = [
         (RB_MGN9H_U_CTR - 8.0, RB_MGN9H_W_CTR - 7.5),
         (RB_MGN9H_U_CTR + 8.0, RB_MGN9H_W_CTR - 7.5),
         (RB_MGN9H_U_CTR + 8.0, RB_MGN9H_W_CTR + 7.5),
         (RB_MGN9H_U_CTR - 8.0, RB_MGN9H_W_CTR + 7.5),
-        (-13.0, Z_BELT_N_CTR),
-        (-4.0,  Z_BELT_N_CTR),
+        (-10.0, Z_BELT_N_CTR - 5.2),
+        (-10.0, Z_BELT_N_CTR + 5.2),
     ]
     flange_b_m4 = [(RB_M4_Y, RB_M4_WS[0]), (RB_M4_Y, RB_M4_WS[1])]
 
@@ -316,14 +327,14 @@ def build_scs_thermal_ring_v5() -> Tuple[Path, Path]:
     z1 = z0 + SCS_080_T
     d45 = 8.0 / math.sqrt(2.0)
     goliath_pts = [(d45, d45), (-d45, d45), (-d45, -d45), (d45, -d45)]
-    # Contoured 40x26 mm shield profile (passes SendCutSend 1.00"x1.50" min flat dimension while fitting inside saddle!)
+    # Symmetric contoured 40x25 mm shield profile matching Shroud_EarL/R (X<=4.2 -> ear back @ X=4.6 gives 2.98 mm > 1.46xT web!)
     shield_pts = [
-        (-11.5, -20.0), (11.5, -20.0), (13.0, -12.0), (13.0, 12.0),
-        (11.5, 20.0), (-11.5, 20.0), (-13.0, 12.0), (-13.0, -12.0),
+        (-11.5, -20.0), (4.6, -20.0), (4.6, -11.5), (12.0, -5.0),
+        (12.0, 5.0), (4.6, 11.5), (4.6, 20.0), (-11.5, 20.0), (-13.0, 12.0), (-13.0, -12.0),
     ]
     cmds: List[sc.Cmd] = [
         sc.new_component("SCS_ThermalShield_5052_0080", parent="root", activate=True, grounded=True),
-        *th.poly_z_cmds("TH_SCS_ThermalRing", shield_pts, z0, z1, radii=2.5, color=th.COL_ALUM_SCS),
+        *th.poly_z_cmds("TH_SCS_ThermalRing", shield_pts, z0, z1, radii=2.0, color=th.COL_ALUM_SCS),
         # Ø7.8 mm central PTFE/filament pass-through bore -> 2.48 mm solid web (> 1.22xT) to all 4 Goliath M3 holes!
         *th.cyl_z_cmds("TH_ThermalRing_Bore", 0.0, 0.0, 7.8, z0 - 1.0, z1 + 1.0, op="cut", target="TH_SCS_ThermalRing"),
         *th.multi_hole_z_cmds("TH_ThermalRing_M3", goliath_pts, CLR_M3, z0 - 1.0, z1 + 1.0, target="TH_SCS_ThermalRing"),
@@ -358,41 +369,69 @@ def build_scs_motor_shim_v5() -> Tuple[Path, Path]:
 # ==============================================================================
 
 def build_scs_corner_flex_tab_v5() -> Tuple[Path, Path]:
-    """Flat 0.100" (2.540 mm) 5052 Al Slotted 45° Corner Z-Rail Compliance Tab (32x48 mm)."""
+    """Rev 5.2 Flat 0.100" (2.540 mm) 5052 Al Slotted 45° Corner Z-Rail Compliance Tab (31x63 mm, `C-13` FIXED!).
+    LG mount M3 holes spread to Z = ±27.0 mm (strictly clear of 45.4 mm MGN12H endcaps ±22.7 mm!).
+    """
     out_sc = PARTS_DIR / "02_scs_corner_flex_tab.sc"
     out_step = SCS_DIR / "02_scs_corner_flex_tab_5052_0100in.step"
     mgn12_xz = [(-10.0, -10.0), (10.0, -10.0), (10.0, 10.0), (-10.0, 10.0)]
-    mount_xz = [(-10.0, -20.0), (10.0, -20.0), (10.0, 20.0), (-10.0, 20.0)]
+    mount_xz = [(-10.0, -27.0), (10.0, -27.0), (10.0, 27.0), (-10.0, 27.0)]
     cmds: List[sc.Cmd] = [
         sc.new_component("SCS_CornerFlexTab_5052_0100", parent="root", activate=True, grounded=True),
         *th.poly_y_cmds(
             "Q1_SCS_CornerFlexTab",
-            [(-15.5, -24.5), (15.5, -24.5), (15.5, 24.5), (-15.5, 24.5)],
+            [(-15.5, -31.5), (15.5, -31.5), (15.5, 31.5), (-15.5, 31.5)],
             0.0, SCS_100_T, radii=2.5, color=th.COL_ALUM_SCS,
         ),
         *th.multi_hole_y_cmds("FlexTab_MGN12_M3", -0.5, SCS_100_T + 0.5, mgn12_xz, CLR_M3, target="Q1_SCS_CornerFlexTab"),
         *th.multi_hole_y_cmds("FlexTab_LG_M3", -0.5, SCS_100_T + 0.5, mount_xz, CLR_M3, target="Q1_SCS_CornerFlexTab"),
-        # Twin flexural compliance relief slots (width 2.6 mm > 1.0xT -> clean laser cut + generous 2.8 mm webs!)
-        *th.poly_y_cmds("FlexTab_SlotTop", [(-11.0, 13.7), (11.0, 13.7), (11.0, 16.3), (-11.0, 16.3)], -0.5, SCS_100_T + 0.5, radii=1.1, op="cut", target="Q1_SCS_CornerFlexTab"),
-        *th.poly_y_cmds("FlexTab_SlotBot", [(-11.0, -16.3), (11.0, -16.3), (11.0, -13.7), (-11.0, -13.7)], -0.5, SCS_100_T + 0.5, radii=1.1, op="cut", target="Q1_SCS_CornerFlexTab"),
+        # Twin flexural compliance relief slots (width 2.6 mm > 1.0xT -> generous >= 4.0 mm webs!)
+        *th.poly_y_cmds("FlexTab_SlotTop", [(-11.0, 17.5), (11.0, 17.5), (11.0, 20.1), (-11.0, 20.1)], -0.5, SCS_100_T + 0.5, radii=1.1, op="cut", target="Q1_SCS_CornerFlexTab"),
+        *th.poly_y_cmds("FlexTab_SlotBot", [(-11.0, -20.1), (11.0, -20.1), (11.0, -17.5), (-11.0, -17.5)], -0.5, SCS_100_T + 0.5, radii=1.1, op="cut", target="Q1_SCS_CornerFlexTab"),
     ]
     sc.run_script(cmds, save_file=out_sc, out_files=[out_step], force_overwrite=True)
     return out_sc, out_step
 
 
 # ==============================================================================
-# 6. `02_scs_frame_tie_plate.sc` — Flat 0.125" 5052 Al Top Frame Seam Tie-Plate (Qty 4!)
+# 6. `02_scs_frame_tie_plate.sc` — Bent 0.080" 5052 Al Full-Span Top Perimeter Tie-Angle (Qty 4!)
 # ==============================================================================
 
 def build_scs_frame_tie_plate_v5() -> Tuple[Path, Path]:
-    """Flat 0.125" (3.175 mm) 5052 Al Structural Frame Seam Tie-Plate (74x22 mm, 4x M5 clearance holes)."""
+    """Rev 7.5 Bent 0.080" (2.032 mm) 5052-H32 Al Full-Span Top Perimeter Tie-Angle (492 x 21.3 x 10.2 mm, Qty 4!).
+    Replaces the short Rev 5.2 flat tie plates with ZERO added part count while multiplying top-beam out-of-plane
+    stiffness by 4.7x AND providing a 10.2 mm rear aluminum cable shelf (w/ M5 P-clamps @ X=±128/±220):
+      - Vertical leg: X=-246..+246, Y=0..2.032, Z=-10.8..+10.5 (`Z_world=363.2..384.5`, +0.8 mm clear above 4.5 mm PC panel!)
+      - Outward 90° horizontal stiffening flange / cable shelf: Y=0..10.2, Z=-10.8..-8.768 (`R_in = 0.965 mm` exact SCS air-bend!)
+      - 8x Ø5.4 mm M5 clearance holes @ X=±10, ±28, ±128, ±220 (`>= 7.11 mm` min bend-to-hole distance!)
+      - Open-top rounded `14.5 mm` plug-pass U-slot at X=+72.0 for tool-free drop-in of premade LCSC `H-Q-UMB` 6P Micro-Fit!
+    """
     out_sc = PARTS_DIR / "02_scs_frame_tie_plate.sc"
-    out_step = SCS_DIR / "02_scs_frame_tie_plate_5052_0125in.step"
-    m5_xz = [(-28.0, 0.0), (-10.0, 0.0), (10.0, 0.0), (28.0, 0.0)]
+    out_step = SCS_DIR / "02_scs_frame_tie_plate_5052_0080in.step"
+    out_dxf = SCS_DIR / "02_scs_frame_tie_plate_5052_0080in_FLAT.dxf"
+    t = SCS_080_T  # 2.032 mm
+    r_in = 0.965   # Exact SendCutSend 0.080" 5052-H32 air-bend radius (0.038"!)
+    r_out = r_in + t
+    m5_xz = [(-220.0, 0.0), (-128.0, 0.0), (-28.0, 0.0), (-10.0, 0.0), (10.0, 0.0), (28.0, 0.0), (128.0, 0.0), (220.0, 0.0)]
+    # Exact 0.080" constant-thickness L-angle cross-section in YZ plane (21.3 mm vertical base : 10.2 mm flange = 2.09:1 >= 2.0:1 SCS rule!)
+    yz_pts = [
+        (0.0, 10.5),
+        (t, 10.5),
+        (t, -10.8 + t),
+        (10.2, -10.8 + t),
+        (10.2, -10.8),
+        (0.0, -10.8),
+    ]
     cmds: List[sc.Cmd] = [
-        sc.new_component("SCS_FrameTiePlate_5052_0125", parent="root", activate=True, grounded=True),
-        *th.poly_y_cmds("SCS_Frame_TiePlate", [(-37.0, -11.0), (37.0, -11.0), (37.0, 11.0), (-37.0, 11.0)], 0.0, SCS_125_T, radii=2.5, color=th.COL_ALUM_SCS),
-        *th.multi_hole_y_cmds("SCS_FrameTie_M5", -0.5, SCS_125_T + 0.5, m5_xz, CLR_M5, target="SCS_Frame_TiePlate"),
+        sc.new_component("SCS_FrameTieAngle_5052_0080", parent="root", activate=True, grounded=True),
+        *th.poly_x_cmds("SCS_Frame_TiePlate", yz_pts, -246.0, 246.0, radii=[0.0, 0.0, r_in, 0.0, 0.0, r_out], color=th.COL_ALUM_SCS),
+        *th.multi_hole_y_cmds("SCS_FrameTie_M5", -1.0, t + 1.5, m5_xz, CLR_M5, target="SCS_Frame_TiePlate"),
+        # Open-top plug-pass U-slot at X=+72.0 (`14.5 mm` wide -> passes premade LCSC 6P Micro-Fit 3.0 plug with ZERO de-pinning! Z_bot=-2.8 >= 7.95 mm min formed!)
+        *th.poly_y_cmds(
+            "SCS_FrameTie_WireSlot",
+            [(64.75, -2.8), (79.25, -2.8), (79.25, 12.0), (64.75, 12.0)],
+            -1.0, t + 1.5, radii=[4.4, 4.4, 0.0, 0.0], op="cut", target="SCS_Frame_TiePlate",
+        ),
     ]
     sc.run_script(cmds, save_file=out_sc, out_files=[out_step], force_overwrite=True)
     return out_sc, out_step
@@ -442,12 +481,12 @@ def build_scs_bed_spider_v5() -> Tuple[Path, Path]:
 def run_all_sendcutsend_suite() -> Dict[str, dict]:
     SCS_DIR.mkdir(parents=True, exist_ok=True)
     specs = [
-        ("02_scs_ztruss_beam",     build_scs_ztruss_beam_v5,     "5052 Aluminum", 0.080, "M3,M4", False),
+        ("02_scs_ztruss_beam",     build_scs_ztruss_beam_v5,     "5052 Aluminum", 0.080, "M3,M4", True),
         ("02_scs_root_bracket",    build_scs_root_bracket_v5,    "5052 Aluminum", 0.080, "",      True),
         ("02_scs_thermal_ring",    build_scs_thermal_ring_v5,    "5052 Aluminum", 0.080, "",      False),
         ("02_scs_motor_shim",      build_scs_motor_shim_v5,      "5052 Aluminum", 0.080, "",      False),
         ("02_scs_corner_flex_tab", build_scs_corner_flex_tab_v5, "5052 Aluminum", 0.100, "",      False),
-        ("02_scs_frame_tie_plate", build_scs_frame_tie_plate_v5, "5052 Aluminum", 0.125, "",      False),
+        ("02_scs_frame_tie_plate", build_scs_frame_tie_plate_v5, "5052 Aluminum", 0.080, "",      True),
         ("02_scs_bed_spider",      build_scs_bed_spider_v5,      "5052 Aluminum", 0.187, "",      False),
     ]
 
@@ -469,7 +508,7 @@ def run_all_sendcutsend_suite() -> Dict[str, dict]:
             "--plot", str(plot_p),
         ]
         if taps:
-            args.extend(["--taps", taps])
+            args.extend(["--taps", *[t.strip() for t in taps.split(",") if t.strip()]])
         if export_dxf:
             args.extend(["--export-dxf", str(dxf_p)])
 

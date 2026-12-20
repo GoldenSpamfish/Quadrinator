@@ -1,0 +1,150 @@
+{
+  "rev": "v0.7.6-R3",
+  "thin_wall": {
+    "01_front_door_hinge_frame": {
+      "status": "WARN",
+      "watertight": true,
+      "min_wall_mm": 2.0,
+      "knife_mm": 0.0,
+      "bounds_min": [
+        -278.1,
+        -286.1,
+        -16.8
+      ],
+      "bounds_max": [
+        -266.9,
+        -228.0,
+        10.5
+      ]
+    },
+    "01_front_door_hinge_door": {
+      "status": "WARN",
+      "watertight": true,
+      "min_wall_mm": null,
+      "knife_mm": 0.0,
+      "bounds_min": [
+        -278.1,
+        -286.1,
+        -5.2
+      ],
+      "bounds_max": [
+        -228.0,
+        -271.0,
+        10.0
+      ]
+    },
+    "01_front_door_latch_frame": {
+      "status": "WARN",
+      "watertight": true,
+      "min_wall_mm": null,
+      "knife_mm": 0.0,
+      "bounds_min": [
+        250.5,
+        -277.8,
+        -10.5
+      ],
+      "bounds_max": [
+        276.0,
+        -228.0,
+        12.5
+      ]
+    },
+    "01_front_door_handle": {
+      "status": "WARN",
+      "watertight": true,
+      "min_wall_mm": 1.824,
+      "knife_mm": 0.0,
+      "bounds_min": [
+        228.0,
+        -296.0,
+        -10.5
+      ],
+      "bounds_max": [
+        276.0,
+        -271.0,
+        10.5
+      ]
+    },
+    "01_skirt_plate_iec_ac": {
+      "status": "WARN",
+      "watertight": true,
+      "min_wall_mm": null,
+      "knife_mm": 0.0,
+      "bounds_min": [
+        266.05,
+        136.5,
+        -89.5
+      ],
+      "bounds_max": [
+        269.25,
+        247.5,
+        -30.5
+      ]
+    },
+    "01_skirt_plate_front_io": {
+      "status": "WARN",
+      "watertight": true,
+      "min_wall_mm": null,
+      "knife_mm": 0.0,
+      "bounds_min": [
+        266.05,
+        136.5,
+        -89.5
+      ],
+      "bounds_max": [
+        269.25,
+        247.5,
+        -30.5
+      ]
+    },
+    "01_skirt_plate_blank": {
+      "status": "WARN",
+      "watertight": true,
+      "min_wall_mm": null,
+      "knife_mm": 0.0,
+      "bounds_min": [
+        266.05,
+        136.5,
+        -89.5
+      ],
+      "bounds_max": [
+        269.25,
+        247.5,
+        -30.5
+      ]
+    },
+    "01_frame_base_q1": {
+      "status": "FAIL",
+      "watertight": true,
+      "min_wall_mm": null,
+      "knife_mm": 0.0,
+      "bounds_min": [
+        -3.8,
+        -0.0,
+        -114.0
+      ],
+      "bounds_max": [
+        266.0,
+        266.0,
+        70.0
+      ]
+    }
+  },
+  "swing_0_180_hits": 0,
+  "first_swing_hit_race_0_260": null,
+  "first_swing_hit_spooled_0_260": {
+    "deg": 220,
+    "pairs": [
+      [
+        "Spool_W2",
+        "Door_PC_Panel"
+      ]
+    ]
+  },
+  "liftoff_16mm_first_clear_deg": 17,
+  "m3x12_shank_clearance_mm": 2.15,
+  "m3_nut_clearance_mm": 1.65,
+  "closed_tieplate_z_gap_mm": 2.3,
+  "v_shear_normal_gap_mm": 0.22,
+  "elapsed_s": 13.2
+}

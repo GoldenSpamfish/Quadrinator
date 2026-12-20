@@ -1,7 +1,7 @@
 {
-  "fastener_groups_checked": 28,
-  "fastener_groups_passed": 25,
-  "all_passed": false,
+  "fastener_groups_checked": 87,
+  "fastener_groups_passed": 87,
+  "all_passed": true,
   "open_trough_belts": {
     "north_x_z_mm": 65.5,
     "east_y_z_mm": 172.5,
@@ -9,26 +9,27 @@
     "z_belts_deleted_option_a": true
   },
   "wiring_conduit": {
-    "tower_chase_id_mm": 9.0,
-    "bundle_fill_pct": 41.1,
+    "tower_chase_area_mm2": 112.5,
+    "bundle_area_mm2": 66.45,
+    "bundle_fill_pct": 59.1,
     "min_bend_radius_mm": 36.0
   },
   "fastener_results": [
     {
       "step": 1,
       "group": "Base_SeamN_M5",
-      "fastener": "3x M5x25 SHCS",
+      "fastener": "3x M5x40 SHCS (pkt)",
       "axis": "+X",
-      "status": "FAIL",
-      "obstructions": [
-        "Q1_Frame_Base (1188.94 mm\u00b3)"
-      ]
+      "length_mm": 45.0,
+      "status": "PASS",
+      "obstructions": []
     },
     {
       "step": 1,
       "group": "Base_BedPed_M5",
-      "fastener": "1x M5x16 SHCS",
+      "fastener": "1x M5x14 SHCS+Washer",
       "axis": "+Z",
+      "length_mm": 45.0,
       "status": "PASS",
       "obstructions": []
     },
@@ -37,6 +38,7 @@
       "group": "Base_MotorZN_M3",
       "fastener": "4x M3x10 SHCS (top)",
       "axis": "+Z",
+      "length_mm": 45.0,
       "status": "PASS",
       "obstructions": []
     },
@@ -45,187 +47,556 @@
       "group": "Base_MotorZE_M3",
       "fastener": "4x M3x10 SHCS (top)",
       "axis": "+Z",
+      "length_mm": 45.0,
       "status": "PASS",
       "obstructions": []
     },
     {
       "step": 2,
-      "group": "Base_OutwardMCU_M3",
-      "fastener": "4x M3x9 SHCS (+Y door)",
+      "group": "Base_ZThrustCapN_M3",
+      "fastener": "2x M3x16 SHCS (direct)",
+      "axis": "+Z",
+      "length_mm": 45.0,
+      "status": "PASS",
+      "obstructions": []
+    },
+    {
+      "step": 2,
+      "group": "Base_SKR3EZ_M3",
+      "fastener": "4x M3x12 SHCS (direct)",
       "axis": "+Y",
+      "length_mm": 45.0,
+      "status": "PASS",
+      "obstructions": []
+    },
+    {
+      "step": 2,
+      "group": "Base_BedCam_M3",
+      "fastener": "2x M3x16 SHCS (direct)",
+      "axis": "-X",
+      "length_mm": 45.0,
+      "status": "PASS",
+      "obstructions": []
+    },
+    {
+      "step": 9,
+      "group": "Base_ZJawGrubN_Hex",
+      "fastener": "Upper Z-Jaw Coupler Grub N",
+      "axis": "-Y",
+      "length_mm": 65.0,
+      "status": "PASS",
+      "obstructions": []
+    },
+    {
+      "step": 9,
+      "group": "Base_ZJawGrubE_Hex",
+      "fastener": "Upper Z-Jaw Coupler Grub E",
+      "axis": "-X",
+      "length_mm": 65.0,
       "status": "PASS",
       "obstructions": []
     },
     {
       "step": 3,
       "group": "Tower_BaseTieN_M5",
-      "fastener": "3x M5x25 SHCS (win)",
+      "fastener": "3x M5x25 SHCS (side)",
       "axis": "+Y",
+      "length_mm": 45.0,
+      "status": "PASS",
+      "obstructions": []
+    },
+    {
+      "step": 3,
+      "group": "Tower_BaseTieN_Pkt",
+      "fastener": "3x M5x25 SHCS (42mm pkt)",
+      "axis": "-Z",
+      "length_mm": 42.0,
       "status": "PASS",
       "obstructions": []
     },
     {
       "step": 4,
       "group": "Tower_TopTieN_M5",
-      "fastener": "2x M5x12 SHCS",
+      "fastener": "8x M5x10 BHCS (Al angle)",
       "axis": "+Y",
+      "length_mm": 45.0,
       "status": "PASS",
       "obstructions": []
     },
     {
       "step": 4,
       "group": "Tower_PostSeamN_M5",
-      "fastener": "4x M5x25 SHCS",
+      "fastener": "4x M5x45 SHCS (Z=162.5)",
       "axis": "+X",
-      "status": "FAIL",
-      "obstructions": [
-        "Q1_Corner_Tower (396.31 mm\u00b3)"
-      ]
-    },
-    {
-      "step": 4,
-      "group": "Tower_MGN12N_M3",
-      "fastener": "12x M3x10 SHCS",
-      "axis": "-Y",
+      "length_mm": 45.0,
       "status": "PASS",
       "obstructions": []
     },
     {
       "step": 4,
-      "group": "Bowden_Base_M3",
-      "fastener": "4x M3x12 SHCS (top)",
+      "group": "Tower_MGN12N_M3",
+      "fastener": "7x M3x14 SHCS (direct)",
+      "axis": "-Y",
+      "length_mm": 45.0,
+      "status": "PASS",
+      "obstructions": []
+    },
+    {
+      "step": 4,
+      "group": "Bowden_Base_M3_0",
+      "fastener": "4x M3x16 SHCS (direct-0)",
       "axis": "+Z",
-      "status": "FAIL",
-      "obstructions": [
-        "NEMA17_RearCap (25.42 mm\u00b3)",
-        "NEMA17_Stator (990.39 mm\u00b3)"
-      ]
+      "length_mm": 45.0,
+      "status": "PASS",
+      "obstructions": []
+    },
+    {
+      "step": 4,
+      "group": "Bowden_Base_M3_1",
+      "fastener": "4x M3x16 SHCS (direct-1)",
+      "axis": "+Z",
+      "length_mm": 45.0,
+      "status": "PASS",
+      "obstructions": []
+    },
+    {
+      "step": 4,
+      "group": "Bowden_Base_M3_2",
+      "fastener": "4x M3x16 SHCS (direct-2)",
+      "axis": "+Z",
+      "length_mm": 45.0,
+      "status": "PASS",
+      "obstructions": []
     },
     {
       "step": 4,
       "group": "Bowden_MotorE_M3",
-      "fastener": "4x M3x10 SHCS (-Y)",
-      "axis": "-Y",
+      "fastener": "4x M3x35 Thru-BMG (+X)",
+      "axis": "+X",
+      "length_mm": 45.0,
+      "status": "PASS",
+      "obstructions": []
+    },
+    {
+      "step": 4,
+      "group": "Crown_CenterHub_M4",
+      "fastener": "8x M4x14 SHCS (diag)",
+      "axis": "+Z",
+      "length_mm": 45.0,
+      "status": "PASS",
+      "obstructions": []
+    },
+    {
+      "step": 4,
+      "group": "Crown_MidHub_M4",
+      "fastener": "8x M4x14 SHCS (cardinal)",
+      "axis": "+Z",
+      "length_mm": 45.0,
+      "status": "PASS",
+      "obstructions": []
+    },
+    {
+      "step": 4,
+      "group": "Panel_SidePC_M3",
+      "fastener": "16x M3x16 BHCS (direct)",
+      "axis": "+Y",
+      "length_mm": 45.0,
+      "status": "PASS",
+      "obstructions": []
+    },
+    {
+      "step": 4,
+      "group": "Spool_DockE_M4",
+      "fastener": "4x M4x10 SHCS (+X dock)",
+      "axis": "+X",
+      "length_mm": 45.0,
+      "status": "PASS",
+      "obstructions": []
+    },
+    {
+      "step": 4,
+      "group": "Tower_TieAngleOut_M5",
+      "fastener": "8x M5x10 BHCS (pre-wire)",
+      "axis": "+Y",
+      "length_mm": 45.0,
       "status": "PASS",
       "obstructions": []
     },
     {
       "step": 5,
       "group": "LG_MGN9N_M3",
-      "fastener": "9x M3x9 SHCS",
+      "fastener": "6x M3x12 SHCS (direct)",
       "axis": "-Y",
+      "length_mm": 45.0,
       "status": "PASS",
       "obstructions": []
     },
     {
       "step": 5,
       "group": "LG_MGN9E_M3",
-      "fastener": "9x M3x9 SHCS",
+      "fastener": "6x M3x12 SHCS (direct)",
       "axis": "-X",
+      "length_mm": 45.0,
       "status": "PASS",
       "obstructions": []
     },
     {
       "step": 5,
       "group": "LG_MGN12N_M3",
-      "fastener": "4x M3x12 SHCS (in CB)",
+      "fastener": "4x M3x10 SHCS (in CB)",
       "axis": "-Y",
+      "length_mm": 45.0,
       "status": "PASS",
       "obstructions": []
     },
     {
       "step": 5,
       "group": "LG_TensScrewN_M3",
-      "fastener": "1x M3x22 Recessed SHCS",
+      "fastener": "1x M3x12 Side-Pull BHCS",
       "axis": "-X",
+      "length_mm": 45.0,
       "status": "PASS",
       "obstructions": []
     },
     {
       "step": 5,
       "group": "LG_TensScrewE_M3",
-      "fastener": "1x M3x22 Recessed SHCS",
+      "fastener": "1x M3x12 Side-Pull BHCS",
       "axis": "-Y",
+      "length_mm": 45.0,
       "status": "PASS",
       "obstructions": []
     },
     {
       "step": 5,
       "group": "LG_MotorX_FwdM3",
-      "fastener": "2x M3x13 SHCS (front)",
+      "fastener": "2x M3x12 SHCS (front)",
       "axis": "+Z",
+      "length_mm": 45.0,
       "status": "PASS",
       "obstructions": []
     },
     {
       "step": 5,
       "group": "LG_MotorX_RearM3",
-      "fastener": "2x M3x13 SHCS (drv)",
+      "fastener": "2x M3x12 SHCS (115mm)",
       "axis": "+Z",
+      "length_mm": 115.0,
       "status": "PASS",
       "obstructions": []
     },
     {
       "step": 5,
       "group": "LG_MotorY_FwdM3",
-      "fastener": "2x M3x13 SHCS (front)",
+      "fastener": "2x M3x12 SHCS (front)",
       "axis": "-Z",
+      "length_mm": 45.0,
       "status": "PASS",
       "obstructions": []
     },
     {
       "step": 5,
       "group": "LG_MotorY_RearM3",
-      "fastener": "2x M3x13 SHCS (drv)",
+      "fastener": "2x M3x12 SHCS (115mm)",
       "axis": "-Z",
+      "length_mm": 115.0,
       "status": "PASS",
       "obstructions": []
     },
     {
       "step": 5,
       "group": "LG_OmronN_M2",
-      "fastener": "2x M2x10 SHCS",
+      "fastener": "2x M2x10 SHCS (boss)",
       "axis": "-Y",
+      "length_mm": 45.0,
       "status": "PASS",
       "obstructions": []
     },
     {
       "step": 6,
       "group": "LG_POMNutN_M3",
-      "fastener": "4x M3x10 SHCS",
+      "fastener": "4x M3x10 SHCS (2-flat)",
       "axis": "+Z",
+      "length_mm": 45.0,
       "status": "PASS",
       "obstructions": []
     },
     {
       "step": 6,
       "group": "LG_POMNutE_M3",
-      "fastener": "4x M3x10 SHCS",
+      "fastener": "4x M3x10 SHCS (2-flat)",
       "axis": "+Z",
+      "length_mm": 45.0,
       "status": "PASS",
       "obstructions": []
     },
     {
       "step": 7,
       "group": "ZTruss_RootBrkt_M4",
-      "fastener": "2x M4x12 SHCS",
+      "fastener": "2x M4x8 SHCS (w/truss)",
       "axis": "+X",
+      "length_mm": 45.0,
+      "status": "PASS",
+      "obstructions": []
+    },
+    {
+      "step": 7,
+      "group": "ZTruss_RootPlug_M4",
+      "fastener": "2x M4x16 SHCS (w/saddle)",
+      "axis": "-X",
+      "length_mm": 45.0,
+      "status": "PASS",
+      "obstructions": []
+    },
+    {
+      "step": 7,
+      "group": "ZTruss_PlugFwd_M4",
+      "fastener": "2x M4x16 SHCS (fwd web)",
+      "axis": "-X",
+      "length_mm": 45.0,
+      "status": "PASS",
+      "obstructions": []
+    },
+    {
+      "step": 7,
+      "group": "ZTruss_SaddleOut_M3",
+      "fastener": "2x M3x12 BHCS (MGN9H L)",
+      "axis": "-Y",
+      "length_mm": 45.0,
+      "status": "PASS",
+      "obstructions": []
+    },
+    {
+      "step": 7,
+      "group": "ZTruss_SaddleIn_M3",
+      "fastener": "2x M3x12 BHCS (in CB)",
+      "axis": "-Y",
+      "length_mm": 45.0,
       "status": "PASS",
       "obstructions": []
     },
     {
       "step": 7,
       "group": "ZTruss_BeltClampX_M3",
-      "fastener": "2x M3x10 SHCS",
+      "fastener": "2x M3x8 SHCS (w/truss)",
       "axis": "-Y",
+      "length_mm": 45.0,
       "status": "PASS",
       "obstructions": []
     },
     {
       "step": 8,
-      "group": "Cross_ClampAll4_M3",
-      "fastener": "4x M3x10 SHCS (all top)",
+      "group": "Cross_Clamp0_M3",
+      "fastener": "M3x10 SHCS (w/ZTruss+Hose)",
       "axis": "+Z",
+      "length_mm": 45.0,
+      "status": "PASS",
+      "obstructions": []
+    },
+    {
+      "step": 8,
+      "group": "Cross_Clamp1_M3",
+      "fastener": "M3x10 SHCS (w/ZTruss+Hose)",
+      "axis": "+Z",
+      "length_mm": 45.0,
+      "status": "PASS",
+      "obstructions": []
+    },
+    {
+      "step": 8,
+      "group": "Cross_Clamp2_M3",
+      "fastener": "M3x10 SHCS (w/ZTruss+Hose)",
+      "axis": "+Z",
+      "length_mm": 45.0,
+      "status": "PASS",
+      "obstructions": []
+    },
+    {
+      "step": 8,
+      "group": "Cross_Clamp3_M3",
+      "fastener": "M3x10 SHCS (w/ZTruss+Hose)",
+      "axis": "+Z",
+      "length_mm": 45.0,
+      "status": "PASS",
+      "obstructions": []
+    },
+    {
+      "step": 8,
+      "group": "TH_PCB_M25_0",
+      "fastener": "M2.5x6 SHCS (Breakout PCB)",
+      "axis": "+Z",
+      "length_mm": 45.0,
+      "status": "PASS",
+      "obstructions": []
+    },
+    {
+      "step": 8,
+      "group": "TH_PCB_M25_1",
+      "fastener": "M2.5x6 SHCS (Breakout PCB)",
+      "axis": "+Z",
+      "length_mm": 45.0,
+      "status": "PASS",
+      "obstructions": []
+    },
+    {
+      "step": 8,
+      "group": "TH_ThermEarL_M3",
+      "fastener": "M3x8 SHCS L (30-deg w/wire)",
+      "axis": "30deg",
+      "length_mm": 45.0,
+      "status": "PASS",
+      "obstructions": []
+    },
+    {
+      "step": 8,
+      "group": "TH_ThermEarR_M3",
+      "fastener": "M3x8 SHCS R (30-deg w/wire)",
+      "axis": "30deg",
+      "length_mm": 45.0,
+      "status": "PASS",
+      "obstructions": []
+    },
+    {
+      "step": 8,
+      "group": "TH_Fan2510_BL_M25",
+      "fastener": "M2.5x14 SHCS (30-deg w/wire)",
+      "axis": "30deg",
+      "length_mm": 45.0,
+      "status": "PASS",
+      "obstructions": []
+    },
+    {
+      "step": 8,
+      "group": "TH_Fan2510_BR_M25",
+      "fastener": "M2.5x14 SHCS BR (w/wire)",
+      "axis": "30deg",
+      "length_mm": 45.0,
+      "status": "PASS",
+      "obstructions": []
+    },
+    {
+      "step": 8,
+      "group": "TH_Fan2510_TL_M25",
+      "fastener": "M2.5x14 SHCS TL (w/wire)",
+      "axis": "30deg",
+      "length_mm": 45.0,
+      "status": "PASS",
+      "obstructions": []
+    },
+    {
+      "step": 8,
+      "group": "TH_Fan2510_TR_M25",
+      "fastener": "M2.5x14 SHCS TR (w/wire)",
+      "axis": "30deg",
+      "length_mm": 45.0,
+      "status": "PASS",
+      "obstructions": []
+    },
+    {
+      "step": 8,
+      "group": "Lower_MGN9C_M3_0",
+      "fastener": "M3x6 BHCS (bench pre-upper)",
+      "axis": "+Z",
+      "length_mm": 45.0,
+      "status": "PASS",
+      "obstructions": []
+    },
+    {
+      "step": 8,
+      "group": "Lower_MGN9C_M3_1",
+      "fastener": "M3x6 BHCS (bench pre-upper)",
+      "axis": "+Z",
+      "length_mm": 45.0,
+      "status": "PASS",
+      "obstructions": []
+    },
+    {
+      "step": 8,
+      "group": "Lower_MGN9C_M3_2",
+      "fastener": "M3x6 BHCS (bench pre-upper)",
+      "axis": "+Z",
+      "length_mm": 45.0,
+      "status": "PASS",
+      "obstructions": []
+    },
+    {
+      "step": 8,
+      "group": "Lower_MGN9C_M3_3",
+      "fastener": "M3x6 BHCS (bench pre-upper)",
+      "axis": "+Z",
+      "length_mm": 45.0,
+      "status": "PASS",
+      "obstructions": []
+    },
+    {
+      "step": 8,
+      "group": "Upper_MGN9C_M3_0",
+      "fastener": "M3x6 BHCS (bench pre-mate)",
+      "axis": "-Z",
+      "length_mm": 45.0,
+      "status": "PASS",
+      "obstructions": []
+    },
+    {
+      "step": 8,
+      "group": "Upper_MGN9C_M3_1",
+      "fastener": "M3x6 BHCS (bench pre-mate)",
+      "axis": "-Z",
+      "length_mm": 45.0,
+      "status": "PASS",
+      "obstructions": []
+    },
+    {
+      "step": 8,
+      "group": "Upper_MGN9C_M3_2",
+      "fastener": "M3x6 BHCS (bench pre-mate)",
+      "axis": "-Z",
+      "length_mm": 45.0,
+      "status": "PASS",
+      "obstructions": []
+    },
+    {
+      "step": 8,
+      "group": "Upper_MGN9C_M3_3",
+      "fastener": "M3x6 BHCS (bench pre-mate)",
+      "axis": "-Z",
+      "length_mm": 45.0,
+      "status": "PASS",
+      "obstructions": []
+    },
+    {
+      "step": 8,
+      "group": "TH_Goliath_M3_0",
+      "fastener": "M3x6 LHCS (bench on ring)",
+      "axis": "30deg",
+      "length_mm": 45.0,
+      "status": "PASS",
+      "obstructions": []
+    },
+    {
+      "step": 8,
+      "group": "TH_Goliath_M3_1",
+      "fastener": "M3x6 LHCS (bench on ring)",
+      "axis": "30deg",
+      "length_mm": 45.0,
+      "status": "PASS",
+      "obstructions": []
+    },
+    {
+      "step": 8,
+      "group": "TH_Goliath_M3_2",
+      "fastener": "M3x6 LHCS (bench on ring)",
+      "axis": "30deg",
+      "length_mm": 45.0,
+      "status": "PASS",
+      "obstructions": []
+    },
+    {
+      "step": 8,
+      "group": "TH_Goliath_M3_3",
+      "fastener": "M3x6 LHCS (bench on ring)",
+      "axis": "30deg",
+      "length_mm": 45.0,
       "status": "PASS",
       "obstructions": []
     },
@@ -234,14 +605,196 @@
       "group": "Elec_DoorThumb_M3",
       "fastener": "2x M3 Thumbscrew",
       "axis": "+Y",
+      "length_mm": 45.0,
       "status": "PASS",
       "obstructions": []
     },
     {
       "step": 9,
       "group": "Elec_Fan4010_M3",
-      "fastener": "4x M3x14 SHCS",
+      "fastener": "4x M3x16 SHCS + M3 Nut",
       "axis": "+Y",
+      "length_mm": 45.0,
+      "status": "PASS",
+      "obstructions": []
+    },
+    {
+      "step": 4,
+      "group": "FrontDoor_HingeF_Bot",
+      "fastener": "M3x20 BHCS (SW hinge bot)",
+      "axis": "-X",
+      "length_mm": 45.0,
+      "status": "PASS",
+      "obstructions": []
+    },
+    {
+      "step": 4,
+      "group": "FrontDoor_HingeF_Top",
+      "fastener": "M3x20 BHCS (SW hinge top)",
+      "axis": "-X",
+      "length_mm": 45.0,
+      "status": "PASS",
+      "obstructions": []
+    },
+    {
+      "step": 4,
+      "group": "FrontDoor_HingeL_Bot",
+      "fastener": "M3x12 BHCS (leaf bot)",
+      "axis": "-Y",
+      "length_mm": 45.0,
+      "status": "PASS",
+      "obstructions": []
+    },
+    {
+      "step": 4,
+      "group": "FrontDoor_HingeL_Top",
+      "fastener": "M3x12 BHCS (leaf top)",
+      "axis": "-Y",
+      "length_mm": 45.0,
+      "status": "PASS",
+      "obstructions": []
+    },
+    {
+      "step": 4,
+      "group": "FrontDoor_LatchF_Bot",
+      "fastener": "M3x20 BHCS (SE catch bot)",
+      "axis": "+X",
+      "length_mm": 45.0,
+      "status": "PASS",
+      "obstructions": []
+    },
+    {
+      "step": 4,
+      "group": "FrontDoor_LatchF_Top",
+      "fastener": "M3x20 BHCS (SE catch top)",
+      "axis": "+X",
+      "length_mm": 45.0,
+      "status": "PASS",
+      "obstructions": []
+    },
+    {
+      "step": 4,
+      "group": "FrontDoor_Handle_Bot",
+      "fastener": "M3x12 BHCS (handle bot)",
+      "axis": "-Y",
+      "length_mm": 45.0,
+      "status": "PASS",
+      "obstructions": []
+    },
+    {
+      "step": 4,
+      "group": "FrontDoor_Handle_Top",
+      "fastener": "M3x12 BHCS (handle top)",
+      "axis": "-Y",
+      "length_mm": 45.0,
+      "status": "PASS",
+      "obstructions": []
+    },
+    {
+      "step": 9,
+      "group": "Skirt_IECPlate_BL",
+      "fastener": "M3x10 SHCS (Q1 IEC BL)",
+      "axis": "+X",
+      "length_mm": 45.0,
+      "status": "PASS",
+      "obstructions": []
+    },
+    {
+      "step": 9,
+      "group": "Skirt_IECPlate_BR",
+      "fastener": "M3x10 SHCS (Q1 IEC BR)",
+      "axis": "+X",
+      "length_mm": 45.0,
+      "status": "PASS",
+      "obstructions": []
+    },
+    {
+      "step": 9,
+      "group": "Skirt_IECPlate_TR",
+      "fastener": "M3x10 SHCS (Q1 IEC TR)",
+      "axis": "+X",
+      "length_mm": 45.0,
+      "status": "PASS",
+      "obstructions": []
+    },
+    {
+      "step": 9,
+      "group": "Skirt_IECEar_L",
+      "fastener": "M3x10 SHCS (IEC C14 L ear)",
+      "axis": "+X",
+      "length_mm": 45.0,
+      "status": "PASS",
+      "obstructions": []
+    },
+    {
+      "step": 9,
+      "group": "Skirt_IECEar_R",
+      "fastener": "M3x10 SHCS (IEC C14 R ear)",
+      "axis": "+X",
+      "length_mm": 45.0,
+      "status": "PASS",
+      "obstructions": []
+    },
+    {
+      "step": 9,
+      "group": "Skirt_FrontIO_BL",
+      "fastener": "M3x10 SHCS (Q4 I/O BL)",
+      "axis": "-Y",
+      "length_mm": 45.0,
+      "status": "PASS",
+      "obstructions": []
+    },
+    {
+      "step": 9,
+      "group": "Skirt_FrontIO_BR",
+      "fastener": "M3x10 SHCS (Q4 I/O BR)",
+      "axis": "-Y",
+      "length_mm": 45.0,
+      "status": "PASS",
+      "obstructions": []
+    },
+    {
+      "step": 9,
+      "group": "Skirt_FrontIO_TR",
+      "fastener": "M3x10 SHCS (Q4 I/O TR)",
+      "axis": "-Y",
+      "length_mm": 45.0,
+      "status": "PASS",
+      "obstructions": []
+    },
+    {
+      "step": 9,
+      "group": "Skirt_FrontIO_TL",
+      "fastener": "M3x10 SHCS (Q4 I/O TL)",
+      "axis": "-Y",
+      "length_mm": 45.0,
+      "status": "PASS",
+      "obstructions": []
+    },
+    {
+      "step": 9,
+      "group": "Skirt_USBEar_L",
+      "fastener": "M3x10 SHCS (USB-A L ear)",
+      "axis": "-Y",
+      "length_mm": 45.0,
+      "status": "PASS",
+      "obstructions": []
+    },
+    {
+      "step": 9,
+      "group": "Skirt_USBEar_R",
+      "fastener": "M3x10 SHCS (USB-A R ear)",
+      "axis": "-Y",
+      "length_mm": 45.0,
+      "status": "PASS",
+      "obstructions": []
+    },
+    {
+      "step": 4,
+      "group": "Skirt_IECPlate_TL",
+      "fastener": "M3x10 SHCS (Q1 IEC TL, QD off)",
+      "axis": "+X",
+      "length_mm": 45.0,
       "status": "PASS",
       "obstructions": []
     }

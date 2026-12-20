@@ -1,37 +1,47 @@
 {
-  "n_nodes": 101075,
-  "n_elements": 55152,
+  "n_nodes": 89308,
+  "n_elements": 47719,
   "element_type": "C3D10",
   "mesh_size_mm": 3.5,
-  "volume_cm3": 16.512,
-  "mass_g": 44.25,
-  "n_fixed_nodes": 16387,
-  "n_loaded_nodes": 9439,
+  "volume_cm3": 16.208,
+  "mass_g": 43.44,
+  "n_fixed_nodes": 8329,
+  "n_loaded_nodes": 8821,
   "total_applied_force_N": [
     15.0,
     0.0,
     -5.0
   ],
-  "u_max_mm": 0.26165,
+  "u_max_mm": 0.33621,
   "u_max_xyz_mm": [
     -4.8,
     4.0,
     104.0
   ],
   "u_max_vec_mm": [
-    0.23926,
-    -0.01701,
-    0.10452
+    0.30921,
+    -0.02033,
+    0.13043
   ],
-  "vm_max_MPa": 26.9018,
-  "vm_p99_MPa": 10.7064,
-  "z_peel_max_MPa": 4.0589,
-  "z_peel_p99_MPa": 0.9232,
+  "vm_max_MPa": 30.9864,
+  "vm_p99_MPa": 13.2757,
+  "z_peel_max_MPa": 6.944,
+  "z_peel_p99_MPa": 1.0892,
   "hotspots": [
     {
-      "vm_MPa": 26.902,
-      "szz_MPa": 2.651,
-      "u_mm": 0.0032,
+      "vm_MPa": 30.986,
+      "szz_MPa": 3.534,
+      "u_mm": 0.0018,
+      "xyz_mm": [
+        -1.29,
+        173.88,
+        102.81
+      ]
+    },
+    {
+      "vm_MPa": 26.249,
+      "szz_MPa": 2.599,
+      "u_mm": 0.0135,
       "xyz_mm": [
         -1.3,
         154.0,
@@ -39,74 +49,64 @@
       ]
     },
     {
-      "vm_MPa": 21.48,
-      "szz_MPa": 0.357,
-      "u_mm": 0.0161,
+      "vm_MPa": 20.72,
+      "szz_MPa": 2.343,
+      "u_mm": 0.0359,
       "xyz_mm": [
-        -1.3,
-        134.0,
-        101.97
+        -1.25,
+        133.64,
+        103.32
       ]
     },
     {
-      "vm_MPa": 19.118,
-      "szz_MPa": 1.418,
-      "u_mm": 0.0384,
-      "xyz_mm": [
-        -1.3,
-        114.0,
-        102.31
-      ]
-    },
-    {
-      "vm_MPa": 14.026,
-      "szz_MPa": 1.451,
-      "u_mm": 0.0691,
+      "vm_MPa": 17.667,
+      "szz_MPa": 1.939,
+      "u_mm": 0.0664,
       "xyz_mm": [
         -1.29,
-        93.88,
+        113.88,
         102.81
       ]
     },
     {
-      "vm_MPa": 13.436,
-      "szz_MPa": -3.403,
-      "u_mm": 0.0001,
+      "vm_MPa": 13.513,
+      "szz_MPa": 1.454,
+      "u_mm": 0.1053,
       "xyz_mm": [
-        8.65,
-        165.83,
-        103.11
+        -1.29,
+        93.88,
+        102.81
       ]
     }
   ],
   "modes": [
     {
       "mode": 1,
-      "freq_hz": 370.249
+      "freq_hz": 311.761
     },
     {
       "mode": 2,
-      "freq_hz": 963.602
+      "freq_hz": 856.851
     },
     {
       "mode": 3,
-      "freq_hz": 1257.684
+      "freq_hz": 977.976
     },
     {
       "mode": 4,
-      "freq_hz": 1995.439
+      "freq_hz": 1555.662
     },
     {
       "mode": 5,
-      "freq_hz": 3192.169
+      "freq_hz": 2561.294
     },
     {
       "mode": 6,
-      "freq_hz": 4266.64
+      "freq_hz": 3054.781
     }
   ],
-  "first_mode_hz": 370.249,
-  "part_name": "Rev 5.1 Tapered SCS Z-Truss (32->18 mm Web, 0.080 in 5052 Al)",
+  "first_mode_hz": 311.761,
+  "part_name": "Rev 7.0 Tapered Single-Triangle SCS Z-Truss (32->18 mm Web, Bolt-Face BC Y>=181)",
   "material": {
     "name": "Aluminum 5052-H32 (SendCutSend 0.080 in)",
     "E_xy_MPa": 70300.0,
@@ -117,15 +117,15 @@
     "interlayer_yield_MPa": 193.0,
     "orthotropic": false
   },
-  "safety_factor_p99": 18.027,
-  "safety_factor_peak": 7.174,
-  "safety_factor_z_peel": 209.055,
+  "safety_factor_p99": 14.538,
+  "safety_factor_peak": 6.229,
+  "safety_factor_z_peel": 177.194,
   "min_safety_factor": 2.0,
-  "max_deflection_mm": 0.1,
-  "min_first_mode_hz": 140.0,
+  "max_deflection_mm": 0.05,
+  "min_first_mode_hz": 100.0,
   "excitation_hz": null,
-  "elapsed_s": 31.06,
+  "elapsed_s": 41.65,
   "resonance_separation_pct": null,
-  "plot_path": "C:\\Users\\RYAN-PERSONAL\\Engineering\\Quadrinator\\fea\\v51_results\\01_tapered_ztruss_5052\\calculix_fea_modal.png",
-  "report_path": "C:\\Users\\RYAN-PERSONAL\\Engineering\\Quadrinator\\fea\\v51_results\\01_tapered_ztruss_5052\\calculix_fea_report.json"
+  "plot_path": "C:\\Engineering\\Quadrinator\\fea\\v51_results\\01_tapered_ztruss_5052\\calculix_fea_modal.png",
+  "report_path": "C:\\Engineering\\Quadrinator\\fea\\v51_results\\01_tapered_ztruss_5052\\calculix_fea_report.json"
 }

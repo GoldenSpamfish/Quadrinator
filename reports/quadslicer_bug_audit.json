@@ -1,0 +1,550 @@
+{
+  "total_bugs": 0,
+  "cases": [
+    {
+      "id": "01_benchy_speedboat",
+      "desc": "1x Benchy Small SpeedBoat (Arachne 0.25mm)",
+      "elapsed_s": 9.5,
+      "quad": {
+        "single_s": 283.5,
+        "parallel_s": 148.6,
+        "speedup_x": 1.91,
+        "balance_pct": 91.8,
+        "min_clr_mm": 1.22,
+        "crashes": 0,
+        "verdict": "PASS",
+        "layers": 192
+      },
+      "audit": {
+        "plate_pos_e": 3544.76,
+        "q_total_pos_e": 3544.76,
+        "e_diff_pct": -0.0,
+        "plate_reach_viols": 0,
+        "plate_reach_max_mm": 0.0,
+        "plate_reach_samples": [],
+        "q_reach_viols": 0,
+        "q_reach_max_mm": 0.0,
+        "q_reach_samples": [],
+        "untagged_model": {},
+        "aux_qs": {},
+        "overhang_moves": 200,
+        "ironing_moves": 0,
+        "distinct_widths": 46,
+        "micro_slivers": 1,
+        "micro_sliver_samples": [
+          "Z=15.00 Q1 Outer wall len=0.63mm @(132.7,127.7) split=(128.0,128.0)"
+        ],
+        "outer_inner_mismatches": 0,
+        "wall_fill_mismatches": 0,
+        "mismatch_samples": [],
+        "q_active_heads": 4,
+        "q_bugs": []
+      },
+      "fails": []
+    },
+    {
+      "id": "02_benchy_classic_020",
+      "desc": "1x Benchy Classic wall generator 0.20mm",
+      "elapsed_s": 8.2,
+      "quad": {
+        "single_s": 335.9,
+        "parallel_s": 173.0,
+        "speedup_x": 1.94,
+        "balance_pct": 87.9,
+        "min_clr_mm": 1.42,
+        "crashes": 0,
+        "verdict": "PASS",
+        "layers": 192
+      },
+      "audit": {
+        "plate_pos_e": 3474.06,
+        "q_total_pos_e": 3474.06,
+        "e_diff_pct": -0.0,
+        "plate_reach_viols": 0,
+        "plate_reach_max_mm": 0.0,
+        "plate_reach_samples": [],
+        "q_reach_viols": 0,
+        "q_reach_max_mm": 0.0,
+        "q_reach_samples": [],
+        "untagged_model": {},
+        "aux_qs": {},
+        "overhang_moves": 193,
+        "ironing_moves": 0,
+        "distinct_widths": 70,
+        "micro_slivers": 1,
+        "micro_sliver_samples": [
+          "Z=15.00 Q1 Outer wall len=0.68mm @(132.7,127.7) split=(128.0,128.0)"
+        ],
+        "outer_inner_mismatches": 0,
+        "wall_fill_mismatches": 0,
+        "mismatch_samples": [],
+        "q_active_heads": 4,
+        "q_bugs": []
+      },
+      "fails": []
+    },
+    {
+      "id": "03_benchy_mode1_interlock",
+      "desc": "1x Benchy Mode 1 (interlock_islands)",
+      "elapsed_s": 9.2,
+      "quad": {
+        "single_s": 316.1,
+        "parallel_s": 159.1,
+        "speedup_x": 1.99,
+        "balance_pct": 88.2,
+        "min_clr_mm": 1.21,
+        "crashes": 0,
+        "verdict": "PASS",
+        "layers": 192
+      },
+      "audit": {
+        "plate_pos_e": 3913.83,
+        "q_total_pos_e": 3913.83,
+        "e_diff_pct": -0.0,
+        "plate_reach_viols": 0,
+        "plate_reach_max_mm": 0.0,
+        "plate_reach_samples": [],
+        "q_reach_viols": 0,
+        "q_reach_max_mm": 0.0,
+        "q_reach_samples": [],
+        "untagged_model": {},
+        "aux_qs": {},
+        "overhang_moves": 224,
+        "ironing_moves": 0,
+        "distinct_widths": 47,
+        "micro_slivers": 9,
+        "micro_sliver_samples": [
+          "Z=5.00 Q2 Inner wall len=0.52mm @(99.2,128.4) split=(128.0,128.0)",
+          "Z=5.00 Q2 Outer wall len=0.54mm @(100.9,127.7) split=(128.0,128.0)",
+          "Z=6.00 Q2 Outer wall len=0.45mm @(100.5,127.7) split=(128.0,128.0)",
+          "Z=7.00 Q2 Outer wall len=0.45mm @(100.2,127.7) split=(128.0,128.0)",
+          "Z=8.00 Q2 Outer wall len=0.45mm @(99.9,127.7) split=(128.0,128.0)"
+        ],
+        "outer_inner_mismatches": 0,
+        "wall_fill_mismatches": 0,
+        "mismatch_samples": [],
+        "q_active_heads": 4,
+        "q_bugs": []
+      },
+      "fails": []
+    },
+    {
+      "id": "04_benchy_tree_brim_skirt",
+      "desc": "1x Benchy + Tree Supports + Outer&Inner Brim + Skirt",
+      "elapsed_s": 13.1,
+      "quad": {
+        "single_s": 478.1,
+        "parallel_s": 200.7,
+        "speedup_x": 2.38,
+        "balance_pct": 87.7,
+        "min_clr_mm": 1.4,
+        "crashes": 0,
+        "verdict": "PASS",
+        "layers": 192
+      },
+      "audit": {
+        "plate_pos_e": 4612.04,
+        "q_total_pos_e": 4612.04,
+        "e_diff_pct": 0.0,
+        "plate_reach_viols": 0,
+        "plate_reach_max_mm": 0.0,
+        "plate_reach_samples": [],
+        "q_reach_viols": 0,
+        "q_reach_max_mm": 0.0,
+        "q_reach_samples": [],
+        "untagged_model": {},
+        "aux_qs": {
+          "Skirt": [
+            0
+          ],
+          "Brim": [
+            0,
+            2
+          ],
+          "Support": [
+            0,
+            1,
+            2,
+            3,
+            4
+          ],
+          "Support interface": [
+            0
+          ]
+        },
+        "overhang_moves": 200,
+        "ironing_moves": 0,
+        "distinct_widths": 46,
+        "micro_slivers": 1,
+        "micro_sliver_samples": [
+          "Z=15.00 Q1 Outer wall len=0.63mm @(132.7,127.7) split=(128.0,128.0)"
+        ],
+        "outer_inner_mismatches": 0,
+        "wall_fill_mismatches": 0,
+        "mismatch_samples": [],
+        "q_active_heads": 4,
+        "q_bugs": []
+      },
+      "fails": []
+    },
+    {
+      "id": "05_benchy_normal_supp_raft",
+      "desc": "1x Benchy + Normal Supports + 2-Layer Raft",
+      "elapsed_s": 10.6,
+      "quad": {
+        "single_s": 469.2,
+        "parallel_s": 234.9,
+        "speedup_x": 2.0,
+        "balance_pct": 87.4,
+        "min_clr_mm": 1.38,
+        "crashes": 0,
+        "verdict": "PASS",
+        "layers": 344
+      },
+      "audit": {
+        "plate_pos_e": 4949.53,
+        "q_total_pos_e": 4949.53,
+        "e_diff_pct": 0.0,
+        "plate_reach_viols": 0,
+        "plate_reach_max_mm": 0.0,
+        "plate_reach_samples": [],
+        "q_reach_viols": 0,
+        "q_reach_max_mm": 0.0,
+        "q_reach_samples": [],
+        "untagged_model": {},
+        "aux_qs": {
+          "Support": [
+            0,
+            1,
+            2,
+            3,
+            4
+          ],
+          "Support interface": [
+            0,
+            1,
+            2,
+            3,
+            4
+          ]
+        },
+        "overhang_moves": 199,
+        "ironing_moves": 0,
+        "distinct_widths": 46,
+        "micro_slivers": 0,
+        "micro_sliver_samples": [],
+        "outer_inner_mismatches": 0,
+        "wall_fill_mismatches": 0,
+        "mismatch_samples": [],
+        "q_active_heads": 4,
+        "q_bugs": []
+      },
+      "fails": []
+    },
+    {
+      "id": "06_benchy_ironing_gyroid",
+      "desc": "1x Benchy + Top Ironing + Gyroid Infill",
+      "elapsed_s": 10.5,
+      "quad": {
+        "single_s": 606.3,
+        "parallel_s": 322.0,
+        "speedup_x": 1.88,
+        "balance_pct": 90.8,
+        "min_clr_mm": 1.43,
+        "crashes": 0,
+        "verdict": "PASS",
+        "layers": 192
+      },
+      "audit": {
+        "plate_pos_e": 3515.98,
+        "q_total_pos_e": 3515.98,
+        "e_diff_pct": -0.0,
+        "plate_reach_viols": 0,
+        "plate_reach_max_mm": 0.0,
+        "plate_reach_samples": [],
+        "q_reach_viols": 0,
+        "q_reach_max_mm": 0.0,
+        "q_reach_samples": [],
+        "untagged_model": {},
+        "aux_qs": {},
+        "overhang_moves": 200,
+        "ironing_moves": 9679,
+        "distinct_widths": 46,
+        "micro_slivers": 1,
+        "micro_sliver_samples": [
+          "Z=15.00 Q1 Outer wall len=0.63mm @(132.7,127.7) split=(128.0,128.0)"
+        ],
+        "outer_inner_mismatches": 0,
+        "wall_fill_mismatches": 0,
+        "mismatch_samples": [],
+        "q_active_heads": 4,
+        "q_bugs": []
+      },
+      "fails": []
+    },
+    {
+      "id": "07_2x_cloned_bowden_seam",
+      "desc": "2x CLONED instances of Bowden Mount (tests multi-instance PrintObject!)",
+      "elapsed_s": 6.9,
+      "quad": {
+        "single_s": 514.2,
+        "parallel_s": 152.5,
+        "speedup_x": 3.37,
+        "balance_pct": 94.9,
+        "min_clr_mm": 1.51,
+        "crashes": 0,
+        "verdict": "PASS",
+        "layers": 208
+      },
+      "audit": {
+        "plate_pos_e": 8187.12,
+        "q_total_pos_e": 8187.12,
+        "e_diff_pct": -0.0,
+        "plate_reach_viols": 0,
+        "plate_reach_max_mm": 0.0,
+        "plate_reach_samples": [],
+        "q_reach_viols": 0,
+        "q_reach_max_mm": 0.0,
+        "q_reach_samples": [],
+        "untagged_model": {},
+        "aux_qs": {},
+        "overhang_moves": 326,
+        "ironing_moves": 0,
+        "distinct_widths": 26,
+        "micro_slivers": 2,
+        "micro_sliver_samples": [
+          "Z=41.75 Q3 Outer wall len=0.35mm @(127.6,78.5) split=(128.0,128.0)",
+          "Z=41.75 Q2 Outer wall len=0.35mm @(127.6,205.5) split=(128.0,128.0)"
+        ],
+        "outer_inner_mismatches": 0,
+        "wall_fill_mismatches": 0,
+        "mismatch_samples": [],
+        "q_active_heads": 4,
+        "q_bugs": []
+      },
+      "fails": []
+    },
+    {
+      "id": "08_4x_cloned_tensioners",
+      "desc": "4x CLONED instances of Tensioner (tests 4-corner multi-instance!)",
+      "elapsed_s": 6.1,
+      "quad": {
+        "single_s": 438.9,
+        "parallel_s": 103.7,
+        "speedup_x": 4.23,
+        "balance_pct": 99.9,
+        "min_clr_mm": 7.82,
+        "crashes": 0,
+        "verdict": "PASS",
+        "layers": 88
+      },
+      "audit": {
+        "plate_pos_e": 5105.79,
+        "q_total_pos_e": 5105.79,
+        "e_diff_pct": -0.0,
+        "plate_reach_viols": 0,
+        "plate_reach_max_mm": 0.0,
+        "plate_reach_samples": [],
+        "q_reach_viols": 0,
+        "q_reach_max_mm": 0.0,
+        "q_reach_samples": [],
+        "untagged_model": {},
+        "aux_qs": {},
+        "overhang_moves": 605,
+        "ironing_moves": 0,
+        "distinct_widths": 35,
+        "micro_slivers": 0,
+        "micro_sliver_samples": [],
+        "outer_inner_mismatches": 0,
+        "wall_fill_mismatches": 0,
+        "mismatch_samples": [],
+        "q_active_heads": 4,
+        "q_bugs": []
+      },
+      "fails": []
+    },
+    {
+      "id": "09_2x_mixed_tree_brim",
+      "desc": "2x Distinct Parts (CrossingLower + Bowden) + Tree Supports + Brim",
+      "elapsed_s": 34.8,
+      "quad": {
+        "single_s": 2299.9,
+        "parallel_s": 1121.4,
+        "speedup_x": 2.05,
+        "balance_pct": 61.1,
+        "min_clr_mm": 1.41,
+        "crashes": 0,
+        "verdict": "PASS",
+        "layers": 382
+      },
+      "audit": {
+        "plate_pos_e": 21879.12,
+        "q_total_pos_e": 21879.12,
+        "e_diff_pct": -0.0,
+        "plate_reach_viols": 0,
+        "plate_reach_max_mm": 0.0,
+        "plate_reach_samples": [],
+        "q_reach_viols": 0,
+        "q_reach_max_mm": 0.0,
+        "q_reach_samples": [],
+        "untagged_model": {},
+        "aux_qs": {
+          "Brim": [
+            0,
+            1,
+            2,
+            3,
+            4
+          ],
+          "Support interface": [
+            0,
+            1,
+            2,
+            3,
+            4
+          ],
+          "Support": [
+            0,
+            1,
+            2,
+            3,
+            4
+          ]
+        },
+        "overhang_moves": 1391,
+        "ironing_moves": 0,
+        "distinct_widths": 53,
+        "micro_slivers": 2,
+        "micro_sliver_samples": [
+          "Z=41.75 Q3 Outer wall len=0.35mm @(127.6,78.5) split=(128.0,128.0)",
+          "Z=69.75 Q2 Outer wall len=0.26mm @(127.8,174.9) split=(128.0,128.0)"
+        ],
+        "outer_inner_mismatches": 0,
+        "wall_fill_mismatches": 0,
+        "mismatch_samples": [],
+        "q_active_heads": 4,
+        "q_bugs": []
+      },
+      "fails": []
+    },
+    {
+      "id": "10_large_deterministic",
+      "desc": "1x CrossingLower Large Deterministic (3.0mm lap-joint wave)",
+      "elapsed_s": 20.8,
+      "quad": {
+        "single_s": 1988.1,
+        "parallel_s": 977.4,
+        "speedup_x": 2.03,
+        "balance_pct": 83.5,
+        "min_clr_mm": 1.15,
+        "crashes": 0,
+        "verdict": "PASS",
+        "layers": 477
+      },
+      "audit": {
+        "plate_pos_e": 12768.75,
+        "q_total_pos_e": 12768.75,
+        "e_diff_pct": 0.0,
+        "plate_reach_viols": 0,
+        "plate_reach_max_mm": 0.0,
+        "plate_reach_samples": [],
+        "q_reach_viols": 0,
+        "q_reach_max_mm": 0.0,
+        "q_reach_samples": [],
+        "untagged_model": {},
+        "aux_qs": {},
+        "overhang_moves": 2458,
+        "ironing_moves": 0,
+        "distinct_widths": 52,
+        "micro_slivers": 0,
+        "micro_sliver_samples": [],
+        "outer_inner_mismatches": 0,
+        "wall_fill_mismatches": 0,
+        "mismatch_samples": [],
+        "q_active_heads": 4,
+        "q_bugs": []
+      },
+      "fails": []
+    },
+    {
+      "id": "11_benchy_fine_012",
+      "desc": "1x Benchy Fine 0.12mm layers (0.20mm first layer)",
+      "elapsed_s": 11.3,
+      "quad": {
+        "single_s": 564.9,
+        "parallel_s": 290.3,
+        "speedup_x": 1.95,
+        "balance_pct": 88.8,
+        "min_clr_mm": 1.41,
+        "crashes": 0,
+        "verdict": "PASS",
+        "layers": 399
+      },
+      "audit": {
+        "plate_pos_e": 3363.22,
+        "q_total_pos_e": 3363.22,
+        "e_diff_pct": -0.0,
+        "plate_reach_viols": 0,
+        "plate_reach_max_mm": 0.0,
+        "plate_reach_samples": [],
+        "q_reach_viols": 0,
+        "q_reach_max_mm": 0.0,
+        "q_reach_samples": [],
+        "untagged_model": {},
+        "aux_qs": {},
+        "overhang_moves": 90,
+        "ironing_moves": 0,
+        "distinct_widths": 49,
+        "micro_slivers": 1,
+        "micro_sliver_samples": [
+          "Z=14.96 Q1 Outer wall len=0.80mm @(132.6,127.6) split=(128.0,128.0)"
+        ],
+        "outer_inner_mismatches": 0,
+        "wall_fill_mismatches": 0,
+        "mismatch_samples": [],
+        "q_active_heads": 4,
+        "q_bugs": []
+      },
+      "fails": []
+    },
+    {
+      "id": "12_drag_move_reslice_q3",
+      "desc": "Slice at center -> drag Benchy to Q3 (64,64) -> re-slice (tests XY drag invalidation!)",
+      "elapsed_s": 11.5,
+      "quad": {
+        "single_s": 259.4,
+        "parallel_s": 260.2,
+        "speedup_x": 1.0,
+        "balance_pct": 25.0,
+        "min_clr_mm": 7.82,
+        "crashes": 0,
+        "verdict": "PASS",
+        "layers": 192
+      },
+      "audit": {
+        "plate_pos_e": 3483.32,
+        "q_total_pos_e": 3483.32,
+        "e_diff_pct": 0.0,
+        "plate_reach_viols": 0,
+        "plate_reach_max_mm": 0.0,
+        "plate_reach_samples": [],
+        "q_reach_viols": 0,
+        "q_reach_max_mm": 0.0,
+        "q_reach_samples": [],
+        "untagged_model": {},
+        "aux_qs": {},
+        "overhang_moves": 191,
+        "ironing_moves": 0,
+        "distinct_widths": 46,
+        "micro_slivers": 0,
+        "micro_sliver_samples": [],
+        "outer_inner_mismatches": 0,
+        "wall_fill_mismatches": 0,
+        "mismatch_samples": [],
+        "q_active_heads": 1,
+        "q_bugs": []
+      },
+      "fails": []
+    }
+  ]
+}

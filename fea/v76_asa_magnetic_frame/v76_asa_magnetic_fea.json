@@ -1,0 +1,37 @@
+{
+  "provenance": "Rev 7.6 All-ASA Frame Towers + ASA Diagonal Vault Magnetic Roof Hat (8x \u00d86 steel dowel shear ties ONLY; magnet pads untied conservatively), CalculiX C3D10, 8.0 kg moving mass, 30 N sway",
+  "asa_mag_3pc_door_open": {
+    "f1_hz": 48.07,
+    "ux_top_um": 19.1,
+    "tow_max_um": 36.7,
+    "k_n_mm": 1570.7,
+    "n_nodes": 112990,
+    "n_elements": 52160,
+    "f_err_pct": 0.262,
+    "m_err_pct": 0.984
+  },
+  "asa_mag_4pc_benchy": {
+    "f1_hz": 55.88,
+    "ux_top_um": 8.9,
+    "tow_max_um": 23.7,
+    "k_n_mm": 3370.8,
+    "n_nodes": 125777,
+    "n_elements": 58392,
+    "f_err_pct": 0.81,
+    "m_err_pct": 0.76
+  },
+  "reference_petcf_bolted_v75": {
+    "3pc_hz": 65.9,
+    "3pc_um": 10.3,
+    "4pc_hz": 78.51,
+    "4pc_um": 5.4
+  },
+  "reference_asa_unbraced_v72": {
+    "f1_hz": 23.8,
+    "ux_um": 55.4
+  },
+  "modeling_caveats_and_bench_derating": {
+    "gyroid_infill_derating_note": "FEA uses isotropic bulk solid ASA (E=2.40 GPa) on the same mesh basis as the Rev 7.2/7.5 PET-CF/ASA baselines for apples-to-apples comparison. Real FDM prints with 4 walls + 40% gyroid infill exhibit ~65-80% effective flexural stiffness, shifting expected physical bench first-mode frequencies to ~38-44 Hz (3-PC Hinged-Door Open) and ~46-51 Hz (4-PC Speed-Benchy) — still cleanly above 35-40 Hz Input Shaper targets and >1.6-2.1x stiffer than unbraced ASA.",
+    "dowel_magnet_friction_note": "The 8x Ø6x14 hardened steel dowels use a Ø6.24 mm slip-fit socket (+0.24 mm diametral clearance for effortless tool-free drop-in). In small-amplitude micro-sway (<0.12 mm), horizontal shear is reacted primarily by static friction across the 8x Ø10x3 N52 magnet pairs (~137-185 N normal hold-down -> ~41-74 N static friction threshold at mu=0.30-0.40, comfortably exceeding 30 N peak sway), while the 8x Ø6 steel dowels guarantee positive alignment and act as rigid overload shear stops beyond micro-slip. FEA ties the 8 dowel centers to represent no-slip static-friction + dowel coupling."
+  }
+}

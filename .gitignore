@@ -66,3 +66,9 @@ fp-info-cache
 .DS_Store
 Thumbs.db
 *.tmp
+
+# Transient scratch, stroke test temp dirs, and oversized 4D HTML replays
+scratch/
+cad/_*/
+renders_v*/
+reports/**/*_4d_cad_replay.html

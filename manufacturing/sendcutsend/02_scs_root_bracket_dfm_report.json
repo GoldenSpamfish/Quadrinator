@@ -7,8 +7,8 @@
     "WARN": 0,
     "PASS": 10
   },
-  "step_file": "C:\\Users\\RYAN-PERSONAL\\Engineering\\Quadrinator\\manufacturing\\sendcutsend\\02_scs_root_bracket_5052_0080in.step",
-  "dxf_file": "C:\\Users\\RYAN-PERSONAL\\Engineering\\Quadrinator\\manufacturing\\sendcutsend\\02_scs_root_bracket_flat.dxf",
+  "step_file": "C:\\Engineering\\Quadrinator\\manufacturing\\sendcutsend\\02_scs_root_bracket_5052_0080in.step",
+  "dxf_file": "C:\\Engineering\\Quadrinator\\manufacturing\\sendcutsend\\02_scs_root_bracket_flat.dxf",
   "material": "5052 Aluminum",
   "thickness_in": 0.08,
   "thickness_mm": 2.032,
@@ -26,11 +26,11 @@
     "min_flat_flange_90_mm": 6.477
   },
   "flat_pattern_mm": {
-    "width": 40.5,
+    "width": 54.5,
     "length": 52.054
   },
   "flat_pattern_in": {
-    "width": 1.5945,
+    "width": 2.1457,
     "length": 2.0494
   },
   "bends": [
@@ -69,9 +69,9 @@
       "pct_thickness": 159.9,
       "flat_dist_to_bend_center_mm": 27.091,
       "flat_dist_to_bend_edge_mm": 25.466,
-      "min_edge_center_mm": 6.335,
-      "min_web_mm": 4.71,
-      "min_web_xT": 2.32
+      "min_edge_center_mm": 5.622,
+      "min_web_mm": 3.997,
+      "min_web_xT": 1.97
     },
     {
       "id": 1,
@@ -84,9 +84,9 @@
       "pct_thickness": 159.9,
       "flat_dist_to_bend_center_mm": 11.091,
       "flat_dist_to_bend_edge_mm": 9.466,
-      "min_edge_center_mm": 8.199,
-      "min_web_mm": 6.574,
-      "min_web_xT": 3.24
+      "min_edge_center_mm": 4.878,
+      "min_web_mm": 3.253,
+      "min_web_xT": 1.6
     },
     {
       "id": 2,
@@ -99,9 +99,9 @@
       "pct_thickness": 159.9,
       "flat_dist_to_bend_center_mm": 11.091,
       "flat_dist_to_bend_edge_mm": 9.466,
-      "min_edge_center_mm": 4.75,
-      "min_web_mm": 3.125,
-      "min_web_xT": 1.54
+      "min_edge_center_mm": 6.801,
+      "min_web_mm": 5.176,
+      "min_web_xT": 2.55
     },
     {
       "id": 3,
@@ -127,11 +127,11 @@
       "tap_spec": null,
       "tap_major_mm": null,
       "pct_thickness": 159.9,
-      "flat_dist_to_bend_center_mm": 23.091,
-      "flat_dist_to_bend_edge_mm": 21.466,
-      "min_edge_center_mm": 5.5,
-      "min_web_mm": 3.875,
-      "min_web_xT": 1.91
+      "flat_dist_to_bend_center_mm": 20.091,
+      "flat_dist_to_bend_edge_mm": 18.466,
+      "min_edge_center_mm": 3.8,
+      "min_web_mm": 2.175,
+      "min_web_xT": 1.07
     },
     {
       "id": 5,
@@ -142,11 +142,11 @@
       "tap_spec": null,
       "tap_major_mm": null,
       "pct_thickness": 159.9,
-      "flat_dist_to_bend_center_mm": 14.091,
-      "flat_dist_to_bend_edge_mm": 12.466,
-      "min_edge_center_mm": 5.5,
-      "min_web_mm": 3.875,
-      "min_web_xT": 1.91
+      "flat_dist_to_bend_center_mm": 20.091,
+      "flat_dist_to_bend_edge_mm": 18.466,
+      "min_edge_center_mm": 6.5,
+      "min_web_mm": 4.875,
+      "min_web_xT": 2.4
     },
     {
       "id": 6,
@@ -180,14 +180,14 @@
     }
   ],
   "dxf_audit": {
-    "cut_segments": 20,
+    "cut_segments": 27,
     "cut_circles": 8,
     "bend_lines": 1,
     "open_endpoints": 0,
     "duplicate_segments": 0,
     "zero_length_segments": 0,
     "bbox_mm": [
-      40.5,
+      54.5,
       52.054
     ],
     "step_bbox_err_mm": 0.0
@@ -213,7 +213,7 @@
       "gate": "S2b",
       "title": "Orthogonal Laser Cut Edges",
       "status": "PASS",
-      "measured": "8 planar cut edges, 0 bevels/splines",
+      "measured": "12 planar cut edges, 0 bevels/splines",
       "limit": "All cut edges 90.0\u00b0 \u00b1 0.9\u00b0 to flange normal",
       "detail": "Every perimeter cut edge is perpendicular to sheet face (laser-cuttable & STEP-unfoldable)."
     },
@@ -245,7 +245,7 @@
       "gate": "S5",
       "title": "Unfolded Flat Pattern Size",
       "status": "PASS",
-      "measured": "40.50 \u00d7 52.05 mm (1.594\" \u00d7 2.049\")",
+      "measured": "54.50 \u00d7 52.05 mm (2.146\" \u00d7 2.049\")",
       "limit": ">= 0.375\" \u00d7 1.500\" (bend), <= 30\"\u00d744\"",
       "detail": "Unfolded flat blank comfortably within SendCutSend bending & tapping envelopes."
     },
@@ -261,7 +261,7 @@
       "gate": "S8",
       "title": "Minimum Web & Tapped Edge Spacing",
       "status": "PASS",
-      "measured": "min web=3.12 mm (1.54\u00d7T)",
+      "measured": "min web=2.17 mm (1.07\u00d7T)",
       "limit": "web >= 2.03 mm (1.0\u00d7T rec., 1.02 mm hard); tapped ctr >= 1.5\u00d7\u00d8",
       "detail": "All webs and tapped hole edge clearances exceed SendCutSend minimums."
     },
@@ -269,7 +269,7 @@
       "gate": "S9",
       "title": "2D DXF Integrity & STEP Equivalence",
       "status": "PASS",
-      "measured": "20 segs, 8 holes, 1 bends, 0 open, \u0394=0.000mm",
+      "measured": "27 segs, 8 holes, 1 bends, 0 open, \u0394=0.000mm",
       "limit": "0 open contours, 0 duplicates, exact STEP flat-pattern match (<=0.20 mm)",
       "detail": "Watertight closed DXF contour + dashed BEND layer matching unfolded STEP."
     }

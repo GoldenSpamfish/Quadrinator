@@ -1,7 +1,7 @@
 {
-  "sc_path": "C:\\Users\\RYAN-PERSONAL\\Engineering\\Quadrinator\\cad\\parts\\01_elec_door_bezel.sc",
+  "sc_path": "C:\\Engineering\\Quadrinator\\cad\\parts\\01_elec_door_bezel.sc",
   "pass": true,
-  "elapsed_s": 0.43,
+  "elapsed_s": 0.16,
   "summary": {
     "components_audited": 1,
     "sketches_audited": 9,
@@ -18,7 +18,7 @@
     "proj_curves": 0
   },
   "per_component": {
-    "Q1_ElecDoor_V5": {
+    "Q1_ElecDoor_V6": {
       "sketches_total": 9,
       "sketches_audited": 9,
       "procedural_sketches_skipped": 0,

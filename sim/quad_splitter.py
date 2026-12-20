@@ -2651,10 +2651,32 @@ def split_gcode(parsed: ParsedGcode, cfg: SplitterConfig, progress_cb: Optional[
                 break
     elif cfg.auto_place and abs(cfg.shift_xy[0]) < 1e-6 and abs(cfg.shift_xy[1]) < 1e-6 and abs(cfg.rotate_deg) < 1e-6:
         if progress_cb is not None:
-            progress_cb("Auto-placing part for Q1–Q4 balance...", 0.04)
-        opt_shift, opt_rot, auto_place_meta = find_optimal_bed_placement(parsed, cfg)
-        eff_cfg.shift_xy = opt_shift
-        eff_cfg.rotate_deg = opt_rot
+            progress_cb("Auto-arranging parts for Q1–Q4 balance...", 0.04)
+        used_multipart = False
+        try:
+            import auto_arrange as _aa
+            detected_parts = _aa.detect_gcode_parts(parsed)
+            if len(detected_parts) >= 2:
+                parsed = copy.deepcopy(parsed)
+                mp_cfg = _aa.ArrangeConfig(
+                    bed_x=cfg.bed_x, bed_y=cfg.bed_y, cx=cfg.cx, cy=cfg.cy,
+                    seam_clearance_mm=max(5.5, cfg.delta_mm + 4.0),
+                )
+                mp_plan = _aa.auto_arrange_parsed_gcode(parsed, mp_cfg)
+                auto_place_meta = {
+                    "applied": True,
+                    "mode": mp_plan.mode,
+                    "shift_mm": [0.0, 0.0],
+                    "rotate_deg": 0.0,
+                    "multipart_plan": mp_plan.to_dict(),
+                }
+                used_multipart = True
+        except Exception:
+            used_multipart = False
+        if not used_multipart:
+            opt_shift, opt_rot, auto_place_meta = find_optimal_bed_placement(parsed, cfg)
+            eff_cfg.shift_xy = opt_shift
+            eff_cfg.rotate_deg = opt_rot
     if not use_native_quads:
         parsed = _transform_parsed_placement(parsed, eff_cfg)
     cfg = eff_cfg

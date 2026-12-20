@@ -1,7 +1,7 @@
 {
-  "sc_path": "C:\\Users\\RYAN-PERSONAL\\Engineering\\Quadrinator\\cad\\parts\\02_scs_root_bracket.sc",
+  "sc_path": "C:\\Engineering\\Quadrinator\\cad\\parts\\02_scs_root_bracket.sc",
   "pass": true,
-  "elapsed_s": 0.18,
+  "elapsed_s": 0.11,
   "summary": {
     "components_audited": 1,
     "sketches_audited": 4,
@@ -12,9 +12,9 @@
     "axis_aligned_custom_planes": 0,
     "compound_custom_planes_allowed": 0,
     "root_sketches": 0,
-    "visible_dims": 58,
-    "edge_or_local_dims": 14,
-    "origin_dims": 44,
+    "visible_dims": 65,
+    "edge_or_local_dims": 17,
+    "origin_dims": 48,
     "proj_curves": 0
   },
   "per_component": {
@@ -29,9 +29,9 @@
       "nonzero_dof_sketches": 0,
       "bad_status_sketches": 0,
       "zero_dim_no_proj_sketches": 0,
-      "visible_dims": 58,
-      "edge_or_local_dims": 14,
-      "origin_dims": 44,
+      "visible_dims": 65,
+      "edge_or_local_dims": 17,
+      "origin_dims": 48,
       "proj_curves": 0,
       "proj_pts": 0
     }

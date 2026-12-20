@@ -1,0 +1,71 @@
+{
+  "n_nodes": 31142,
+  "n_elements": 15290,
+  "n_tied_pairs": 93,
+  "joints": [
+    {
+      "name": "J0",
+      "master_nodes": 10,
+      "slave_nodes": 16,
+      "tied_pairs": 16
+    },
+    {
+      "name": "J1",
+      "master_nodes": 10,
+      "slave_nodes": 13,
+      "tied_pairs": 13
+    },
+    {
+      "name": "P0",
+      "master_nodes": 15,
+      "slave_nodes": 23,
+      "tied_pairs": 23
+    },
+    {
+      "name": "P1",
+      "master_nodes": 16,
+      "slave_nodes": 23,
+      "tied_pairs": 23
+    },
+    {
+      "name": "P2",
+      "master_nodes": 16,
+      "slave_nodes": 18,
+      "tied_pairs": 18
+    }
+  ],
+  "u_max_mm": 1.8597,
+  "u_load_mean_mm": 1.6294,
+  "ux_load_mean_mm": 1.6207,
+  "first_mode_hz": null,
+  "modes": [],
+  "parts": {
+    "RB": {
+      "n_elements": 1735,
+      "mass_g": 8.7,
+      "u_max_mm": 0.066,
+      "ux_max_mm": 0.0637,
+      "vm_p99_MPa": 35.5,
+      "vm_max_MPa": 100.59,
+      "sf_p99": 5.44
+    },
+    "ZT": {
+      "n_elements": 10189,
+      "mass_g": 43.2,
+      "u_max_mm": 1.8597,
+      "ux_max_mm": 1.8381,
+      "vm_p99_MPa": 49.19,
+      "vm_max_MPa": 207.78,
+      "sf_p99": 3.92
+    },
+    "PL": {
+      "n_elements": 3366,
+      "mass_g": 5.4,
+      "u_max_mm": 0.1053,
+      "ux_max_mm": 0.0942,
+      "vm_p99_MPa": 10.37,
+      "vm_max_MPa": 24.57,
+      "sf_p99": 7.23
+    }
+  }
+}

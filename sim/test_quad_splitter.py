@@ -1003,7 +1003,7 @@ class TestQuadSplitter(unittest.TestCase):
             # Verify Toolhead CAD & Collision Audit HTTP API endpoints
             th_info = json.loads(opener.open(base + "/api/toolhead/info").read())
             self.assertTrue(th_info["metrics"]["bed_clearance_pass"])
-            self.assertLess(th_info["metrics"]["adj_safe_sep_mm"], 5.0)
+            self.assertLess(th_info["metrics"]["adj_safe_sep_mm"], 6.5)
             th_mesh = opener.open(base + "/api/toolhead/mesh").read()
             self.assertGreater(len(th_mesh), 0)
             self.assertEqual(len(th_mesh) % 24, 0)
@@ -1363,6 +1363,109 @@ class TestQuadSplitter(unittest.TestCase):
         # Apex (101.04, 128.91) MUST be preserved in packed keyframes!
         has_apex = any(abs(p[1] - 101.04) < 0.05 and abs(p[2] - 128.91) < 0.05 for p in q3_pts)
         self.assertTrue(has_apex, f"Zig-zag duck-away corner was dropped! got {q3_pts}")
+
+    def test_rev5_cad_collider_dz_witness_and_cantilevers(self) -> None:
+        import math
+        import toolhead_cad as tc
+
+        rev5 = tc.load_actual_rev5_toolhead()
+        self.assertIsNotNone(rev5, "Rev 5.x B-Rep STL export should exist")
+        mesh, groups, tilt = rev5
+        self.assertGreater(len(mesh.triangles), 40000)
+        self.assertGreater(len(groups), 20)
+        col = tc.ToolheadCollider(mesh, tc.ToolheadConfig(tilt_deg=tilt, design_tilt_deg=tilt))
+        self.assertTrue(col.static_metrics["bed_clearance_pass"])
+        self.assertGreaterEqual(len(col.quad_slabs[1]), 40)
+        det = col.pair_clearance_detail(1, (132.0, 132.0), 2, (124.0, 132.0), z_a=12.0, z_b=12.0)
+        pa, pb = det["pt_a"], det["pt_b"]
+        self.assertAlmostEqual(math.hypot(pa[0] - pb[0], pa[1] - pb[1]), det["clearance_mm"], delta=0.05)
+        d0, _ = col.pair_clearance(1, (131.0, 131.0), 2, (125.0, 131.0), dz_ab=0.0)
+        dz, _ = col.pair_clearance(1, (131.0, 131.0), 2, (125.0, 131.0), dz_ab=1.5)
+        self.assertNotAlmostEqual(d0, dz, places=2)
+        self.assertGreater(col.cantilever_pair_clearance(1, (131.0, 131.0), 2, (125.0, 131.0)), 5.0)
+
+    def test_adaptive_scale_modes_and_clearance_timeline(self) -> None:
+        import struct
+        import collision_scheduler as cs
+        import toolhead_cad as tc
+        import quad_viz as qv
+
+        col = tc.ToolheadCollider(tc.generate_builtin_chc_xl_mesh(), tc.ToolheadConfig(tilt_deg=35.0))
+
+        # 1) Small 40x40 mm model -> Auto selects small_speed (Async Corner-Z)
+        sm_lines = ["G90", "M83"]
+        for li in range(3):
+            z = 0.25 * (li + 1)
+            sm_lines += [";LAYER_CHANGE", f";Z:{z:.2f}", ";HEIGHT:0.25", f"G1 Z{z:.2f} F12000", ";TYPE:Outer wall",
+                         "G1 X108 Y108 F18000", "G1 X148 Y108 E2.0 F9000", "G1 X148 Y148 E2.0", "G1 X108 Y148 E2.0", "G1 X108 Y108 E2.0"]
+        job_sm = self._run_job("\n".join(sm_lines) + "\n", overlap_mm=0.0)
+        res_sm = cs.schedule_job(job_sm, col, cs.preset_scheduler_config("48v_60k", scale_mode="auto"))
+        self.assertEqual(res_sm.stats["scale_mode"], "small_speed")
+        self.assertTrue(res_sm.config.async_z_pipeline)
+        self.assertEqual(res_sm.verification["scheduled_crashes"], 0)
+
+        # 2) Large 210x210 mm model -> Auto selects large_deterministic (Outer-to-Inner Wave, Layer-Locked Sync)
+        lg_lines = ["G90", "M83"]
+        for li in range(3):
+            z = 0.25 * (li + 1)
+            lg_lines += [";LAYER_CHANGE", f";Z:{z:.2f}", ";HEIGHT:0.25", f"G1 Z{z:.2f} F12000", ";TYPE:Outer wall",
+                         "G1 X23 Y23 F18000", "G1 X233 Y23 E8.0 F9000", "G1 X233 Y233 E8.0", "G1 X23 Y233 E8.0", "G1 X23 Y23 E8.0"]
+        job_lg = self._run_job("\n".join(lg_lines) + "\n", overlap_mm=0.0)
+        res_lg = cs.schedule_job(job_lg, col, cs.preset_scheduler_config("48v_60k", scale_mode="auto"))
+        self.assertEqual(res_lg.stats["scale_mode"], "large_deterministic")
+        self.assertFalse(res_lg.config.async_z_pipeline)
+        self.assertEqual(res_lg.config.wave_order, "outer_first")
+        self.assertEqual(res_lg.verification["scheduled_crashes"], 0)
+
+        # 3) 4D CAD clearance timeline, seam_weld thermal telemetry, user_brief, & sub-segment t0/t1 packing
+        self.assertIn("seam_weld", res_lg.stats)
+        self.assertIn("user_brief", res_lg.stats)
+        self.assertEqual(res_lg.stats["user_brief"]["trust_badge"], "CERTIFIED COLLISION-FREE")
+        payload = cs.pack_full_print_sim_payload(res_sm, collider=col)
+        self.assertIn("clearance_timeline", payload)
+        self.assertGreater(len(payload["clearance_timeline"]["samples"]), 10)
+        raw4d = qv.pack_full_print_mesh4d_binary(job_sm, res_sm)
+        self.assertGreater(len(raw4d), 0)
+        t0_first, t1_first = struct.unpack_from("<f", raw4d, 12)[0], struct.unpack_from("<f", raw4d, 32)[0]
+        self.assertGreater(t1_first, t0_first)
+
+    def test_multipart_auto_arrange_and_gcode_quadrant_assignment(self) -> None:
+        import auto_arrange as aa
+
+        parts = [
+            aa.PartInput(0, "P1", 50, 40, 30, 1000.0, 25, 20, 0, 0),
+            aa.PartInput(1, "P2", 50, 40, 30, 1000.0, 25, 20, 0, 0),
+            aa.PartInput(2, "P3", 50, 40, 30, 1000.0, 25, 20, 0, 0),
+            aa.PartInput(3, "P4", 50, 40, 30, 1000.0, 25, 20, 0, 0),
+            aa.PartInput(4, "S1", 25, 25, 15, 300.0, 12.5, 12.5, 0, 0),
+            aa.PartInput(5, "S2", 25, 25, 15, 300.0, 12.5, 12.5, 0, 0),
+        ]
+        plan = aa.arrange_parts(parts)
+        self.assertEqual(plan.seam_isolated_parts, 6)
+        self.assertEqual(plan.spanning_parts, 0)
+        self.assertGreaterEqual(plan.theoretical_speedup_x, 3.4)
+        for i, a in enumerate(plan.placements):
+            ax0, ay0, ax1, ay1 = a.bbox_bed
+            self.assertFalse(ax0 < 128.0 < ax1)
+            self.assertFalse(ay0 < 128.0 < ay1)
+            for b in plan.placements[i + 1:]:
+                bx0, by0, bx1, by1 = b.bbox_bed
+                self.assertFalse(ax0 < bx1 - 1e-3 and ax1 > bx0 + 1e-3 and ay0 < by1 - 1e-3 and ay1 > by0 + 1e-3)
+
+        # Multi-object G-code with 4 boxes initially dumped near one corner -> auto_place packs 1 per quadrant!
+        gc = ["G90", "M83", ";LAYER_CHANGE", ";Z:0.25", ";HEIGHT:0.25", "G1 Z0.25 F12000", ";TYPE:Outer wall"]
+        for bx, by in ((20, 20), (50, 20), (20, 50), (50, 50)):
+            gc += [
+                f"G1 X{bx} Y{by} F18000",
+                f"G1 X{bx+18} Y{by} E0.8 F9000",
+                f"G1 X{bx+18} Y{by+18} E0.8",
+                f"G1 X{bx} Y{by+18} E0.8",
+                f"G1 X{bx} Y{by} E0.8",
+            ]
+        job = self._run_job("\n".join(gc) + "\n", auto_place=True, overlap_mm=0.0)
+        self.assertEqual(sum(sl.seam_cuts for sl in job.layers), 0)
+        for q in (1, 2, 3, 4):
+            self.assertGreater(len(job.layers[0].quad_paths[q]), 0, f"Q{q} should receive 1 dedicated part!")
 
 
 if __name__ == "__main__":

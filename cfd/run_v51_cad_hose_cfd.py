@@ -31,16 +31,15 @@ from matplotlib.tri import Triangulation
 import numpy as np
 import trimesh
 
-ENV_ROOT = Path(r"C:\Users\RYAN-PERSONAL\Engineering\Environment")
-sys.path.insert(0, str(ENV_ROOT))
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "cad"))
+import v5_common as c  # noqa: E402
 
+ENV_ROOT = c.ENV_ROOT
 from antigravity_cad import sc_client as sc  # noqa: E402
 from env_core.backends import run_in_docker  # noqa: E402
 import build_detail_v4_toolhead as th  # noqa: E402
-import v5_common as c  # noqa: E402
 
-PROJ_ROOT = Path(r"C:\Users\RYAN-PERSONAL\Engineering\Quadrinator")
+PROJ_ROOT = c.PROJ_ROOT
 CFD_DIR = PROJ_ROOT / "cfd"
 GEOM_DIR = CFD_DIR / "geom"
 OUT_DIR = CFD_DIR / "v51_results"
@@ -99,21 +98,21 @@ def build_real_cad_hose_cfd_stl(case_tag: str = "v51_real_cad_hose") -> Tuple[Pa
     z_inlet = 232.0                       # Top plane of ~135 mm curved upstream hose (flush w/ blockMesh Z_max!)
     inlet_x, inlet_y = 28.0, 96.0         # Smooth curved hose exit matching overhead umbilical trajectory!
 
-    # 1. Build real hollow curved ~135 mm upstream CPAP hose (Ø12.0 ID / Ø15.8 OD) seated snugly onto Upper_CPAP_Barb!
+    # 1. Build real hollow curved ~135 mm upstream CPAP hose (Ø12.0 ID / Ø15.8 OD) seated snugly onto Rev 6.7 Upper_CPAP_Barb `(25,25)`!
     hose_sc = GEOM_DIR / f"{case_tag}_hose.sc"
     hose_outer = [
-        (c.CZ_UP_TOP + 3.0,   barb_x,  barb_y,  18.2),   # Sleeved solidly around Ø15.2 ribbed barb (sealed collar!)
-        (c.CZ_UP_TOP + 19.0,  barb_x,  barb_y,  18.2),
-        (c.CZ_UP_TOP + 45.0,  26.5,    34.0,    15.8),
-        (c.CZ_UP_TOP + 76.0,  26.5,    74.0,    15.8),
+        (c.CZ_UP_TOP + 3.0,   barb_x,  barb_y,  18.6),   # Sleeved solidly around Ø15.6 ribbed barb (sealed collar!)
+        (c.CZ_UP_TOP + 19.0,  barb_x,  barb_y,  18.6),
+        (c.CZ_UP_TOP + 45.0,  barb_x + 1.0, barb_y + 18.0, 15.8),
+        (c.CZ_UP_TOP + 76.0,  inlet_x, 74.0,    15.8),
         (z_inlet - 12.0,      inlet_x, inlet_y, 15.8),
         (z_inlet + 3.0,       inlet_x, inlet_y, 15.8),   # Extends +3 mm past Z_max so blockMesh trims dead-clean!
     ]
     hose_inner = [
         (c.CZ_UP_TOP + 2.0,   barb_x,  barb_y,  12.0),
         (c.CZ_UP_TOP + 19.0,  barb_x,  barb_y,  12.0),
-        (c.CZ_UP_TOP + 45.0,  26.5,    34.0,    12.0),
-        (c.CZ_UP_TOP + 76.0,  26.5,    74.0,    12.0),
+        (c.CZ_UP_TOP + 45.0,  barb_x + 1.0, barb_y + 18.0, 12.0),
+        (c.CZ_UP_TOP + 76.0,  inlet_x, 74.0,    12.0),
         (z_inlet - 12.0,      inlet_x, inlet_y, 12.0),
         (z_inlet + 4.0,       inlet_x, inlet_y, 12.0),
     ]
@@ -123,26 +122,23 @@ def build_real_cad_hose_cfd_stl(case_tag: str = "v51_real_cad_hose") -> Tuple[Pa
         *th.circle_loft_z_cmds("CPAP_Hose_Bore", hose_inner, op="cut", target="CPAP_Hose_Wall"),
     ], save_file=hose_sc, force_overwrite=True)
 
-    # 2. Assemble the ACTUAL Rev 5.1 CAD files at exact world pose and export EACH solid directly to STL!
+    # 2. Assemble the ACTUAL Rev 6.7 monolithic CAD files (NO deleted 01_cpap_nozzle_duct.sc! CRIT-07!)
     m_sad = th.tilted_hotend_matrix(c.TIP_NOMINAL, clock_deg=0.0)
     m_chc = th.tilted_hotend_matrix(c.TIP_NOMINAL, clock_deg=c.MELTZONE_CLOCK_DEG)
     asm_sc = GEOM_DIR / f"{case_tag}_asm.sc"
     stl_hose = GEOM_DIR / f"{case_tag}_hose.stl"
     stl_upper = GEOM_DIR / f"{case_tag}_upper.stl"
     stl_mono = GEOM_DIR / f"{case_tag}_mono.stl"
-    stl_duct = GEOM_DIR / f"{case_tag}_duct.stl"
     stl_noz = GEOM_DIR / f"{case_tag}_noz.stl"
 
     sc.run_script([
         sc.insert_design(hose_sc, name="CFD_Hose", parent=0),
         sc.insert_design(c.PARTS_DIR / "01_crossing_upper_pacf.sc", name="CFD_Upper", parent=0),
         sc.insert_design(c.PARTS_DIR / "01_crossing_lower_pacf.sc", name="CFD_Mono", parent=0),
-        sc.insert_design(c.PARTS_DIR / "01_cpap_nozzle_duct.sc", name="CFD_Duct", parent=0, matrix=m_sad),
         sc.insert_design(c.PARTS_DIR / "00_ref_chc_xl.sc", name="CFD_CHC", parent=0, matrix=m_chc),
         sc.cmd("file.export", path=str(stl_hose), bodies=["CPAP_Hose_Wall"]),
         sc.cmd("file.export", path=str(stl_upper), bodies=["Crossing_Upper_Deck"]),
         sc.cmd("file.export", path=str(stl_mono), bodies=["Crossing_Lower_Deck"]),
-        sc.cmd("file.export", path=str(stl_duct), bodies=["TH_CPAP_Duct"]),
         sc.cmd("file.export", path=str(stl_noz), bodies=["CHC_Volcano_Nozzle", "CHC_Cu_Sleeve", "CHC_CopperCore", "CHC_SiliconeSock"]),
     ], save_file=asm_sc, force_overwrite=True)
 
@@ -168,19 +164,19 @@ def build_real_cad_hose_cfd_stl(case_tag: str = "v51_real_cad_hose") -> Tuple[Pa
         "hose_wall": _load_m(stl_hose),
         "upper_wall": _load_m(stl_upper),
         "monolith_wall": _load_m(stl_mono),
-        "duct_wall": _load_m(stl_duct),
         "nozzle_wall": _load_m(stl_noz),
     }
     patched_stl = GEOM_DIR / f"{case_tag}_domain_m.stl"
     _write_ascii_stl_patches(patched_stl, patches)
 
-    # Exact world probe coordinates (nozzle tip, bead impingement, twin cheek exits, flange exit, crossing exit, hose mid)
-    p_cheek_l = th.apply_mat(m_sad, (7.4, -7.1, 8.8))
-    p_cheek_r = th.apply_mat(m_sad, (7.4, +7.1, 8.8))
-    p_cheek_l_mid = th.apply_mat(m_sad, (15.0, -11.4, 22.0))
-    p_cheek_r_mid = th.apply_mat(m_sad, (15.0, +11.4, 22.0))
-    p_flange_mid = th.apply_mat(m_sad, (19.5, -20.8, 51.0))
-    p_plenum_mid = th.apply_mat(m_sad, (19.5, -6.0, 46.5))
+    # Exact Rev 6.7 world probe coordinates centered inside continuous monolithic converging-slot airways!
+    s2 = math.sqrt(2.0)
+    p_cheek_l = (c.TIP_NOMINAL[0] + (19.2 + 10.6) / s2, c.TIP_NOMINAL[1] + (19.2 - 10.6) / s2, c.TIP_NOMINAL[2] + 6.0)
+    p_cheek_r = (c.TIP_NOMINAL[0] + (19.2 - 10.6) / s2, c.TIP_NOMINAL[1] + (19.2 + 10.6) / s2, c.TIP_NOMINAL[2] + 6.0)
+    p_cheek_l_mid = th.apply_mat(m_sad, (17.6, -14.4, 27.2))
+    p_cheek_r_mid = th.apply_mat(m_sad, (17.6, +14.4, 27.2))
+    p_arm_l_mid = th.apply_mat(m_sad, (18.2, -21.8, 51.0))
+    p_arm_r_mid = th.apply_mat(m_sad, (18.2, +21.8, 51.0))
     p_bead = (c.TIP_NOMINAL[0], c.TIP_NOMINAL[1], 19.2)   # 1.05 mm directly under nozzle tip, 1.2 mm above bed!
     p_tip_edge = (c.TIP_NOMINAL[0] + 1.5, c.TIP_NOMINAL[1] + 1.5, 20.0)
 
@@ -197,11 +193,11 @@ def build_real_cad_hose_cfd_stl(case_tag: str = "v51_real_cad_hose") -> Tuple[Pa
         "barb_center_mm": [barb_x, barb_y, c.CZ_UP_TOP + 10.0],
         "m_sad": list(m_sad),
         "probes_mm": {
-            "hose_mid": [26.5, 54.0, 184.0],
+            "hose_mid": [26.8, 56.0, 184.0],
             "crossing_split": [barb_x, barb_y, 118.5],
-            "monolith_elbow": [42.0, 14.5, 76.0],
-            "flange_exit": list(p_flange_mid),
-            "plenum_mid": list(p_plenum_mid),
+            "monolith_elbow": list(th.apply_mat(m_sad, (-7.0, +8.5, 88.5))),
+            "flange_exit": list(p_arm_l_mid),
+            "plenum_mid": list(p_arm_r_mid),
             "cheek_L": list(p_cheek_l),
             "cheek_R": list(p_cheek_r),
             "cheek_L_mid": list(p_cheek_l_mid),
@@ -274,7 +270,7 @@ mergePatchPairs ();
 
     # Location in mesh: inside lower ambient air right below nozzle tip (flood-fills ambient + twin cheeks + entire duct + hose!)
     loc_m = (0.002, 0.002, 0.0192)
-    wall_patches = ("hose_wall", "upper_wall", "monolith_wall", "duct_wall", "nozzle_wall")
+    wall_patches = ("hose_wall", "upper_wall", "monolith_wall", "nozzle_wall")
     snappy = _FOAM_HDR.format(cls="dictionary", obj="snappyHexMeshDict") + f"""
 castellatedMesh true;
 snap            true;
@@ -291,7 +287,6 @@ geometry
             hose_wall     {{ name hose_wall; }}
             upper_wall    {{ name upper_wall; }}
             monolith_wall {{ name monolith_wall; }}
-            duct_wall     {{ name duct_wall; }}
             nozzle_wall   {{ name nozzle_wall; }}
         }}
     }}
@@ -320,8 +315,7 @@ castellatedMeshControls
                 inlet         {{ level (2 2); patchInfo {{ type patch; }} }}
                 hose_wall     {{ level (1 2); patchInfo {{ type wall; }} }}
                 upper_wall    {{ level (1 2); patchInfo {{ type wall; }} }}
-                monolith_wall {{ level (1 2); patchInfo {{ type wall; }} }}
-                duct_wall     {{ level (2 3); patchInfo {{ type wall; }} }}
+                monolith_wall {{ level (2 3); patchInfo {{ type wall; }} }}
                 nozzle_wall   {{ level (1 2); patchInfo {{ type wall; }} }}
             }}
         }}
@@ -354,9 +348,9 @@ addLayersControls
 }}
 meshQualityControls
 {{
-    maxNonOrtho 65; maxBoundarySkewness 20; maxInternalSkewness 4; maxConcave 80;
-    minVol 1e-14; minTetQuality -1e30; minArea -1; minTwist 0.02; minDeterminant 0.001;
-    minFaceWeight 0.02; minVolRatio 0.01; minTriangleTwist -1; nSmoothScale 4; errorReduction 0.75;
+    maxNonOrtho 60; maxBoundarySkewness 3.8; maxInternalSkewness 3.5; maxConcave 75;
+    minVol 1e-14; minTetQuality 1e-12; minArea -1; minTwist 0.05; minDeterminant 0.01;
+    minFaceWeight 0.05; minVolRatio 0.02; minTriangleTwist -1; nSmoothScale 5; errorReduction 0.75;
 }}
 mergeTolerance 1e-6;
 """
@@ -605,13 +599,15 @@ functions
         "  mpirun --allow-run-as-root --oversubscribe -np 6 snappyHexMesh -parallel -overwrite > log.snappy 2>&1; "
         "  reconstructParMesh -constant > log.reconstructMesh 2>&1; "
         "  rm -rf processor*; "
-        "  checkMesh > log.checkMesh 2>&1 || true; "
+        "  checkMesh > log.checkMesh 2>&1; "
+        "  grep -q 'Mesh OK.' log.checkMesh || (echo 'CHECKMESH_FAILED' && exit 1); "
         "  decomposePar -force > log.decompose2 2>&1; "
         "  mpirun --allow-run-as-root --oversubscribe -np 6 simpleFoam -parallel > log.simpleFoam 2>&1; "
         "  reconstructPar -latestTime > log.reconstruct 2>&1; "
         "else "
         "  snappyHexMesh -overwrite > log.snappy 2>&1; "
-        "  checkMesh > log.checkMesh 2>&1 || true; "
+        "  checkMesh > log.checkMesh 2>&1; "
+        "  grep -q 'Mesh OK.' log.checkMesh || (echo 'CHECKMESH_FAILED' && exit 1); "
         "  simpleFoam > log.simpleFoam 2>&1; "
         "fi; "
         "echo CFD_DONE"
@@ -685,8 +681,9 @@ def parse_openfoam_results(case_dir: Path, meta: Dict[str, Any], *, q_in_ls: flo
     umag_all = np.linalg.norm(slice_cheek_u[:, 3:6], axis=1)
     pts_loc = (pts_w_mm - t_sad) @ R_sad   # Inverse rigid transform!
 
-    # Check seal integrity right OUTSIDE the 30° flange seam (Z_local=50..55, Y_local=-34..-29 -> should be quiescent < 1.0 m/s!)
-    mask_seam_ext = (pts_loc[:, 2] >= 50.0) & (pts_loc[:, 2] <= 55.0) & (pts_loc[:, 1] >= -34.0) & (pts_loc[:, 1] <= -29.0)
+    # Check seal integrity right OUTSIDE the Z=119.0 composite crossing split seam (W_z=117.5..120.5, r_from_barb=11..16 mm -> should be quiescent < 1.0 m/s!)
+    r_barb = np.hypot(pts_w_mm[:, 0] - 25.0, pts_w_mm[:, 1] - 25.0)
+    mask_seam_ext = (pts_w_mm[:, 2] >= 117.5) & (pts_w_mm[:, 2] <= 120.5) & (r_barb >= 11.0) & (r_barb <= 16.0)
     v_seam_leak_ms = float(np.max(umag_all[mask_seam_ext])) if np.any(mask_seam_ext) else 0.0
 
     # 5. Match full-chain impedance against WS7040-24-V200N P-Q curve (1 blower -> 2 heads!)

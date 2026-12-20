@@ -1,112 +1,112 @@
 {
-  "n_nodes": 316110,
-  "n_elements": 181605,
+  "n_nodes": 56411,
+  "n_elements": 29685,
   "element_type": "C3D10",
-  "mesh_size_mm": 3.2,
-  "volume_cm3": 61.872,
-  "mass_g": 75.48,
-  "n_fixed_nodes": 60966,
-  "n_loaded_nodes": 101943,
+  "mesh_size_mm": 4.5,
+  "volume_cm3": 52.906,
+  "mass_g": 64.55,
+  "n_fixed_nodes": 2375,
+  "n_loaded_nodes": 6766,
   "total_applied_force_N": [
-    -10.0,
-    -10.0,
-    -5.0
+    -7.0,
+    -7.0,
+    -3.5
   ],
-  "u_max_mm": 0.02356,
+  "u_max_mm": 0.03199,
   "u_max_xyz_mm": [
-    59.19,
-    16.76,
-    51.5
+    25.16,
+    4.16,
+    23.58
   ],
   "u_max_vec_mm": [
-    -0.02046,
-    -0.00841,
-    -0.00811
+    -0.03039,
+    -0.00693,
+    0.00719
   ],
-  "vm_max_MPa": 6.6462,
-  "vm_p99_MPa": 0.5761,
-  "z_peel_max_MPa": 1.9979,
-  "z_peel_p99_MPa": 0.3097,
+  "vm_max_MPa": 1.6805,
+  "vm_p99_MPa": 0.3396,
+  "z_peel_max_MPa": 0.5583,
+  "z_peel_p99_MPa": 0.0767,
   "hotspots": [
     {
-      "vm_MPa": 6.646,
-      "szz_MPa": 0.458,
-      "u_mm": 0.0025,
+      "vm_MPa": 1.68,
+      "szz_MPa": 0.442,
+      "u_mm": 0.0002,
       "xyz_mm": [
-        44.06,
-        15.0,
-        86.97
+        40.27,
+        46.07,
+        113.41
       ]
     },
     {
-      "vm_MPa": 1.928,
-      "szz_MPa": 0.659,
-      "u_mm": 0.0106,
-      "xyz_mm": [
-        50.13,
-        26.84,
-        69.15
-      ]
-    },
-    {
-      "vm_MPa": 1.11,
-      "szz_MPa": -0.956,
-      "u_mm": 0.002,
-      "xyz_mm": [
-        22.38,
-        49.96,
-        80.34
-      ]
-    },
-    {
-      "vm_MPa": 0.755,
-      "szz_MPa": -0.033,
-      "u_mm": 0.0139,
-      "xyz_mm": [
-        28.35,
-        31.25,
-        62.26
-      ]
-    },
-    {
-      "vm_MPa": 0.608,
-      "szz_MPa": 0.622,
+      "vm_MPa": 0.855,
+      "szz_MPa": 0.105,
       "u_mm": 0.0001,
       "xyz_mm": [
-        35.17,
-        64.17,
-        113.12
+        39.9,
+        61.89,
+        113.77
+      ]
+    },
+    {
+      "vm_MPa": 0.391,
+      "szz_MPa": 0.015,
+      "u_mm": 0.0006,
+      "xyz_mm": [
+        41.65,
+        31.11,
+        114.0
+      ]
+    },
+    {
+      "vm_MPa": 0.248,
+      "szz_MPa": -0.0,
+      "u_mm": 0.0013,
+      "xyz_mm": [
+        29.83,
+        72.49,
+        119.0
+      ]
+    },
+    {
+      "vm_MPa": 0.23,
+      "szz_MPa": 0.005,
+      "u_mm": 0.0037,
+      "xyz_mm": [
+        33.5,
+        12.65,
+        114.0
       ]
     }
   ],
   "modes": [
     {
       "mode": 1,
-      "freq_hz": 1195.437
+      "freq_hz": 362.454
     },
     {
       "mode": 2,
-      "freq_hz": 1409.29
+      "freq_hz": 491.521
     },
     {
       "mode": 3,
-      "freq_hz": 1814.308
+      "freq_hz": 539.019
     },
     {
       "mode": 4,
-      "freq_hz": 2443.548
+      "freq_hz": 553.221
     },
     {
       "mode": 5,
-      "freq_hz": 2746.528
+      "freq_hz": 1051.524
     },
     {
       "mode": 6,
-      "freq_hz": 2818.333
+      "freq_hz": 1587.17
     }
   ],
-  "first_mode_hz": 1195.437,
-  "part_name": "Rev 5.1 Monolithic Subtractive PPA-CF Toolhead (5G + 15N)",
+  "first_mode_hz": 362.454,
+  "part_name": "Rev 7.0 Unified Monolithic PPA-CF Toolhead (MGN9C Pad BC, 5G @ Hotend Ceiling)",
   "material": {
     "name": "Bambu PPA-CF FDM (Orthotropic)",
     "E_xy_MPa": 5500.0,
@@ -117,15 +117,15 @@
     "interlayer_yield_MPa": 42.0,
     "orthotropic": true
   },
-  "safety_factor_p99": 130.186,
-  "safety_factor_peak": 11.285,
-  "safety_factor_z_peel": 135.615,
-  "min_safety_factor": 2.5,
-  "max_deflection_mm": 0.1,
-  "min_first_mode_hz": 180.0,
+  "safety_factor_p99": 220.848,
+  "safety_factor_peak": 44.63,
+  "safety_factor_z_peel": 547.588,
+  "min_safety_factor": 2.0,
+  "max_deflection_mm": 0.05,
+  "min_first_mode_hz": 100.0,
   "excitation_hz": null,
-  "elapsed_s": 174.7,
+  "elapsed_s": 33.88,
   "resonance_separation_pct": null,
-  "plot_path": "C:\\Users\\RYAN-PERSONAL\\Engineering\\Quadrinator\\fea\\v51_results\\02_monolith_toolhead_pacf\\calculix_fea_modal.png",
-  "report_path": "C:\\Users\\RYAN-PERSONAL\\Engineering\\Quadrinator\\fea\\v51_results\\02_monolith_toolhead_pacf\\calculix_fea_report.json"
+  "plot_path": "C:\\Engineering\\Quadrinator\\fea\\v51_results\\02_monolith_toolhead_pacf\\calculix_fea_modal.png",
+  "report_path": "C:\\Engineering\\Quadrinator\\fea\\v51_results\\02_monolith_toolhead_pacf\\calculix_fea_report.json"
 }

@@ -22,7 +22,13 @@ from dataclasses import dataclass
 from pathlib import Path
 from typing import Any, Callable, Optional
 
+WSL_DISTROS = ("Ubuntu-24.04", "Ubuntu")
 WSL_DISTRO = "Ubuntu-24.04"
+WIN_ORCA_BIN_CANDIDATES = (
+    Path(r"C:\Engineering\quadrinator-orca\build\src\Release\orca-slicer.exe"),
+    Path(r"C:\Engineering\quadrinator-orca\build\package\orca-slicer.exe"),
+    Path(os.environ.get("LOCALAPPDATA", "")) / "QuadrinatorOrca" / "orca-slicer.exe",
+)
 ORCA_BIN_CANDIDATES = (
     "$HOME/quadrinator-orca/build/src/Release/orca-slicer",
     "$HOME/quadrinator-orca/build/src/orca-slicer",
@@ -31,12 +37,15 @@ ORCA_BIN_CANDIDATES = (
 ORCA_DATA_DIR_DEFAULT = "$HOME/quadrinator-orca/resources"
 
 _CACHED_BIN: Optional[str] = None
+_CACHED_IS_NATIVE_WIN: bool = False
+_CACHED_WSL_DISTRO: str = "Ubuntu-24.04"
 _CHECKED_BIN: bool = False
 
 
 @dataclass
 class OrcaSliceOptions:
     seam_mode: str = "interlock_islands"       # "interlock_islands" | "split_fill_interlock"
+    scale_mode: str = "auto"                   # "auto" | "small_speed" | "balanced" | "large_deterministic"
     cx: float = 128.0
     cy: float = 128.0
     delta_mm: float = 1.5
@@ -66,27 +75,47 @@ def win_to_wsl_path(p: Path) -> str:
 
 
 def find_quadrinator_orca_binary(force_refresh: bool = False) -> Optional[str]:
-    """Return the WSL2 executable path for Quadrinator-Orca if installed, else None."""
-    global _CACHED_BIN, _CHECKED_BIN
+    """Return executable path for Quadrinator-Orca (prefers native Windows .exe, falls back to WSL2)."""
+    global _CACHED_BIN, _CACHED_IS_NATIVE_WIN, _CACHED_WSL_DISTRO, _CHECKED_BIN
     if _CHECKED_BIN and not force_refresh:
         return _CACHED_BIN
     _CHECKED_BIN = True
+    _CACHED_BIN = None
+    _CACHED_IS_NATIVE_WIN = False
+
+    # 1) Check explicit env var or native Windows build FIRST (zero WSL overhead!)
+    env_bin = os.environ.get("QUADRINATOR_ORCA_BIN")
+    if env_bin and Path(env_bin).is_file():
+        _CACHED_BIN = str(Path(env_bin).resolve())
+        _CACHED_IS_NATIVE_WIN = True
+        return _CACHED_BIN
+    for cand_w in WIN_ORCA_BIN_CANDIDATES:
+        if cand_w.is_file():
+            _CACHED_BIN = str(cand_w.resolve())
+            _CACHED_IS_NATIVE_WIN = True
+            return _CACHED_BIN
+
+    # 2) Fallback: WSL2 Linux build (supports both Ubuntu-24.04 and Ubuntu)
     if shutil.which("wsl") is None:
-        _CACHED_BIN = None
         return None
     check_expr = " ; ".join(f'if [ -x "{cand}" ]; then echo "{cand}"; exit 0; fi' for cand in ORCA_BIN_CANDIDATES)
-    try:
-        res = subprocess.run(
-            ["wsl", "-d", WSL_DISTRO, "--", "bash", "-c", check_expr],
-            capture_output=True,
-            text=True,
-            timeout=10,
-        )
-        found = res.stdout.strip()
-        _CACHED_BIN = found if (res.returncode == 0 and found) else None
-    except Exception:
-        _CACHED_BIN = None
-    return _CACHED_BIN
+    for distro in WSL_DISTROS:
+        try:
+            res = subprocess.run(
+                ["wsl", "-d", distro, "--", "bash", "-c", check_expr],
+                capture_output=True,
+                text=True,
+                timeout=10,
+            )
+            found = res.stdout.strip()
+            if res.returncode == 0 and found:
+                _CACHED_BIN = found
+                _CACHED_IS_NATIVE_WIN = False
+                _CACHED_WSL_DISTRO = distro
+                return _CACHED_BIN
+        except Exception:
+            continue
+    return None
 
 
 def is_available() -> bool:
@@ -215,6 +244,7 @@ def build_orca_configs(opts: OrcaSliceOptions) -> tuple[dict[str, Any], dict[str
         # --- Native Tier-2 Quadrinator C++ Options ---
         "quadrinator_enable": "1",
         "quadrinator_seam_mode": _map_seam_mode(opts.seam_mode),
+        "quadrinator_scale_mode": (opts.scale_mode or "auto").strip().lower(),
         "quadrinator_seam_cx": f"{opts.cx:.3f}",
         "quadrinator_seam_cy": f"{opts.cy:.3f}",
         "quadrinator_stagger_delta": f"{opts.delta_mm:.3f}",
@@ -271,28 +301,38 @@ def slice_model_file(
         src_copy = td_p / model_path.name
         shutil.copy2(model_path, src_copy)
 
-        wsl_m = win_to_wsl_path(m_json)
-        wsl_f = win_to_wsl_path(f_json)
-        wsl_p = win_to_wsl_path(p_json)
-        wsl_out = win_to_wsl_path(out_dir)
-        wsl_src = win_to_wsl_path(src_copy)
-
-        cmd = [
-            "wsl", "-d", WSL_DISTRO, "-e",
-            orca_bin,
-            "--slice", "0",
-            "--no-check",
-            "--load-settings", f"{wsl_m};{wsl_p}",
-            "--load-filaments", wsl_f,
-            "--outputdir", wsl_out,
-        ]
+        if _CACHED_IS_NATIVE_WIN:
+            cmd = [
+                orca_bin,
+                "--slice", "0",
+                "--no-check",
+                "--load-settings", f"{m_json};{p_json}",
+                "--load-filaments", str(f_json),
+                "--outputdir", str(out_dir),
+            ]
+            target_src = str(src_copy)
+        else:
+            wsl_m = win_to_wsl_path(m_json)
+            wsl_f = win_to_wsl_path(f_json)
+            wsl_p = win_to_wsl_path(p_json)
+            wsl_out = win_to_wsl_path(out_dir)
+            target_src = win_to_wsl_path(src_copy)
+            cmd = [
+                "wsl", "-d", _CACHED_WSL_DISTRO, "-e",
+                orca_bin,
+                "--slice", "0",
+                "--no-check",
+                "--load-settings", f"{wsl_m};{wsl_p}",
+                "--load-filaments", wsl_f,
+                "--outputdir", wsl_out,
+            ]
         if o.arrange:
             cmd.extend(["--arrange", "1"])
         if abs(o.scale - 1.0) > 1e-4:
             cmd.extend(["--scale", f"{o.scale:.5f}"])
         if abs(o.rotate_z_deg) > 1e-4:
             cmd.extend(["--rotate", f"{o.rotate_z_deg:.2f}"])
-        cmd.append(wsl_src)
+        cmd.append(target_src)
 
         if progress_cb:
             progress_cb(f"Slicing {model_path.name} with Quadrinator-Orca C++...", 0.15)

@@ -1,0 +1,211 @@
+{
+  "n_nodes": 18574,
+  "n_elements": 8246,
+  "n_tie_joints": 20,
+  "joints": [
+    {
+      "name": "Seam_0_0",
+      "master_faces": 4,
+      "slave_nodes": 1,
+      "pos_tol_mm": 2.5
+    },
+    {
+      "name": "Seam_0_1",
+      "master_faces": 6,
+      "slave_nodes": 1,
+      "pos_tol_mm": 2.5
+    },
+    {
+      "name": "Seam_0_2",
+      "master_faces": 6,
+      "slave_nodes": 1,
+      "pos_tol_mm": 2.5
+    },
+    {
+      "name": "Seam_0_3",
+      "master_faces": 4,
+      "slave_nodes": 1,
+      "pos_tol_mm": 2.5
+    },
+    {
+      "name": "Seam_0_4",
+      "master_faces": 8,
+      "slave_nodes": 2,
+      "pos_tol_mm": 2.5
+    },
+    {
+      "name": "Seam_1_0",
+      "master_faces": 4,
+      "slave_nodes": 1,
+      "pos_tol_mm": 2.5
+    },
+    {
+      "name": "Seam_1_1",
+      "master_faces": 6,
+      "slave_nodes": 1,
+      "pos_tol_mm": 2.5
+    },
+    {
+      "name": "Seam_1_2",
+      "master_faces": 6,
+      "slave_nodes": 1,
+      "pos_tol_mm": 2.5
+    },
+    {
+      "name": "Seam_1_3",
+      "master_faces": 4,
+      "slave_nodes": 1,
+      "pos_tol_mm": 2.5
+    },
+    {
+      "name": "Seam_1_4",
+      "master_faces": 8,
+      "slave_nodes": 2,
+      "pos_tol_mm": 2.5
+    },
+    {
+      "name": "Seam_2_0",
+      "master_faces": 4,
+      "slave_nodes": 1,
+      "pos_tol_mm": 2.5
+    },
+    {
+      "name": "Seam_2_1",
+      "master_faces": 6,
+      "slave_nodes": 1,
+      "pos_tol_mm": 2.5
+    },
+    {
+      "name": "Seam_2_2",
+      "master_faces": 6,
+      "slave_nodes": 1,
+      "pos_tol_mm": 2.5
+    },
+    {
+      "name": "Seam_2_3",
+      "master_faces": 4,
+      "slave_nodes": 1,
+      "pos_tol_mm": 2.5
+    },
+    {
+      "name": "Seam_2_4",
+      "master_faces": 8,
+      "slave_nodes": 2,
+      "pos_tol_mm": 2.5
+    },
+    {
+      "name": "Seam_3_0",
+      "master_faces": 4,
+      "slave_nodes": 1,
+      "pos_tol_mm": 2.5
+    },
+    {
+      "name": "Seam_3_1",
+      "master_faces": 6,
+      "slave_nodes": 1,
+      "pos_tol_mm": 2.5
+    },
+    {
+      "name": "Seam_3_2",
+      "master_faces": 6,
+      "slave_nodes": 1,
+      "pos_tol_mm": 2.5
+    },
+    {
+      "name": "Seam_3_3",
+      "master_faces": 4,
+      "slave_nodes": 1,
+      "pos_tol_mm": 2.5
+    },
+    {
+      "name": "Seam_3_4",
+      "master_faces": 8,
+      "slave_nodes": 2,
+      "pos_tol_mm": 2.5
+    }
+  ],
+  "equilibrium": {
+    "F_applied_N": [
+      30.0,
+      0.0,
+      0.0
+    ],
+    "F_reaction_N": [
+      -30.0,
+      0.0,
+      -0.0
+    ],
+    "force_err_pct": 0.0,
+    "M_applied_Nmm": [
+      0.0,
+      10766.4,
+      0.1
+    ],
+    "M_reaction_Nmm": [
+      0.0,
+      -10766.4,
+      -0.1
+    ],
+    "moment_err_pct": 0.0
+  },
+  "u_max_mm": 0.1737,
+  "u_load_mean_mm": 0.0839,
+  "ux_load_mean_mm": 0.0836,
+  "first_mode_hz": 23.81,
+  "modes": [
+    {
+      "mode": 1,
+      "freq_hz": 23.81
+    },
+    {
+      "mode": 2,
+      "freq_hz": 27.3
+    },
+    {
+      "mode": 3,
+      "freq_hz": 27.82
+    },
+    {
+      "mode": 4,
+      "freq_hz": 35.59
+    }
+  ],
+  "parts": {
+    "Tower_Q1": {
+      "n_elements": 2062,
+      "mass_g": 1062.8,
+      "u_max_mm": 0.1735,
+      "ux_max_mm": 0.1733,
+      "vm_p99_MPa": 0.13,
+      "vm_max_MPa": 0.34,
+      "sf_p99": 320.19
+    },
+    "Tower_Q2": {
+      "n_elements": 2061,
+      "mass_g": 1062.8,
+      "u_max_mm": 0.1737,
+      "ux_max_mm": 0.1735,
+      "vm_p99_MPa": 0.13,
+      "vm_max_MPa": 0.32,
+      "sf_p99": 322.9
+    },
+    "Tower_Q3": {
+      "n_elements": 2062,
+      "mass_g": 1062.8,
+      "u_max_mm": 0.1737,
+      "ux_max_mm": 0.1735,
+      "vm_p99_MPa": 0.13,
+      "vm_max_MPa": 0.34,
+      "sf_p99": 319.83
+    },
+    "Tower_Q4": {
+      "n_elements": 2061,
+      "mass_g": 1062.8,
+      "u_max_mm": 0.1735,
+      "ux_max_mm": 0.1733,
+      "vm_p99_MPa": 0.13,
+      "vm_max_MPa": 0.32,
+      "sf_p99": 322.82
+    }
+  }
+}

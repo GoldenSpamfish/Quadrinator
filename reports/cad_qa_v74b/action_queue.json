@@ -1,0 +1,449 @@
+{
+  "project": "",
+  "checked_utc": "2026-12-16T20:57:16Z",
+  "elapsed_s": 34.3,
+  "scanned": 4,
+  "cached": 0,
+  "counts": {
+    "APPROVED": 0,
+    "FROZEN_BY_HUMAN": 0,
+    "DISPATCH_VISION_CRITIC": 3,
+    "RETRY_FIX": 1,
+    "ESCALATE_TO_HUMAN": 0
+  },
+  "steering": {
+    "freeze_parts": [],
+    "taste_notes": [],
+    "pending_decisions": []
+  },
+  "action_queue": [
+    {
+      "part": "01_top_crown_arch",
+      "gate_status": "DISPATCH_VISION_CRITIC",
+      "attempt_count": 1,
+      "max_retries": 3,
+      "sc_file": "cad\\parts\\01_top_crown_arch.sc",
+      "sc_sha256": "22a26646cc4290e7",
+      "pathology_score": 96,
+      "regressions": [],
+      "contact_sheet_png": null,
+      "aesthetic_sheet_png": null,
+      "hard_findings": [
+        {
+          "code": "INCONSISTENT_PARTIAL_FILLET",
+          "severity": "FAIL",
+          "xyz_mm": [
+            231.3,
+            251.2,
+            452.2
+          ],
+          "normal": [
+            -0.657,
+            0.73,
+            -0.187
+          ],
+          "feature_size_mm": 6.5,
+          "summary": "Partial fillet break at (231.3, 251.2, 452.2): R2.2 mm fillet terminates abruptly into unfilleted 15.3 mm sharp 90\u00b0 exte"
+        },
+        {
+          "code": "INCONSISTENT_PARTIAL_FILLET",
+          "severity": "FAIL",
+          "xyz_mm": [
+            251.2,
+            231.3,
+            452.2
+          ],
+          "normal": [
+            0.707,
+            -0.707,
+            0.0
+          ],
+          "feature_size_mm": 6.5,
+          "summary": "Partial fillet break at (251.2, 231.3, 452.2): R2.2 mm fillet terminates abruptly into unfilleted 15.3 mm sharp 90\u00b0 exte"
+        },
+        {
+          "code": "INCONSISTENT_PARTIAL_FILLET",
+          "severity": "FAIL",
+          "xyz_mm": [
+            231.3,
+            251.2,
+            467.5
+          ],
+          "normal": [
+            -0.707,
+            0.707,
+            0.0
+          ],
+          "feature_size_mm": 6.5,
+          "summary": "Partial fillet break at (231.3, 251.2, 467.5): R1.5 mm fillet terminates abruptly into unfilleted 15.3 mm sharp 90\u00b0 exte"
+        },
+        {
+          "code": "INCONSISTENT_PARTIAL_FILLET",
+          "severity": "FAIL",
+          "xyz_mm": [
+            251.2,
+            231.3,
+            467.5
+          ],
+          "normal": [
+            0.707,
+            -0.707,
+            0.0
+          ],
+          "feature_size_mm": 6.5,
+          "summary": "Partial fillet break at (251.2, 231.3, 467.5): R1.5 mm fillet terminates abruptly into unfilleted 15.3 mm sharp 90\u00b0 exte"
+        },
+        {
+          "code": "MISALIGNED_STEP_CRESCENT",
+          "severity": "FAIL",
+          "xyz_mm": [
+            236.0,
+            257.5,
+            403.0
+          ],
+          "normal": [
+            0.187,
+            0.982,
+            0.033
+          ],
+          "feature_size_mm": 7.5,
+          "summary": "MISALIGNED_STEP_CRESCENT (len=28.9mm, ang=-91.2deg)"
+        },
+        {
+          "code": "MISALIGNED_STEP_CRESCENT",
+          "severity": "FAIL",
+          "xyz_mm": [
+            258.3,
+            236.0,
+            403.0
+          ],
+          "normal": [
+            -0.982,
+            0.187,
+            0.0
+          ],
+          "feature_size_mm": 7.5,
+          "summary": "MISALIGNED_STEP_CRESCENT (len=24.3mm, ang=-91.2deg)"
+        }
+      ],
+      "vision_review": null
+    },
+    {
+      "part": "01_top_crown_mid_arch",
+      "gate_status": "DISPATCH_VISION_CRITIC",
+      "attempt_count": 1,
+      "max_retries": 3,
+      "sc_file": "cad\\parts\\01_top_crown_mid_arch.sc",
+      "sc_sha256": "fe524dabb0c6f1ef",
+      "pathology_score": 56,
+      "regressions": [],
+      "contact_sheet_png": null,
+      "aesthetic_sheet_png": null,
+      "hard_findings": [
+        {
+          "code": "MISALIGNED_STEP_CRESCENT",
+          "severity": "FAIL",
+          "xyz_mm": [
+            -58.0,
+            255.5,
+            403.0
+          ],
+          "normal": [
+            0.187,
+            -0.981,
+            -0.053
+          ],
+          "feature_size_mm": 7.5,
+          "summary": "MISALIGNED_STEP_CRESCENT (len=28.9mm, ang=-93.3deg)"
+        },
+        {
+          "code": "MISALIGNED_STEP_CRESCENT",
+          "severity": "FAIL",
+          "xyz_mm": [
+            59.2,
+            254.3,
+            403.0
+          ],
+          "normal": [
+            -0.776,
+            0.631,
+            0.0
+          ],
+          "feature_size_mm": 7.5,
+          "summary": "MISALIGNED_STEP_CRESCENT (len=17.9mm, ang=-93.3deg)"
+        },
+        {
+          "code": "UNFILLETED_INTERIOR_CORNER",
+          "severity": "FAIL",
+          "xyz_mm": [
+            0.0,
+            245.0,
+            437.5
+          ],
+          "normal": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "feature_size_mm": 6.5,
+          "summary": "Unfilleted concave interior corner (18.0 mm long, 90\u00b0 groove) at (0.0, 245.0, 437.5) \u2014 fillet interior corners FIRST!"
+        },
+        {
+          "code": "UNFILLETED_INTERIOR_CORNER",
+          "severity": "FAIL",
+          "xyz_mm": [
+            9.0,
+            245.0,
+            443.0
+          ],
+          "normal": [
+            1.0,
+            0.0,
+            -0.0
+          ],
+          "feature_size_mm": 6.5,
+          "summary": "Unfilleted concave interior corner (11.0 mm long, 90\u00b0 groove) at (9.0, 245.0, 443.0) \u2014 fillet interior corners FIRST!"
+        },
+        {
+          "code": "UNFILLETED_INTERIOR_CORNER",
+          "severity": "FAIL",
+          "xyz_mm": [
+            -9.0,
+            245.0,
+            443.0
+          ],
+          "normal": [
+            -1.0,
+            0.0,
+            0.0
+          ],
+          "feature_size_mm": 6.5,
+          "summary": "Unfilleted concave interior corner (11.0 mm long, 90\u00b0 groove) at (-9.0, 245.0, 443.0) \u2014 fillet interior corners FIRST!"
+        }
+      ],
+      "vision_review": null
+    },
+    {
+      "part": "01_crown_center_hub",
+      "gate_status": "DISPATCH_VISION_CRITIC",
+      "attempt_count": 1,
+      "max_retries": 3,
+      "sc_file": "cad\\parts\\01_crown_center_hub.sc",
+      "sc_sha256": "706630e847229765",
+      "pathology_score": 103,
+      "regressions": [],
+      "contact_sheet_png": null,
+      "aesthetic_sheet_png": null,
+      "hard_findings": [
+        {
+          "code": "MISALIGNED_STEP_CRESCENT",
+          "severity": "FAIL",
+          "xyz_mm": [
+            66.5,
+            -66.5,
+            473.9
+          ],
+          "normal": [
+            -0.836,
+            0.549,
+            0.0
+          ],
+          "feature_size_mm": 7.5,
+          "summary": "MISALIGNED_STEP_CRESCENT (len=23.2mm, ang=-92.7deg)"
+        },
+        {
+          "code": "MISALIGNED_STEP_CRESCENT",
+          "severity": "FAIL",
+          "xyz_mm": [
+            -66.5,
+            -66.5,
+            473.9
+          ],
+          "normal": [
+            0.833,
+            0.547,
+            -0.084
+          ],
+          "feature_size_mm": 7.5,
+          "summary": "MISALIGNED_STEP_CRESCENT (len=23.2mm, ang=-92.7deg)"
+        },
+        {
+          "code": "UNFILLETED_INTERIOR_CORNER",
+          "severity": "FAIL",
+          "xyz_mm": [
+            -59.3,
+            -0.0,
+            468.1
+          ],
+          "normal": [
+            -0.0,
+            0.0,
+            -1.0
+          ],
+          "feature_size_mm": 6.5,
+          "summary": "Unfilleted concave interior corner (42.5 mm long, 90\u00b0 groove) at (-59.3, -0.0, 468.1) \u2014 fillet interior corners FIRST!"
+        },
+        {
+          "code": "UNFILLETED_INTERIOR_CORNER",
+          "severity": "FAIL",
+          "xyz_mm": [
+            -0.0,
+            59.3,
+            468.1
+          ],
+          "normal": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "feature_size_mm": 6.5,
+          "summary": "Unfilleted concave interior corner (42.5 mm long, 90\u00b0 groove) at (-0.0, 59.3, 468.1) \u2014 fillet interior corners FIRST!"
+        },
+        {
+          "code": "UNFILLETED_INTERIOR_CORNER",
+          "severity": "FAIL",
+          "xyz_mm": [
+            59.3,
+            0.0,
+            468.1
+          ],
+          "normal": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "feature_size_mm": 6.5,
+          "summary": "Unfilleted concave interior corner (42.5 mm long, 90\u00b0 groove) at (59.3, 0.0, 468.1) \u2014 fillet interior corners FIRST!"
+        },
+        {
+          "code": "UNFILLETED_INTERIOR_CORNER",
+          "severity": "FAIL",
+          "xyz_mm": [
+            0.0,
+            -59.3,
+            468.1
+          ],
+          "normal": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "feature_size_mm": 6.5,
+          "summary": "Unfilleted concave interior corner (42.5 mm long, 90\u00b0 groove) at (0.0, -59.3, 468.1) \u2014 fillet interior corners FIRST!"
+        }
+      ],
+      "vision_review": null
+    },
+    {
+      "part": "01_ztruss_root_plug",
+      "gate_status": "RETRY_FIX",
+      "attempt_count": 1,
+      "max_retries": 3,
+      "sc_file": "cad\\parts\\01_ztruss_root_plug.sc",
+      "sc_sha256": "7a5ef80eb124699b",
+      "pathology_score": 130,
+      "regressions": [],
+      "contact_sheet_png": null,
+      "aesthetic_sheet_png": null,
+      "hard_findings": [
+        {
+          "code": "INCONSISTENT_PARTIAL_FILLET",
+          "severity": "FAIL",
+          "xyz_mm": [
+            5.7,
+            196.4,
+            101.9
+          ],
+          "normal": [
+            0.0,
+            0.707,
+            0.707
+          ],
+          "feature_size_mm": 6.5,
+          "summary": "Partial fillet break at (5.7, 196.4, 101.9): R1.5 mm fillet terminates abruptly into unfilleted 31.5 mm sharp 90\u00b0 exteri"
+        },
+        {
+          "code": "INCONSISTENT_PARTIAL_FILLET",
+          "severity": "FAIL",
+          "xyz_mm": [
+            7.4,
+            196.4,
+            75.8
+          ],
+          "normal": [
+            0.0,
+            0.707,
+            -0.707
+          ],
+          "feature_size_mm": 6.5,
+          "summary": "Partial fillet break at (7.4, 196.4, 75.8): R1.5 mm fillet terminates abruptly into unfilleted 30.3 mm sharp 90\u00b0 exterio"
+        },
+        {
+          "code": "INCONSISTENT_PARTIAL_FILLET",
+          "severity": "FAIL",
+          "xyz_mm": [
+            7.4,
+            166.2,
+            100.2
+          ],
+          "normal": [
+            0.999,
+            -0.045,
+            0.0
+          ],
+          "feature_size_mm": 6.5,
+          "summary": "Partial fillet break at (7.4, 166.2, 100.2): R1.2 mm fillet terminates abruptly into unfilleted 30.7 mm sharp 90\u00b0 exteri"
+        },
+        {
+          "code": "INCONSISTENT_PARTIAL_FILLET",
+          "severity": "FAIL",
+          "xyz_mm": [
+            -5.5,
+            184.5,
+            75.8
+          ],
+          "normal": [
+            -0.998,
+            -0.058,
+            -0.0
+          ],
+          "feature_size_mm": 6.5,
+          "summary": "Partial fillet break at (-5.5, 184.5, 75.8): R2.0 mm fillet terminates abruptly into unfilleted 18.0 mm sharp 90\u00b0 exteri"
+        },
+        {
+          "code": "INCONSISTENT_PARTIAL_FILLET",
+          "severity": "FAIL",
+          "xyz_mm": [
+            -5.5,
+            184.5,
+            101.9
+          ],
+          "normal": [
+            -0.998,
+            -0.058,
+            -0.0
+          ],
+          "feature_size_mm": 6.5,
+          "summary": "Partial fillet break at (-5.5, 184.5, 101.9): R2.0 mm fillet terminates abruptly into unfilleted 18.0 mm sharp 90\u00b0 exter"
+        },
+        {
+          "code": "INCONSISTENT_PARTIAL_FILLET",
+          "severity": "FAIL",
+          "xyz_mm": [
+            -5.5,
+            166.5,
+            75.8
+          ],
+          "normal": [
+            -1.0,
+            0.0,
+            0.0
+          ],
+          "feature_size_mm": 6.5,
+          "summary": "Partial fillet break at (-5.5, 166.5, 75.8): R1.5 mm fillet terminates abruptly into unfilleted 18.0 mm sharp 90\u00b0 exteri"
+        }
+      ],
+      "vision_review": null
+    }
+  ]
+}

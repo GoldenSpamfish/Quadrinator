@@ -1,0 +1,97 @@
+{
+  "n_nodes": 48597,
+  "n_elements": 23932,
+  "n_tie_joints": 4,
+  "joints": [
+    {
+      "name": "R0",
+      "master_faces": 42,
+      "slave_nodes": 32,
+      "pos_tol_mm": 1.2
+    },
+    {
+      "name": "R1",
+      "master_faces": 44,
+      "slave_nodes": 24,
+      "pos_tol_mm": 1.2
+    },
+    {
+      "name": "R2",
+      "master_faces": 39,
+      "slave_nodes": 39,
+      "pos_tol_mm": 1.2
+    },
+    {
+      "name": "R3",
+      "master_faces": 41,
+      "slave_nodes": 34,
+      "pos_tol_mm": 1.2
+    }
+  ],
+  "equilibrium": {
+    "F_applied_N": [
+      15.0,
+      0.0,
+      -5.0
+    ],
+    "F_reaction_N": [
+      -19.082,
+      7.728,
+      6.253
+    ],
+    "force_err_pct": 55.84,
+    "M_applied_Nmm": [
+      -124.7,
+      1654.9,
+      -374.0
+    ],
+    "M_reaction_Nmm": [
+      -387.4,
+      -2057.4,
+      1151.3
+    ],
+    "moment_err_pct": 59.608
+  },
+  "u_max_mm": 0.1182,
+  "u_load_mean_mm": 0.0974,
+  "ux_load_mean_mm": 0.091,
+  "first_mode_hz": 112.84,
+  "modes": [
+    {
+      "mode": 1,
+      "freq_hz": 112.84
+    },
+    {
+      "mode": 2,
+      "freq_hz": 377.14
+    },
+    {
+      "mode": 3,
+      "freq_hz": 983.17
+    },
+    {
+      "mode": 4,
+      "freq_hz": 1170.53
+    }
+  ],
+  "parts": {
+    "ZT": {
+      "n_elements": 10189,
+      "mass_g": 43.2,
+      "u_max_mm": 0.1166,
+      "ux_max_mm": 0.1079,
+      "vm_p99_MPa": 4.67,
+      "vm_max_MPa": 34.63,
+      "sf_p99": 41.32
+    },
+    "RAIL": {
+      "n_elements": 13743,
+      "mass_g": 87.7,
+      "u_max_mm": 0.1182,
+      "ux_max_mm": 0.1098,
+      "vm_p99_MPa": 12.53,
+      "vm_max_MPa": 18.07,
+      "sf_p99": 35.9
+    }
+  }
+}

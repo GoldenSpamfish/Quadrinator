@@ -1,11 +1,17 @@
 {
-  "description": "Quadrinator Rev 5.1 6-DOF Structural Retention Config. ALL 52 structural printed, sheet-metal & mounted COTS bodies are bolted by 151 real modeled Bolt_*/Pin_* SHCS fasteners; declared_joints covers ONLY genuine COTS kinematic linear guides, jaw-coupled leadscrew threads, and threaded PC4-M6 brass coupler.",
+  "description": "Quadrinator Rev 5.4 6-DOF Structural Retention Config. ALL 81 structural printed, sheet-metal & mounted COTS bodies are grounded via 201 real modeled Bolt_*/Pin_* fasteners (zero press_fit waivers); declared_joints covers ONLY genuine COTS kinematic linear guides, jaw-coupled leadscrew threads, captive bearing stacks, and threaded PC4-M10 brass coupler.",
   "ground_bodies": [
     "Q1_Frame_Base"
   ],
   "keyed_or_captured_bodies": [
     "Q1_IdlerX_Bear",
-    "Q1_IdlerY_Bear"
+    "Q1_IdlerY_Bear",
+    "Q1_ZBear608_N",
+    "Q1_ZBear608_E",
+    "Q1_ZThrustF8_N",
+    "Q1_ZThrustF8_E",
+    "Dowel_CrossShear_0",
+    "Dowel_CrossShear_1"
   ],
   "fastener_prefixes": [
     "Bolt_",
@@ -19,6 +25,7 @@
     "Wire_",
     "Belt_",
     "CHC_PTFE_Tube",
+    "CPAP_Hose_",
     "CHC_Cu_Sleeve",
     "CHC_CopperCore",
     "CHC_CeramicMCH",
@@ -26,8 +33,6 @@
     "CHC_SiliconeSock",
     "CHC_Wire",
     "CHC_Heatbreak",
-    "CHC_PTFE_Collet",
-    "CHC_Collet_Clip",
     "CHC_Volcano_Nozzle",
     "Fan_Rotor",
     "Fan_HubSticker",
@@ -46,15 +51,51 @@
     "OMRON_D2F_Switch: Imported3",
     "OMRON_D2F_Switch: Imported4",
     "OMRON_D2F_Switch: Imported5",
+    "Omron_D2FL_Lever",
     "QuadMCU_Pad",
-    "MCU_"
+    "MCU_",
+    "THPCB_MicroFit",
+    "THPCB_HX3001",
+    "THPCB_JST",
+    "BMG_GearCap",
+    "BMG_TensionKnob"
   ],
   "declared_joints": [
     {
-      "a": "Q1_BowdenExtBody",
-      "b": "Q1_Bowden_PTFEBoss",
+      "a": "BMG_Body",
+      "b": "BMG_PC4_M10",
       "mechanism": "factory_thread",
-      "detail": "Brass PC4-M6 pneumatic Bowden coupler threaded into M6 bore of Q1_BowdenExtBody."
+      "detail": "Brass PC4-M10 pneumatic Bowden coupler threaded into M10 bottom port of Bondtech BMG extruder body."
+    },
+    {
+      "a": "Crossing_Upper_Deck",
+      "b": "TH_PC4_M10",
+      "mechanism": "factory_thread",
+      "detail": "Brass PC4-M6 pneumatic Bowden coupler (10 mm AF hex) threaded into raised Z=133.0 M6x1.0 top boss on Crossing_Upper_Deck (8.8 mm solid wall above split, 100+ N axial retention)."
+    },
+    {
+      "a": "Crossing_Lower_Deck",
+      "b": "Dowel_CrossShear_0",
+      "mechanism": "captive_bearing_stack",
+      "detail": "DIN 6325 Ø5.0x3.6 mm hardened steel composite shear dowel captured inside Ø5.05x2.1 mm mated blind pockets between bolted Crossing_Lower_Deck and Crossing_Upper_Deck."
+    },
+    {
+      "a": "Crossing_Lower_Deck",
+      "b": "Dowel_CrossShear_1",
+      "mechanism": "captive_bearing_stack",
+      "detail": "DIN 6325 Ø5.0x3.6 mm hardened steel composite shear dowel captured inside Ø5.05x2.1 mm mated blind pockets between bolted Crossing_Lower_Deck and Crossing_Upper_Deck."
+    },
+    {
+      "a": "Q1_Leadscrew_N",
+      "b": "Q1_ZCollar_N",
+      "mechanism": "factory_thread",
+      "detail": "M4 set-screw shaft lock collar clamped onto North T8x8 leadscrew atop F8-16M axial thrust bearing."
+    },
+    {
+      "a": "Q1_Leadscrew_E",
+      "b": "Q1_ZCollar_E",
+      "mechanism": "factory_thread",
+      "detail": "M4 set-screw shaft lock collar clamped onto East T8x8 leadscrew atop F8-16M axial thrust bearing."
     },
     {
       "a": "MGN12_Rail",
@@ -138,13 +179,37 @@
       "a": "Q1_JawCoupler_N",
       "b": "Q1_JawSpider_N",
       "mechanism": "factory_seal",
-      "detail": "98A polyurethane elastomer spider nested between jaw coupler hubs."
+      "detail": "98A polyurethane elastomer spider nested between lower & upper jaw coupler hubs."
     },
     {
-      "a": "Q1_JawCoupler_N",
+      "a": "Q1_JawSpider_N",
+      "b": "Q1_JawCoupler_N (2)",
+      "mechanism": "factory_seal",
+      "detail": "Upper 8 mm jaw coupler hub engaged with 98A elastomer spider."
+    },
+    {
+      "a": "Q1_JawCoupler_N (2)",
       "b": "Q1_Leadscrew_N",
       "mechanism": "factory_thread",
-      "detail": "5x8 mm aluminum jaw coupler set-screw clamped onto T8x8 North Z-leadscrew."
+      "detail": "5x8 mm aluminum jaw coupler upper hub set-screw clamped onto T8x8 North Z-leadscrew."
+    },
+    {
+      "a": "Q1_ZThrust_Cap",
+      "b": "Q1_ZBear608_N",
+      "mechanism": "captive_bearing_stack",
+      "detail": "608ZZ radial support bearing positively captured vertically between Q1_Frame_Base counterbore floor and bolted PA-CF Q1_ZThrust_Cap (2x M3x10 SHCS)."
+    },
+    {
+      "a": "Q1_ZThrust_Cap",
+      "b": "Q1_ZThrustF8_N",
+      "mechanism": "captive_bearing_stack",
+      "detail": "F8-16M axial thrust ball bearing seated directly on stationary Ø16.3 mm grounded shoulder of bolted Q1_ZThrust_Cap (decoupled from rotating 608ZZ inner race) and preloaded by Q1_ZCollar_N."
+    },
+    {
+      "a": "Q1_ZThrustF8_N",
+      "b": "Q1_ZCollar_N",
+      "mechanism": "captive_bearing_stack",
+      "detail": "M4 set-screw shaft lock collar preloading F8-16M axial thrust stack downward onto stationary Q1_ZThrust_Cap."
     },
     {
       "a": "Q1_Leadscrew_N",
@@ -162,13 +227,37 @@
       "a": "Q1_JawCoupler_E",
       "b": "Q1_JawSpider_E",
       "mechanism": "factory_seal",
-      "detail": "98A polyurethane elastomer spider nested between jaw coupler hubs."
+      "detail": "98A polyurethane elastomer spider nested between lower & upper jaw coupler hubs."
     },
     {
-      "a": "Q1_JawCoupler_E",
+      "a": "Q1_JawSpider_E",
+      "b": "Q1_JawCoupler_E (2)",
+      "mechanism": "factory_seal",
+      "detail": "Upper 8 mm jaw coupler hub engaged with 98A elastomer spider."
+    },
+    {
+      "a": "Q1_JawCoupler_E (2)",
       "b": "Q1_Leadscrew_E",
       "mechanism": "factory_thread",
-      "detail": "5x8 mm aluminum jaw coupler set-screw clamped onto T8x8 East Z-leadscrew."
+      "detail": "5x8 mm aluminum jaw coupler upper hub set-screw clamped onto T8x8 East Z-leadscrew."
+    },
+    {
+      "a": "Q1_ZThrust_Cap (2)",
+      "b": "Q1_ZBear608_E",
+      "mechanism": "captive_bearing_stack",
+      "detail": "608ZZ radial support bearing positively captured vertically between Q1_Frame_Base counterbore floor and bolted PA-CF Q1_ZThrust_Cap (2) (2x M3x10 SHCS)."
+    },
+    {
+      "a": "Q1_ZThrust_Cap (2)",
+      "b": "Q1_ZThrustF8_E",
+      "mechanism": "captive_bearing_stack",
+      "detail": "F8-16M axial thrust ball bearing seated directly on stationary Ø16.3 mm grounded shoulder of bolted Q1_ZThrust_Cap (2) (decoupled from rotating 608ZZ inner race) and preloaded by Q1_ZCollar_E."
+    },
+    {
+      "a": "Q1_ZThrustF8_E",
+      "b": "Q1_ZCollar_E",
+      "mechanism": "captive_bearing_stack",
+      "detail": "M4 set-screw shaft lock collar preloading F8-16M axial thrust stack downward onto stationary Q1_ZThrust_Cap (2)."
     },
     {
       "a": "Q1_Leadscrew_E",

@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256">
+    <defs>
+      <linearGradient id="qBg" x1="0%" y1="0%" x2="100%" y2="100%">
+        <stop offset="0%" stop-color="#1E1E24"/>
+        <stop offset="100%" stop-color="#111114"/>
+      </linearGradient>
+      <linearGradient id="qBlade" x1="0%" y1="0%" x2="100%" y2="0%">
+        <stop offset="0%" stop-color="#FFE4C4"/>
+        <stop offset="22%" stop-color="#FF8533"/>
+        <stop offset="100%" stop-color="#D95A11"/>
+      </linearGradient>
+    </defs>
+    <rect x="12" y="12" width="232" height="232" rx="48" fill="url(#qBg)" stroke="#F26C1D" stroke-width="8"/>
+    <line x1="24" y1="128" x2="232" y2="128" stroke="#F26C1D" stroke-opacity="0.22" stroke-width="2"/>
+    <line x1="128" y1="24" x2="128" y2="232" stroke="#F26C1D" stroke-opacity="0.22" stroke-width="2"/>
+    <g transform="translate(122,120)">
+      <g transform="rotate(-45)">
+        <polygon points="18,0 41,-13 90,-20 101,-10 101,10 90,20 41,13" fill="url(#qBlade)"/>
+        <polygon points="44,-5 83,-8 83,8 44,5" fill="#18181C" fill-opacity="0.75"/>
+      </g>
+      <g transform="rotate(-135)">
+        <polygon points="18,0 41,-13 90,-20 101,-10 101,10 90,20 41,13" fill="url(#qBlade)"/>
+        <polygon points="44,-5 83,-8 83,8 44,5" fill="#18181C" fill-opacity="0.75"/>
+      </g>
+      <g transform="rotate(135)">
+        <polygon points="18,0 41,-13 90,-20 101,-10 101,10 90,20 41,13" fill="url(#qBlade)"/>
+        <polygon points="44,-5 83,-8 83,8 44,5" fill="#18181C" fill-opacity="0.75"/>
+      </g>
+      <g transform="rotate(45)">
+        <polygon points="18,0 41,-13 90,-20 101,-10 101,10 90,20 41,13" fill="url(#qBlade)"/>
+        <polygon points="44,-5 83,-8 83,8 44,5" fill="#18181C" fill-opacity="0.75"/>
+      </g>
+      <polygon points="0,-17 17,0 0,17 -17,0" fill="#FFF4E6"/>
+    </g>
+    <rect x="134" y="156" width="102" height="68" rx="16" fill="#141418" stroke="#FF8533" stroke-width="5"/>
+    <text x="151" y="207" font-family="Segoe UI, Arial, sans-serif" font-weight="800" font-size="48" fill="#FFFFFF">4</text>
+    <text x="186" y="206" font-family="Segoe UI, Arial, sans-serif" font-weight="800" font-size="44" fill="#FF8533">×</text>
+    </svg>

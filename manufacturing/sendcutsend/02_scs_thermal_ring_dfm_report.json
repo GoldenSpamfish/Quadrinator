@@ -7,7 +7,7 @@
     "WARN": 1,
     "PASS": 6
   },
-  "step_file": "C:\\Users\\RYAN-PERSONAL\\Engineering\\Quadrinator\\manufacturing\\sendcutsend\\02_scs_thermal_ring_5052_0080in.step",
+  "step_file": "C:\\Engineering\\Quadrinator\\manufacturing\\sendcutsend\\02_scs_thermal_ring_5052_0080in.step",
   "dxf_file": null,
   "material": "5052 Aluminum",
   "thickness_in": 0.08,
@@ -26,11 +26,11 @@
     "min_flat_flange_90_mm": 6.477
   },
   "flat_pattern_mm": {
-    "width": 26.0,
+    "width": 25.0,
     "length": 40.0
   },
   "flat_pattern_in": {
-    "width": 1.0236,
+    "width": 0.9843,
     "length": 1.5748
   },
   "bends": [],
@@ -45,7 +45,7 @@
       "tap_spec": null,
       "tap_major_mm": null,
       "pct_thickness": 383.9,
-      "min_edge_center_mm": 13.0,
+      "min_edge_center_mm": 11.676,
       "min_web_mm": 2.475,
       "min_web_xT": 1.22
     },
@@ -58,9 +58,9 @@
       "tap_spec": null,
       "tap_major_mm": null,
       "pct_thickness": 159.9,
-      "min_edge_center_mm": 7.343,
-      "min_web_mm": 2.475,
-      "min_web_xT": 1.22
+      "min_edge_center_mm": 3.693,
+      "min_web_mm": 2.068,
+      "min_web_xT": 1.02
     },
     {
       "id": 2,
@@ -97,9 +97,9 @@
       "tap_spec": null,
       "tap_major_mm": null,
       "pct_thickness": 159.9,
-      "min_edge_center_mm": 7.343,
-      "min_web_mm": 2.475,
-      "min_web_xT": 1.22
+      "min_edge_center_mm": 3.693,
+      "min_web_mm": 2.068,
+      "min_web_xT": 1.02
     },
     {
       "id": 5,
@@ -150,7 +150,7 @@
       "gate": "S2b",
       "title": "Orthogonal Laser Cut Edges",
       "status": "PASS",
-      "measured": "8 planar cut edges, 0 bevels/splines",
+      "measured": "10 planar cut edges, 0 bevels/splines",
       "limit": "All cut edges 90.0\u00b0 \u00b1 0.9\u00b0 to flange normal",
       "detail": "Every perimeter cut edge is perpendicular to sheet face (laser-cuttable & STEP-unfoldable)."
     },
@@ -174,7 +174,7 @@
       "gate": "S5",
       "title": "Unfolded Flat Pattern Size",
       "status": "PASS",
-      "measured": "26.00 \u00d7 40.00 mm (1.024\" \u00d7 1.575\")",
+      "measured": "25.00 \u00d7 40.00 mm (0.984\" \u00d7 1.575\")",
       "limit": ">= 0.375\" \u00d7 1.500\" (bend), <= 30\"\u00d744\"",
       "detail": "Unfolded flat blank comfortably within SendCutSend bending & tapping envelopes."
     },
@@ -182,7 +182,7 @@
       "gate": "S8",
       "title": "Minimum Web & Tapped Edge Spacing",
       "status": "PASS",
-      "measured": "min web=2.47 mm (1.22\u00d7T)",
+      "measured": "min web=2.07 mm (1.02\u00d7T)",
       "limit": "web >= 2.03 mm (1.0\u00d7T rec., 1.02 mm hard); tapped ctr >= 1.5\u00d7\u00d8",
       "detail": "All webs and tapped hole edge clearances exceed SendCutSend minimums."
     }

@@ -1,125 +1,126 @@
 {
   "tapered_ztruss_5052": {
     "element_type": "C3D10",
-    "n_elements": 55152,
-    "n_nodes": 101075,
-    "u_max_mm": 0.26165,
-    "vm_p99_MPa": 10.7064,
-    "vm_max_MPa": 26.9018,
-    "safety_factor_p99": 18.027,
-    "safety_factor_z_peel": 209.055,
-    "first_mode_hz": 370.249,
+    "n_elements": 47719,
+    "n_nodes": 89308,
+    "u_max_mm": 0.33621,
+    "vm_p99_MPa": 13.2757,
+    "vm_max_MPa": 30.9864,
+    "safety_factor_p99": 14.538,
+    "safety_factor_z_peel": 177.194,
+    "first_mode_hz": 311.761,
     "modes": [
       {
         "mode": 1,
-        "freq_hz": 370.249
+        "freq_hz": 311.761
       },
       {
         "mode": 2,
-        "freq_hz": 963.602
+        "freq_hz": 856.851
       },
       {
         "mode": 3,
-        "freq_hz": 1257.684
+        "freq_hz": 977.976
       },
       {
         "mode": 4,
-        "freq_hz": 1995.439
+        "freq_hz": 1555.662
       },
       {
         "mode": 5,
-        "freq_hz": 3192.169
+        "freq_hz": 2561.294
       },
       {
         "mode": 6,
-        "freq_hz": 4266.64
+        "freq_hz": 3054.781
       }
     ],
-    "plot_path": "C:\\Users\\RYAN-PERSONAL\\Engineering\\Quadrinator\\fea\\v51_results\\01_tapered_ztruss_5052\\calculix_fea_modal.png",
-    "mass_g": 44.3
+    "plot_path": "C:\\Engineering\\Quadrinator\\fea\\v51_results\\01_tapered_ztruss_5052\\calculix_fea_modal.png",
+    "mass_g": 43.4
   },
   "tapered_ztruss_composite": {
-    "k_ztruss_3d_N_mm": 60.4,
-    "k_composite_N_mm": 128.0,
-    "u_tip_15N_mm": 0.1172,
-    "f1_loaded_worst_hz": 165.1
+    "k_ztruss_3d_N_mm": 47.0,
+    "k_composite_N_mm": 114.6,
+    "u_tip_15N_mm": 0.1309,
+    "f1_loaded_worst_hz": 119.0,
+    "bc_note": "Single-body Z-truss cantilever fixed at bolt face Y>=181; coupled SCS_Root_Bracket series compliance to be audited in Tier-2 assembly run."
   },
   "monolith_toolhead_pacf": {
     "element_type": "C3D10",
-    "n_elements": 181605,
-    "n_nodes": 316110,
-    "u_max_mm": 0.02356,
-    "vm_p99_MPa": 0.5761,
-    "vm_max_MPa": 6.6462,
-    "safety_factor_p99": 130.186,
-    "safety_factor_z_peel": 135.615,
-    "first_mode_hz": 1195.437,
+    "n_elements": 29685,
+    "n_nodes": 56411,
+    "u_max_mm": 0.03199,
+    "vm_p99_MPa": 0.3396,
+    "vm_max_MPa": 1.6805,
+    "safety_factor_p99": 220.848,
+    "safety_factor_z_peel": 547.588,
+    "first_mode_hz": 362.454,
     "modes": [
       {
         "mode": 1,
-        "freq_hz": 1195.437
+        "freq_hz": 362.454
       },
       {
         "mode": 2,
-        "freq_hz": 1409.29
+        "freq_hz": 491.521
       },
       {
         "mode": 3,
-        "freq_hz": 1814.308
+        "freq_hz": 539.019
       },
       {
         "mode": 4,
-        "freq_hz": 2443.548
+        "freq_hz": 553.221
       },
       {
         "mode": 5,
-        "freq_hz": 2746.528
+        "freq_hz": 1051.524
       },
       {
         "mode": 6,
-        "freq_hz": 2818.333
+        "freq_hz": 1587.17
       }
     ],
-    "plot_path": "C:\\Users\\RYAN-PERSONAL\\Engineering\\Quadrinator\\fea\\v51_results\\02_monolith_toolhead_pacf\\calculix_fea_modal.png",
-    "mass_g": 75.5
+    "plot_path": "C:\\Engineering\\Quadrinator\\fea\\v51_results\\02_monolith_toolhead_pacf\\calculix_fea_modal.png",
+    "mass_g": 64.5
   },
   "warren_lgantry_pahtcf": {
     "element_type": "C3D10",
-    "n_elements": 334457,
-    "n_nodes": 573937,
-    "u_max_mm": 0.03373,
-    "vm_p99_MPa": 0.5071,
-    "vm_max_MPa": 3.6509,
-    "safety_factor_p99": 128.18,
-    "safety_factor_z_peel": 549.618,
-    "first_mode_hz": 838.722,
+    "n_elements": 122018,
+    "n_nodes": 221893,
+    "u_max_mm": 0.00582,
+    "vm_p99_MPa": 0.1551,
+    "vm_max_MPa": 17.7908,
+    "safety_factor_p99": 419.084,
+    "safety_factor_z_peel": 897.756,
+    "first_mode_hz": 892.785,
     "modes": [
       {
         "mode": 1,
-        "freq_hz": 838.722
+        "freq_hz": 892.785
       },
       {
         "mode": 2,
-        "freq_hz": 893.791
+        "freq_hz": 964.695
       },
       {
         "mode": 3,
-        "freq_hz": 1038.394
+        "freq_hz": 1061.456
       },
       {
         "mode": 4,
-        "freq_hz": 1088.862
+        "freq_hz": 1173.829
       },
       {
         "mode": 5,
-        "freq_hz": 1110.258
+        "freq_hz": 1297.016
       },
       {
         "mode": 6,
-        "freq_hz": 1126.73
+        "freq_hz": 1305.074
       }
     ],
-    "plot_path": "C:\\Users\\RYAN-PERSONAL\\Engineering\\Quadrinator\\fea\\v51_results\\03_warren_lgantry_pahtcf\\calculix_fea_modal.png",
-    "mass_g": 1005.8
+    "plot_path": "C:\\Engineering\\Quadrinator\\fea\\v51_results\\03_warren_lgantry_pahtcf\\calculix_fea_modal.png",
+    "mass_g": 912.8
   }
 }

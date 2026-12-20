@@ -1,0 +1,22 @@
+{
+  "n_nodes": 3811,
+  "n_elements": 1735,
+  "n_tied_pairs": 0,
+  "joints": [],
+  "u_max_mm": 0.4604,
+  "u_load_mean_mm": 0.3921,
+  "ux_load_mean_mm": 0.3788,
+  "first_mode_hz": null,
+  "modes": [],
+  "parts": {
+    "RB": {
+      "n_elements": 1735,
+      "mass_g": 8.7,
+      "u_max_mm": 0.4604,
+      "ux_max_mm": 0.4376,
+      "vm_p99_MPa": 135.75,
+      "vm_max_MPa": 268.28,
+      "sf_p99": 1.42
+    }
+  }
+}

@@ -8,9 +8,9 @@ Builds every COTS hardware reference `.sc` under `cad/parts/` with ZERO primitiv
                                    (6-fin Ø22 heatsink, Goliath Ø24 flange w/ eyelets, Cu heatbreak throat,
                                    nickel-Cu spine, white MCH ceramic, 3x stamped SS spring U-clips, PTFE wire
                                    exit w/ yellow zip-tie, translucent teal sock, Ø7.5 Cu sleeve, hex Volcano nozzle)
-  - `00_ref_mgn9c_lower_y.sc`    : HIWIN MGN9C (185 mm) w/ Gothic raceway grooves, M3 rail CBs @ 20 mm pitch,
+  - `00_ref_mgn9c_lower_y.sc`    : HIWIN MGN9C (191 mm) w/ Gothic raceway grooves, M3 rail CBs @ 20 mm pitch,
   - `00_ref_mgn9c_upper_x.sc`      3-piece steel core + green end-caps + black end-wipers + 15x10 M3 taps
-  - `00_ref_mgn9h_outer_e.sc`    : HIWIN MGN9H (180 mm) w/ Gothic grooves, M3 rail CBs, steel core + green
+  - `00_ref_mgn9h_outer_e.sc`    : HIWIN MGN9H (200 mm) w/ Gothic grooves, M3 rail CBs, steel core + green
   - `00_ref_mgn9h_outer_n.sc`      end-caps + black end-wipers + 15x16 M3 taps
   - `00_ref_mgn12h_280.sc`       : HIWIN MGN12H (300 mm Z) w/ Gothic grooves, M3 rail CBs @ 25 mm pitch,
                                    steel core + green end-caps + black wipers + 20x20 M3 taps
@@ -28,25 +28,37 @@ Builds every COTS hardware reference `.sc` under `cad/parts/` with ZERO primitiv
                                    WS7040_BLDC_Driver STEP boards!
   - `00_ref_bed_stack.sc`        : REAL Voron `MIC6_Bed_250.step` + Bambu 257x257 PEI sheet w/ front tab & rear
                                    ears + orange Keenovo AC heater + 3x binocular strain-gauge load cells +
-                                   SendCutSend 0.190" 6061-T6 bed spider!
+                                   SendCutSend 0.187" 5052-H32 bed spider!
   - `00_ref_benchy_midprint.sc`  : Detailed 3DBenchy mid-print reference w/ visible 4-quadrant seam lines.
 """
 
 from __future__ import annotations
 
 import math
+import os
+import shutil
 import sys
 from pathlib import Path
 from typing import List, Sequence, Tuple
 
-ENV_ROOT = Path(r"C:\Users\RYAN-PERSONAL\Engineering\Environment")
-sys.path.insert(0, str(ENV_ROOT))
-sys.path.insert(0, str(Path(__file__).resolve().parent))
+PROJ_ROOT = Path(__file__).resolve().parent.parent
+ENV_ROOT = Path(os.environ.get("VERIMENT_ROOT", "")) if os.environ.get("VERIMENT_ROOT") else next(
+    (p for p in (PROJ_ROOT.parent / "VeriMent", PROJ_ROOT.parent / "Environment") if p.is_dir()),
+    PROJ_ROOT.parent / "VeriMent",
+)
+if not os.environ.get("SOLIDCRAFT_EXE") and not shutil.which("solidcraft-cli"):
+    _sc_local = Path(os.environ.get("LOCALAPPDATA", "")) / "Programs" / "SolidCraft" / "solidcraft-cli.exe"
+    if _sc_local.is_file():
+        os.environ["SOLIDCRAFT_EXE"] = str(_sc_local)
+if str(ENV_ROOT) not in sys.path:
+    sys.path.insert(0, str(ENV_ROOT))
+if str(Path(__file__).resolve().parent) not in sys.path:
+    sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 from antigravity_cad import sc_client as sc  # noqa: E402
 import build_detail_v4_toolhead as th  # noqa: E402
+import v5_common as c  # noqa: E402
 
-PROJ_ROOT = Path(r"C:\Users\RYAN-PERSONAL\Engineering\Quadrinator")
 CAD_DIR = PROJ_ROOT / "cad"
 IMPORTS_DIR = CAD_DIR / "imports"
 PARTS_DIR = CAD_DIR / "parts"
@@ -121,6 +133,7 @@ def build_ref_ws7040_cpap_step() -> Path:
     return out
 
 
+
 def build_ref_ws7040_driver_step() -> Path:
     """00_ref_ws7040_driver.sc — Official Wonsmart/BTT WS7040 BLDC Driver STEP (46 bodies, 40x91x13.9 mm)."""
     out = PARTS_DIR / "00_ref_ws7040_driver.sc"
@@ -133,6 +146,7 @@ def build_ref_ws7040_driver_step() -> Path:
     ]
     sc.run_script(cmds, save_file=out, force_overwrite=True)
     return out
+
 
 
 def build_ref_omron_d2f_step() -> Path:
@@ -158,9 +172,16 @@ def build_ref_omron_d2f_step() -> Path:
         sc.assign_appearance(color=[32, 34, 38], bodies=["OMRON_D2F_Switch: Imported1"]),
         sc.assign_appearance(color=COL_CHROME, bodies=["OMRON_D2F_Switch: Imported2", "OMRON_D2F_Switch: Imported3", "OMRON_D2F_Switch: Imported4"]),
         sc.assign_appearance(color=th.COL_WIRE_RED, bodies=["OMRON_D2F_Switch: Imported5"]),
+        # Genuine COTS Omron D2F-L Stamped Stainless-Steel Hinge Lever (`11.2 x 3.2 x 0.35 mm`, hinged @ x=-4.8, free tip @ x=+6.0, y=-4.95! Single clean CCW quad!)
+        *th.poly_z_cmds(
+            "Omron_D2FL_Lever",
+            [(-4.8, -3.28), (6.0, -4.60), (6.0, -4.95), (-4.8, -3.63)],
+            1.30, 4.50, radii=0.0, color=COL_CHROME,
+        ),
     ]
     sc.run_script(cmds, save_file=out, force_overwrite=True)
     return out
+
 
 
 # ==============================================================================
@@ -235,16 +256,18 @@ def build_ref_chc_xl_v5() -> Path:
         *th.poly_z_cmds("CHC_SockCavity", [(-4.25, -4.70), (6.78, -4.70), (6.78, 4.70), (-4.25, 4.70)], 7.4 + s, 48.6 + s, op="cut", target="CHC_SiliconeSock"),
         sc.assign_appearance(color=th.COL_SOCK, opacity=0.40, bodies=["CHC_SiliconeSock"]),
 
-        # --- 6. Top PTFE-Sleeved Heater Wire Exit + Yellow Strain-Relief Collar (exact photo match!) ---
+        # --- 6. Top PTFE-Sleeved Heater Wire Exit + Yellow Strain-Relief Collar (exact photo match, zero internal COTS overlap!) ---
         *th.box_cmds("CHC_WireLeadA_Stub", 6.22, 14.6, -2.8, -1.0, 48.6 + s, 50.4 + s, color=th.COL_WIRE_RED),
         *th.cyl_z_cmds("CHC_WireLeadA_Up", 14.6, -1.9, 1.8, 50.4 + s, 69.0 + s, op="join", target="CHC_WireLeadA_Stub"),
         *th.box_cmds("CHC_WireLeadB_Stub", 6.22, 14.6, 1.0, 2.8, 48.6 + s, 50.4 + s, color=th.COL_CERAMIC),
         *th.cyl_z_cmds("CHC_WireLeadB_Up", 14.6, 1.9, 1.8, 50.4 + s, 69.0 + s, op="join", target="CHC_WireLeadB_Stub"),
-        *th.cyl_z_cmds("CHC_WireZipCollar", 10.5, 0.0, 4.6, 48.0 + s, 51.0 + s, color=COL_YELLOW_TIE),
+        *th.cyl_z_cmds("CHC_WireZipCollar", 11.4, 0.0, 4.4, 48.0 + s, 51.0 + s, color=COL_YELLOW_TIE),
+        *th.box_cmds("CHC_WireZipCutA", 8.5, 14.2, -2.90, -0.90, 48.50 + s, 50.50 + s, op="cut", target="CHC_WireZipCollar"),
+        *th.box_cmds("CHC_WireZipCutB", 8.5, 14.2, 0.90, 2.90, 48.50 + s, 50.50 + s, op="cut", target="CHC_WireZipCollar"),
 
-        # --- 7. Bimetallic Copper/Ti Heatbreak Throat + 5-Fin Ø22 Machined Al Heatsink + Goliath Flange ---
-        *th.cyl_z_cmds("CHC_Heatbreak_Ti", 0, 0, 3.8, z_core_top, z_hs_bot + 1.0, color=th.COL_STEEL_RAIL),
-        *th.cyl_z_cmds("CHC_Heatbreak_Cu", 0, 0, 7.6, z_hs_bot - 1.2, z_hs_bot + 0.4, color=th.COL_COPPER),
+        # --- 7. Bimetallic Copper/Ti Heatbreak Throat + 5-Fin Ø22 Machined Al Heatsink + Goliath Flange (zero overlap!) ---
+        *th.cyl_z_cmds("CHC_Heatbreak_Ti", 0, 0, 3.8, z_core_top, z_hs_bot - 1.25, color=th.COL_STEEL_RAIL),
+        *th.cyl_z_cmds("CHC_Heatbreak_Cu", 0, 0, 7.6, z_hs_bot - 1.20, z_hs_bot - 0.04, color=th.COL_COPPER),
         *th.cyl_z_cmds("CHC_Heatsink", 0, 0, 12.2, z_hs_bot, z_flange_top, color=th.COL_ALUM_SCS),
     ])
     for idx, zf in enumerate([54.5 + s, 57.0 + s, 59.5 + s, 62.0 + s, 64.0 + s]):
@@ -254,12 +277,11 @@ def build_ref_chc_xl_v5() -> Path:
         *th.cyl_z_cmds("CHC_Heatsink_Bore", 0, 0, 4.2, z_hs_bot - 0.5, z_flange_top + 0.5, op="cut", target="CHC_Heatsink"),
         # 4x M3 Goliath mounting bores in CHC_TopFlange (mated by real `Bolt_Goliath_0..3` SHCS in `03_toolhead_bolts_q1.sc`!)
         *th.multi_hole_z_cmds("CHC_GoliathM3", gol_pts, 3.4, z_hs_top - 0.5, z_flange_top + 0.5, target="CHC_Heatsink"),
-        *th.cyl_z_cmds("CHC_PTFE_Collet", 0, 0, 9.2, 75.75 + s, 79.8 + s, color=COL_BRASS),
-        *th.cyl_z_cmds("CHC_Collet_Clip", 0, 0, 7.6, 79.8 + s, 81.5 + s, color=th.COL_MOTOR_BODY),
-        *th.cyl_z_cmds("CHC_Collet_Bore", 0, 0, 4.2, 75.5 + s, 82.0 + s, op="cut", target="CHC_PTFE_Collet"),
+        # Note: Brass PTFE collet + clip now seat cleanly inside Crossing_Lower's front-loading C-pocket (modeled in 01_toolhead_ptfe.sc!)
     ])
     sc.run_script(cmds, save_file=out, force_overwrite=True)
     return out
+
 
 
 # ==============================================================================
@@ -270,7 +292,7 @@ def build_ref_hiwin_mgn9(length_mm: float, carriage_x: float, block_type: str, o
     """HIWIN MGN9C / MGN9H datasheet-exact rail & 3-section carriage (Gothic raceways, M3 CBs @ 20 mm,
     ground steel central block, forest-green endcaps, black rubber wipers, 15x10 / 15x16 M3 taps).
     """
-    out = PARTS_DIR / out_name
+    out = c.PARTS_DIR / out_name
     blen = 28.9 if block_type == "C" else 39.9
     steel_len = 19.0 if block_type == "C" else 30.0
     hole_dx = 5.0 if block_type == "C" else 8.0   # 10 mm or 16 mm along X
@@ -280,9 +302,10 @@ def build_ref_hiwin_mgn9(length_mm: float, carriage_x: float, block_type: str, o
         (4.5, 4.6), (4.5, 6.1), (4.1, 6.5), (-4.1, 6.5), (-4.5, 6.1),
         (-4.5, 4.6), (-3.85, 4.05), (-3.85, 2.75), (-4.5, 2.2),
     ]
-    # Rail M3 counterbored mounting holes @ 20 mm pitch (starts at 10 mm from rail end)
-    n_holes = int((length_mm - 10.0) // 20.0) + 1
-    rail_hx = [10.0 + i * 20.0 for i in range(n_holes) if 10.0 + i * 20.0 <= length_mm - 6.0]
+    # Rail M3 counterbored mounting holes @ exact 20.0 mm HIWIN pitch (191 mm cantilever rails use E=6.0 mm -> Y_world = 10..190 mm!)
+    e_start = 6.0 if abs(length_mm - 191.0) < 0.5 else 10.0
+    n_holes = int((length_mm - e_start) // 20.0) + 1
+    rail_hx = [e_start + i * 20.0 for i in range(n_holes) if e_start + i * 20.0 <= length_mm - 4.0]
     rail_pts = [(hx, 0.0) for hx in rail_hx]
 
     # Carriage block cross-section on YZ plane (inverted-U hugging the rail, y in [-10, 10], z in [1.8, 10.0])
@@ -330,12 +353,13 @@ def build_ref_hiwin_mgn9(length_mm: float, carriage_x: float, block_type: str, o
     return out
 
 
+
 def build_ref_hiwin_mgn12_z(z_carr_center: float, rail_len: float = 300.0) -> Path:
     """00_ref_mgn12h_280.sc — HIWIN MGN12H vertical Z rail (300 mm, Gothic grooves, 25 mm pitch M3 CBs,
     3-piece stainless core + HIWIN green end-caps + black wipers + 20x20 M3 taps).
     Local coords: X in [-6, 6] rail / [-13.5, 13.5] carriage; Y=0 rail back, Y=8 rail face, Y=13 carriage face; Z=0..rail_len.
     """
-    out = PARTS_DIR / "00_ref_mgn12h_280.sc"
+    out = c.PARTS_DIR / "00_ref_mgn12h_280.sc"
     rail_prof = [
         (-6.0, 0.0), (6.0, 0.0), (6.0, 2.8), (5.2, 3.5), (5.2, 5.1),
         (6.0, 5.8), (6.0, 7.5), (5.5, 8.0), (-5.5, 8.0), (-6.0, 7.5),
@@ -359,7 +383,7 @@ def build_ref_hiwin_mgn12_z(z_carr_center: float, rail_len: float = 300.0) -> Pa
         sc.new_component("Ref_HIWIN_MGN12H_Z", parent="root", activate=True, grounded=True),
         *th.poly_z_cmds("MGN12_Rail", rail_prof, 0.0, rail_len, color=th.COL_STEEL_RAIL),
         *th.multi_hole_y_cmds("MGN12_RailThru", -0.5, 8.5, rail_pts, 3.5, target="MGN12_Rail"),
-        *th.multi_hole_y_cmds("MGN12_RailCB", 3.5, 8.5, rail_pts, 6.0, target="MGN12_Rail"),
+        *th.multi_hole_y_cmds("MGN12_RailCB", 3.5, 8.5, rail_pts, 8.0, target="MGN12_Rail"),
         *th.poly_z_cmds("MGN12H_SteelCore", carr_prof, sz0, sz1, color=COL_HIWIN_STEEL),
         *th.multi_hole_y_cmds("MGN12H_M3Taps", 9.0, 13.5, m3_pts, 2.5, target="MGN12H_SteelCore"),
         *th.poly_z_cmds("MGN12H_CapB", carr_prof, sz0 - cap_w, sz0, color=COL_HIWIN_GREEN),
@@ -369,6 +393,7 @@ def build_ref_hiwin_mgn12_z(z_carr_center: float, rail_len: float = 300.0) -> Pa
     ]
     sc.run_script(cmds, save_file=out, force_overwrite=True)
     return out
+
 
 
 # ==============================================================================
@@ -410,27 +435,29 @@ def build_ref_nema17_v5() -> Path:
         *th.poly_z_cmds("NEMA17_FrontCap", oct_end, -7.5, 0.0, color=th.COL_MOTOR_CAP),
         *th.cyl_z_cmds("NEMA17_Pilot", 0, 0, 22.0, 0.0, 2.0, op="join", target="NEMA17_FrontCap"),
         *th.multi_hole_z_cmds("NEMA17_M3Taps", m3_face, 2.5, -5.0, 0.5, target="NEMA17_FrontCap"),
-        *th.cyl_z_cmds("NEMA17_FrontBore", 0, 0, 5.4, -7.0, 2.5, op="cut", target="NEMA17_FrontCap"),
+        *th.cyl_z_cmds("NEMA17_FrontBore", 0, 0, 5.4, -7.6, 2.5, op="cut", target="NEMA17_FrontCap"),
         # Matte-black laminated stator stack
         *th.poly_z_cmds("NEMA17_Stator", oct_stat, -32.5, -7.5, color=th.COL_MOTOR_BODY),
-        # White JST-PH 6-pin rear connector housing + pins
-        *th.box_cmds("NEMA17_JST_Housing", -8.0, 8.0, hw - 0.5, hw + 5.2, -39.2, -33.2, color=th.COL_CERAMIC),
+        # White JST-PH 6-pin rear connector housing (flush outside RearCap @ y=hw+0.02 -> 0 internal overlap! m-01!)
+        *th.box_cmds("NEMA17_JST_Housing", -8.0, 8.0, hw + 0.02, hw + 5.2, -39.2, -33.2, color=th.COL_CERAMIC),
         *th.box_cmds("NEMA17_JST_Cav", -6.8, 6.8, hw + 1.2, hw + 5.8, -38.0, -34.4, op="cut", target="NEMA17_JST_Housing"),
         # Ø5x24 mm D-flat hardened steel shaft extending coaxially through 625ZZ front bearing (0.20 mm radial clearance!)
         *th.cyl_z_cmds("NEMA17_Shaft", 0, 0, 5.0, -7.2, 24.0, color=th.COL_STEEL_RAIL),
         *th.box_cmds("NEMA17_DFlat", 2.05, 3.2, -3.0, 3.0, 4.0, 24.5, op="cut", target="NEMA17_Shaft"),
-        # True 20T GT2 Aluminum Pulley (collar-up orientation: bot flange 8.0..9.2, 20T belt waist 9.2..15.8
-        # -> center 12.5 mm from motor face -> DEAD-CENTER on Z_BELT_N=65.5 & Z_BELT_E=172.5!, top flange+hub 15.8..20.5!)
-        *th.cyl_z_cmds("GT2_20T_Pulley", 0, 0, 16.0, 8.0, 9.2, color=th.COL_ALUM_SCS),
-        *th.cyl_z_cmds("GT2_20T_HubTop", 0, 0, 16.0, 15.8, 20.5, op="join", target="GT2_20T_Pulley"),
-        *th.poly_z_cmds("GT2_20T_Teeth", gt2_pts, 9.0, 16.0, op="join", target="GT2_20T_Pulley"),
-        *th.cyl_z_cmds("GT2_20T_Bore", 0, 0, 5.15, 7.5, 21.0, op="cut", target="GT2_20T_Pulley"),
-        # 2x Black M3 set screws in upper hub collar (90 deg apart, 100% wrench-accessible!)
-        *th.cyl_x_cmds("GT2_Grub1", 2.5, 8.2, 0.0, 18.2, 2.8, color=th.COL_MOTOR_BODY),
-        *th.cyl_y_cmds("GT2_Grub2", 0.0, 18.2, 2.5, 8.2, 2.8, color=th.COL_MOTOR_BODY),
+        # True off-the-shelf 20T GT2 Aluminum Pulley (16.0 mm total height: bot flange 7.5..8.5, 7.5 mm 20T waist 8.5..16.0
+        # centered at 12.25 mm on Z_BELT_N/E, top flange+setscrew hub 16.0..23.5 mm fitting cleanly on 24 mm shaft!)
+        *th.cyl_z_cmds("GT2_20T_Pulley", 0, 0, 16.0, 7.5, 8.5, color=th.COL_ALUM_SCS),
+        *th.cyl_z_cmds("GT2_20T_HubTop", 0, 0, 16.0, 16.0, 23.5, op="join", target="GT2_20T_Pulley"),
+        *th.poly_z_cmds("GT2_20T_Teeth", gt2_pts, 8.4, 16.1, op="join", target="GT2_20T_Pulley"),
+        *th.cyl_z_cmds("GT2_20T_Bore", 0, 0, 5.15, 7.0, 24.0, op="cut", target="GT2_20T_Pulley"),
+        *th.cyl_x_cmds("GT2_GrubBore1", 2.4, 8.5, 0.0, 19.8, 2.9, op="cut", target="GT2_20T_Pulley"),
+        *th.cyl_y_cmds("GT2_GrubBore2", 0.0, 19.8, 2.4, 8.5, 2.9, op="cut", target="GT2_20T_Pulley"),
+        *th.cyl_x_cmds("GT2_Grub1", 2.6, 8.1, 0.0, 19.8, 2.8, color=th.COL_MOTOR_BODY),
+        *th.cyl_y_cmds("GT2_Grub2", 0.0, 19.8, 2.6, 8.1, 2.8, color=th.COL_MOTOR_BODY),
     ]
     sc.run_script(cmds, save_file=out, force_overwrite=True)
     return out
+
 
 
 def build_ref_nema17_bare_v5() -> Path:
@@ -450,15 +477,46 @@ def build_ref_nema17_bare_v5() -> Path:
         *th.poly_z_cmds("NEMA17_FrontCap", oct_end, -7.5, 0.0, color=th.COL_MOTOR_CAP),
         *th.cyl_z_cmds("NEMA17_Pilot", 0, 0, 22.0, 0.0, 2.0, op="join", target="NEMA17_FrontCap"),
         *th.multi_hole_z_cmds("NEMA17_M3Taps", m3_face, 2.5, -5.0, 0.5, target="NEMA17_FrontCap"),
-        *th.cyl_z_cmds("NEMA17_FrontBore", 0, 0, 5.4, -7.0, 2.5, op="cut", target="NEMA17_FrontCap"),
+        *th.cyl_z_cmds("NEMA17_FrontBore", 0, 0, 5.4, -7.6, 2.5, op="cut", target="NEMA17_FrontCap"),
         *th.poly_z_cmds("NEMA17_Stator", oct_stat, -32.5, -7.5, color=th.COL_MOTOR_BODY),
-        *th.box_cmds("NEMA17_JST_Housing", -8.0, 8.0, hw - 0.5, hw + 5.2, -39.2, -33.2, color=th.COL_CERAMIC),
+        *th.box_cmds("NEMA17_JST_Housing", -8.0, 8.0, hw + 0.02, hw + 5.2, -39.2, -33.2, color=th.COL_CERAMIC),
         *th.box_cmds("NEMA17_JST_Cav", -6.8, 6.8, hw + 1.2, hw + 5.8, -38.0, -34.4, op="cut", target="NEMA17_JST_Housing"),
         *th.cyl_z_cmds("NEMA17_Shaft", 0, 0, 5.0, -7.2, 24.0, color=th.COL_STEEL_RAIL),
         *th.box_cmds("NEMA17_DFlat", 2.05, 3.2, -3.0, 3.0, 4.0, 24.5, op="cut", target="NEMA17_Shaft"),
     ]
     sc.run_script(cmds, save_file=out, force_overwrite=True)
     return out
+
+
+
+def build_ref_bmg_extruder_v5() -> Path:
+    """00_ref_bmg_extruder.sc — Faithful COTS Bondtech BMG 3:1 Dual-Drive Geared Bowden Extruder (`C-11` FIXED!).
+    Local coords: Z=0 mounts flush against extruder bracket faceplate, +Z extends 25 mm forward (world -Y when rotated!),
+    +Y = UP (world +Z), -Y = DOWN (coaxial brass PC4-M10 PTFE outlet at X=-6, Z=14 -> world (236.0, 206.0, 385..394)!).
+    """
+    out = PARTS_DIR / "00_ref_bmg_extruder.sc"
+    m3_face = [(-15.5, -15.5), (15.5, -15.5), (15.5, 15.5), (-15.5, 15.5)]
+    cmds: List[sc.Cmd] = [
+        sc.new_component("Ref_BMG_Extruder_V52", parent="root", activate=True, grounded=True),
+        # Main 42x42x25 mm glass-filled PA12 BMG gearbox body
+        *th.poly_z_cmds("BMG_Body", [(-21.0, -21.0), (21.0, -21.0), (21.0, 21.0), (-21.0, 21.0)], 0.0, 25.0, radii=3.0, color=th.COL_MOTOR_BODY),
+        # Internal Ø5.6 pinion-shaft clearance bore (clears Motor_E Ø5.0 shaft with 0.00 mm³ overlap!)
+        *th.cyl_z_cmds("BMG_ShaftBore", 0.0, 0.0, 5.6, -0.5, 22.0, op="cut", target="BMG_Body"),
+        # 4x M3 thru-holes (31x31 mm NEMA-17 pattern)
+        *th.multi_hole_z_cmds("BMG_M3Thru", m3_face, 3.4, -0.5, 26.0, target="BMG_Body"),
+        # Top filament-entry boss (+Y) & recessed idler thumbscrew tensioner on +X side
+        *th.cyl_y_cmds("BMG_FilInlet", -6.0, 14.0, 20.5, 27.0, 9.0, op="join", target="BMG_Body"),
+        *th.cyl_y_cmds("BMG_FilBore", -6.0, 14.0, -22.0, 28.0, 4.4, op="cut", target="BMG_Body"),
+        # Visible dual-drive 3:1 reduction spur gear window & knurled tension thumbscrew
+        *th.cyl_z_cmds("BMG_GearCap", -6.0, -2.0, 18.0, 25.05, 27.5, color=[56, 62, 70]),
+        *th.cyl_x_cmds("BMG_TensionKnob", 21.1, 28.5, 12.0, 14.0, 8.5, color=COL_CHROME),
+        # Bottom coaxial brass PC4-M10 pneumatic Bowden PTFE coupler (world X=236.0, Y=206.0, Z=385..394!)
+        *th.cyl_y_cmds("BMG_PC4_M10", -6.0, 14.0, -29.5, -21.05, 9.6, color=COL_BRASS),
+        *th.cyl_y_cmds("BMG_PC4_Bore", -6.0, 14.0, -30.5, -20.5, 4.3, op="cut", target="BMG_PC4_M10"),
+    ]
+    sc.run_script(cmds, save_file=out, force_overwrite=True)
+    return out
+
 
 
 # ==============================================================================
@@ -470,7 +528,7 @@ def build_ref_axial_fan_v5(size_mm: float, depth_mm: float, pitch_mm: float, out
     Dual-flange rounded outer housing with recessed open waist, 4x corner M3 bores, cylindrical motor hub,
     4x curved rear stator struts, 7x pitched airfoil blades (true lofted twist!), & metallic hub sticker.
     """
-    out = PARTS_DIR / out_name
+    out = c.PARTS_DIR / out_name
     hs = 0.5 * size_mm
     hp = 0.5 * pitch_mm
     bore_r = 0.45 * size_mm
@@ -479,6 +537,8 @@ def build_ref_axial_fan_v5(size_mm: float, depth_mm: float, pitch_mm: float, out
     m_pts = [(-hp, -hp), (hp, -hp), (hp, hp), (-hp, hp)]
     outer_sq = [(-hs, -hs), (hs, -hs), (hs, hs), (-hs, hs)]
     r_corn = 2.0 if size_mm < 30 else 3.0
+    # Official Sunon MF2510 / GDSTIME 2510 datasheet uses Ø2.8 mm (M2.5) bores; 4010 uses Ø3.5 mm (M3)!
+    hole_d = 2.8 if size_mm < 30 else 3.5
 
     cmds: List[sc.Cmd] = [
         sc.new_component(f"Ref_Fan_{int(size_mm)}{int(depth_mm)}", parent="root", activate=True, grounded=True),
@@ -487,7 +547,7 @@ def build_ref_axial_fan_v5(size_mm: float, depth_mm: float, pitch_mm: float, out
         *th.poly_z_cmds("Fan_TopFlange", outer_sq, depth_mm - flange_t, depth_mm, radii=r_corn, op="join", target="Fan_Housing"),
         *th.cyl_z_cmds("Fan_Drum", 0, 0, size_mm - 0.6, flange_t - 0.2, depth_mm - flange_t + 0.2, op="join", target="Fan_Housing"),
         *th.cyl_z_cmds("Fan_Bore", 0, 0, 2.0 * bore_r, -0.5, depth_mm + 0.5, op="cut", target="Fan_Housing"),
-        *th.multi_hole_z_cmds("Fan_M3", m_pts, 3.2 if size_mm >= 35 else 2.8, -0.5, depth_mm + 0.5, target="Fan_Housing"),
+        *th.multi_hole_z_cmds("Fan_M3", m_pts, hole_d, -0.5, depth_mm + 0.5, target="Fan_Housing"),
         # Rear stator spider (4 diagonal struts + rear hub cap at Z=0..1.8 mm)
         *th.cyl_z_cmds("Fan_RearHub", 0, 0, 2.0 * hub_r, 0.0, 2.0, op="join", target="Fan_Housing"),
     ]
@@ -543,84 +603,140 @@ def build_ref_axial_fan_v5(size_mm: float, depth_mm: float, pitch_mm: float, out
     return out
 
 
+
 # ==============================================================================
-# 6. ULTRA-FAITHFUL 48V DUAL-TMC5160 QUADRANT MCU CARTRIDGE (92x60x14 mm)
+# 6. ULTRA-FAITHFUL BIGTREETECH SKR 3 EZ V1.0 (109.7x98.0x26.0 mm, 102x76 mm M3!)
 # ==============================================================================
 
 def build_ref_mcu_48v_v5() -> Path:
-    """00_ref_skr_pico.sc — Rev 5.1 Detailed 5-Driver 48V Quadrant MCU (108x60x14 mm, 2x 48V TMC5160 + 3x 24V TMC2209 Z1/Z2/E)."""
+    """00_ref_skr_pico.sc — Rev 6.0 Exact BIGTREETECH SKR 3 EZ V1.0 (`109.7 x 98.0 x 26.0 mm`, `102.0 x 76.0 mm` M3!):
+      - 2x EZ5160 Pro (48V XY) w/ tall extruded silver heatsinks + 3x EZ2209 (24V Z1/Z2/E) w/ orange finned heatsinks
+      - MOT-PWR (48V), POWER (24V), HB (PD7 CHC XL), HE0 green/blue screw terminals along bottom edge (`-Y`)
+      - CAN XH6 (`PB8/PB9`), native USB Type-B (Q1 USB-to-CAN bridge), microSD slot, STM32H723 QFP, 5x JST-XH 4P stepper headers!
+    """
     out = PARTS_DIR / "00_ref_skr_pico.sc"
-    m3_pts = [(-50.0, -26.0), (50.0, -26.0), (50.0, 26.0), (-50.0, 26.0)]
+    hx, hy = 109.7 * 0.5, 98.0 * 0.5
+    m3_pts = [(-51.0, -38.0), (51.0, -38.0), (51.0, 38.0), (-51.0, 38.0)]
     cmds: List[sc.Cmd] = [
-        sc.new_component("Ref_QuadMCU_48V_V5", parent="root", activate=True, grounded=True),
-        *th.poly_z_cmds("QuadMCU_PCB", [(-54, -30), (54, -30), (54, 30), (-54, 30)], 0.0, 1.6, radii=2.0, color=th.COL_PCB_BLACK),
+        sc.new_component("Ref_BTT_SKR3_EZ_V10", parent="root", activate=True, grounded=True),
+        *th.poly_z_cmds("QuadMCU_PCB", [(-hx, -hy), (hx, -hy), (hx, hy), (-hx, hy)], 0.0, 1.6, radii=2.0, color=th.COL_PCB_BLACK),
         *th.multi_hole_z_cmds("QuadMCU_M3Holes", m3_pts, 3.2, -0.5, 2.2, target="QuadMCU_PCB"),
-        *th.cyl_z_cmds("QuadMCU_Pad1", -50, -26, 5.6, 1.55, 1.72, color=COL_BRASS),
-        *th.cyl_z_cmds("QuadMCU_Pad2", 50, -26, 5.6, 1.55, 1.72, op="join", target="QuadMCU_Pad1"),
-        *th.cyl_z_cmds("QuadMCU_Pad3", 50, 26, 5.6, 1.55, 1.72, op="join", target="QuadMCU_Pad1"),
-        *th.cyl_z_cmds("QuadMCU_Pad4", -50, 26, 5.6, 1.55, 1.72, op="join", target="QuadMCU_Pad1"),
-        *th.multi_hole_z_cmds("QuadMCU_PadCut", m3_pts, 3.2, 1.2, 2.0, target="QuadMCU_Pad1"),
+        *th.cyl_z_cmds("QuadMCU_Pad1", -51.0, -38.0, 5.8, 1.61, 1.70, color=COL_BRASS),
+        *th.cyl_z_cmds("QuadMCU_Pad2",  51.0, -38.0, 5.8, 1.61, 1.70, op="join", target="QuadMCU_Pad1"),
+        *th.cyl_z_cmds("QuadMCU_Pad3",  51.0,  38.0, 5.8, 1.61, 1.70, op="join", target="QuadMCU_Pad1"),
+        *th.cyl_z_cmds("QuadMCU_Pad4", -51.0,  38.0, 5.8, 1.61, 1.70, op="join", target="QuadMCU_Pad1"),
+        *th.multi_hole_z_cmds("QuadMCU_PadCut", m3_pts, 3.2, 1.50, 1.85, target="QuadMCU_Pad1"),
 
-        # 2x 48V TMC5160 XY driver boards + extruded silver heatsinks + 3x 24V TMC2209 (Z1, Z2, E) orange heatsinks!
-        *th.box_cmds("MCU_TMC5160_X_PCB", -38.0, -18.0, -9.0, 13.0, 1.6, 4.2, color=[32, 42, 52]),
-        *th.box_cmds("MCU_TMC5160_X_HS", -37.0, -19.0, -8.0, 12.0, 4.2, 6.2, color=th.COL_ALUM_SCS),
-        *th.box_cmds("MCU_TMC5160_Y_PCB", -14.0, 6.0, -9.0, 13.0, 1.6, 4.2, color=[32, 42, 52]),
-        *th.box_cmds("MCU_TMC5160_Y_HS", -13.0, 5.0, -8.0, 12.0, 4.2, 6.2, color=th.COL_ALUM_SCS),
-        *th.box_cmds("MCU_TMC2209_Z1_HS", 10.0, 19.5, -6.5, 9.5, 2.8, 5.0, color=th.COL_ASA_ACCENT),
-        *th.box_cmds("MCU_TMC2209_Z2_HS", 22.0, 31.5, -6.5, 9.5, 2.8, 5.0, color=th.COL_ASA_ACCENT),
-        *th.box_cmds("MCU_TMC2209_E_HS",  34.0, 43.5, -6.5, 9.5, 2.8, 5.0, color=th.COL_ASA_ACCENT),
+        # 5x EZ Stepper Driver Sockets (2x 48V EZ5160 Pro silver tall sinks + 3x 24V EZ2209 orange sinks!)
+        *th.box_cmds("MCU_EZ5160_X_PCB", -42.0, -25.0, -10.0, 14.0, 1.6, 5.8, color=[32, 42, 52]),
+        *th.box_cmds("MCU_EZ5160_X_HS",  -41.0, -26.0,  -9.0, 13.0, 5.8, 8.2, color=th.COL_ALUM_SCS),
+        *th.box_cmds("MCU_EZ5160_Y_PCB", -21.0,  -4.0, -10.0, 14.0, 1.6, 5.8, color=[32, 42, 52]),
+        *th.box_cmds("MCU_EZ5160_Y_HS",  -20.0,  -5.0,  -9.0, 13.0, 5.8, 8.2, color=th.COL_ALUM_SCS),
+        *th.box_cmds("MCU_EZ2209_Z1_HS",   0.0,  13.5,  -8.0, 11.0, 4.5, 6.8, color=th.COL_ASA_ACCENT),
+        *th.box_cmds("MCU_EZ2209_Z2_HS",  17.5,  31.0,  -8.0, 11.0, 4.5, 6.8, color=th.COL_ASA_ACCENT),
+        *th.box_cmds("MCU_EZ2209_E_HS",   35.0,  48.5,  -8.0, 11.0, 4.5, 6.8, color=th.COL_ASA_ACCENT),
     ]
-    for fi in range(6):
-        fx_x = -36.8 + fi * 3.25
-        cmds.extend(th.box_cmds(f"HS_X_Fin{fi}", fx_x, fx_x + 1.25, -8.0, 12.0, 6.0, 13.8, op="join", target="MCU_TMC5160_X_HS"))
-        fx_y = -12.8 + fi * 3.25
-        cmds.extend(th.box_cmds(f"HS_Y_Fin{fi}", fx_y, fx_y + 1.25, -8.0, 12.0, 6.0, 13.8, op="join", target="MCU_TMC5160_Y_HS"))
+    for fi in range(5):
+        fx_x = -40.8 + fi * 3.1
+        cmds.extend(th.box_cmds(f"HS_X_Fin{fi}", fx_x, fx_x + 1.3, -9.0, 13.0, 8.0, 23.0, op="join", target="MCU_EZ5160_X_HS"))
+        fx_y = -19.8 + fi * 3.1
+        cmds.extend(th.box_cmds(f"HS_Y_Fin{fi}", fx_y, fx_y + 1.3, -9.0, 13.0, 8.0, 23.0, op="join", target="MCU_EZ5160_Y_HS"))
     for fi in range(4):
-        cmds.extend(th.box_cmds(f"HS_Z1_Fin{fi}", 10.2 + fi * 2.7, 11.2 + fi * 2.7, -6.5, 9.5, 4.8, 11.2, op="join", target="MCU_TMC2209_Z1_HS"))
-        cmds.extend(th.box_cmds(f"HS_Z2_Fin{fi}", 22.2 + fi * 2.7, 23.2 + fi * 2.7, -6.5, 9.5, 4.8, 11.2, op="join", target="MCU_TMC2209_Z2_HS"))
-        cmds.extend(th.box_cmds(f"HS_E_Fin{fi}",  34.2 + fi * 2.7, 35.2 + fi * 2.7, -6.5, 9.5, 4.8, 11.2, op="join", target="MCU_TMC2209_E_HS"))
+        cmds.extend(th.box_cmds(f"HS_Z1_Fin{fi}",  0.3 + fi * 3.5,  1.5 + fi * 3.5, -8.0, 11.0, 6.6, 17.5, op="join", target="MCU_EZ2209_Z1_HS"))
+        cmds.extend(th.box_cmds(f"HS_Z2_Fin{fi}", 17.8 + fi * 3.5, 19.0 + fi * 3.5, -8.0, 11.0, 6.6, 17.5, op="join", target="MCU_EZ2209_Z2_HS"))
+        cmds.extend(th.box_cmds(f"HS_E_Fin{fi}",  35.3 + fi * 3.5, 36.5 + fi * 3.5, -8.0, 11.0, 6.6, 17.5, op="join", target="MCU_EZ2209_E_HS"))
 
     cmds.extend([
-        *th.box_cmds("MCU_Term48V", -44.0, -28.0, -29.0, -18.0, 1.6, 12.4, color=COL_TERM_GREEN),
-        *th.multi_hole_z_cmds("MCU_Term48V_Sc", [(-40.0, -23.5), (-32.0, -23.5)], 4.2, 8.5, 13.0, target="MCU_Term48V"),
-        *th.cyl_z_cmds("MCU_Term48V_Met1", -40.0, -23.5, 3.6, 7.5, 10.2, color=COL_CHROME),
-        *th.cyl_z_cmds("MCU_Term48V_Met2", -32.0, -23.5, 3.6, 7.5, 10.2, op="join", target="MCU_Term48V_Met1"),
-        *th.box_cmds("MCU_Term24V", -24.0, 14.0, -29.0, -18.0, 1.6, 12.4, color=COL_TERM_BLUE),
-        *th.multi_hole_z_cmds("MCU_Term24V_Sc", [(-20.0 + k * 7.6, -23.5) for k in range(5)], 4.0, 8.5, 13.0, target="MCU_Term24V"),
-        *th.poly_z_cmds("MCU_USB_C", [(-54.8, 16.5), (-45.5, 16.5), (-45.5, 25.5), (-54.8, 25.5)], 1.6, 5.0, radii=0.8, color=COL_CHROME),
-        # 5x Shrouded white JST-XH 4-pin stepper motor headers (X, Y, Z1, Z2, E)
-        *th.box_cmds("MCU_JST_Hdrs", -36.0, -24.0, 19.0, 27.5, 1.6, 8.8, color=th.COL_CERAMIC),
-        *th.box_cmds("MCU_JST_2", -20.0, -8.0, 19.0, 27.5, 1.6, 8.8, op="join", target="MCU_JST_Hdrs"),
-        *th.box_cmds("MCU_JST_3", -4.0, 8.0, 19.0, 27.5, 1.6, 8.8, op="join", target="MCU_JST_Hdrs"),
-        *th.box_cmds("MCU_JST_4", 12.0, 24.0, 19.0, 27.5, 1.6, 8.8, op="join", target="MCU_JST_Hdrs"),
-        *th.box_cmds("MCU_JST_5", 28.0, 40.0, 19.0, 27.5, 1.6, 8.8, op="join", target="MCU_JST_Hdrs"),
-        *th.box_cmds("MCU_STM32_IC", -50.5, -40.5, -6.0, 4.0, 1.6, 3.2, color=[22, 24, 28]),
-        *th.cyl_z_cmds("MCU_Cap1", 22.0, -23.0, 8.0, 1.6, 11.8, color=[38, 44, 52]),
-        *th.cyl_z_cmds("MCU_Cap2", 32.0, -23.0, 8.0, 1.6, 11.8, op="join", target="MCU_Cap1"),
-        *th.cyl_z_cmds("MCU_Cap3", 42.0, -23.0, 6.3, 1.6, 9.5, op="join", target="MCU_Cap1"),
+        # Bottom Screw Terminal Edge (`-Y`): MOT-PWR (48V), POWER (24V), HB (PD7 CHC XL), HE0
+        *th.box_cmds("MCU_Term48V", -44.0, -26.0, -47.5, -34.5, 1.6, 14.5, color=COL_TERM_GREEN),
+        *th.multi_hole_z_cmds("MCU_Term48V_Sc", [(-39.5, -41.0), (-30.5, -41.0)], 4.2, 8.5, 15.0, target="MCU_Term48V"),
+        *th.box_cmds("MCU_Term24V", -22.0,  22.0, -47.5, -34.5, 1.6, 14.5, color=COL_TERM_BLUE),
+        *th.multi_hole_z_cmds("MCU_Term24V_Sc", [(-16.0 + k * 8.0, -41.0) for k in range(5)], 4.0, 9.0, 15.0, target="MCU_Term24V"),
+        # Side USB Type-B (True BTT SKR 3 EZ V1.0 square port, +1.35 mm clear of JST_Hdrs & +0.5 mm clear of EZ5160_X!) + CAN XH6 (+4 mm clear of M3 pad!) + microSD slot
+        *th.poly_z_cmds("MCU_USB_B", [(-hx - 1.0, 14.5), (-hx + 13.5, 14.5), (-hx + 13.5, 26.5), (-hx - 1.0, 26.5)], 1.6, 12.2, radii=0.6, color=COL_CHROME),
+        *th.box_cmds("MCU_USB_B_Cavity", -hx - 1.5, -hx + 4.0, 16.7, 24.3, 3.4, 10.4, op="cut", target="MCU_USB_B"),
+        *th.box_cmds("MCU_MicroSD", -hx - 0.8, -hx + 12.0, -20.0, -5.0, 1.6, 3.8, color=COL_CHROME),
+        *th.box_cmds("MCU_CAN_XH6", -hx + 1.5, -hx + 9.0, 27.5, 34.0, 1.6, 8.8, color=th.COL_CERAMIC),
+        # 5x Shrouded white JST-XH 4-pin stepper motor headers along +Y edge (X, Y, Z1, Z2, E)
+        *th.box_cmds("MCU_JST_Hdrs", -40.0, -28.0, 25.0, 33.5, 1.6, 8.8, color=th.COL_CERAMIC),
+        *th.box_cmds("MCU_JST_2",    -22.0, -10.0, 25.0, 33.5, 1.6, 8.8, op="join", target="MCU_JST_Hdrs"),
+        *th.box_cmds("MCU_JST_3",     -4.0,   8.0, 25.0, 33.5, 1.6, 8.8, op="join", target="MCU_JST_Hdrs"),
+        *th.box_cmds("MCU_JST_4",     14.0,  26.0, 25.0, 33.5, 1.6, 8.8, op="join", target="MCU_JST_Hdrs"),
+        *th.box_cmds("MCU_JST_5",     32.0,  44.0, 25.0, 33.5, 1.6, 8.8, op="join", target="MCU_JST_Hdrs"),
+        # STM32H723 QFP + 3x Power Electrolytic Caps + Onboard Blade Fuses (10A/20A)
+        *th.box_cmds("MCU_STM32_IC", -36.0, -22.0, -28.0, -14.0, 1.6, 3.4, color=[22, 24, 28]),
+        *th.cyl_z_cmds("MCU_Cap1", 30.0, -34.0, 8.0, 1.6, 12.5, color=[38, 44, 52]),
+        *th.cyl_z_cmds("MCU_Cap2", 40.0, -34.0, 8.0, 1.6, 12.5, op="join", target="MCU_Cap1"),
+        *th.box_cmds("MCU_BladeFuse", 26.0, 44.0, -24.0, -17.0, 1.6, 14.0, color=th.COL_WIRE_RED),
     ])
     sc.run_script(cmds, save_file=out, force_overwrite=True)
     return out
+
+
+def build_ref_toolhead_pcb_v6() -> Path:
+    """00_ref_toolhead_pcb.sc — Rev 6.0 Passive Toolhead Breakout PCB (`32.0 x 22.0 x 12.0 mm`, `~3 g`, `2x M2.5` @ `26 mm` pitch!).
+    Holds 1x locking 6P Molex Micro-Fit 3.0 WTB + stock CHC XL (HX3001-2P), 100K NTC (JST-XH 2P), & 2510 Fan (JST-XH 2P).
+    """
+    out = PARTS_DIR / "00_ref_toolhead_pcb.sc"
+    m25_pts = [(-13.0, 0.0), (13.0, 0.0)]
+    cmds: List[sc.Cmd] = [
+        sc.new_component("Ref_Toolhead_Breakout_PCB_V6", parent="root", activate=True, grounded=True),
+        *th.poly_z_cmds("THPCB_Board", [(-16.0, -11.0), (16.0, -11.0), (16.0, 11.0), (-16.0, 11.0)], 0.0, 1.6, radii=1.5, color=th.COL_PCB_BLACK),
+        *th.multi_hole_z_cmds("THPCB_M25", m25_pts, 2.7, -0.5, 2.2, target="THPCB_Board"),
+        # 6P Molex Micro-Fit 3.0 WTB Locking Header (umbilical entry along +Y edge!)
+        *th.box_cmds("THPCB_MicroFit6P", -6.5, 6.5, 2.5, 10.5, 1.6, 11.5, color=COL_TERM_BLACK),
+        # Stock hotend sockets along -Y edge: HX3001-2P (CHC XL heater) + 2x JST-XH 2P (NTC + 2510 Fan)
+        *th.box_cmds("THPCB_HX3001_Heater", -11.0, -3.5, -10.5, -3.5, 1.6, 9.6, color=th.COL_CERAMIC),
+        *th.box_cmds("THPCB_JST_NTC",        -2.0,  4.0, -10.5, -4.5, 1.6, 8.6, color=th.COL_CERAMIC),
+        *th.box_cmds("THPCB_JST_Fan2510",     5.5, 11.5, -10.5, -4.5, 1.6, 8.6, color=th.COL_CERAMIC),
+    ]
+    sc.run_script(cmds, save_file=out, force_overwrite=True)
+    return out
+
+
+def build_ref_arducam_uvc_v6() -> Path:
+    """00_ref_arducam_uvc.sc — Arducam 1080p 120° IMX291 USB UVC Bed AI Monitor Camera (`38x38x26 mm`, `34x34` & `28x28` M2).
+    Local coords: Z=0 rear of PCB, +Z = forward along optical lens axis!
+    """
+    out = PARTS_DIR / "00_ref_arducam_uvc.sc"
+    m2_outer = [(-17.0, -17.0), (17.0, -17.0), (17.0, 17.0), (-17.0, 17.0)]
+    m2_inner = [(-14.0, -14.0), (14.0, -14.0), (14.0, 14.0), (-14.0, 14.0)]
+    cmds: List[sc.Cmd] = [
+        sc.new_component("Ref_Arducam_1080p_UVC_V6", parent="root", activate=True, grounded=True),
+        *th.poly_z_cmds("Arducam_PCB", [(-19.0, -19.0), (19.0, -19.0), (19.0, 19.0), (-19.0, 19.0)], 0.0, 1.6, radii=1.5, color=th.COL_PCB_BLACK),
+        *th.multi_hole_z_cmds("Arducam_M2Out", m2_outer, 2.2, -0.5, 2.2, target="Arducam_PCB"),
+        *th.multi_hole_z_cmds("Arducam_M2In",  m2_inner, 2.2, -0.5, 2.2, target="Arducam_PCB"),
+        # M12 lens holder base + threaded barrel + 160° wide-angle front glass (Arducam B0202 datasheet: ~15-17 mm above PCB!)
+        *th.box_cmds("Arducam_M12Base", -7.5, 7.5, -7.5, 7.5, 1.6, 10.0, color=th.COL_MOTOR_BODY),
+        *th.cyl_z_cmds("Arducam_M12Barrel", 0.0, 0.0, 14.0, 10.0, 15.2, color=[28, 30, 34]),
+        *th.cyl_z_cmds("Arducam_WideHood", 0.0, 0.0, 17.0, 15.2, 17.6, op="join", target="Arducam_M12Barrel"),
+        *th.cyl_z_cmds("Arducam_LensGlass", 0.0, 0.0, 13.5, 17.62, 18.1, color=[40, 88, 136]),
+        # Rear JST-ZH 4-pin shielded USB socket (`Z=-4.2..0.0`)
+        *th.box_cmds("Arducam_JST_ZH4", -5.5, 5.5, -16.5, -10.5, -4.2, 0.0, color=th.COL_CERAMIC),
+    ]
+    sc.run_script(cmds, save_file=out, force_overwrite=True)
+    return out
+
 
 
 # ==============================================================================
 # 7. ULTRA-FAITHFUL CENTRAL DROP-DOWN ELECTRONICS DECK (DUAL PSU + RPI4 + SSR + 2x BLDC STEP)
 # ==============================================================================
 
-def _meanwell_psu_cmds(prefix: str, x0: float, y0: float, z0: float, body_col: List[int]) -> List[sc.Cmd]:
-    """Build ultra-faithful Mean Well LRS-350/600 PSU (215x115x30 mm) at (x0..x0+215, y0..y0+115, z0..z0+30):
-    Aluminum chassis w/ recessed 9-pos terminal notch, black 9-pos barrier block w/ dividers & 9 silver screws,
-    circular 60 mm recessed fan grille + dark internal fan hub/blades, red voltage selector switch & V-trim pot.
-    """
-    x1, y1, z1 = x0 + 215.0, y0 + 115.0, z0 + 30.0
-    fcx, fcy = x0 + 62.0, y0 + 57.5
+def _meanwell_psu_cmds(
+    prefix: str, x0: float, y0: float, z0: float, body_col: List[int],
+    length: float = 215.0, width: float = 115.0, height: float = 30.0,
+) -> List[sc.Cmd]:
+    """Build exact datasheet Mean Well PSU: LRS-350-48 (Case 207A: 215x115x30 mm) or LRS-600-24 (Case 292: 225x124x41 mm)!"""
+    x1, y1, z1 = x0 + length, y0 + width, z0 + height
+    fcx, fcy = x0 + 62.0, y0 + 0.5 * width
     cmds: List[sc.Cmd] = [
         # Main aluminum casing (stepped notch on +X end for terminal strip)
         *th.box_cmds(f"{prefix}_Case", x0, x1, y0, y1, z0, z1, color=body_col),
         *th.box_cmds(f"{prefix}_TermNotch", x1 - 15.0, x1 + 1.0, y0 + 8.0, y0 + 98.0, z0 + 3.0, z1 + 1.0, op="cut", target=f"{prefix}_Case"),
-        # Circular 60 mm fan grille recess + concentric airflow rings
+        # Circular 60 mm fan grille recess + concentric airflow rings (0 internal overlap! m-01!)
         *th.cyl_z_cmds(f"{prefix}_FanRecess", fcx, fcy, 58.0, z1 - 3.5, z1 + 1.0, op="cut", target=f"{prefix}_Case"),
-        *th.cyl_z_cmds(f"{prefix}_FanHub", fcx, fcy, 22.0, z1 - 3.6, z1 - 1.2, color=COL_PSU_FAN),
+        *th.cyl_z_cmds(f"{prefix}_FanHub", fcx, fcy, 22.0, z1 - 3.45, z1 - 1.2, color=COL_PSU_FAN),
         # Perforated fan wire grille rings (3 concentric rings + crossbars!)
         *th.cyl_z_cmds(f"{prefix}_Grille", fcx, fcy, 56.0, z1 - 1.1, z1, color=body_col),
         *th.cyl_z_cmds(f"{prefix}_GrilleC1", fcx, fcy, 51.0, z1 - 1.5, z1 + 0.5, op="cut", target=f"{prefix}_Grille"),
@@ -629,16 +745,17 @@ def _meanwell_psu_cmds(prefix: str, x0: float, y0: float, z0: float, body_col: L
         *th.cyl_z_cmds(f"{prefix}_GrilleBarX", fcx, fcy, 12.0, z1 - 1.1, z1, op="join", target=f"{prefix}_Grille"),
         *th.box_cmds(f"{prefix}_GrilleX", fcx - 28.5, fcx + 28.5, fcy - 1.2, fcy + 1.2, z1 - 1.1, z1, op="join", target=f"{prefix}_Grille"),
         *th.box_cmds(f"{prefix}_GrilleY", fcx - 1.2, fcx + 1.2, fcy - 28.5, fcy + 28.5, z1 - 1.1, z1, op="join", target=f"{prefix}_Grille"),
-        # 9-position black barrier terminal block + divider walls + 9 silver screws
-        *th.box_cmds(f"{prefix}_Barrier", x1 - 14.5, x1 - 1.0, y0 + 10.0, y0 + 96.0, z0 + 3.0, z0 + 15.0, color=COL_TERM_BLACK),
-        # Red 115V/230V side slide switch + orange trim pot
-        *th.box_cmds(f"{prefix}_VoltSw", x0 + 178.0, x0 + 194.0, y0 - 0.8, y0 + 1.0, z0 + 10.0, z0 + 18.0, color=th.COL_WIRE_RED),
-        *th.cyl_z_cmds(f"{prefix}_VTrim", x1 - 8.0, y0 + 105.0, 5.5, z0 + 3.0, z0 + 13.0, color=th.COL_ASA_ACCENT),
+        # 9-position black barrier terminal block + divider walls + 9 silver screws (zero internal overlap!)
+        *th.box_cmds(f"{prefix}_Barrier", x1 - 14.5, x1 - 1.0, y0 + 10.0, y0 + 96.0, z0 + 3.05, z0 + 15.0, color=COL_TERM_BLACK),
+        # Red 115V/230V side slide switch (flush outside Case) + orange trim pot (recessed inside TermNotch!)
+        *th.box_cmds(f"{prefix}_VoltSw", x0 + 178.0, x0 + 194.0, y0 - 0.85, y0 - 0.05, z0 + 10.0, z0 + 18.0, color=th.COL_WIRE_RED),
+        *th.cyl_z_cmds(f"{prefix}_VTrim", x1 - 8.0, y0 + 99.5, 5.5, z0 + 3.05, z0 + 13.0, color=th.COL_ASA_ACCENT),
+        *th.cyl_z_cmds(f"{prefix}_VTrimCut", x1 - 8.0, y0 + 99.5, 6.2, z0 + 2.8, z1 + 1.0, op="cut", target=f"{prefix}_Case"),
     ]
     for k in range(9):
         sy = y0 + 14.8 + k * 9.5
         cmds.extend(th.cyl_z_cmds(
-            f"{prefix}_Scr{k}", x1 - 7.5, sy, 5.2, z0 + 14.8, z0 + 17.5,
+            f"{prefix}_Scr{k}", x1 - 7.5, sy, 5.2, z0 + 15.05, z0 + 17.5,
             op="new" if k == 0 else "join",
             target=None if k == 0 else f"{prefix}_Scr0",
             color=COL_CHROME if k == 0 else None,
@@ -647,25 +764,37 @@ def _meanwell_psu_cmds(prefix: str, x0: float, y0: float, z0: float, body_col: L
 
 
 def build_ref_central_elec_deck_v5() -> Path:
-    """00_ref_central_elec_deck.sc — 284x284 Drop-Down Central Electronics Deck (Z = -82..-49 mm):
-      - Mean Well LRS-600-24 + LRS-350-48 (full detailed chassis, 60 mm fan grilles, 9-pos barrier strips)
-      - Raspberry Pi 4B (85x56 mm green PCB, RJ45, 4x USB, 40-pin GPIO, SoC, WiFi shield, micro-HDMI/USB-C)
-      - 40A AC Bed SSR on 9-fin anodized heatsink w/ 4x recessed terminals & red trigger LED
-      - ADS1220 24-bit SPI load-cell ADC + 5V 3A Buck converter w/ copper toroid & electrolytic caps
+    """00_ref_central_elec_deck.sc — Rev 6.0 Simplified 5-Block Central Electronics Deck (`Z = -114 .. -36 mm`!):
+      1. Mean Well LRS-600-24 (215x115x30 mm, 24V 600W) — South bay (`Y = -128..-13`, unobstructed 60 mm fan & barrier strip!)
+      2. Mean Well LRS-350-48 (215x115x30 mm, 48V 350W) — North bay (`Y = +13..+128`, unobstructed 60 mm fan & barrier strip!)
+      3. RPi 4B + Custom 145x85 mm Central Spine HAT Stack (`Z = -74..-36` raised bridge, `+7 mm` above PSUs, `+7.5 mm` below Bed Spider!)
+         - Replaces 8 loose parts: onboard ATO fuses (4x7.5A + 4x15A + F5 + F6), 2x XT60 IN, 4x 6P Mini-Fit Jr., 2x 2P Mini-Fit Jr.,
+           4x 4P Micro-Fit 3.0 (CAN+PRB), 3x 4P Micro-Fit 3.0 (Load Cells), 2P Micro-Fit (E-Stop), onboard 5.1V Buck & ADS1220!
+      4. SSR-40DA + 9-Fin Heatsink (South-East `X=88..133, Y=-128..-66` -> `>= 110 mm` EMI separation from Spine HAT ADS1220!)
+      5. AC Mains Entry Group: Touch-Safe WAGO 221-415 Cover (`75x50x25`) + PE M5 Earth Star Bar (`70x22x20`)!
     """
     out = PARTS_DIR / "00_ref_central_elec_deck.sc"
-    z0 = th.BASE_Z_FLOOR        # -82.0
-    zt = th.BASE_Z_FLOOR + 3.0  # -79.0
+    z0 = c.BASE_Z_FLOOR        # -114.0 (matches deepened SKR 3 EZ Frame Base!)
+    zt = c.BASE_Z_FLOOR + 3.0  # -111.0
     ear_holes = [(-132.0, -153.0), (132.0, -153.0), (132.0, 153.0), (-132.0, 153.0)]
 
-    # Raspberry Pi 4B placed in East-North strip: X=[83..139] (width 56 mm), Y=[46..131] (length 85 mm)
-    px0, py0 = 83.0, 46.0
-    # 40A SSR placed in East-Center strip: X=[88..133] (45 mm), Y=[-26..+36] (62 mm)
-    sx0, sy0 = 88.0, -26.0
+    # Raised Central Spine HAT Stack (`85 x 145 mm` footprint: X=[-28..+57], Y=[-45..+100], Z=-65.5..-31.0!)
+    # Shifted -6 mm West so LRS-600-24 barrier strip (X=+62..+87) is 100% open from above; +2.0 mm gap over 41 mm PSU & +3.5 mm below Bed Spider!
+    hat_x0, hat_x1 = -28.0, 57.0
+    hat_y0, hat_y1 = -45.0, 100.0
+    z_rpi_base = zt + 45.5     # -65.5 (BridgePlate -68.0..-65.5 -> +2.0 mm open airflow gap above true 41 mm LRS-600-24 lid @ -70.0!)
+    z_hat_bot = z_rpi_base + 19.0  # -46.5 (19.0 mm above bridge -> clears RPi4 USB3/RJ45 & HAT top @ -32.0 sits +3.5 mm below Bed Spider!)
+    # RPi 4B sits underneath the North half of Spine HAT (X=[-16..+40], Y=[+10..+95], ports facing +Y!)
+    px0, py0 = -16.0, 10.0
+    # Genuine UL/CE Omron G3NB-210B-1 SSR (58x43x26.5 mm, exact 47.6 mm M4 pitch) bolted DIRECTLY to 3 mm Al tray (Voron standard; ~5 W @ 4.5 A!)
+    sx_c, sy_c = 110.5, -97.0
+    ssr_m4_pts = [(sx_c, sy_c - 23.8), (sx_c, sy_c + 23.8)]   # Exact 47.6 mm Omron G3NB-210B-1 / slotted 48 mm SSR-40DA pitch!
+    # Spine HAT support bridge posts drop straight through central `Y=[-11..+14]` corridor between PSUs!
+    bridge_posts = [(-24.0, -4.0), (53.0, -4.0), (-24.0, +8.0), (53.0, +8.0)]
 
     cmds: List[sc.Cmd] = [
-        sc.new_component("Central_Electronics_Deck_V5", parent="root", activate=True, grounded=True),
-        # Rounded SendCutSend aluminum drop-down base tray + 4x M4 retaining tabs
+        sc.new_component("Central_Electronics_Deck_V6", parent="root", activate=True, grounded=True),
+        # 1. Rounded SendCutSend aluminum drop-down base tray + 4x M4 retaining tabs (`Z = -114..-111`)
         *th.poly_z_cmds("ElecTray_BasePlate", [(-142, -142), (142, -142), (142, 142), (-142, 142)], z0, zt, radii=4.0, color=th.COL_ASA_MID),
         *th.poly_z_cmds("ElecTray_TabSW", [(-140, -160), (-124, -160), (-124, -138), (-140, -138)], z0 - 3.0, z0 - 0.1, radii=2.0, color=th.COL_ALUM_SCS),
         *th.poly_z_cmds("ElecTray_TabSE", [(124, -160), (140, -160), (140, -138), (124, -138)], z0 - 3.0, z0 - 0.1, radii=2.0, op="join", target="ElecTray_TabSW"),
@@ -673,60 +802,74 @@ def build_ref_central_elec_deck_v5() -> Path:
         *th.poly_z_cmds("ElecTray_TabNW", [(-140, 138), (-124, 138), (-124, 160), (-140, 160)], z0 - 3.0, z0 - 0.1, radii=2.0, op="join", target="ElecTray_TabSW"),
         *th.multi_hole_z_cmds("ElecTray_TabM4", ear_holes, 4.4, z0 - 4.0, z0 + 1.0, target="ElecTray_TabSW"),
 
-        # --- Mean Well LRS-600-24 (South) & LRS-350-48 (North, +18 mm cooling corridor!) ---
-        *_meanwell_psu_cmds("PSU24", -138.0, -126.0, zt, th.COL_PSU_ALUM),
-        *_meanwell_psu_cmds("PSU48", -138.0, 7.0, zt, [158, 174, 192]),
+        # 2. True Datasheet Mean Well LRS-600-24 (Case 292: 225x124x41 mm, 160x50 M4) & LRS-350-48 (Case 207A: 215x115x30 mm, 150x50 M4)!
+        *_meanwell_psu_cmds("PSU24", -138.0, -135.0, zt, th.COL_PSU_ALUM, length=225.0, width=124.0, height=41.0),
+        *_meanwell_psu_cmds("PSU48", -133.0,   14.0, zt, [158, 174, 192], length=215.0, width=115.0, height=30.0),
+        *th.multi_hole_z_cmds("ElecTray_PSU24M4", [(-105.0, -98.0), (55.0, -98.0), (55.0, -48.0), (-105.0, -48.0)], 4.4, z0 - 0.5, zt + 0.5, target="ElecTray_BasePlate"),
+        *th.multi_hole_z_cmds("PSU24_BotM4",      [(-105.0, -98.0), (55.0, -98.0), (55.0, -48.0), (-105.0, -48.0)], 3.4, zt - 0.5, zt + 3.2, target="PSU24_Case"),
+        *th.multi_hole_z_cmds("ElecTray_PSU48M4", [(-100.0,  46.5), (50.0,  46.5), (50.0,  96.5), (-100.0,  96.5)], 4.4, z0 - 0.5, zt + 0.5, target="ElecTray_BasePlate"),
+        *th.multi_hole_z_cmds("PSU48_BotM4",      [(-100.0,  46.5), (50.0,  46.5), (50.0,  96.5), (-100.0,  96.5)], 3.4, zt - 0.5, zt + 3.2, target="PSU48_Case"),
+        *th.multi_hole_z_cmds("ElecTray_SSRM4",   ssr_m4_pts, 4.4, z0 - 0.5, zt + 0.5, target="ElecTray_BasePlate"),
 
-        # --- Raspberry Pi 4 Model B (Official 56x85 mm layout: ports along +Y edge!) ---
-        *th.poly_z_cmds("RPi4_PCB", [(px0, py0), (px0 + 56, py0), (px0 + 56, py0 + 85), (px0, py0 + 85)], zt + 2.0, zt + 3.6, radii=3.0, color=th.COL_PCB_GREEN),
-        *th.multi_hole_z_cmds("RPi4_M25", [(px0 + 3.5, py0 + 3.5), (px0 + 52.5, py0 + 3.5), (px0 + 52.5, py0 + 61.5), (px0 + 3.5, py0 + 61.5)], 2.75, zt + 1.5, zt + 4.2, target="RPi4_PCB"),
-        # Brushed steel RJ45 Ethernet + Dual USB 3.0 + Dual USB 2.0 stacks
-        *th.box_cmds("RPi4_RJ45", px0 + 38.0, px0 + 54.0, py0 + 65.0, py0 + 86.5, zt + 3.6, zt + 17.2, color=COL_CHROME),
-        *th.box_cmds("RPi4_USB3", px0 + 20.5, px0 + 35.0, py0 + 68.0, py0 + 86.5, zt + 3.6, zt + 18.8, color=COL_CHROME),
-        *th.box_cmds("RPi4_USB3_Blue", px0 + 22.0, px0 + 33.5, py0 + 85.5, py0 + 86.8, zt + 6.0, zt + 16.0, color=COL_BLUE_USB),
-        *th.box_cmds("RPi4_USB2", px0 + 2.5, px0 + 17.0, py0 + 68.0, py0 + 86.5, zt + 3.6, zt + 18.8, color=COL_CHROME),
-        # 40-pin 2x20 GPIO header along -X edge
-        *th.box_cmds("RPi4_GPIO_Base", px0 + 1.0, px0 + 6.2, py0 + 7.0, py0 + 58.0, zt + 3.6, zt + 6.2, color=th.COL_MOTOR_BODY),
-        *th.box_cmds("RPi4_GPIO_Pins", px0 + 1.8, px0 + 5.4, py0 + 8.0, py0 + 57.0, zt + 6.2, zt + 12.2, color=COL_BRASS),
-        # Broadcom silver metallic SoC, LPDDR4 RAM, WiFi metallic RF shield can, USB-C + 2x micro-HDMI
-        *th.box_cmds("RPi4_SoC", px0 + 18.0, px0 + 33.0, py0 + 22.0, py0 + 37.0, zt + 3.6, zt + 5.6, color=COL_CHROME),
-        *th.box_cmds("RPi4_RAM", px0 + 19.0, px0 + 32.0, py0 + 40.0, py0 + 50.0, zt + 3.6, zt + 5.0, color=[22, 24, 28]),
-        *th.box_cmds("RPi4_WiFiCan", px0 + 40.0, px0 + 52.0, py0 + 6.0, py0 + 18.0, zt + 3.6, zt + 6.2, color=COL_CHROME),
-        *th.box_cmds("RPi4_USBC", px0 + 51.0, px0 + 57.2, py0 + 6.5, py0 + 15.5, zt + 3.6, zt + 6.8, color=COL_CHROME),
-        *th.box_cmds("RPi4_HDMI1", px0 + 51.0, px0 + 57.0, py0 + 22.0, py0 + 29.0, zt + 3.6, zt + 6.6, color=COL_CHROME),
-        *th.box_cmds("RPi4_HDMI2", px0 + 51.0, px0 + 57.0, py0 + 35.0, py0 + 42.0, zt + 3.6, zt + 6.6, color=COL_CHROME),
+        # 3. RAISED RPi 4B + CENTRAL SPINE HAT SUB-DECK (`X=-22..63, Y=-45..100, Z=-74..-36` -> ZERO fan/terminal obstruction!)
+        *th.poly_z_cmds("Spine_BridgePlate", [(hat_x0, hat_y0), (hat_x1, hat_y0), (hat_x1, hat_y1), (hat_x0, hat_y1)], z_rpi_base - 2.5, z_rpi_base, radii=4.0, color=th.COL_ALUM_SCS),
+        *[cmd for idx, (bx, by) in enumerate(bridge_posts) for cmd in (
+            *th.cyl_z_cmds(f"Spine_Post_{idx}", bx, by, 7.0, zt + 0.02, z_rpi_base - 2.52, color=COL_BRASS),
+        )],
+        *[cmd for idx, (cx_, cy_) in enumerate([(hat_x0 + 5.0, hat_y0 + 5.0), (hat_x1 - 5.0, hat_y0 + 5.0), (hat_x1 - 5.0, hat_y1 - 5.0), (hat_x0 + 5.0, hat_y1 - 5.0)]) for cmd in (
+            *th.cyl_z_cmds(f"Spine_HATStand_{idx}", cx_, cy_, 5.5, z_rpi_base + 0.02, z_hat_bot - 0.02, color=COL_BRASS),
+        )],
 
-        # --- 40A AC Bed SSR on 9-Fin Black Anodized Extruded Heatsink ---
-        *th.box_cmds("SSR_Heatsink", sx0, sx0 + 45.0, sy0, sy0 + 62.0, zt, zt + 3.2, color=COL_SSR_FIN),
-        *th.box_cmds("SSR_Body", sx0 + 1.0, sx0 + 44.0, sy0 + 3.0, sy0 + 59.0, zt + 11.5, zt + 26.0, color=COL_SSR_WHITE),
-        *th.box_cmds("SSR_TermRecessS", sx0 + 4.0, sx0 + 41.0, sy0 + 3.0, sy0 + 16.0, zt + 21.0, zt + 26.5, op="cut", target="SSR_Body"),
-        *th.box_cmds("SSR_TermRecessN", sx0 + 4.0, sx0 + 41.0, sy0 + 46.0, sy0 + 59.0, zt + 21.0, zt + 26.5, op="cut", target="SSR_Body"),
-        *th.cyl_z_cmds("SSR_LED", sx0 + 22.5, sy0 + 31.0, 3.6, zt + 25.5, zt + 26.6, color=th.COL_WIRE_RED),
-        *th.cyl_z_cmds("SSR_Scr1", sx0 + 12.0, sy0 + 9.5, 6.2, zt + 20.5, zt + 24.5, color=COL_CHROME),
-        *th.cyl_z_cmds("SSR_Scr2", sx0 + 33.0, sy0 + 9.5, 6.2, zt + 20.5, zt + 24.5, op="join", target="SSR_Scr1"),
-        *th.cyl_z_cmds("SSR_Scr3", sx0 + 12.0, sy0 + 52.5, 6.2, zt + 20.5, zt + 24.5, op="join", target="SSR_Scr1"),
-        *th.cyl_z_cmds("SSR_Scr4", sx0 + 33.0, sy0 + 52.5, 6.2, zt + 20.5, zt + 24.5, op="join", target="SSR_Scr1"),
+        # 3A. Raspberry Pi 4 Model B underneath Spine HAT (X=-10..+46, Y=+10..+95, Z=-72..-54)
+        *th.poly_z_cmds("RPi4_PCB", [(px0, py0), (px0 + 56, py0), (px0 + 56, py0 + 85), (px0, py0 + 85)], z_rpi_base + 2.0, z_rpi_base + 3.6, radii=3.0, color=th.COL_PCB_GREEN),
+        *th.box_cmds("RPi4_RJ45", px0 + 38.0, px0 + 54.0, py0 + 65.0, py0 + 86.5, z_rpi_base + 3.6, z_rpi_base + 17.2, color=COL_CHROME),
+        *th.box_cmds("RPi4_USB3", px0 + 20.5, px0 + 35.0, py0 + 68.0, py0 + 86.5, z_rpi_base + 3.6, z_rpi_base + 18.8, color=COL_CHROME),
+        *th.box_cmds("RPi4_USB3_Blue", px0 + 22.0, px0 + 33.5, py0 + 86.52, py0 + 87.2, z_rpi_base + 6.0, z_rpi_base + 16.0, color=COL_BLUE_USB),
+        *th.box_cmds("RPi4_USB2", px0 + 2.5, px0 + 17.0, py0 + 68.0, py0 + 86.5, z_rpi_base + 3.6, z_rpi_base + 18.8, color=COL_CHROME),
+        *th.box_cmds("RPi4_GPIO_Base", px0 + 1.0, px0 + 6.2, py0 + 7.0, py0 + 58.0, z_rpi_base + 3.6, z_hat_bot - 0.05, color=th.COL_MOTOR_BODY),
+        *th.box_cmds("RPi4_SoC", px0 + 18.0, px0 + 33.0, py0 + 22.0, py0 + 37.0, z_rpi_base + 3.6, z_rpi_base + 5.6, color=COL_CHROME),
 
-        # --- ADS1220 24-Bit SPI Load-Cell ADC Breakout (X=96..122, Y=-68..-46) ---
-        *th.poly_z_cmds("ADS1220_PCB", [(96, -68), (122, -68), (122, -46), (96, -46)], zt + 1.0, zt + 2.6, radii=1.2, color=[116, 48, 138]),
-        *th.box_cmds("ADS1220_IC", 106.0, 112.0, -60.0, -54.0, zt + 2.6, zt + 4.0, color=[22, 24, 28]),
-        *th.box_cmds("ADS1220_Term", 97.5, 104.5, -66.0, -48.0, zt + 2.6, zt + 10.2, color=COL_TERM_GREEN),
+        # 3B. Custom 145x85 mm 2-Layer 2 oz Cu Central Spine HAT PCB (`Z = -53..-36`, `+7.5 mm` clear below Bed Spider `-28.5`!)
+        *th.poly_z_cmds("SpineHAT_PCB", [(hat_x0, hat_y0), (hat_x1, hat_y0), (hat_x1, hat_y1), (hat_x0, hat_y1)], z_hat_bot, z_hat_bot + 1.6, radii=3.0, color=[28, 34, 42]),
+        # 2x Yellow XT60 Power Trunk Inputs along +X edge (48V + 24V directly opposite PSU barrier strips!)
+        *th.box_cmds("Spine_XT60_24V", hat_x1 - 16.0, hat_x1 - 1.0, -34.0, -18.0, z_hat_bot + 1.6, z_hat_bot + 12.6, color=COL_YELLOW_TIE),
+        *th.box_cmds("Spine_XT60_48V", hat_x1 - 16.0, hat_x1 - 1.0, -12.0,   4.0, z_hat_bot + 1.6, z_hat_bot + 12.6, color=COL_YELLOW_TIE),
+        # 10x Onboard ATO Blade Fuses (4x 7.5A brown/orange + 4x 15A blue + F5 10A red + F6 3A violet)
+        *[cmd for k in range(5) for cmd in th.box_cmds(f"Spine_Fuse48_{k}", hat_x0 + 10.0 + k * 12.0, hat_x0 + 18.0 + k * 12.0, -38.0, -19.0, z_hat_bot + 1.6, z_hat_bot + 14.5, color=th.COL_ASA_ACCENT if k < 4 else th.COL_WIRE_RED)],
+        *[cmd for k in range(5) for cmd in th.box_cmds(f"Spine_Fuse24_{k}", hat_x0 + 10.0 + k * 12.0, hat_x0 + 18.0 + k * 12.0, -12.0,   7.0, z_hat_bot + 1.6, z_hat_bot + 14.5, color=COL_BLUE_USB if k < 4 else [136, 62, 168])],
+        # 4x 6P Molex Mini-Fit Jr. (Q1-Q4 Dual-Rail Power) + 2x 2P Mini-Fit Jr. (CPAP) along -X edge!
+        *[cmd for k in range(4) for cmd in th.box_cmds(f"Spine_MiniFit6P_{k}", hat_x0 + 2.0, hat_x0 + 12.0, 14.0 + k * 18.0, 28.0 + k * 18.0, z_hat_bot + 1.6, z_hat_bot + 14.4, color=th.COL_CERAMIC)],
+        *th.box_cmds("Spine_MiniFit2P_CPAP", hat_x0 + 16.0, hat_x0 + 36.0, 16.0, 26.0, z_hat_bot + 1.6, z_hat_bot + 14.4, color=th.COL_CERAMIC),
+        # 4x 4P Micro-Fit 3.0 (CAN+PRB) + 3x 4P Micro-Fit 3.0 (Load Cells) + 2P Micro-Fit (ESTOP2 on NW low-voltage edge!) + ADS1220 & 5.1V Buck!
+        *[cmd for k in range(4) for cmd in th.box_cmds(f"Spine_MicroFitCAN_{k}", hat_x1 - 14.0, hat_x1 - 2.0, 14.0 + k * 13.0, 23.0 + k * 13.0, z_hat_bot + 1.6, z_hat_bot + 11.5, color=COL_TERM_BLACK)],
+        *[cmd for k in range(3) for cmd in th.box_cmds(f"Spine_MicroFitLC_{k}",  hat_x0 + 16.0 + k * 14.0, hat_x0 + 26.0 + k * 14.0, hat_y1 - 12.0, hat_y1 - 2.0, z_hat_bot + 1.6, z_hat_bot + 11.5, color=COL_TERM_BLACK)],
+        *th.box_cmds("Spine_MicroFit2P_ESTOP", hat_x0 + 2.0, hat_x0 + 12.0, hat_y1 - 12.0, hat_y1 - 4.0, z_hat_bot + 1.6, z_hat_bot + 11.5, color=COL_TERM_BLACK),
+        *th.box_cmds("Spine_ADS1220_IC", hat_x0 + 28.0, hat_x0 + 38.0, hat_y1 - 28.0, hat_y1 - 18.0, z_hat_bot + 1.6, z_hat_bot + 4.0, color=[116, 48, 138]),
+        *th.cyl_z_cmds("Spine_Buck5V_Ind", hat_x0 + 32.0, 50.0, 12.0, z_hat_bot + 1.6, z_hat_bot + 10.6, color=th.COL_COPPER),
 
-        # --- 24V -> 5V 3A Buck Converter w/ Copper Toroid Inductor & Electrolytic Caps (X=92..135, Y=-112..-91) ---
-        *th.poly_z_cmds("Buck5V_PCB", [(92, -112), (135, -112), (135, -91), (92, -91)], zt + 1.0, zt + 2.6, radii=1.5, color=COL_TERM_BLUE),
-        *th.cyl_z_cmds("Buck5V_Toroid", 113.5, -101.5, 13.0, zt + 2.6, zt + 11.8, color=th.COL_COPPER),
-        *th.cyl_z_cmds("Buck5V_ToroidID", 113.5, -101.5, 5.5, zt + 2.0, zt + 12.2, op="cut", target="Buck5V_Toroid"),
-        *th.cyl_z_cmds("Buck5V_Cap1", 100.0, -101.5, 8.2, zt + 2.6, zt + 13.2, color=th.COL_MOTOR_BODY),
-        *th.cyl_z_cmds("Buck5V_Cap2", 127.0, -101.5, 8.2, zt + 2.6, zt + 13.2, op="join", target="Buck5V_Cap1"),
-        *th.box_cmds("Buck5V_Pot", 119.0, 128.0, -96.0, -91.5, zt + 2.6, zt + 12.0, color=COL_BLUE_USB),
+        # 4. Genuine UL/CE Omron G3NB-210B-1 SSR (58x43x26.5 mm baseplate, 38 mm body between flanges, 47.6 mm M4 pitch -> +0.76 mm clear for M4 DIN 934 nut!)
+        *th.poly_z_cmds("SSR_BasePlate", [(sx_c - 21.5, sy_c - 29.0), (sx_c + 21.5, sy_c - 29.0), (sx_c + 21.5, sy_c + 29.0), (sx_c - 21.5, sy_c + 29.0)], zt + 0.02, zt + 3.0, radii=2.5, color=COL_CHROME),
+        *th.multi_hole_z_cmds("SSR_BotM4", ssr_m4_pts, 4.5, zt - 0.5, zt + 3.5, target="SSR_BasePlate"),
+        *th.box_cmds("SSR_Body", sx_c - 21.0, sx_c + 21.0, sy_c - 19.0, sy_c + 19.0, zt + 3.02, zt + 26.5, color=COL_SSR_WHITE),
+        *th.box_cmds("SSR_TermRecessS", sx_c - 18.0, sx_c + 18.0, sy_c - 19.0, sy_c - 9.0, zt + 20.5, zt + 27.0, op="cut", target="SSR_Body"),
+        *th.box_cmds("SSR_TermRecessN", sx_c - 18.0, sx_c + 18.0, sy_c + 9.0,  sy_c + 19.0, zt + 20.5, zt + 27.0, op="cut", target="SSR_Body"),
+        *th.cyl_z_cmds("SSR_LED", sx_c, sy_c, 3.6, zt + 26.55, zt + 27.4, color=th.COL_WIRE_RED),
+        *th.cyl_z_cmds("SSR_Scr1", sx_c - 10.5, sy_c - 15.0, 5.8, zt + 20.55, zt + 24.0, color=COL_CHROME),
+        *th.cyl_z_cmds("SSR_Scr2", sx_c + 10.5, sy_c - 15.0, 5.8, zt + 20.55, zt + 24.0, op="join", target="SSR_Scr1"),
+        *th.cyl_z_cmds("SSR_Scr3", sx_c - 10.5, sy_c + 15.0, 5.8, zt + 20.55, zt + 24.0, op="join", target="SSR_Scr1"),
+        *th.cyl_z_cmds("SSR_Scr4", sx_c + 10.5, sy_c + 15.0, 5.8, zt + 20.55, zt + 24.0, op="join", target="SSR_Scr1"),
+
+        # 5. AC Mains Entry Group: Touch-Safe WAGO 221-415 Cover (`50x75x25 mm`) + PE M5 Earth Star Bar (`22x70x20 mm`)!
+        *th.poly_z_cmds("AC_WAGO221_Cover", [(88.0, -52.0), (138.0, -52.0), (138.0, 23.0), (88.0, 23.0)], zt, zt + 25.0, radii=3.0, color=[218, 92, 24]),
+        *th.box_cmds("AC_WAGO_Lever1", 96.0, 130.0, -38.0, -18.0, zt + 25.02, zt + 27.5, color=th.COL_ASA_ACCENT),
+        *th.box_cmds("AC_WAGO_Lever2", 96.0, 130.0,  -8.0,  12.0, zt + 25.02, zt + 27.5, color=th.COL_ASA_ACCENT),
+        *th.poly_z_cmds("PE_Earth_StarBar", [(106.0, 35.0), (128.0, 35.0), (128.0, 105.0), (106.0, 105.0)], zt, zt + 8.0, radii=2.0, color=[36, 136, 62]),
+        *th.box_cmds("PE_Brass_Bus", 110.0, 124.0, 40.0, 100.0, zt + 8.02, zt + 16.0, color=COL_BRASS),
+        *[cmd for k in range(5) for cmd in th.cyl_z_cmds(f"PE_M5_Stud_{k}", 117.0, 46.0 + k * 12.0, 5.0, zt + 16.02, zt + 20.0, color=COL_CHROME)],
     ]
-    # Add 7 extruded fins on the 40A SSR heatsink (Z = zt+3..zt+11.5)
-    for fi in range(7):
-        fx = sx0 + 1.2 + fi * 6.9
-        cmds.extend(th.box_cmds(f"SSR_Fin{fi}", fx, fx + 2.2, sy0, sy0 + 62.0, zt + 3.0, zt + 11.5, op="join", target="SSR_Heatsink"))
-
     sc.run_script(cmds, save_file=out, force_overwrite=True)
     return out
+
 
 
 # ==============================================================================
@@ -739,7 +882,7 @@ def build_ref_bed_stack_v5() -> Path:
       - Authentic Bambu Lab 257x257 Textured PEI sheet (Z=19.0..20.0) w/ front grab tab & rear nozzle-wiper ears
       - Black magnetic sheet base (Z=18.5..19.0) + orange Keenovo 235x235 silicone AC heater mat (Z=10.15..12.15)
       - 3x Machined Aluminum Binocular Strain-Gauge Load Cells (55x12.7x12.7 mm, twin strain bridge holes + white potting!)
-      - Contoured SendCutSend 0.190" (4.826 mm) 6061-T6 Bed Spider (Z = -28.5..-23.674)
+      - Contoured SendCutSend 0.187" (4.750 mm) 5052-H32 Bed Spider (Z = -28.5..-23.750)
     """
     out = PARTS_DIR / "00_ref_bed_stack.sc"
     mic6_step = IMPORTS_DIR / "MIC6_Bed_250.step"
@@ -757,18 +900,20 @@ def build_ref_bed_stack_v5() -> Path:
 
     cmds: List[sc.Cmd] = [
         sc.new_component("Ref_Bed_Stack_V5", parent="root", activate=True, grounded=True),
-        # REAL Voron MIC-6 254x254x6.35 mm STEP centered at (0,0), Z=12.15..18.50!
+        # REAL Voron MIC-6 254x254x6.35 mm STEP centered at (0,0), Z=12.15..18.50! + 3x blind M5 mounting bores from below (`MAJ-05`!)
         sc.insert_step(mic6_step, name="MIC6_Official_STEP", flatten=True, matrix=sc.translation_matrix(-127.0, -127.0, 12.15)),
         sc.assign_appearance(color=th.COL_ALUM_SCS, bodies=["MIC6_Bed_250 v2"]),
+        *th.multi_hole_z_cmds("MIC6_LoadCellM5", [(lx + 20.0, ly) for (lx, ly) in lc_centers], 4.4, 12.0, 17.2, target="MIC6_Bed_250 v2"),
         # Black magnetic base layer (Z=18.5..19.0) + Bambu Gold Textured PEI Sheet (Z=19.0..20.0)
         *th.poly_z_cmds("Bed_MagBase", [(-128, -128), (128, -128), (128, 128), (-128, 128)], 18.5, 19.0, radii=2.0, color=th.COL_MOTOR_BODY),
         *th.poly_z_cmds("Bed_Bambu_PEI", pei_pts, 19.0, 20.0, radii=2.0, color=th.COL_PEI_GOLD),
-        # Orange Keenovo 235x235x2.0 mm Silicone AC Heater Mat beneath MIC-6
-        *th.poly_z_cmds("Bed_AC_HeaterMat", [(-117.5, -117.5), (117.5, -117.5), (117.5, 117.5), (-117.5, 117.5)], 10.15, 12.15, radii=6.0, color=COL_HEATER_ORANGE),
+        # Orange Keenovo 235x235x2.0 mm Silicone AC Heater Mat beneath MIC-6 (w/ 3x Ø14 thermal-standoff cutouts!)
+        *th.poly_z_cmds("Bed_AC_HeaterMat", [(-117.5, -117.5), (117.5, -117.5), (117.5, 117.5), (-117.5, 117.5)], 10.15, 12.10, radii=6.0, color=COL_HEATER_ORANGE),
+        *th.multi_hole_z_cmds("Bed_Heater_LCCuts", [(lx + 20.0, ly) for (lx, ly) in lc_centers], 14.0, 9.5, 12.5, target="Bed_AC_HeaterMat"),
     ]
     # 3x Binocular aluminum strain-gauge load cells + M5 thermal isolation standoffs
     for idx, (lx, ly) in enumerate(lc_centers):
-        lc_z0, lc_z1 = z_sp1 + 3.0, z_sp1 + 15.7   # 12.7 mm tall aluminum beam
+        lc_z0, lc_z1 = z_sp1 + 5.0, z_sp1 + 17.7   # 5.0 mm bottom SS spacer + 12.7 mm TAL220B + 18.0 mm top thermal standoff = exact 12.15 mm MIC-6 seat -> REAL M5x35 BHCS (+1.00 mm blind tap clearance!)
         cmds.extend([
             *th.box_cmds(f"LoadCell_{idx}", lx - 27.5, lx + 27.5, ly - 6.35, ly + 6.35, lc_z0, lc_z1, color=COL_LOADCELL_AL),
             # Twin machined binocular strain-gauge holes through Y!
@@ -777,17 +922,70 @@ def build_ref_bed_stack_v5() -> Path:
             *th.box_cmds(f"LC_{idx}_Slot", lx - 7.5, lx + 7.5, ly - 7.5, ly + 7.5, 0.5 * (lc_z0 + lc_z1) - 1.4, 0.5 * (lc_z0 + lc_z1) + 1.4, op="cut", target=f"LoadCell_{idx}"),
             # White silicone strain-gauge potting strip on top
             *th.box_cmds(f"LC_{idx}_Pot", lx - 12.0, lx + 12.0, ly - 4.0, ly + 4.0, lc_z1, lc_z1 + 1.2, color=COL_POTTING_WHITE),
-            # Bottom mounting spacer (spider -> left end of load cell) & Top thermal standoff (right end -> MIC-6!)
+            # Bottom 5.0 mm spacer (spider -> left end of load cell) & Top 18.0 mm thermal standoff (right end -> MIC-6!)
             *th.cyl_z_cmds(f"LC_{idx}_BotSpc", lx - 20.0, ly, 11.0, z_sp1 + 0.05, lc_z0, color=th.COL_STEEL_RAIL),
-            *th.cyl_z_cmds(f"LC_{idx}_TopSpc", lx + 20.0, ly, 11.0, lc_z1, 12.10, color=th.COL_CERAMIC),
+            *th.cyl_z_cmds(f"LC_{idx}_BotSpc_M5", lx - 20.0, ly, 5.4, z_sp1 - 0.5, lc_z0 + 0.5, op="cut", target=f"LC_{idx}_BotSpc"),
+            *th.cyl_z_cmds(f"LC_{idx}_LeftM5", lx - 20.0, ly, 4.4, lc_z0 - 0.5, lc_z1 + 0.5, op="cut", target=f"LoadCell_{idx}"),
+            *th.cyl_z_cmds(f"LC_{idx}_RightM5", lx + 20.0, ly, 5.4, lc_z0 - 0.5, lc_z1 + 0.5, op="cut", target=f"LoadCell_{idx}"),
+            *th.cyl_z_cmds(f"LC_{idx}_TopSpc", lx + 20.0, ly, 11.0, lc_z1 + 0.02, 12.10, color=th.COL_CERAMIC),
+            *th.cyl_z_cmds(f"LC_{idx}_TopSpc_M5", lx + 20.0, ly, 5.4, lc_z1 - 0.5, 12.50, op="cut", target=f"LC_{idx}_TopSpc"),
         ])
     sc.run_script(cmds, save_file=out, force_overwrite=True)
     return out
 
 
+
+
+def build_ref_benchy_midprint_v5() -> Path:
+    """00_ref_benchy_midprint.sc — Layer-1 3DBenchy hull footprint sitting cleanly atop Bambu PEI (`Z=20.02..20.22`, 0 clash!)."""
+    out = PARTS_DIR / "00_ref_benchy_midprint.sc"
+    hull_pts = [
+        (-30.0, -13.0), (14.0, -15.5), (29.8, 0.0), (14.0, 15.5), (-30.0, 13.0),
+    ]
+    cmds: List[sc.Cmd] = [
+        sc.new_component("Ref_Benchy_Layer1_V52", parent="root", activate=True, grounded=True),
+        *th.poly_z_cmds("Benchy_MidHull", hull_pts, 20.02, 20.12, radii=4.0, color=th.COL_ASA_ACCENT),
+    ]
+    sc.run_script(cmds, save_file=out, force_overwrite=True)
+    return out
+
 # ==============================================================================
 # 9. BUILD ALL & RENDER ULTRA-RES COTS REFERENCE GALLERY PLATE!
 # ==============================================================================
+
+def build_ref_skirt_panel_hw_v76() -> Path:
+    """00_ref_skirt_panel_hw.sc — Rev 7.6 R3 Panel-Mount Electrical Skirt COTS Hardware (World Coordinates!):
+      1. IEC C14 10A Switched/Fused Mains Inlet on Q1 East-North skirt (`X=235..271.5, Y=206.0, Z=-64.0`, 34 mm rear depth w/ insulated spades!)
+      2. 22 mm Mushroom E-Stop (2x NC contact blocks, 55 mm rear depth!) on Q4 South-East front skirt (`X=212.0, Y=-297..-211, Z=-60.0`)
+      3. Panel-Mount USB-A Bulkhead (`Ø24` D-type flange + 35 mm rear cable boot!) on Q4 South-East front skirt (`X=166.0, Y=-271.5..-231, Z=-60.0`)
+    """
+    out = PARTS_DIR / "00_ref_skirt_panel_hw.sc"
+    x_pl = c.FRAME_OUT + 3.25  # 269.25 (outer face of 3.2 mm ASA skirt plate)
+    yc_i, zc_i = 206.0, -60.0
+    xc_e, zc_e = 212.0, -60.0
+    xc_u, zc_u = 166.0, -60.0
+    cmds: List[sc.Cmd] = [
+        sc.new_component("Ref_Skirt_Panel_HW_V76", parent="root", activate=True, grounded=True),
+        # 1. IEC C14 10A Switched/Fused Inlet (Q1 East-North, vertical 27.5x47.5 + 40 mm M3 ears, strictly East AC corridor — 1 joined body!)
+        *th.poly_x_cmds("Ref_IEC_C14", [(yc_i - 24.5, zc_i - 25.0), (yc_i + 24.5, zc_i - 25.0), (yc_i + 24.5, zc_i + 25.0), (yc_i - 24.5, zc_i + 25.0)], x_pl + 0.05, x_pl + 2.4, radii=1.5, color=COL_TERM_BLACK),
+        *th.box_cmds("IEC_C14_RockerSw", x_pl + 2.35, x_pl + 5.2, yc_i - 9.0, yc_i + 9.0, zc_i + 8.0, zc_i + 21.0, op="join", target="Ref_IEC_C14"),
+        *th.poly_x_cmds("IEC_C14_RearBody", [(yc_i - 13.2, zc_i - 23.2), (yc_i + 13.2, zc_i - 23.2), (yc_i + 13.2, zc_i + 23.2), (yc_i - 13.2, zc_i + 23.2)], 236.0, x_pl + 0.15, radii=2.0, op="join", target="Ref_IEC_C14"),
+        *th.multi_hole_x_cmds("IEC_C14_EarM3", x_pl - 0.5, x_pl + 3.0, [(yc_i - 20.0, zc_i), (yc_i + 20.0, zc_i)], c.M3_CLEAR, target="Ref_IEC_C14"),
+        # 2. 22 mm Mushroom E-Stop (2x NC) on Q4 Front-Right South Skirt (Y=-297..-211, 55 mm rear clearance — 1 joined body!)
+        *th.cyl_y_cmds("Ref_EStop_22mm", xc_e, zc_e, -(x_pl + 27.5), -(x_pl + 12.8), 40.0, color=th.COL_WIRE_RED),
+        *th.cyl_y_cmds("EStop_Stem", xc_e, zc_e, -(x_pl + 13.2), -(x_pl + 2.4), 20.0, op="join", target="Ref_EStop_22mm"),
+        *th.cyl_y_cmds("EStop_YellowCollar", xc_e, zc_e, -(x_pl + 2.6), -(x_pl + 0.05), 44.0, op="join", target="Ref_EStop_22mm"),
+        *th.cyl_y_cmds("EStop_MountBushing", xc_e, zc_e, -(x_pl + 0.2), -251.8, 21.8, op="join", target="Ref_EStop_22mm"),
+        *th.box_cmds("EStop_NC_Blocks", xc_e - 14.5, xc_e + 14.5, -252.2, -212.0, zc_e - 18.0, zc_e + 18.0, op="join", target="Ref_EStop_22mm"),
+        # 3. Front Panel-Mount USB-A 3.0 Bulkhead (`H-CALIB-USB`, 29 mm M3 ear pitch, 16.6x9.6 mm overmolded rear boot!) on Q4 Front-Right South Skirt (1 joined body!)
+        *th.poly_y_cmds("Ref_USBA_Bulkhead", [(xc_u - 18.0, zc_u - 8.5), (xc_u + 18.0, zc_u - 8.5), (xc_u + 18.0, zc_u + 8.5), (xc_u - 18.0, zc_u + 8.5)], -(x_pl + 2.6), -(x_pl + 0.05), radii=2.0, color=COL_TERM_BLACK),
+        *th.box_cmds("USBA_Bulk_PortChrome", xc_u - 7.0, xc_u + 7.0, -(x_pl + 2.9), -(x_pl + 2.5), zc_u - 3.5, zc_u + 3.5, op="join", target="Ref_USBA_Bulkhead"),
+        *th.poly_y_cmds("USBA_Bulk_RearBoot", [(xc_u - 8.3, zc_u - 4.8), (xc_u + 8.3, zc_u - 4.8), (xc_u + 8.3, zc_u + 4.8), (xc_u - 8.3, zc_u + 4.8)], -(x_pl + 0.2), -232.0, radii=1.5, op="join", target="Ref_USBA_Bulkhead"),
+        *th.multi_hole_y_cmds("USBA_Bulk_EarM3", -(x_pl + 3.2), -(x_pl - 0.5), [(xc_u - 14.5, zc_u), (xc_u + 14.5, zc_u)], c.M3_CLEAR, target="Ref_USBA_Bulkhead"),
+    ]
+    sc.run_script(cmds, save_file=out, force_overwrite=True)
+    return out
+
 
 def build_all_v5_cots() -> None:
     print("=== Building Rev 5.0 Manufacturer-STEP & Ultra-Faithful COTS Reference Library ===")
@@ -796,18 +994,22 @@ def build_all_v5_cots() -> None:
         ("WS7040 BLDC Driver (Official STEP)", build_ref_ws7040_driver_step),
         ("Omron D2F Switch (Official STEP)", build_ref_omron_d2f_step),
         ("Trianglelab CHC XL + 21mm Volcano Cu", build_ref_chc_xl_v5),
-        ("HIWIN MGN9C Lower Y (185 mm)", lambda: build_ref_hiwin_mgn9(185.0, 47.0, "C", "00_ref_mgn9c_lower_y.sc")),
-        ("HIWIN MGN9C Upper X (185 mm)", lambda: build_ref_hiwin_mgn9(185.0, 47.0, "C", "00_ref_mgn9c_upper_x.sc")),
-        ("HIWIN MGN9H Outer E (180 mm)", lambda: build_ref_hiwin_mgn9(180.0, 38.0, "H", "00_ref_mgn9h_outer_e.sc")),
-        ("HIWIN MGN9H Outer N (180 mm)", lambda: build_ref_hiwin_mgn9(180.0, 38.0, "H", "00_ref_mgn9h_outer_n.sc")),
+        ("HIWIN MGN9C Lower Y (191 mm)", lambda: build_ref_hiwin_mgn9(191.0, 47.0, "C", "00_ref_mgn9c_lower_y.sc")),
+        ("HIWIN MGN9C Upper X (191 mm)", lambda: build_ref_hiwin_mgn9(191.0, 47.0, "C", "00_ref_mgn9c_upper_x.sc")),
+        ("HIWIN MGN9H Outer E (200 mm)", lambda: build_ref_hiwin_mgn9(200.0, 38.0, "H", "00_ref_mgn9h_outer_e.sc")),
+        ("HIWIN MGN9H Outer N (200 mm)", lambda: build_ref_hiwin_mgn9(200.0, 38.0, "H", "00_ref_mgn9h_outer_n.sc")),
         ("HIWIN MGN12H Z Rail (300 mm, Z_nom=44)", lambda: build_ref_hiwin_mgn12_z(44.0, 300.0)),
         ("StepperOnline NEMA-17 + 20T GT2", build_ref_nema17_v5),
         ("StepperOnline NEMA-17 Bare (Z/E)", build_ref_nema17_bare_v5),
+        ("Bondtech BMG 3:1 Geared Bowden Extruder", build_ref_bmg_extruder_v5),
         ("2510 7-Blade Axial Fan", lambda: build_ref_axial_fan_v5(25.0, 10.0, 20.0, "00_ref_fan_2510.sc")),
         ("4010 7-Blade Axial Fan", lambda: build_ref_axial_fan_v5(40.0, 10.0, 32.0, "00_ref_fan_4010.sc")),
-        ("48V Dual-TMC5160 Quadrant MCU", build_ref_mcu_48v_v5),
-        ("Central Dual-PSU + RPi4 + SSR Deck", build_ref_central_elec_deck_v5),
+        ("BIGTREETECH SKR 3 EZ V1.0 (109.7x98)", build_ref_mcu_48v_v5),
+        ("Passive Toolhead Breakout PCB (32x22)", build_ref_toolhead_pcb_v6),
+        ("Arducam 1080p 120deg USB UVC Camera", build_ref_arducam_uvc_v6),
+        ("Central 5-Block Spine HAT + Dual-PSU Deck", build_ref_central_elec_deck_v5),
         ("Stationary MIC-6 STEP + PEI + Load Cells", build_ref_bed_stack_v5),
+        ("Layer-1 3DBenchy Footprint (Z=20.02..20.22)", build_ref_benchy_midprint_v5),
     ]
     for label, fn in builders:
         p = fn()
