@@ -1,8 +1,6 @@
 title: Central spine hat board
 area: Electrical
-kind: page
-layout: full
+kind: board
+board: eda/central_spine_hat/central_spine_hat.kicad_pcb
 tab: boards
 order: 5
-page: board-central-spine-hat.html
-summary: Both sides of the board, and what its check found.

@@ -1080,7 +1080,7 @@
 	(wire (pts (xy 198.1200 92.7100) (xy 198.1200 86.3600)) (stroke (width 0) (type default)) (uuid "c18a4e87-886c-46cb-a57d-d0b52b385743"))
 	(global_label "NTC_PA2" (shape bidirectional) (at 198.1200 86.3600 90) (fields_autoplaced yes) (effects (font (size 1.27 1.27)) (justify left)) (uuid "cbd02a9d-e128-4a2a-80c1-1ccf227da0d8"))
 	(wire (pts (xy 198.1200 100.3300) (xy 198.1200 106.6800)) (stroke (width 0) (type default)) (uuid "94498063-7fa7-4329-a148-dc74964acbde"))
-	(global_label "NTC_GND" (shape bidirectional) (at 198.1200 106.6800 90) (fields_autoplaced yes) (effects (font (size 1.27 1.27)) (justify right)) (uuid "fc9d6c91-dd15-464b-851b-263269577ec9"))
+	(global_label "NTC_GND" (shape bidirectional) (at 198.1200 106.6800 270) (fields_autoplaced yes) (effects (font (size 1.27 1.27)) (justify right)) (uuid "fc9d6c91-dd15-464b-851b-263269577ec9"))
 	(symbol (lib_id "Connector_Generic:Conn_01x02") (at 165.1000 142.2400 0) (unit 1)
 		(exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no)
 		(uuid "c248ee64-147f-413d-a584-13cea15ccd5f")
@@ -1113,7 +1113,7 @@
 		(instances (project "toolhead_breakout" (path "/6587a1ce-6ef2-4462-a6a6-29ebd551b062" (reference "D_FAN") (unit 1))))
 	)
 	(wire (pts (xy 198.1200 146.0500) (xy 198.1200 152.4000)) (stroke (width 0) (type default)) (uuid "49d9775e-90c2-4e5c-ad17-44d827e1f757"))
-	(global_label "FAN_+24V" (shape bidirectional) (at 198.1200 152.4000 90) (fields_autoplaced yes) (effects (font (size 1.27 1.27)) (justify right)) (uuid "80f6dbf1-9875-4a16-b4ce-432b739b8cad"))
+	(global_label "FAN_+24V" (shape bidirectional) (at 198.1200 152.4000 270) (fields_autoplaced yes) (effects (font (size 1.27 1.27)) (justify right)) (uuid "80f6dbf1-9875-4a16-b4ce-432b739b8cad"))
 	(wire (pts (xy 198.1200 138.4300) (xy 198.1200 132.0800)) (stroke (width 0) (type default)) (uuid "fd9d8b41-4ae4-4258-8fe6-60ee612a1561"))
 	(global_label "FAN_PB7-" (shape bidirectional) (at 198.1200 132.0800 90) (fields_autoplaced yes) (effects (font (size 1.27 1.27)) (justify left)) (uuid "9302a40a-c0f3-48eb-9aec-b8d02b06daa7"))
 	(sheet_instances
