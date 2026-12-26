@@ -110,7 +110,8 @@ def build_spool_arm_qd_v73() -> Path:
         (5.70, -14.35), (12.20, -10.60), (12.20, +10.60), (5.70, +14.35),
     ]
     # Vertical backplate (X = 12.10..17.90, flush stop against Dock front face X=12.0!)
-    plate_yz = [(-22.0, -18.0), (22.0, -18.0), (22.0, 26.0), (10.0, 38.0), (-10.0, 38.0), (-22.0, 26.0)]
+    plate_yz = [(-22.0, -21.0), (22.0, -21.0),  # 3 mm lower than Rev 7.6, so the spindle's root fillet lands on the plate all round
+                (22.0, 26.0), (10.0, 38.0), (-10.0, 38.0), (-22.0, 26.0)]
     # Underslung triangular stiffening rib beneath roller hub (stays inside Ø54 mm spool bore: Z >= -22.5!)
     rib_xz = [(17.5, -17.5), (43.5, -14.5), (43.5, -10.5), (17.5, -10.5)]
 
@@ -124,16 +125,20 @@ def build_spool_arm_qd_v73() -> Path:
         *th.cyl_x_cmds("Arm_Spindle_Root", 17.5, 22.5, 0.0, 0.0, 34.0, op="join", target="Spool_Arm_QD"),
         *th.cyl_x_cmds("Arm_Spindle_Shaft", 22.0, 88.0, 0.0, 0.0, 28.0, op="join", target="Spool_Arm_QD"),
         *th.cyl_x_cmds("Arm_Spindle_Lip", 87.5, 92.0, 0.0, 0.0, 36.0, op="join", target="Spool_Arm_QD"),
+        # Spindle root: R2.5 onto the backplate, R1.5 at the shoulder. The whole spool hangs from here.
+        sc.fillet_edges([[17.9, 0.0, 17.0]], 2.5, body="Spool_Arm_QD", tangent_chain=True, corner="rolling", name="Arm_SpindleRootFil"),
+        sc.fillet_edges([[22.5, 0.0, 14.0]], 1.5, body="Spool_Arm_QD", tangent_chain=True, corner="rolling", name="Arm_ShoulderFil"),
+        # Underslung triangular root gusset (strictly inside Ø52 mm spool bore!).
+        # It goes on before the bearing seats are cut. Added after them, it stood 0.6 mm proud inside the inner seat.
+        *th.poly_y_cmds("Arm_RootGusset", rib_xz, -4.0, 4.0, radii=1.0, op="join", target="Spool_Arm_QD"),
         *th.cyl_x_cmds("Arm_M8_Axle", 11.5, 93.0, 0.0, 0.0, 8.4, op="cut", target="Spool_Arm_QD"),
         *th.cyl_x_cmds("Arm_608_SeatIn", 19.5, 27.0, 0.0, 0.0, 22.15, op="cut", target="Spool_Arm_QD"),
         *th.cyl_x_cmds("Arm_608_SeatOut", 80.5, 93.0, 0.0, 0.0, 22.15, op="cut", target="Spool_Arm_QD"),
-        # Underslung triangular root gusset (strictly inside Ø52 mm spool bore!)
-        *th.poly_y_cmds("Arm_RootGusset", rib_xz, -4.0, 4.0, radii=1.0, op="join", target="Spool_Arm_QD"),
         # Reverse-Bowden PC4-M6 guide lug radially clear of 4.5 mm PC side panel (`X_loc=8.3..17.9` -> `X_w=274.35..283.95` = +3.65 mm clear of PC panel!)
         *th.poly_z_cmds("Arm_BowdenLug", [(8.3, -7.0), (17.9, -7.0), (17.9, 7.0), (8.3, 7.0)], 24.5, 35.5, radii=[2.5, 0.0, 0.0, 2.5], op="join", target="Spool_Arm_QD"),
         *th.cyl_z_cmds("Arm_Bowden_M6", 13.1, 0.0, 5.4, 23.5, 36.5, op="cut", target="Spool_Arm_QD"),
         # Crisp 0.45 mm 45° edge chamfers on outer lip & spindle end
-        sc.chamfer_edges([[92.0, 0.0, 18.0], [12.10, 0.0, -18.0]], 0.45, body="Spool_Arm_QD", tangent_chain=True, name="Arm_Ch"),
+        sc.chamfer_edges([[92.0, 0.0, 18.0], [12.10, 0.0, -21.0]], 0.45, body="Spool_Arm_QD", tangent_chain=True, name="Arm_Ch"),
     ]
     sc.run_script(cmds, save_file=out, force_overwrite=True)
     return out
@@ -161,6 +166,7 @@ def build_spool_bench_stand_v73() -> Path:
         sc.new_component("Spool_Bench_Stand_V73", parent="root", activate=True, grounded=True),
         *th.poly_z_cmds("Spool_Bench_Stand", base_xy, 0.0, 8.5, radii=8.0, color=c.COL_ASA_DARK),
         *th.poly_y_cmds("Stand_AFrameSpine", spine_xz, -140.0, 140.0, radii=[0.0, 0.0, 6.0, 3.0, 3.0, 6.0], op="join", target="Spool_Bench_Stand"),
+        sc.fillet_edges([[-47.66, 0.0, 8.5], [47.66, 0.0, 8.5]], 6.0, body="Spool_Bench_Stand", tangent_chain=False, corner="rolling", name="Stand_SpineRootFil"),
         # Central aerospace weight-reduction cutout through the A-frame spine (Y = -66..+66, Z = 24..148)
         *th.poly_x_cmds("Stand_CenterCut", [(-64.0, 26.0), (64.0, 26.0), (64.0, 146.0), (-64.0, 146.0)], -55.0, 55.0, radii=16.0, op="cut", target="Spool_Bench_Stand"),
     ]
