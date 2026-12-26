@@ -42,43 +42,43 @@
     "k_ztruss_3d_N_mm": 46.8,
     "k_composite_N_mm": 114.4,
     "u_tip_15N_mm": 0.1311,
-    "f1_loaded_worst_hz": 118.5,
+    "f1_loaded_worst_hz": 118.6,
     "bc_note": "Single-body Z-truss cantilever fixed at bolt face Y>=181; coupled SCS_Root_Bracket series compliance to be audited in Tier-2 assembly run."
   },
   "monolith_toolhead_pacf": {
     "element_type": "C3D10",
-    "n_elements": 60619,
-    "n_nodes": 114602,
-    "u_max_mm": 0.03337,
-    "vm_p99_MPa": 0.2703,
-    "vm_max_MPa": 3.6582,
-    "safety_factor_p99": 314.465,
-    "safety_factor_z_peel": 614.934,
-    "first_mode_hz": 397.946,
+    "n_elements": 60959,
+    "n_nodes": 115270,
+    "u_max_mm": 0.06727,
+    "vm_p99_MPa": 0.3367,
+    "vm_max_MPa": 4.7699,
+    "safety_factor_p99": 252.45,
+    "safety_factor_z_peel": 527.638,
+    "first_mode_hz": 323.577,
     "modes": [
       {
         "mode": 1,
-        "freq_hz": 397.946
+        "freq_hz": 323.577
       },
       {
         "mode": 2,
-        "freq_hz": 548.764
+        "freq_hz": 448.357
       },
       {
         "mode": 3,
-        "freq_hz": 592.986
+        "freq_hz": 483.824
       },
       {
         "mode": 4,
-        "freq_hz": 610.055
+        "freq_hz": 497.787
       },
       {
         "mode": 5,
-        "freq_hz": 1105.527
+        "freq_hz": 900.256
       },
       {
         "mode": 6,
-        "freq_hz": 1668.072
+        "freq_hz": 1369.143
       }
     ],
     "plot_path": "fea/v51_results/02_monolith_toolhead_pacf/calculix_fea_modal.png",
@@ -86,41 +86,41 @@
   },
   "warren_lgantry_pahtcf": {
     "element_type": "C3D10",
-    "n_elements": 121868,
-    "n_nodes": 217159,
-    "u_max_mm": 0.00353,
-    "vm_p99_MPa": 0.1227,
-    "vm_max_MPa": 2.5817,
-    "safety_factor_p99": 529.747,
-    "safety_factor_z_peel": 991.736,
-    "first_mode_hz": 924.54,
+    "n_elements": 122543,
+    "n_nodes": 218534,
+    "u_max_mm": 0.09379,
+    "vm_p99_MPa": 0.7178,
+    "vm_max_MPa": 3.1113,
+    "safety_factor_p99": 90.554,
+    "safety_factor_z_peel": 167.598,
+    "first_mode_hz": 797.501,
     "modes": [
       {
         "mode": 1,
-        "freq_hz": 924.54
+        "freq_hz": 797.501
       },
       {
         "mode": 2,
-        "freq_hz": 1001.485
+        "freq_hz": 864.56
       },
       {
         "mode": 3,
-        "freq_hz": 1095.904
+        "freq_hz": 946.11
       },
       {
         "mode": 4,
-        "freq_hz": 1204.891
+        "freq_hz": 1041.517
       },
       {
         "mode": 5,
-        "freq_hz": 1304.109
+        "freq_hz": 1120.626
       },
       {
         "mode": 6,
-        "freq_hz": 1311.053
+        "freq_hz": 1128.294
       }
     ],
     "plot_path": "fea/v51_results/03_warren_lgantry_pahtcf/calculix_fea_modal.png",
-    "mass_g": 999.7
+    "mass_g": 999.5
   }
 }

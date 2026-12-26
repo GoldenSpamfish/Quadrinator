@@ -1,131 +1,131 @@
 {
-  "n_nodes": 217159,
-  "n_elements": 121868,
+  "n_nodes": 218534,
+  "n_elements": 122543,
   "element_type": "C3D10",
   "mesh_size_mm": 9.5,
-  "volume_cm3": 869.313,
-  "mass_g": 999.71,
-  "n_fixed_nodes": 11381,
-  "n_loaded_nodes": 5724,
+  "volume_cm3": 869.127,
+  "mass_g": 676.8,
+  "n_fixed_nodes": 14029,
+  "n_loaded_nodes": 3163,
   "total_applied_force_N": [
-    -60.0,
-    -25.0,
-    -15.0
+    -80.0,
+    -80.0,
+    0.0
   ],
-  "u_max_mm": 0.00353,
+  "u_max_mm": 0.09379,
   "u_max_xyz_mm": [
-    164.88,
-    231.12,
-    55.1
+    185.38,
+    175.08,
+    176.5
   ],
   "u_max_vec_mm": [
-    -0.0022,
-    -0.00275,
-    -0.00019
+    0.01032,
+    -0.04142,
+    0.08351
   ],
-  "vm_max_MPa": 2.5817,
-  "vm_p99_MPa": 0.1227,
-  "z_peel_max_MPa": 0.4273,
-  "z_peel_p99_MPa": 0.0363,
+  "vm_max_MPa": 3.1113,
+  "vm_p99_MPa": 0.7178,
+  "z_peel_max_MPa": 2.1705,
+  "z_peel_p99_MPa": 0.2148,
   "hotspots": [
     {
-      "vm_MPa": 2.582,
-      "szz_MPa": 0.406,
-      "u_mm": 0.0017,
+      "vm_MPa": 3.111,
+      "szz_MPa": 0.172,
+      "u_mm": 0.0305,
       "xyz_mm": [
-        212.9,
-        192.0,
-        71.0
+        209.5,
+        190.3,
+        61.5
       ]
     },
     {
-      "vm_MPa": 0.427,
-      "szz_MPa": 0.23,
-      "u_mm": 0.0032,
+      "vm_MPa": 3.016,
+      "szz_MPa": 0.149,
+      "u_mm": 0.0309,
+      "xyz_mm": [
+        190.3,
+        209.5,
+        176.5
+      ]
+    },
+    {
+      "vm_MPa": 2.612,
+      "szz_MPa": 2.17,
+      "u_mm": 0.0102,
+      "xyz_mm": [
+        219.28,
+        175.0,
+        167.22
+      ]
+    },
+    {
+      "vm_MPa": 2.456,
+      "szz_MPa": 2.055,
+      "u_mm": 0.0099,
       "xyz_mm": [
         175.0,
-        219.06,
-        70.56
+        219.28,
+        70.78
       ]
     },
     {
-      "vm_MPa": 0.365,
-      "szz_MPa": 0.396,
-      "u_mm": 0.0002,
+      "vm_MPa": 1.704,
+      "szz_MPa": -0.071,
+      "u_mm": 0.0076,
       "xyz_mm": [
-        236.19,
-        225.03,
-        91.29
-      ]
-    },
-    {
-      "vm_MPa": 0.319,
-      "szz_MPa": -0.006,
-      "u_mm": 0.0032,
-      "xyz_mm": [
-        164.32,
-        232.0,
-        71.32
-      ]
-    },
-    {
-      "vm_MPa": 0.278,
-      "szz_MPa": -0.006,
-      "u_mm": 0.0032,
-      "xyz_mm": [
-        159.75,
-        209.5,
-        71.0
+        219.5,
+        213.0,
+        167.0
       ]
     }
   ],
   "modes": [
     {
       "mode": 1,
-      "freq_hz": 924.54
+      "freq_hz": 797.501
     },
     {
       "mode": 2,
-      "freq_hz": 1001.485
+      "freq_hz": 864.56
     },
     {
       "mode": 3,
-      "freq_hz": 1095.904
+      "freq_hz": 946.11
     },
     {
       "mode": 4,
-      "freq_hz": 1204.891
+      "freq_hz": 1041.517
     },
     {
       "mode": 5,
-      "freq_hz": 1304.109
+      "freq_hz": 1120.626
     },
     {
       "mode": 6,
-      "freq_hz": 1311.053
+      "freq_hz": 1128.294
     }
   ],
-  "first_mode_hz": 924.54,
-  "part_name": "Rev 7.0 23 mm Warren-Truss PAHT-CF L-Gantry (80 N Belt + Accel @ M4 Pads)",
+  "first_mode_hz": 797.501,
+  "part_name": "Rev 7.0 23 mm Warren-Truss PAHT-CF L-Gantry (80 N Belt Pull on Both Motor Decks)",
   "ran_on": "",
   "material": {
-    "name": "Bambu PAHT-CF FDM (Orthotropic)",
-    "E_xy_MPa": 4200.0,
-    "E_z_MPa": 2400.0,
+    "name": "Bambu PAHT-CF FDM (Orthotropic), as printed",
+    "E_xy_MPa": 2100.0,
+    "E_z_MPa": 1200.0,
     "nu": 0.36,
-    "density_kg_m3": 1150.0,
+    "density_kg_m3": 778.7123308752208,
     "yield_MPa": 65.0,
     "interlayer_yield_MPa": 36.0,
     "orthotropic": true
   },
-  "safety_factor_p99": 529.747,
-  "safety_factor_peak": 25.177,
-  "safety_factor_z_peel": 991.736,
+  "safety_factor_p99": 90.554,
+  "safety_factor_peak": 20.892,
+  "safety_factor_z_peel": 167.598,
   "min_safety_factor": 2.0,
   "max_deflection_mm": 0.05,
   "min_first_mode_hz": 100.0,
   "excitation_hz": null,
-  "elapsed_s": 158.58,
+  "elapsed_s": 167.72,
   "resonance_separation_pct": null,
   "plot_path": "fea/v51_results/03_warren_lgantry_pahtcf/calculix_fea_modal.png",
   "scene3d_path": "fea/v51_results/03_warren_lgantry_pahtcf/calculix_fea_scene3d.json",
