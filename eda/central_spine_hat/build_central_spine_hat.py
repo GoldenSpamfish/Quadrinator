@@ -28,8 +28,8 @@ from pathlib import Path
 import sys
 import time
 
-VERIMENT_ROOT = Path(r"c:\Engineering\VeriMent")
-if str(VERIMENT_ROOT) not in sys.path:
+VERIMENT_ROOT = Path(__file__).resolve().parents[3] / "VeriMent"  # beside this project, when it isn't installed
+if VERIMENT_ROOT.is_dir() and str(VERIMENT_ROOT) not in sys.path:
     sys.path.insert(0, str(VERIMENT_ROOT))
 
 from cad_adapters.kicad import (
@@ -1559,7 +1559,7 @@ if __name__ == "__main__":
     ap.add_argument("--no-mfg", action="store_true")
     args = ap.parse_args()
     out = build_central_spine_hat(
-        Path(r"c:\Engineering\Quadrinator\eda\central_spine_hat"),
+        Path(__file__).resolve().parent,
         export_renders=not args.no_renders,
         export_manufacturing=not args.no_mfg,
     )
