@@ -19,8 +19,7 @@
     "Pin_"
   ],
   "insert_prefixes": [
-    "Insert_",
-    "Nut_"
+    "Insert_"
   ],
   "ignore_prefixes": [
     "Wire_",
@@ -59,7 +58,9 @@
     "THPCB_HX3001",
     "THPCB_JST",
     "BMG_GearCap",
-    "BMG_TensionKnob"
+    "BMG_TensionKnob",
+    "Nut_Fan4010",
+    "Washer_"
   ],
   "declared_joints": [
     {

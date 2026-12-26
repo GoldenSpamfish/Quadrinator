@@ -42,7 +42,7 @@
     "k_ztruss_3d_N_mm": 46.8,
     "k_composite_N_mm": 114.4,
     "u_tip_15N_mm": 0.1311,
-    "f1_loaded_worst_hz": 118.6,
+    "f1_loaded_worst_hz": 118.5,
     "bc_note": "Single-body Z-truss cantilever fixed at bolt face Y>=181; coupled SCS_Root_Bracket series compliance to be audited in Tier-2 assembly run."
   },
   "monolith_toolhead_pacf": {
