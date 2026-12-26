@@ -12,7 +12,7 @@ svg{width:100%;display:block}svg text{fill:var(--ink3);font-size:11px}td,th{padd
 <div id="c"><button id="play">Pause</button><label>Motion <input id="amp" type="range" min="0" max="60" value="24"></label><span style="display:flex;gap:8px;align-items:center">Still <i id="r"></i> Moves most</span></div></div>
 <div id="s"><h1 id="h"></h1><p id="p"></p><div class="seg" id="pos"></div><p style="color:var(--ink3)">Where all four heads are</p><h2>Modes that shake the print</h2><div id="m"></div>
 <h2>What Klipper would measure</h2><div class="seg" id="ax"></div><svg id="f" viewBox="0 0 330 150" role="img"></svg><p id="k"></p><table id="t"></table>
-<h2>Why it is soft</h2><p id="y"></p><h2>How sure is this?</h2><p id="q"></p></div></div>
+<h2>Why it is soft</h2><p id="y"></p><h2>How sure is this?</h2><p id="q"></p><div data-method></div></div></div>
 <script>
 const $=i=>document.getElementById(i),V=veriment.values.items,D=V.shapes.poses,A=V.story;let pi=0,mi=0,ax='x',run=true,t0=performance.now(),ph=0;
 $('h').textContent=A.title;$('p').textContent=A.text;$('y').textContent=A.why;$('q').textContent=A.sure;

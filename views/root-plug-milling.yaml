@@ -4,3 +4,10 @@ kind: page
 order: 25
 page: root-plug-milling.html
 summary: Can the Z truss root plug be milled, from which sides, and what to ask the shop.
+method:
+  solver: VeriMent script on the part's CAD surface
+  analysis: Which surfaces a straight cutter can reach from each side
+  mesh: The part's own surface, as SolidCraft draws it
+  held: Turned over in a vise between setups
+  assumes: Straight cutters only. No undercut tools, clamps or tool deflection
+  accuracy: Geometry only. The shop's own programming decides

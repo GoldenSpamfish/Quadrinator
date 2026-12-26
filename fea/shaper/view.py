@@ -43,16 +43,17 @@ for P,label in (((51.,51.,0.),'Center'),((117.,117.,0.),'Middle'),((176.,176.,0.
     fr={}
     for ax,i in(('x',0),('y',1)):
         H=m.frf(r[i],ax.upper(),0,F); B,a=pick(H); s=F<=150; fr[ax]=dict(f=[float(v) for v in F[s][::2]],a=[round(float(v),2) for v in np.abs(H)[s][::2]],pick=B.name,hz=round(float(B.freq),1),all={k:[round(float(v[0]),1),round(float(v[1]),1),round(float(v[3])/100)*100] for k,v in a.items()})
-    K=m.K+1e-9*np.eye(m.n); cf=la.cho_factor(K); u=la.cho_solve(cf,m.nozzle()[:2].T); soft=[round(float(m.nozzle()[i]@u[:,i])*1e3) for i in(0,1)]
-    out['poses'].append(dict(name=label,at=[P[0]-49,P[1]-49],n=len(X),v=e((X*20).round(),np.int16),t=e(F_,np.uint32 if len(X)>65535 else np.uint16),g=e(G,np.uint8),d=e((D*32767).round().transpose(2,0,1),np.int16) if 0 else e((D*127).round().transpose(2,0,1),np.int8),modes=mm,fr=fr,soft=soft)); print(label,len(X),len(F_),[x['hz'] for x in mm],{k:(v['pick'],v['hz'],v['all']['mzv']) for k,v in fr.items()},soft,flush=True)
+    K=m.K+1e-9*np.eye(m.n); cf=la.cho_factor(K); u=la.cho_solve(cf,m.nozzle()[:2].T); soft=[round(float(m.nozzle()[i]@u[:,i])*1e3) for i in(0,1)]; push=[{k:round(float(x*(m.nozzle()[i]@u[:,i])*1e3),2) for k,x in m.energy(u[:,i]).items()} for i in(0,1)]  # µm per N, part by part
+    out['poses'].append(dict(name=label,at=[P[0]-49,P[1]-49],n=len(X),v=e((X*20).round(),np.int16),t=e(F_,np.uint32 if len(X)>65535 else np.uint16),g=e(G,np.uint8),d=e((D*32767).round().transpose(2,0,1),np.int16) if 0 else e((D*127).round().transpose(2,0,1),np.int8),modes=mm,fr=fr,soft=soft,push=push)); print(label,len(X),len(F_),[x['hz'] for x in mm],{k:(v['pick'],v['hz'],v['all']['mzv']) for k,v in fr.items()},soft,flush=True)
 json.dump(out,open(OUT,'w'),separators=(',',':'))
 
 # Write the view
+import handcalc
 from env_core import views
 R=Path(__file__).resolve().parents[2]; d=json.load(open(OUT)); c,mid,co=d['poses']; k=lambda p,a:p['fr'][a]['all']['mzv']
 lo=min(k(c,'x')[2],k(c,'y')[2]); 
 st=dict(title='Expect a hard tune',text=f"Near the center the head has several resonances between 27 and 63 Hz, so no single shaper fits. A plain MZV shaper would allow about {lo:,} mm/s² there, and {k(co,'y')[2]:,} to {k(co,'x')[2]:,} at the corner. Your target is 20,000.",
  why=f"Push the nozzle sideways with 1 N at the center and it moves {c['soft'][0]} µm in X and {c['soft'][1]} µm in Y. The nozzle hangs 95 mm below the rails, so the arms, crossing carriages and toolhead all twist. No single part causes it: making the whole frame 60% stiffer raised the allowed speed by under 10%.",
- sure="Every part is the real CAD, solved with finite elements and joined with catalogue stiffness for the rails, belts and motors. Damping (4%), foot rubber and infill stiffness are typical values, not measured. Expect the frequencies to be within about 20%. The shaper picks come from Klipper's own code. An accelerometer on the first corner will settle it.")
+ sure="Expect the frequencies to be within about 20%. Damping, foot rubber and infill stiffness are typical values, not measured. An accelerometer on the first corner will settle it.")
 uses=['cad/parts/'+f for f in ('01_frame_base_q1.sc','01_frame_tower_q1.sc','01_lgantry_box_q1.sc','01_top_crown_arch.sc','01_top_crown_mid_arch.sc','01_crown_center_hub.sc','02_scs_ztruss_beam.sc','01_crossing_lower_pacf.sc','01_crossing_upper_pacf.sc')]
-p=views.write_values(R,'shaper',{'shapes':d,'story':st},uses=uses,made_by='fea/shaper/view.py'); s=json.loads(p.read_text()); p.write_text(json.dumps(s,separators=(',',':'),ensure_ascii=False)); print(p.stat().st_size/1e6)
+p=views.write_values(R,'shaper',{'shapes':d,'story':st},uses=uses,made_by='fea/shaper/view.py',method=handcalc.METHOD,hand=handcalc.checks(d['poses'])); s=json.loads(p.read_text()); p.write_text(json.dumps(s,separators=(',',':'),ensure_ascii=False)); print(p.stat().st_size/1e6)
