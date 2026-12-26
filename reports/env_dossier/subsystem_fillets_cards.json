@@ -1,7 +1,7 @@
 [
   {
     "check_id": "mech.fillets",
-    "title": "Fillets and Corners",
+    "title": "Fillets and corners",
     "discipline": "dfm",
     "tier": 1,
     "status": "WARN",
