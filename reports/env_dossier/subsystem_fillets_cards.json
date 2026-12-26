@@ -1,0 +1,668 @@
+[
+  {
+    "check_id": "mech.fillets",
+    "title": "Fillets and Corners",
+    "discipline": "dfm",
+    "tier": 1,
+    "status": "WARN",
+    "summary": "38 part files checked: 0 rounds that stop short, 7 corners that miss a rim, 0 radius jumps, 289 sharp inside corners.",
+    "solver": "solvers.fillet_audit",
+    "backend": "windows-native",
+    "margin": null,
+    "confidence_note": "Reads shape only. How much an inside corner matters depends on the load, so check the worst with FEA.",
+    "elapsed_s": 36.251,
+    "cache_key": "59d836134d0d0145",
+    "cached": false,
+    "timestamp_utc": "2026-12-26T03:11:20.751413+00:00",
+    "metrics": [
+      {
+        "name": "Rounds that stop short",
+        "value": 0,
+        "unit": "",
+        "limit": "0",
+        "margin": null,
+        "status": "PASS"
+      },
+      {
+        "name": "Corners that miss a rim",
+        "value": 7,
+        "unit": "",
+        "limit": "0",
+        "margin": null,
+        "status": "WARN"
+      },
+      {
+        "name": "Radius jumps",
+        "value": 0,
+        "unit": "",
+        "limit": "0",
+        "margin": null,
+        "status": "PASS"
+      },
+      {
+        "name": "Sharp inside corners",
+        "value": 289,
+        "unit": "",
+        "limit": null,
+        "margin": null,
+        "status": "PASS"
+      }
+    ],
+    "culprits": [
+      {
+        "entity": "Q1_Frame_Base",
+        "message": "This corner stops 0.50 mm short of the rim it stands on",
+        "severity": "WARN",
+        "location_xyz_mm": [
+          68.0,
+          246.0,
+          -29.0
+        ],
+        "suggested_fix": "Make the two outlines line up, or slope one into the other with a flare.",
+        "contribution_pct": null
+      },
+      {
+        "entity": "Q1_Frame_Base",
+        "message": "This corner stops 0.60 mm short of the rim it stands on",
+        "severity": "WARN",
+        "location_xyz_mm": [
+          78.0,
+          230.5,
+          -108.0
+        ],
+        "suggested_fix": "Make the two outlines line up, or slope one into the other with a flare.",
+        "contribution_pct": null
+      },
+      {
+        "entity": "Q1_Frame_Base",
+        "message": "This corner stops 0.60 mm short of the rim it stands on",
+        "severity": "WARN",
+        "location_xyz_mm": [
+          86.0,
+          230.5,
+          -108.0
+        ],
+        "suggested_fix": "Make the two outlines line up, or slope one into the other with a flare.",
+        "contribution_pct": null
+      },
+      {
+        "entity": "Q1_Corner_Tower",
+        "message": "This corner stops 0.50 mm short of the rim it stands on",
+        "severity": "WARN",
+        "location_xyz_mm": [
+          228.0,
+          256.0,
+          384.5
+        ],
+        "suggested_fix": "Make the two outlines line up, or slope one into the other with a flare.",
+        "contribution_pct": null
+      },
+      {
+        "entity": "Q1_BedCam_Mount",
+        "message": "This corner stops 0.20 mm short of the rim it stands on",
+        "severity": "WARN",
+        "location_xyz_mm": [
+          230.51,
+          138.7,
+          7.7
+        ],
+        "suggested_fix": "Make the two outlines line up, or slope one into the other with a flare.",
+        "contribution_pct": null
+      },
+      {
+        "entity": "Q1_BedCam_Mount",
+        "message": "This corner stops 0.20 mm short of the rim it stands on",
+        "severity": "WARN",
+        "location_xyz_mm": [
+          238.49,
+          123.69,
+          7.7
+        ],
+        "suggested_fix": "Make the two outlines line up, or slope one into the other with a flare.",
+        "contribution_pct": null
+      },
+      {
+        "entity": "CPAP_Clip",
+        "message": "This corner stops 0.45 mm short of the rim it stands on",
+        "severity": "WARN",
+        "location_xyz_mm": [
+          -11.43,
+          4.8,
+          -4.05
+        ],
+        "suggested_fix": "Make the two outlines line up, or slope one into the other with a flare.",
+        "contribution_pct": null
+      },
+      {
+        "entity": "Crossing_Upper_Deck",
+        "message": "A sharp inside corner, 56 mm long",
+        "severity": "WARN",
+        "location_xyz_mm": [
+          24.41,
+          15.33,
+          124.0
+        ],
+        "suggested_fix": "Add a fillet here if nothing has to seat in the corner. Compare the stress before and after.",
+        "contribution_pct": null
+      },
+      {
+        "entity": "CPAP_Y_Body",
+        "message": "A sharp inside corner, 85 mm long",
+        "severity": "WARN",
+        "location_xyz_mm": [
+          -42.5,
+          266.0,
+          389.5
+        ],
+        "suggested_fix": "Add a fillet here if nothing has to seat in the corner. Compare the stress before and after.",
+        "contribution_pct": null
+      },
+      {
+        "entity": "CPAP_Y_Body",
+        "message": "A sharp inside corner, 26 mm long",
+        "severity": "WARN",
+        "location_xyz_mm": [
+          18.74,
+          226.0,
+          413.0
+        ],
+        "suggested_fix": "Add a fillet here if nothing has to seat in the corner. Compare the stress before and after.",
+        "contribution_pct": null
+      },
+      {
+        "entity": "Q1_LGantry_Box",
+        "message": "A sharp inside corner, 26 mm long",
+        "severity": "WARN",
+        "location_xyz_mm": [
+          194.0,
+          216.8,
+          78.5
+        ],
+        "suggested_fix": "Add a fillet here if nothing has to seat in the corner. Compare the stress before and after.",
+        "contribution_pct": null
+      },
+      {
+        "entity": "Q1_LGantry_Box",
+        "message": "A sharp inside corner, 25 mm long",
+        "severity": "WARN",
+        "location_xyz_mm": [
+          4.5,
+          223.8,
+          54.3
+        ],
+        "suggested_fix": "Add a fillet here if nothing has to seat in the corner. Compare the stress before and after.",
+        "contribution_pct": null
+      },
+      {
+        "entity": "Q1_LGantry_Box",
+        "message": "A sharp inside corner, 25 mm long",
+        "severity": "WARN",
+        "location_xyz_mm": [
+          223.8,
+          4.5,
+          183.7
+        ],
+        "suggested_fix": "Add a fillet here if nothing has to seat in the corner. Compare the stress before and after.",
+        "contribution_pct": null
+      },
+      {
+        "entity": "Q1_LGantry_Box",
+        "message": "A sharp inside corner, 23 mm long",
+        "severity": "WARN",
+        "location_xyz_mm": [
+          4.5,
+          223.8,
+          76.8
+        ],
+        "suggested_fix": "Add a fillet here if nothing has to seat in the corner. Compare the stress before and after.",
+        "contribution_pct": null
+      },
+      {
+        "entity": "Q1_LGantry_Box",
+        "message": "A sharp inside corner, 22 mm long",
+        "severity": "WARN",
+        "location_xyz_mm": [
+          223.8,
+          4.5,
+          161.2
+        ],
+        "suggested_fix": "Add a fillet here if nothing has to seat in the corner. Compare the stress before and after.",
+        "contribution_pct": null
+      },
+      {
+        "entity": "Q1_LGantry_Box",
+        "message": "A sharp inside corner, 22 mm long",
+        "severity": "WARN",
+        "location_xyz_mm": [
+          26.5,
+          223.8,
+          76.8
+        ],
+        "suggested_fix": "Add a fillet here if nothing has to seat in the corner. Compare the stress before and after.",
+        "contribution_pct": null
+      },
+      {
+        "entity": "Q1_Frame_Base",
+        "message": "A sharp inside corner, 108 mm long",
+        "severity": "WARN",
+        "location_xyz_mm": [
+          14.0,
+          247.5,
+          -74.0
+        ],
+        "suggested_fix": "Add a fillet here if nothing has to seat in the corner. Compare the stress before and after.",
+        "contribution_pct": null
+      },
+      {
+        "entity": "Q1_Frame_Base",
+        "message": "A sharp inside corner, 108 mm long",
+        "severity": "WARN",
+        "location_xyz_mm": [
+          14.0,
+          260.4,
+          34.0
+        ],
+        "suggested_fix": "Add a fillet here if nothing has to seat in the corner. Compare the stress before and after.",
+        "contribution_pct": null
+      },
+      {
+        "entity": "Q1_Frame_Base",
+        "message": "A sharp inside corner, 108 mm long",
+        "severity": "WARN",
+        "location_xyz_mm": [
+          61.5,
+          247.5,
+          -74.0
+        ],
+        "suggested_fix": "Add a fillet here if nothing has to seat in the corner. Compare the stress before and after.",
+        "contribution_pct": null
+      },
+      {
+        "entity": "Q1_Corner_Tower",
+        "message": "A sharp inside corner, 22 mm long",
+        "severity": "WARN",
+        "location_xyz_mm": [
+          256.0,
+          228.0,
+          385.0
+        ],
+        "suggested_fix": "Add a fillet here if nothing has to seat in the corner. Compare the stress before and after.",
+        "contribution_pct": null
+      },
+      {
+        "entity": "Q1_Corner_Tower",
+        "message": "A sharp inside corner, 21 mm long",
+        "severity": "WARN",
+        "location_xyz_mm": [
+          228.0,
+          256.0,
+          384.5
+        ],
+        "suggested_fix": "Add a fillet here if nothing has to seat in the corner. Compare the stress before and after.",
+        "contribution_pct": null
+      },
+      {
+        "entity": "Crown_Mid_Arch",
+        "message": "A sharp inside corner, 20 mm long",
+        "severity": "WARN",
+        "location_xyz_mm": [
+          -14.0,
+          245.0,
+          463.0
+        ],
+        "suggested_fix": "Add a fillet here if nothing has to seat in the corner. Compare the stress before and after.",
+        "contribution_pct": null
+      },
+      {
+        "entity": "Crown_Mid_Arch",
+        "message": "A sharp inside corner, 20 mm long",
+        "severity": "WARN",
+        "location_xyz_mm": [
+          14.0,
+          245.0,
+          442.8
+        ],
+        "suggested_fix": "Add a fillet here if nothing has to seat in the corner. Compare the stress before and after.",
+        "contribution_pct": null
+      },
+      {
+        "entity": "Spool_Bench_Stand",
+        "message": "A sharp inside corner, 102 mm long",
+        "severity": "WARN",
+        "location_xyz_mm": [
+          50.83,
+          140.0,
+          8.5
+        ],
+        "suggested_fix": "Add a fillet here if nothing has to seat in the corner. Compare the stress before and after.",
+        "contribution_pct": null
+      },
+      {
+        "entity": "Crossing_Lower_Deck",
+        "message": "A leftover strip 0.12 mm wide and 3 mm long",
+        "severity": "WARN",
+        "location_xyz_mm": [
+          30.82,
+          33.25,
+          96.88
+        ],
+        "suggested_fix": "Move one of the two shapes so their faces meet exactly.",
+        "contribution_pct": null
+      },
+      {
+        "entity": "Crossing_Lower_Deck",
+        "message": "A leftover strip 0.13 mm wide and 2 mm long",
+        "severity": "WARN",
+        "location_xyz_mm": [
+          25.22,
+          26.28,
+          106.51
+        ],
+        "suggested_fix": "Move one of the two shapes so their faces meet exactly.",
+        "contribution_pct": null
+      },
+      {
+        "entity": "Crossing_Upper_Deck",
+        "message": "A leftover strip 0.13 mm wide and 7 mm long",
+        "severity": "WARN",
+        "location_xyz_mm": [
+          32.06,
+          34.84,
+          131.7
+        ],
+        "suggested_fix": "Move one of the two shapes so their faces meet exactly.",
+        "contribution_pct": null
+      },
+      {
+        "entity": "Crossing_Upper_Deck",
+        "message": "A leftover strip 0.13 mm wide and 7 mm long",
+        "severity": "WARN",
+        "location_xyz_mm": [
+          34.84,
+          32.06,
+          124.55
+        ],
+        "suggested_fix": "Move one of the two shapes so their faces meet exactly.",
+        "contribution_pct": null
+      },
+      {
+        "entity": "Crossing_Upper_Deck",
+        "message": "A leftover strip 0.07 mm wide and 5 mm long",
+        "severity": "WARN",
+        "location_xyz_mm": [
+          38.95,
+          36.35,
+          127.8
+        ],
+        "suggested_fix": "Move one of the two shapes so their faces meet exactly.",
+        "contribution_pct": null
+      },
+      {
+        "entity": "Crossing_Upper_Deck",
+        "message": "A leftover strip 0.22 mm wide and 1 mm long",
+        "severity": "WARN",
+        "location_xyz_mm": [
+          32.2,
+          38.22,
+          132.4
+        ],
+        "suggested_fix": "Move one of the two shapes so their faces meet exactly.",
+        "contribution_pct": null
+      },
+      {
+        "entity": "TH_FanShroud",
+        "message": "A leftover strip 0.06 mm wide and 1 mm long",
+        "severity": "WARN",
+        "location_xyz_mm": [
+          6.76,
+          -11.14,
+          63.77
+        ],
+        "suggested_fix": "Move one of the two shapes so their faces meet exactly.",
+        "contribution_pct": null
+      },
+      {
+        "entity": "TH_FanShroud",
+        "message": "A leftover strip 0.04 mm wide and 1 mm long",
+        "severity": "WARN",
+        "location_xyz_mm": [
+          5.41,
+          -11.37,
+          72.15
+        ],
+        "suggested_fix": "Move one of the two shapes so their faces meet exactly.",
+        "contribution_pct": null
+      },
+      {
+        "entity": "TH_FanShroud",
+        "message": "A leftover strip 0.06 mm wide and 1 mm long",
+        "severity": "WARN",
+        "location_xyz_mm": [
+          5.41,
+          11.37,
+          63.77
+        ],
+        "suggested_fix": "Move one of the two shapes so their faces meet exactly.",
+        "contribution_pct": null
+      },
+      {
+        "entity": "TH_FanShroud",
+        "message": "A leftover strip 0.04 mm wide and 1 mm long",
+        "severity": "WARN",
+        "location_xyz_mm": [
+          6.77,
+          11.14,
+          72.15
+        ],
+        "suggested_fix": "Move one of the two shapes so their faces meet exactly.",
+        "contribution_pct": null
+      },
+      {
+        "entity": "CPAP_Y_Body",
+        "message": "A leftover strip 0.13 mm wide and 1 mm long",
+        "severity": "WARN",
+        "location_xyz_mm": [
+          49.5,
+          266.6,
+          388.7
+        ],
+        "suggested_fix": "Move one of the two shapes so their faces meet exactly.",
+        "contribution_pct": null
+      },
+      {
+        "entity": "CPAP_Y_Body",
+        "message": "A leftover strip 0.13 mm wide and 1 mm long",
+        "severity": "WARN",
+        "location_xyz_mm": [
+          -25.5,
+          316.0,
+          388.7
+        ],
+        "suggested_fix": "Move one of the two shapes so their faces meet exactly.",
+        "contribution_pct": null
+      },
+      {
+        "entity": "CPAP_Y_Body",
+        "message": "A leftover strip 0.13 mm wide and 1 mm long",
+        "severity": "WARN",
+        "location_xyz_mm": [
+          -66.5,
+          266.6,
+          388.7
+        ],
+        "suggested_fix": "Move one of the two shapes so their faces meet exactly.",
+        "contribution_pct": null
+      },
+      {
+        "entity": "CPAP_Y_Body",
+        "message": "A leftover strip 0.13 mm wide and 1 mm long",
+        "severity": "WARN",
+        "location_xyz_mm": [
+          -49.5,
+          267.4,
+          389.5
+        ],
+        "suggested_fix": "Move one of the two shapes so their faces meet exactly.",
+        "contribution_pct": null
+      },
+      {
+        "entity": "Q1_Corner_Tower",
+        "message": "A leftover strip 0.14 mm wide and 1 mm long",
+        "severity": "WARN",
+        "location_xyz_mm": [
+          252.43,
+          262.12,
+          148.12
+        ],
+        "suggested_fix": "Move one of the two shapes so their faces meet exactly.",
+        "contribution_pct": null
+      },
+      {
+        "entity": "Q1_Corner_Tower",
+        "message": "A leftover strip 0.14 mm wide and 1 mm long",
+        "severity": "WARN",
+        "location_xyz_mm": [
+          253.21,
+          263.19,
+          143.6
+        ],
+        "suggested_fix": "Move one of the two shapes so their faces meet exactly.",
+        "contribution_pct": null
+      },
+      {
+        "entity": "Q1_Corner_Tower",
+        "message": "A leftover strip 0.14 mm wide and 1 mm long",
+        "severity": "WARN",
+        "location_xyz_mm": [
+          263.19,
+          253.21,
+          148.4
+        ],
+        "suggested_fix": "Move one of the two shapes so their faces meet exactly.",
+        "contribution_pct": null
+      },
+      {
+        "entity": "Q1_ElecDoor_Bezel",
+        "message": "A leftover strip 0.04 mm wide and 3 mm long",
+        "severity": "WARN",
+        "location_xyz_mm": [
+          146.0,
+          269.05,
+          -62.52
+        ],
+        "suggested_fix": "Move one of the two shapes so their faces meet exactly.",
+        "contribution_pct": null
+      },
+      {
+        "entity": "Q1_ElecDoor_Bezel",
+        "message": "A leftover strip 0.04 mm wide and 3 mm long",
+        "severity": "WARN",
+        "location_xyz_mm": [
+          164.0,
+          269.05,
+          -62.48
+        ],
+        "suggested_fix": "Move one of the two shapes so their faces meet exactly.",
+        "contribution_pct": null
+      },
+      {
+        "entity": "Q1_ElecDoor_Bezel",
+        "message": "A leftover strip 0.04 mm wide and 3 mm long",
+        "severity": "WARN",
+        "location_xyz_mm": [
+          140.0,
+          269.05,
+          -55.82
+        ],
+        "suggested_fix": "Move one of the two shapes so their faces meet exactly.",
+        "contribution_pct": null
+      },
+      {
+        "entity": "Q1_ElecDoor_Bezel",
+        "message": "A leftover strip 0.04 mm wide and 3 mm long",
+        "severity": "WARN",
+        "location_xyz_mm": [
+          170.0,
+          269.05,
+          -55.78
+        ],
+        "suggested_fix": "Move one of the two shapes so their faces meet exactly.",
+        "contribution_pct": null
+      },
+      {
+        "entity": "Q1_ElecDoor_Bezel",
+        "message": "A leftover strip 0.04 mm wide and 3 mm long",
+        "severity": "WARN",
+        "location_xyz_mm": [
+          138.5,
+          269.05,
+          -49.02
+        ],
+        "suggested_fix": "Move one of the two shapes so their faces meet exactly.",
+        "contribution_pct": null
+      },
+      {
+        "entity": "Q1_ElecDoor_Bezel",
+        "message": "A leftover strip 0.04 mm wide and 3 mm long",
+        "severity": "WARN",
+        "location_xyz_mm": [
+          171.5,
+          269.05,
+          -48.98
+        ],
+        "suggested_fix": "Move one of the two shapes so their faces meet exactly.",
+        "contribution_pct": null
+      },
+      {
+        "entity": "Spool_Arm_QD",
+        "message": "A leftover strip 0.04 mm wide and 3 mm long",
+        "severity": "WARN",
+        "location_xyz_mm": [
+          22.5,
+          1.62,
+          -16.92
+        ],
+        "suggested_fix": "Move one of the two shapes so their faces meet exactly.",
+        "contribution_pct": null
+      },
+      {
+        "entity": "Q1_LGantry_Box",
+        "message": "10 more corners like these",
+        "severity": "WARN",
+        "location_xyz_mm": null,
+        "suggested_fix": null,
+        "contribution_pct": null
+      },
+      {
+        "entity": "Q1_Frame_Base",
+        "message": "40 more corners like these",
+        "severity": "WARN",
+        "location_xyz_mm": null,
+        "suggested_fix": null,
+        "contribution_pct": null
+      },
+      {
+        "entity": "Q1_Corner_Tower",
+        "message": "1 more corners like these",
+        "severity": "WARN",
+        "location_xyz_mm": null,
+        "suggested_fix": null,
+        "contribution_pct": null
+      },
+      {
+        "entity": "Q1_ElecDoor_Bezel",
+        "message": "4 more corners like these",
+        "severity": "WARN",
+        "location_xyz_mm": null,
+        "suggested_fix": null,
+        "contribution_pct": null
+      }
+    ],
+    "artifacts": [],
+    "raw": {
+      "inside": 289,
+      "scrap": 38,
+      "near": 7
+    }
+  }
+]
