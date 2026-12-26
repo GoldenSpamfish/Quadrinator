@@ -1,0 +1,25 @@
+title: Emissions
+area: Electrical
+kind: page
+layout: full
+order: 6
+page: emissions.html
+summary: Radio noise from the spine board and its cables, against the limits for consumer electronics.
+emissions:
+  board: eda/central_spine_hat/central_spine_hat.kicad_pcb
+  cables: 12
+  cable_m: 1.5
+  supply: Central_Spine_HAT
+  sources:
+    - {id: buck, name: 5 V converter, net: BUCK_SW, volts: 24, mhz: 0.538, duty: 0.21, rise_ns: 10, amps: 4, loop: [C_IN2.1, U_BUCK.2, U_BUCK.8, D_CATCH.1], fix: Slow its edges with a resistor in series with C_BOOT}
+    - {id: spi, name: Load cell clock, net: SPI0_SCLK, volts: 3.3, mhz: 5, rise_ns: 3, load_pf: 10, fix: Add a 33 Ω resistor at the Raspberry Pi end}
+    - {id: can, name: CAN pair, net: [CAN_H, CAN_L], volts: 0.25, mhz: 0.5, rise_ns: 35, direct: true, fix: Add a common-mode choke where the pair leaves the board}
+  assumed:
+    - Edges of 10, 3 and 35 ns. Nobody has measured them, and the data sheets don't say
+    - CAN wires 0.25 V off balance when driven, the limit in CAN chip data sheets
+    - A 5 MHz clock to the load cell chip
+  left_out:
+    - Stepper drivers and their motor cables
+    - The Raspberry Pi and its USB, HDMI and network cables
+    - The 24 V and 48 V supplies, and the bed heater's switch
+    - The converter’s inductor, which has a field of its own
