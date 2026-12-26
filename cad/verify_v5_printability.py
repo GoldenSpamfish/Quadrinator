@@ -84,7 +84,7 @@ def run_printability_and_mass_audit() -> Dict[str, Any]:
         ("01_crossing_lower_pacf.sc",    4, "PPA-CF", (0, 0, -1), []),  # Unified tapered monoblock + integrated aero-wings!
         ("01_crossing_upper_pacf.sc",    4, "PPA-CF", (0, 0, 1),  []),  # Pure plastic STL (bolts in 03_toolhead_bolts_q1.sc!)
         ("01_top_crown_arch.sc",         4, "ASA",    (0, 0, 1),  []),  # Rev 7.6 ASA Magnetic Quick-Detach Roof Hat Corner Strut!
-        ("01_top_crown_mid_arch.sc",     4, "ASA",    (0, 0, 1),  []),  # Rev 7.6 ASA Magnetic Quick-Detach Roof Hat Mid-Arch!
+        ("01_top_crown_mid_arch.sc",     4, "ASA",    (0, -1, 0), []),  # On its leg face: 348 mm2 of short bridges instead of 7,525 mm2 of supports.  # Rev 7.6 ASA Magnetic Quick-Detach Roof Hat Mid-Arch!
         ("01_crown_center_hub.sc",       1, "ASA",    (0, 0, -1), []),  # Rev 7.6 ASA Raised Sculpted 8-Arm Star Hub (Z=478..506)!
         ("01_front_door_hinge_frame.sc", 2, "ASA",    (0, 0, 1),  []),  # Rev 7.6 Lift-Off Front Door SW Frame Hinge (0% ov)!
         ("01_front_door_hinge_door.sc",  2, "ASA",    (0, 0, 1),  []),  # Rev 7.6 R2 Lift-Off Front Door Left Hinge Leaf (0% ov, chamfer on Z=-5.2)!

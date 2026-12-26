@@ -171,7 +171,7 @@ def build_frame_base_v5() -> Path:
         #      * Q2 & Q3       -> Flush Dark ASA Blanking Plates (keeps ALL 4 Base prints 100% identical!)
         *lg.lighten_warren_bay_cmds(
             "Base_LightenE_Full", "YZ", c.FRAME_OUT, 76.0, 134.0, -98.0, 12.0, 10.5,
-            target_body="Q1_Frame_Base", n_bays=1, strut_w=11.0, corner_r=5.0,
+            target_body="Q1_Frame_Base", n_bays=2, strut_w=10.0, corner_r=5.0, vertical=True,
             floor_r=2.0, rim_chamfer=0.60, direction="negative", flip_v=False,
         ),
         *th.poly_x_cmds(
@@ -264,13 +264,13 @@ def build_frame_base_v5() -> Path:
         # 11. REV 7.5 INTEGRAL CABLE MANAGEMENT: Base Floor Zip-Tie Bridges (4x) + Open NE Corner Raceway + Bay Tunnel!
         #     Captures H-QUAD-PWR (Ø10.5), H-QUAD-CAN (Ø5.5), & Motor_Z_N/E cables cleanly with zero loose adhesive clips!
         *th.poly_z_cmds("Base_ZipTrunk0", [(106.0, 174.0), (122.0, 174.0), (122.0, 182.0), (106.0, 182.0)], z_tp - 0.1, z_tp + 5.5, radii=1.8, op="join", target="Q1_Frame_Base"),
-        *th.box_cmds("Base_ZipTrunk0_Slot", 111.7, 116.3, 173.0, 183.0, z_tp + 0.6, z_tp + 3.4, op="cut", target="Q1_Frame_Base"),
+        *th.box_cmds("Base_ZipTrunk0_Slot", 111.7, 116.3, 173.0, 183.0, z_tp, z_tp + 3.4, op="cut", target="Q1_Frame_Base"),
         *th.poly_z_cmds("Base_ZipTrunk1", [(144.0, 194.0), (160.0, 194.0), (160.0, 202.0), (144.0, 202.0)], z_tp - 0.1, z_tp + 5.5, radii=1.8, op="join", target="Q1_Frame_Base"),
-        *th.box_cmds("Base_ZipTrunk1_Slot", 149.7, 154.3, 193.0, 203.0, z_tp + 0.6, z_tp + 3.4, op="cut", target="Q1_Frame_Base"),
+        *th.box_cmds("Base_ZipTrunk1_Slot", 149.7, 154.3, 193.0, 203.0, z_tp, z_tp + 3.4, op="cut", target="Q1_Frame_Base"),
         *th.poly_z_cmds("Base_ZipMotZN", [(78.0, 224.0), (86.0, 224.0), (86.0, 240.0), (78.0, 240.0)], z_tp - 0.1, z_tp + 5.5, radii=1.8, op="join", target="Q1_Frame_Base"),
-        *th.box_cmds("Base_ZipMotZN_Slot", 77.0, 87.0, 229.7, 234.3, z_tp + 0.6, z_tp + 3.4, op="cut", target="Q1_Frame_Base"),
+        *th.box_cmds("Base_ZipMotZN_Slot", 77.0, 87.0, 229.7, 234.3, z_tp, z_tp + 3.4, op="cut", target="Q1_Frame_Base"),
         *th.poly_z_cmds("Base_ZipMotZE", [(224.0, 96.0), (240.0, 96.0), (240.0, 104.0), (224.0, 104.0)], z_tp - 0.1, z_tp + 5.5, radii=1.8, op="join", target="Q1_Frame_Base"),
-        *th.box_cmds("Base_ZipMotZE_Slot", 229.7, 234.3, 95.0, 105.0, z_tp + 0.6, z_tp + 3.4, op="cut", target="Q1_Frame_Base"),
+        *th.box_cmds("Base_ZipMotZE_Slot", 229.7, 234.3, 95.0, 105.0, z_tp, z_tp + 3.4, op="cut", target="Q1_Frame_Base"),
         # Recessed outer NE 45° corner cable channel (`X+Y >= 517.0`, Z=-90..+71 -> aligns 1:1 with Tower NE raceway, >=10 mm clear of TieWin_NE!)
         *th.poly_z_cmds(
             "Base_NECornerChase",
@@ -651,8 +651,9 @@ def build_top_crown_arch_v73() -> Path:
     def _z_hi(s_v: float) -> float:
         return 458.5 + (z_hub1 - 458.5) * ((s_v + 3.8) / (254.0 + 3.8))
 
-    # 3x Bold tapered aerospace web lightening windows (5.5 mm top/bottom chords, R2.6 corners!)
-    win_spans = [(66.0, 114.0), (124.0, 174.0), (184.0, 234.0)]
+    # Five short windows, 27.4 mm long with 7 mm posts between. Three 50 mm ones let the thin chords bend. Each window adds
+    # solid walls, so the arm is stiffer with them than without, for 13 g less.
+    win_spans = [(66.0 + 34.4 * i, 93.4 + 34.4 * i) for i in range(5)]
 
     cmds: List[sc.Cmd] = [
         sc.new_component("Q1_Top_Crown_Arch_V75", parent="root", activate=True, grounded=True),

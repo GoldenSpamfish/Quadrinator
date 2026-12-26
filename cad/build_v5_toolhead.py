@@ -48,17 +48,23 @@ AGCAD_SKETCH_EXE = ENV_ROOT / ".venv" / "Scripts" / "agcad-sketch-audit.exe"
 # LOCKED REV 6.8 SEAMLESS CONTINUOUS-ARM MONOLITHIC TOOLHEAD, BURIED ZERO-GAP RIBS,
 # THREADED PC4-M10 BOSS, DIN 6325 SHEAR DOWELS & SYMMETRIC ZERO-CHOKE 2510 SHROUD
 # ==============================================================================
-# Hermite-optimized 11-station outer & inner CPAP lofts: >= 2.28 mm full-stroke Z-Truss clearance,
-# >= 3.0 mm EarM3 -> CPAP lumen wall, smooth monotonic Y-splitter & shoulder area, ZERO mid-arm seam!
-UPPER_CPAP_STATIONS_R: List[Tuple[float, float, float, float, float]] = [
-    (-18.71,  0.00, 97.45,  9.4, 13.8),   # 0: Coaxial inside Ø20.4 CPAP boss (9.4 mm -> smooth monotonic ~92 mm² @ Z=113, ZERO -28.8% pinch!)
-    (-13.80,  5.00, 93.00,  7.8, 12.4),   # 1: Smooth monotonic Y-bifurcation (98 -> 92 -> 98 -> 102 mm²!)
-    ( -7.00,  8.50, 88.50,  7.6, 12.8),   # 2: Smooth gentle curve (+0.4mm shoulder wall -> 312/312 sealed lumen & clears Z-truss!)
-    (  8.50, 14.80, 85.20,  7.6, 12.0),   # 3: >= 2.08 mm full-stroke Z-Truss clearance & >= 2.57 mm to EarM3!
-    ( 11.50, 18.60, 77.50,  7.6, 12.0),   # 4: Cleanly behind ThermalRing, clears -6mm front slide & >= 1.95 mm clear of Z-truss!
-    ( 16.00, 21.80, 66.50,  7.6, 12.0),   # 5: Below Z-truss & >= 2.0 mm clear of 28.0 mm fan faceplate!
-    ( 18.40, 22.40, 51.00,  7.6, 12.0),   # 6: Cleanly outside 2510 fan (>= 2.0 mm clear!)
-    ( 18.40, 17.00, 39.80,  7.6, 12.0),   # 7: Smooth pure-circle entry into converging-slot aero-wing!
+# The two air arms, right-hand side in the hotend's frame (left is its mirror image). Each row is one section:
+# (centre), (direction), outside width and height, inside width and height.
+# The path is the smoothest one that keeps 1.5 mm or more from the fan, thermal ring, screws and the sliding arm beam over the
+# full travel. Tightest bend is 12 mm (it was 4). Round until halfway, then it eases into the slot over 50 mm, not 12.
+AIR_ARM_R: List[Tuple[Tuple[float, float, float], Tuple[float, float, float], float, float, float, float]] = [
+    ((-13.80, 5.00, 93.00), (0.6476, 0.3605, -0.6714), 12.60, 12.60, 7.60, 7.60),
+    ((-6.47, 8.30, 88.52), (0.8902, 0.3436, -0.2991), 12.53, 12.53, 7.60, 7.60),
+    ((2.01, 11.51, 86.49), (0.9099, 0.3633, -0.2001), 12.46, 12.46, 7.60, 7.60),
+    ((9.57, 15.51, 83.13), (0.6372, 0.4942, -0.5914), 12.36, 12.36, 7.60, 7.60),
+    ((12.99, 19.63, 75.73), (0.1507, 0.3279, -0.9326), 12.20, 12.20, 7.60, 7.60),
+    ((14.41, 21.81, 65.76), (0.2438, 0.1313, -0.9609), 12.03, 12.03, 7.60, 7.60),
+    ((17.69, 22.36, 56.00), (0.3379, -0.0226, -0.9409), 11.82, 11.47, 7.74, 7.38),
+    ((20.68, 21.57, 46.15), (0.1997, -0.1286, -0.9714), 12.30, 10.16, 8.42, 6.26),
+    ((21.41, 19.67, 36.06), (-0.0563, -0.2430, -0.9684), 13.08, 8.47, 9.40, 4.76),
+    ((19.70, 16.56, 26.39), (-0.2679, -0.3528, -0.8965), 13.83, 7.09, 10.35, 3.58),
+    ((16.74, 13.34, 19.40), (-0.4455, -0.4231, -0.7890), 14.18, 6.22, 10.86, 2.85),
+    ((13.63, 10.60, 14.80), (-0.5463, -0.4547, -0.7034), 14.20, 5.65, 11.00, 2.40),
 ]
 
 # Rev 6.9 Sleek Tapered Aerodynamic Converging-Slot Nozzle Tips (thin 1.1 mm beveled lip, -58% smaller flat end face!)
@@ -477,10 +483,7 @@ def _continuous_cpap_arm_stations(
     sy: float,
     is_inner: bool,
 ) -> List[Tuple[Tuple[float, float, float], Tuple[float, float, float], Tuple[float, float, float], float, float, float]]:
-    """Rev 6.7 SINGLE CONTINUOUS 11-STATION CPAP ARM (Top Stem Z=114.4 -> Converging-Slot Nozzle Exit)!
-    - Stations 0..7 are TRUE CIRCLES (`w == h` -> `sketch.circle`, ZERO 0.6 mm double-crease seam lines!).
-    - Stations 8..10 smoothly transition into full-radius converging-slot stadiums (`>= 2.1 mm` outer wall!).
-    - Eliminates ALL mid-arm poke-through crescents (CRIT-03) AND ALL +64%/-56%/+35% internal area jumps (CRIT-07)!
+    """One air arm as loft sections, from the stem in the deck to the slot nozzle (see AIR_ARM_R).
     """
     def _norm3(v: Tuple[float, float, float]) -> Tuple[float, float, float]:
         ln = math.sqrt(v[0] * v[0] + v[1] * v[1] + v[2] * v[2]) or 1.0
@@ -490,68 +493,28 @@ def _continuous_cpap_arm_stations(
         return (a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0])
 
     s2 = math.sqrt(2.0)
-    w_tgt = (tip_world[0], tip_world[1], tip_world[2] - SLOT_TARGET_Z_BELOW)
-    wx = tip_world[0] + (SLOT_EXIT_DD - sy * SLOT_EXIT_DP) / s2
-    wy = tip_world[1] + (SLOT_EXIT_DD + sy * SLOT_EXIT_DP) / s2
-    wz = tip_world[2] + SLOT_EXIT_H
-    w_exit = (wx, wy, wz)
-    w_jet = _norm3((w_tgt[0] - wx, w_tgt[1] - wy, w_tgt[2] - wz))
-    w_uw = _norm3(_cross3((0.0, 0.0, 1.0), w_jet))
-    if sy < 0:
-        w_uw = (-w_uw[0], -w_uw[1], -w_uw[2])
-    w_acc = tuple(w_exit[k] - 6.5 * w_jet[k] for k in range(3))
-    w_bev = tuple(w_exit[k] - 2.2 * w_jet[k] for k in range(3))
-
     bx, by = barb_xy
-    p0 = (bx - sy * 0.6, by + sy * 0.6, c.CZ_LOW_BOT + 0.4)
-    pts: List[Tuple[float, float, float]] = [p0]
-    for (lx, ly, lz, _, _) in UPPER_CPAP_STATIONS_R[1:]:
-        pts.append(th.apply_mat(m_sad, (lx, sy * ly, lz)))
-    p_wing = th.apply_mat(m_sad, (17.6, sy * 14.4, 27.2))
-    pts.extend([p_wing, w_acc, w_bev, w_exit])
 
-    tgs = _compute_smooth_tangents(pts)
-    tgs[0] = _norm3((-sy * 0.16, sy * 0.16, -0.97))
-    tgs[-3] = w_jet
-    tgs[-2] = w_jet
-    tgs[-1] = w_jet
+    def _dir(v: Tuple[float, float, float]) -> Tuple[float, float, float]:
+        """Hotend-frame direction to world, mirrored for the left arm."""
+        x, y, z = v[0], sy * v[1], v[2]
+        return _norm3(tuple(m_sad[4 * k] * x + m_sad[4 * k + 1] * y + m_sad[4 * k + 2] * z for k in range(3)))
 
-    uw0_loc = (0.82, -sy * 0.57, 0.0)
-    uw0_w = _norm3((
-        m_sad[0] * uw0_loc[0] + m_sad[1] * uw0_loc[1],
-        m_sad[4] * uw0_loc[0] + m_sad[5] * uw0_loc[1],
-        m_sad[8] * uw0_loc[0] + m_sad[9] * uw0_loc[1],
-    ))
-    def _blend_uw(frac: float) -> Tuple[float, float, float]:
-        return _norm3((
-            (1.0 - frac) * uw0_w[0] + frac * w_uw[0],
-            (1.0 - frac) * uw0_w[1] + frac * w_uw[1],
-            (1.0 - frac) * uw0_w[2] + frac * w_uw[2],
-        ))
-    uwh = [_blend_uw(f) for f in (0.0, 0.0, 0.0, 0.0, 0.0, 0.12, 0.32, 0.56, 0.84, 1.0, 1.0, 1.0)]
-
+    sts = [((bx - sy * 0.6, by + sy * 0.6, c.CZ_LOW_BOT + 0.4), _norm3((-sy * 0.16, sy * 0.16, -0.97)), 13.8, 13.8, 9.4, 9.4)]
+    for (q, t, wo, ho, wi, hi) in AIR_ARM_R:
+        sts.append((th.apply_mat(m_sad, (q[0], sy * q[1], q[2])), _dir(t), wo, ho, wi, hi))
+    # The slot lies level, across the jet
+    jet = sts[-1][1]
+    flat = _norm3(_cross3((0.0, 0.0, 1.0), jet))
+    if sy < 0:
+        flat = tuple(-v for v in flat)
+    half = lambda w, h: 0.5 * w if abs(w - h) < 1e-4 else 0.485 * min(w, h)  # noqa: E731
     if not is_inner:
-        dims = [(d_out, d_out, 0.5 * d_out) for (_, _, _, _, d_out) in UPPER_CPAP_STATIONS_R] + [
-            (14.8, 8.2, 4.0),
-            (15.2, 7.0, 3.4),
-            (14.8, 6.4, 3.1),
-            (SLOT_OUT_W, SLOT_OUT_H, 2.75),
-        ]
-        return [(pts[i], tgs[i], uwh[i], dims[i][0], dims[i][1], dims[i][2]) for i in range(len(pts))]
-    else:
-        dims = [(d_in, d_in, 0.5 * d_in) for (_, _, _, d_in, _) in UPPER_CPAP_STATIONS_R] + [
-            (10.4, 4.0, 1.9),
-            (10.8, 2.8, 1.35),
-            (11.0, 2.5, 1.20),
-            (SLOT_IN_W, SLOT_IN_H, 1.15),
-        ]
-        p_top = (bx - sy * 0.6, by + sy * 0.6, c.CZ_LOW_BOT + 1.6)
-        p_bot = tuple(w_exit[k] + 2.2 * w_jet[k] for k in range(3))
-        ext_pts = [p_top, *pts, p_bot]
-        ext_tgs = [(0.0, 0.0, -1.0), *tgs, tgs[-1]]
-        ext_uwh = [uwh[0], *uwh, uwh[-1]]
-        ext_dims = [dims[0], *dims, dims[-1]]
-        return [(ext_pts[i], ext_tgs[i], ext_uwh[i], ext_dims[i][0], ext_dims[i][1], ext_dims[i][2]) for i in range(len(ext_pts))]
+        return [(q, t, flat, wo, ho, half(wo, ho)) for (q, t, wo, ho, _, _) in sts]
+    out = [(q, t, flat, wi, hi, half(wi, hi)) for (q, t, _, _, wi, hi) in sts]
+    top = ((bx - sy * 0.6, by + sy * 0.6, c.CZ_LOW_BOT + 1.6), (0.0, 0.0, -1.0), *out[0][2:])
+    end = (tuple(out[-1][0][k] + 2.2 * jet[k] for k in range(3)), *out[-1][1:])
+    return [top, *out, end]
 
 
 def build_fan_shroud_2510_v6() -> Path:
@@ -579,34 +542,29 @@ def build_fan_shroud_2510_v6() -> Path:
         sc.chamfer_edges([[xf, 0.0, zf + 13.7]], 0.50, body="TH_FanShroud", tangent_chain=True, name="FanShroud_FaceBedCham"),
         sc.fillet_edges([[xf - 5.0, 0.0, zf + 13.7]], 0.75, body="TH_FanShroud", tangent_chain=True, name="FanShroud_FaceBackFil"),
 
-        # 2. 100% Symmetric Monotonic 3-Station Flush-Z Outer Plenum (ZERO 0.5 mm drum-ledge sliver -> lush R2.5 mm vertical drum transition!)
+        # 2. The walls run straight from the faceplate and touch the drum at its widest point, so no groove is left between them
         sc.offset_plane("YZ", f"{xf - 4.8:.4f} mm", name="PlenOut_Pl0"),
         sc.cmd("sketch.create", plane="PlenOut_Pl0", name="PlenOut_Sk0"),
-        *sc.rounded_polygon_cmds(_rect_yz(-11.6, 11.6, zf - 9.5, z_top), radii=3.6, constrain=True),
+        *sc.rounded_polygon_cmds(_rect_yz(-12.3, 12.3, zf - 9.5, z_top), radii=0.0, constrain=True),
         sc.cmd("sketch.finish"),
         sc.offset_plane("YZ", "12.5000 mm", name="PlenOut_Pl1"),
         sc.cmd("sketch.create", plane="PlenOut_Pl1", name="PlenOut_Sk1"),
-        *sc.rounded_polygon_cmds(_rect_yz(-11.6, 11.6, z_bot, z_top), radii=3.4, constrain=True),
+        *sc.rounded_polygon_cmds(_rect_yz(-12.45, 12.45, z_bot, z_top), radii=0.0, constrain=True),
         sc.cmd("sketch.finish"),
-        sc.offset_plane("YZ", "2.0000 mm", name="PlenOut_Pl2"),
+        sc.offset_plane("YZ", "0.0000 mm", name="PlenOut_Pl2"),
         sc.cmd("sketch.create", plane="PlenOut_Pl2", name="PlenOut_Sk2"),
-        *sc.rounded_polygon_cmds(_rect_yz(-10.5, 10.5, z_bot, z_top), radii=2.8, constrain=True),
+        *sc.rounded_polygon_cmds(_rect_yz(-12.55, 12.55, z_bot, z_top), radii=0.0, constrain=True),
         sc.cmd("sketch.finish"),
-        sc.cmd("solid.loft", sections=[{"sketch": "PlenOut_Sk0"}, {"sketch": "PlenOut_Sk1"}, {"sketch": "PlenOut_Sk2"}],
-               operation="join", targets=["TH_FanShroud"], name="PlenOut_Loft"),
-        sc.fillet_edges([[xf - 5.0, 0.0, z_top]], 0.70, body="TH_FanShroud", tangent_chain=True, name="FanShroud_PlenRootFil"),
+        # Two straight lofts: one loft through all three bows up past the drum's lower edge
+        sc.cmd("solid.loft", sections=[{"sketch": "PlenOut_Sk0"}, {"sketch": "PlenOut_Sk1"}], operation="join", targets=["TH_FanShroud"], name="PlenOut_LoftA"),
+        sc.cmd("solid.loft", sections=[{"sketch": "PlenOut_Sk1"}, {"sketch": "PlenOut_Sk2"}], operation="join", targets=["TH_FanShroud"], name="PlenOut_LoftB"),
+        sc.fillet_edges([[xf - 5.0, 0.0, z_top], [xf - 5.0, 12.31, 66.0], [xf - 5.0, -12.31, 66.0], [xf - 5.0, 0.0, 53.9]], 0.80, body="TH_FanShroud", tangent_chain=True, name="FanShroud_PlenRootFil"),
 
         # 3. Sealed Rear/Side Heatsink Drum (`OD=25.18, ID=22.05 -> 1.565 mm wall`) + Flush-Z R2.50 mm Plenum-to-Drum & Clean Ear Seat!
         *th.cyl_z_cmds("Shroud_Drum", 0.0, 0.0, 25.18, z_bot, z_top, op="join", target="TH_FanShroud"),
-        sc.fillet_edges([[6.03, 11.05, 67.96], [6.03, -11.05, 67.96]], 2.50, body="TH_FanShroud", tangent_chain=False, name="FanShroud_PlenDrumFil"),
         *th.poly_z_cmds("Shroud_EarL", [(-4.2, -19.8), (4.2, -19.8), (4.2, -11.0), (-4.2, -11.0)], 71.50, z_top, radii=2.8, op="join", target="TH_FanShroud"),
         *th.poly_z_cmds("Shroud_EarR", [(-4.2,  11.0), (4.2,  11.0), (4.2,  19.8), (-4.2,  19.8)], 71.50, z_top, radii=2.8, op="join", target="TH_FanShroud"),
         sc.fillet_edges([[0.0, -19.8, z_top], [0.0, 19.8, z_top]], 0.45, body="TH_FanShroud", tangent_chain=True, name="Shroud_EarFil"),
-        sc.fillet_edges(
-            [[4.2, -15.4, 71.50], [3.38, -18.98, 71.50], [0.0, -19.8, 71.50], [-3.38, -18.98, 71.50], [-4.2, -15.4, 71.50],
-             [4.2,  15.4, 71.50], [3.38,  18.98, 71.50], [0.0,  19.8, 71.50], [-3.38,  18.98, 71.50], [-4.2,  15.4, 71.50]],
-            0.45, body="TH_FanShroud", tangent_chain=False, name="Shroud_EarBotFil",
-        ),
 
         # 4. Open-Bottom Heatsink Chamber (`ID=22.05`, clears Ø22.0 fins & >= 6.0 mm to CopperCore!)
         *th.cyl_z_cmds("Shroud_HSCav", 0.0, 0.0, 22.05, z_bot - 0.5, z_top + 0.6, op="cut", target="TH_FanShroud"),
@@ -628,7 +586,8 @@ def build_fan_shroud_2510_v6() -> Path:
                operation="cut", targets=["TH_FanShroud"], name="PlenIn_Loft"),
 
         # 6. Front Exhaust + Open-Top `-135°` Wire-Exit Clearance + 0.68.0 Intake Chamfer Finishing!
-        *th.poly_x_cmds("Shroud_FrontExh", [(-12.6, z_bot - 0.5), (5.5, z_bot - 0.5), (5.5, z_top - 2.2), (-2.0, z_top - 2.2), (-2.0, z_top + 0.6), (-12.6, z_top + 0.6)], -15.5, -2.5, radii=[0.0, 0.0, 1.5, 1.5, 0.0, 0.0], op="cut", target="TH_FanShroud"),
+        # Open at the top: a strip left there would be a loose 1.6 mm hook
+        *th.poly_x_cmds("Shroud_FrontExh", [(-12.6, z_bot - 0.5), (5.5, z_bot - 0.5), (5.5, z_top + 0.6), (-12.6, z_top + 0.6)], -15.5, -2.5, radii=0.0, op="cut", target="TH_FanShroud"),
         sc.chamfer_edges([[xf, 0.0, zf + 7.3]], 0.50, body="TH_FanShroud", tangent_chain=True, name="FanShroud_InletBedCh"),
 
         # 7. 4x M2.5 Direct-Tap Bores (`Ø2.30`, `3.0 mm` deep -> exact match to Sunon/GDSTIME 2510 Ø2.8 mm holes!) + Twin Ear M3 Clearances!
@@ -682,36 +641,6 @@ def build_crossing_and_umbilicals_v5(
     d45 = 8.0 / math.sqrt(2.0)
     goliath_pts = [(d45, d45), (-d45, d45), (-d45, -d45), (d45, -d45)]
 
-    # Dead-coaxial twin symmetric upper CPAP branches (ZERO flat dead-end floor, ZERO Z-truss clash, ZERO crescent spigot step!)
-    # Branch start at (barb_x, barb_y, 114.0) -> sad=(-18.71, 0.0, 97.45), nudged ±0.8 mm in Y_sad inside Ø16.4 stem!
-    p_stem_bot = th.apply_mat(m_sad, UPPER_CPAP_STATIONS_R[0][:3])  # exact (25.0, 25.0, 114.0)!
-
-    def _upper_branch_world(sy: float) -> Tuple[List[Tuple[float, float, float]], List[Tuple[float, float, float]], List[float], List[float]]:
-        # Start cleanly at Z_world = 111.8 (strictly BELOW LowDeck_CPAPBoss cylinder Z=114..118.95 -> agcad-dfm CRIT=0!)
-        w_pts = [(barb_x - sy * 0.8, barb_y + sy * 0.8, c.CZ_LOW_BOT - 2.2)]
-        ods = [13.8]
-        ids = [10.0]
-        for (lx, ly, lz, d_in, d_out) in UPPER_CPAP_STATIONS_R[1:]:
-            w_pts.append(th.apply_mat(m_sad, (lx, sy * ly, lz)))
-            ods.append(d_out)
-            ids.append(d_in)
-        tgs = _compute_smooth_tangents(w_pts)
-        tgs[0] = (0.25 * (-sy * 0.7071), 0.25 * (sy * 0.7071), -0.96)
-        tgs[-2] = (-m_sad[2], -m_sad[6], -m_sad[10])
-        tgs[-1] = (-m_sad[2], -m_sad[6], -m_sad[10])
-        return w_pts, tgs, ods, ids
-
-    r_wpts, r_wtgs, r_ods, r_ids = _upper_branch_world(+1.0)
-    l_wpts, l_wtgs, l_ods, l_ids = _upper_branch_world(-1.0)
-
-    def _ext_branch(pts_in, tgs_in, dias_in, ext_top=0.2, ext_bot=2.5):
-        pt0 = tuple(pts_in[0][k] - ext_top * tgs_in[0][k] for k in range(3))
-        pt1 = tuple(pts_in[-1][k] + ext_bot * tgs_in[-1][k] for k in range(3))
-        return [pt0, *pts_in, pt1], [tgs_in[0], *tgs_in, tgs_in[-1]], [dias_in[0], *dias_in, dias_in[-1]]
-
-    r_in_wpts, r_in_wtgs, r_in_dias = _ext_branch(r_wpts, r_wtgs, r_ids)
-    l_in_wpts, l_in_wtgs, l_in_dias = _ext_branch(l_wpts, l_wtgs, l_ids)
-
     # Separate sculpted twin upper CPAP mounting pads (`X >= 10.8, |Y| >= 15.2` -> +4.3 mm clear of ThermalRing drop & FanShroud!)
     upper_pad_r_xy = [(10.8, 15.2), (25.5, 15.2), (30.2, 23.0), (30.2, 35.8), (19.5, 35.8), (10.8, 27.2)]
     upper_pad_l_xy = [(10.8, -27.2), (19.5, -35.8), (30.2, -35.8), (30.2, -23.0), (25.5, -15.2), (10.8, -15.2)]
@@ -721,16 +650,17 @@ def build_crossing_and_umbilicals_v5(
     c_collet = th.apply_mat(m_sad, (0.0, 0.0, 81.5 + s))
     th_r = math.radians(c.TILT_DEG)
     ct_r, st_r = math.cos(th_r), math.sin(th_r)
-    ptfe_cut_secs: List[Tuple[float, float, float, float]] = []
+    # One tube cut square to its own path. Level circles left a 0.2 mm lip where the filament tube could catch
+    ptfe_cut_pts: List[Tuple[float, float, float]] = [tuple(c_collet[k] - 1.2 * m_sad[4 * k + 2] for k in range(3))]
+    ptfe_cut_tgs: List[Tuple[float, float, float]] = [(m_sad[2], m_sad[6], m_sad[10])]
     for deg in (30.0, 22.5, 15.0, 7.5, 0.0):
         a = math.radians(deg)
         dr = c.PTFE_ARC_R * (math.cos(a) - ct_r)
         dz = c.PTFE_ARC_R * (st_r - math.sin(a))
-        wx = c_collet[0] + dr / math.sqrt(2.0)
-        wy = c_collet[1] + dr / math.sqrt(2.0)
-        wz = c_collet[2] + dz
-        ptfe_cut_secs.append((wz, wx, wy, 4.6 / math.sqrt(math.cos(a))))
-    ptfe_cut_secs.append((c.CZ_SPLIT + 0.6, ptfe_x, ptfe_y, 4.6))
+        ptfe_cut_pts.append((c_collet[0] + dr / math.sqrt(2.0), c_collet[1] + dr / math.sqrt(2.0), c_collet[2] + dz))
+        ptfe_cut_tgs.append((math.sin(a) / math.sqrt(2.0), math.sin(a) / math.sqrt(2.0), math.cos(a)))
+    ptfe_cut_pts.append((ptfe_x, ptfe_y, c.CZ_SPLIT + 0.6))
+    ptfe_cut_tgs.append((0.0, 0.0, 1.0))
 
     # Direct Breakout PCB Wire Pass-Through Slot @ (39.5, 19.5) — 1.5 mm right beside Passive Breakout PCB (X=41..73, Y=14..36)!
     wire_slot_x, wire_slot_y = cx_w + WIRE_PASS_DX, cy_w + WIRE_PASS_DY
@@ -760,8 +690,8 @@ def build_crossing_and_umbilicals_v5(
         return ((rx + ry) / s2, (-rx + ry) / s2)
 
     # Matching 6-vertex ORGANIC BROAD-FLARED CROWN (SolidCraft 0.68.0 V3: zero 0.02 mm ArmL grazing kiss + zero MGN9C_WiperL graze + clear of Bolt_Crossing_1!)
-    st0_uv = [(-16.2, 12.8), (-15.5, -11.5), (0.0, -20.6), (11.8, -19.2), (11.8, 19.2), (0.0, 21.4)]
-    st4_dxdy = [(-38.5, -26.0), (-29.0, -35.5), (-6.0, -30.5), (-11.8, -17.8), (-12.5, 17.5), (-35.5, 19.5)]
+    st0_uv = [(-16.2, 12.8), (-15.5, -11.5), (0.0, -20.6), (11.8, -19.2), (11.8, 17.6), (0.0, 21.4)]
+    st4_dxdy = [(-38.5, -26.0), (-29.0, -35.5), (-6.0, -30.5), (-11.1, -17.8), (-11.8, 17.5), (-35.5, 19.5)]
     st4_uv = [_dxdy_to_uv(dx, dy) for dx, dy in st4_dxdy]
 
     crown_loft_cmds: List[sc.Cmd] = []
@@ -783,7 +713,7 @@ def build_crossing_and_umbilicals_v5(
                 # Clear MGN9C_LowerY SteelCore/CapL/WiperL (`x_min = cx_w - 11.95` -> `dx = -11.95`? Wait: X_rail + WiperL `min_x = 32.55` in rail coords = `dy`! Clamp `dx <= -11.6` for `wz >= 102.0` & `dy > -18.0`!)
                 if dy > -18.0:
                     if wz >= 102.0:
-                        dx = min(dx, -11.6)
+                        dx = min(dx, -11.0)
                     elif wz >= 97.5:
                         dx = min(dx, -8.5)
                 else:
@@ -831,8 +761,8 @@ def build_crossing_and_umbilicals_v5(
     p_noz_out_l = _nozzle_lip_pt(arm_out_l_sts[-1], 0.5 * SLOT_OUT_H)
     p_noz_in_r = _nozzle_lip_pt(arm_out_r_sts[-1], 0.5 * SLOT_IN_H)
     p_noz_in_l = _nozzle_lip_pt(arm_out_l_sts[-1], 0.5 * SLOT_IN_H)
-    p_arm_r_root = [cx_w - 18.406, cy_w - 5.611, 89.282]
-    p_arm_l_root = [cx_w - 7.927, cy_w - 18.267, 95.378]
+    p_arm_r_root = [cx_w - 18.665, cy_w - 2.971, 91.065]
+    p_arm_l_root = [cx_w - 7.713, cy_w - 19.123, 95.001]
 
     low_cmds: List[sc.Cmd] = [
         sc.new_component("Toolhead_Monoblock_PACF_V69", parent="root", activate=True, grounded=True),
@@ -855,14 +785,15 @@ def build_crossing_and_umbilicals_v5(
         *th.cyl_z_cmds("LowDeck_CPAPBoss", barb_x, barb_y, 20.4, c.CZ_LOW_BOT, c.CZ_SPLIT, op="join", target="Crossing_Lower_Deck"),
 
         # SolidCraft 0.68.0 Organic Spline-on-Spline Ductwork Blends (SYMMETRIC R=2.50 mm BOTH CPAP ARMS -> Crown -> Deck -> Ceiling!)
+        # The rim goes first: once the arm roots are round, its edge runs into them and can't be blended.
+        sc.fillet_edges([p_ceil_rim_edge], 0.50, body="Crossing_Lower_Deck", tangent_chain=True, name="Mono_CeilRimFil"),
         sc.fillet_edges([p_arm_r_root], 2.50, body="Crossing_Lower_Deck", tangent_chain=True, name="Mono_CPAPArmR_RootFil"),
         sc.fillet_edges([p_arm_l_root], 2.50, body="Crossing_Lower_Deck", tangent_chain=True, name="Mono_CPAPArmL_RootFil"),
         sc.fillet_edges([p_crown_deck_edge], 1.50, body="Crossing_Lower_Deck", tangent_chain=True, name="Mono_CrownDeckFil"),
-        sc.fillet_edges([p_ceil_rim_edge], 0.50, body="Crossing_Lower_Deck", tangent_chain=True, name="Mono_CeilRimFil"),
 
         # F. CONTINUOUS ENVELOPED PTFE GUIDE BORE (matched Ø4.6 mm -> eliminates 30-deg internal step knife-edge!)
-        *_sad_cyl_z("Mono_PTFEGuide", m_sad, 0.0, 0.0, 4.6, z_deck_bot - 0.5, 87.6, op="cut", target="Crossing_Lower_Deck"),
-        *th.circle_loft_z_cmds("Mono_PTFE_ArchCut", ptfe_cut_secs, op="cut", target="Crossing_Lower_Deck"),
+        *_sad_cyl_z("Mono_PTFEGuide", m_sad, 0.0, 0.0, 4.6, z_deck_bot - 0.5, 81.5 + s - 0.6, op="cut", target="Crossing_Lower_Deck"),
+        *_loft_tube_3d_cmds("Mono_PTFE_ArchCut", ptfe_cut_pts, ptfe_cut_tgs, 4.6, op="cut", target="Crossing_Lower_Deck", color=None),
 
         # G. Goliath Head Clearances (`Ø5.6 x 2.25 mm`) + Thermal Ring Ear M3x3 Inserts (`3.0 mm` deep -> >= 2.6 mm solid wall to CPAP!)
         *[cmd for idx, (gx, gy) in enumerate(goliath_pts) for cmd in _sad_cyl_z(f"Mono_GolHeadClr_{idx}", m_sad, gx, gy, 5.6, z_deck_bot - 0.5, z_deck_bot + 2.25)],
@@ -894,10 +825,7 @@ def build_crossing_and_umbilicals_v5(
              [barb_x + 5.307, barb_y - 1.787, c.CZ_LOW_BOT + 0.575]],
             1.50, body="Crossing_Lower_Deck", tangent_chain=True, name="Mono_CPAPStemThroatFil",
         ),
-        sc.fillet_edges(
-            [[barb_x - 1.987, barb_y - 1.987, c.CZ_LOW_BOT - 4.649]],
-            1.20, body="Crossing_Lower_Deck", tangent_chain=False, name="Mono_CPAPYSplitFil",
-        ),
+        # The edge that splits the air in two stays sharp (51 deg). SolidCraft can't round it, and a printed edge comes out near R0.4.
         sc.fillet_edges([p_noz_out_r, p_noz_out_l], 0.55, body="Crossing_Lower_Deck", tangent_chain=True, name="Mono_NozOutRimFil"),
         sc.fillet_edges([p_noz_in_r, p_noz_in_l], 0.35, body="Crossing_Lower_Deck", tangent_chain=True, name="Mono_NozInRimFil"),
 
@@ -950,6 +878,7 @@ def build_crossing_and_umbilicals_v5(
         ),
         *th.cyl_z_cmds("Upper_PTFE_Boss", ptfe_x, ptfe_y, 9.1, c.CZ_UP_TOP - 0.4, c.CZ_UP_TOP + 9.0, op="join", target="Crossing_Upper_Deck"),
         # Symmetric 45° Self-Supporting Conical-Barb CPAP Inlet (`MIN-02` — ZERO flat barb undersides!)
+        *th.frustum_z_cmds("Upper_CPAP_Flare", barb_x, barb_y, 21.2, 17.7, c.CZ_UP_TOP - 0.05, c.CZ_UP_TOP + 1.55, op="join", target="Crossing_Upper_Deck"),
         *th.frustum_z_cmds("Upper_CPAP_Collar", barb_x, barb_y, 19.6, 15.6, c.CZ_UP_TOP - 0.2, c.CZ_UP_TOP + 3.5, op="join", target="Crossing_Upper_Deck"),
         *th.cyl_z_cmds("Upper_CPAP_Barb", barb_x, barb_y, 15.6, c.CZ_UP_TOP + 3.0, c.CZ_UP_TOP + 18.0, op="join", target="Crossing_Upper_Deck"),
         *th.frustum_z_cmds("Upper_CPAP_Rib1", barb_x, barb_y, 15.6, 16.5, c.CZ_UP_TOP + 5.8, c.CZ_UP_TOP + 7.8, op="join", target="Crossing_Upper_Deck"),

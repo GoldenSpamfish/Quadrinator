@@ -224,6 +224,37 @@ mechanical:
     - "cad/parts/02_scs_corner_flex_tab.sc"
     - "cad/parts/02_scs_frame_tie_plate.sc"
     - "cad/parts/02_scs_bed_spider.sc"
+  # Which way is up on the printer, from cad/verify_v5_printability.py
+  print_setup:
+    01_frame_base_q1.sc: {up: [0, 0, 1], supports: true}
+    01_frame_tower_q1.sc: {up: [0, 0, -1]}
+    01_elec_door_bezel.sc: {up: [0, 1, 0]}
+    01_z_thrust_cap.sc: {up: [0, 0, 1]}
+    01_bowden_extruder_mount.sc: {up: [0, 0, 1]}
+    01_bed_cam_mount.sc: {up: [0, 0, -1]}
+    01_lgantry_box_q1.sc: {up: [0, 0, 1], supports: true}
+    01_belt_tensioner_q1.sc: {up: [0, -1, 0]}
+    01_belt_clamp_gt2.sc: {up: [0, 0, 1]}
+    01_cpap_top_manifold.sc: {up: [0, 0, 1]}
+    01_cpap_blower_strap.sc: {up: [0, 0, 1]}
+    01_cpap_driver_strap.sc: {up: [0, 0, 1]}
+    01_fan_shroud_2510.sc: {up: [-1, 0, 0]}
+    01_crossing_lower_pacf.sc: {up: [0, 0, -1]}
+    01_crossing_upper_pacf.sc: {up: [0, 0, 1]}
+    01_top_crown_arch.sc: {up: [0, 0, 1], supports: true}
+    01_top_crown_mid_arch.sc: {up: [0, -1, 0]}
+    01_crown_center_hub.sc: {up: [0, 0, -1]}
+    01_front_door_hinge_frame.sc: {up: [0, 0, 1]}
+    01_front_door_hinge_door.sc: {up: [0, 0, 1]}
+    01_front_door_latch_frame.sc: {up: [0, 0, 1]}
+    01_front_door_handle.sc: {up: [0, 0, 1]}
+    01_skirt_plate_iec_ac.sc: {up: [1, 0, 0]}
+    01_skirt_plate_front_io.sc: {up: [1, 0, 0]}
+    01_skirt_plate_blank.sc: {up: [1, 0, 0]}
+    01_cpap_umbilical_clip.sc: {up: [0, 0, 1]}
+    01_spool_dock_rail.sc: {up: [1, 0, 0]}
+    01_spool_arm_qd.sc: {up: [0, 0, 1]}
+    01_spool_bench_stand.sc: {up: [0, 0, 1]}
   calculix:
     min_safety_factor: 2.0
     max_deflection_mm: 0.05
@@ -236,7 +267,8 @@ mechanical:
       - "manufacturing/cnc/01_cnc_root_saddle_6061_qty8.step"
 
 software:
-  controller: "quad_klipper_4x_btt_skr3_ez"
+  controller: "btt_skr3_ez"  # one board per corner
+  secondary_controllers: [btt_skr3_ez, btt_skr3_ez, btt_skr3_ez]
   companion: "raspberry_pi_4"
   firmware: "klipper"
   firmware_version: "0.12.0"
@@ -367,6 +399,8 @@ electronics:
     - pcb_name: "Central_Spine_HAT"
       kicad_sch: "eda/central_spine_hat/central_spine_hat.kicad_sch"
       kicad_pcb: "eda/central_spine_hat/central_spine_hat.kicad_pcb"
+      erc_report: "eda/central_spine_hat/erc_report.json"
+      drc_report: "eda/central_spine_hat/drc_report.json"
       pcb_3d_iso: "eda/central_spine_hat/exports/central_spine_hat_3d_iso.png"
       pcb_3d_top: "eda/central_spine_hat/exports/central_spine_hat_3d_top.png"
       schematic_pdf: "eda/central_spine_hat/exports/central_spine_hat_schematic.pdf"
@@ -482,6 +516,8 @@ electronics:
     - pcb_name: "Toolhead_Breakout"
       kicad_sch: "eda/toolhead_breakout/toolhead_breakout.kicad_sch"
       kicad_pcb: "eda/toolhead_breakout/toolhead_breakout.kicad_pcb"
+      erc_report: "eda/toolhead_breakout/erc_report.json"
+      drc_report: "eda/toolhead_breakout/drc_report.json"
       pcb_3d_iso: "eda/toolhead_breakout/exports/toolhead_breakout_3d_iso.png"
       pcb_3d_top: "eda/toolhead_breakout/exports/toolhead_breakout_3d_top.png"
       schematic_pdf: "eda/toolhead_breakout/exports/toolhead_breakout_schematic.pdf"

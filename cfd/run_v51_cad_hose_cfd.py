@@ -18,6 +18,7 @@ from __future__ import annotations
 
 import json
 import math
+import os
 import re
 import shutil
 import sys
@@ -43,6 +44,7 @@ PROJ_ROOT = c.PROJ_ROOT
 CFD_DIR = PROJ_ROOT / "cfd"
 GEOM_DIR = CFD_DIR / "geom"
 OUT_DIR = CFD_DIR / "v51_results"
+N_CORES = max(2, min(6, os.cpu_count() or 2))
 
 RHO_AIR = 1.18          # kg/m³ @ 25°C
 NU_AIR = 1.56e-5        # m²/s
@@ -495,7 +497,7 @@ writeControl    timeStep;
 writeInterval   {n_iter};
 purgeWrite      1;
 writeFormat     ascii;
-writePrecision  6;
+writePrecision  10;
 writeCompression off;
 timeFormat      general;
 timePrecision   6;
@@ -586,7 +588,7 @@ functions
     # DecomposeParDict for 6-core MPI parallel snappyHexMesh + simpleFoam (5x faster!)
     (case_dir / "system/decomposeParDict").write_text(
         _FOAM_HDR.format(cls="dictionary", obj="decomposeParDict")
-        + "numberOfSubdomains 6;\nmethod scotch;\n",
+        + f"numberOfSubdomains {N_CORES};\nmethod hierarchical;\ncoeffs {{ n (1 1 {N_CORES}); order xyz; }}\n",
         encoding="utf-8",
     )
 
@@ -595,14 +597,15 @@ functions
         "set -e; "
         "blockMesh > log.blockMesh 2>&1; "
         "if command -v mpirun >/dev/null 2>&1; then "
+        "  OMPI=; if mpirun --version 2>&1 | grep -q 'Open MPI'; then OMPI='--allow-run-as-root --oversubscribe'; fi; "
         "  decomposePar > log.decompose 2>&1; "
-        "  mpirun --allow-run-as-root --oversubscribe -np 6 snappyHexMesh -parallel -overwrite > log.snappy 2>&1; "
+        "  mpirun $OMPI $CFD_MPI_ARGS -np NCORES snappyHexMesh -parallel -overwrite > log.snappy 2>&1; "
         "  reconstructParMesh -constant > log.reconstructMesh 2>&1; "
         "  rm -rf processor*; "
         "  checkMesh > log.checkMesh 2>&1; "
         "  grep -q 'Mesh OK.' log.checkMesh || (echo 'CHECKMESH_FAILED' && exit 1); "
         "  decomposePar -force > log.decompose2 2>&1; "
-        "  mpirun --allow-run-as-root --oversubscribe -np 6 simpleFoam -parallel > log.simpleFoam 2>&1; "
+        "  mpirun $OMPI $CFD_MPI_ARGS -np NCORES simpleFoam -parallel > log.simpleFoam 2>&1; "
         "  reconstructPar -latestTime > log.reconstruct 2>&1; "
         "else "
         "  snappyHexMesh -overwrite > log.snappy 2>&1; "
@@ -611,9 +614,9 @@ functions
         "  simpleFoam > log.simpleFoam 2>&1; "
         "fi; "
         "echo CFD_DONE"
-    )
-    print(f"  [OpenFOAM v2606] Running 6-core MPI blockMesh + snappyHexMesh + simpleFoam ({n_iter} iters) in {case_dir.name}...", flush=True)
-    res = run_in_docker(bash_cmd, case_dir, timeout=900)
+    ).replace("NCORES", str(N_CORES))
+    print(f"  [OpenFOAM v2606] Running {N_CORES}-core MPI blockMesh + snappyHexMesh + simpleFoam ({n_iter} iters) in {case_dir.name}...", flush=True)
+    res = run_in_docker(bash_cmd, case_dir, timeout=5400)
     if res.returncode != 0 or "CFD_DONE" not in res.stdout:
         tail = (case_dir / "log.simpleFoam").read_text(encoding="utf-8", errors="replace")[-1200:] if (case_dir / "log.simpleFoam").exists() else ""
         tail_sn = (case_dir / "log.snappy").read_text(encoding="utf-8", errors="replace")[-1200:] if (case_dir / "log.snappy").exists() else ""
