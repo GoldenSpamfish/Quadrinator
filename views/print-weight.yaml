@@ -1,0 +1,6 @@
+title: Print weight
+area: Mechanical
+kind: page
+order: 30
+page: print-weight.html
+summary: Rough weight of the printed parts, from CAD volume.

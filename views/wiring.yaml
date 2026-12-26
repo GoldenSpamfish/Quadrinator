@@ -1,0 +1,3703 @@
+title: Wiring
+area: Electrical
+kind: harness
+tab: wiring
+summary: Click a harness for its pins, length and route.
+source: docs/quadrinator_wiring_allcad.html
+images:
+  arducam:
+    file: img/arducam.webp
+  bed_stack:
+    file: img/bed_stack.webp
+    pins:
+      NTC_1: [0.6598, 0.78]
+      NTC_2: [0.6902, 0.78]
+  bmg_motor:
+    file: img/bmg_motor.webp
+    pins:
+      MOTOR_1: [0.16, 0.8402]
+      MOTOR_4: [0.2125, 0.8617]
+      MOTOR_3: [0.2637, 0.8841]
+      MOTOR_6: [0.3162, 0.9056]
+  chc_xl:
+    file: img/chc_xl.webp
+  cpap_manifold:
+    file: img/cpap_manifold.webp
+  estop_2p:
+    file: img/estop_2p.webp
+    pins:
+      NC1_1: [0.68386, 0.24931]
+      NC1_2: [0.88728, 0.24896]
+      NC2_1: [0.68424, 0.73244]
+      NC2_2: [0.88838, 0.73293]
+  fan_2510:
+    file: img/fan_2510.webp
+  fan_4010:
+    file: img/fan_4010.webp
+    pins:
+      FAN_1: [0.14, 0.4394]
+      FAN_2: [0.14, 0.5606]
+  iec_c14:
+    file: img/iec_c14.webp
+    pins:
+      AC_L: [0.92066, 0.22101]
+      AC_PE: [0.92055, 0.49847]
+      AC_N: [0.92044, 0.77593]
+  load_cell:
+    file: img/load_cell.webp
+    pins:
+      LEADS_E+: [0.3401, 0.039]
+      LEADS_E-: [0.4401, 0.039]
+      LEADS_S-: [0.5401, 0.039]
+      LEADS_S+: [0.6401, 0.039]
+  nema17_bare:
+    file: img/nema17_bare.webp
+    pins:
+      MOTOR_1: [0.16, 0.8398]
+      MOTOR_4: [0.2125, 0.8621]
+      MOTOR_3: [0.2637, 0.8845]
+      MOTOR_6: [0.3162, 0.9058]
+  nema17_gt2:
+    file: img/nema17_gt2.webp
+    pins:
+      MOTOR_1: [0.16, 0.8396]
+      MOTOR_4: [0.2125, 0.8623]
+      MOTOR_3: [0.2637, 0.884]
+      MOTOR_6: [0.3162, 0.9057]
+  omron_d2f:
+    file: img/omron_d2f.webp
+    pins:
+      TABS_COM: [0.4702, 0.1403]
+      TABS_NC: [0.9404, 0.4896]
+  pe_bar:
+    file: img/pe_bar.webp
+    pins:
+      BAR_1: [0.4979, 0.16102]
+      BAR_2: [0.49789, 0.33017]
+      BAR_3: [0.49788, 0.49932]
+      BAR_4: [0.49787, 0.66846]
+      BAR_5: [0.49786, 0.83761]
+  psu24:
+    file: img/psu24.webp
+    pins:
+      TB_1: [0.95682, 0.27125]
+      TB_2: [0.95709, 0.3449]
+      TB_3: [0.95713, 0.41928]
+      TB_4: [0.95688, 0.49287]
+      TB_5: [0.95686, 0.56677]
+      TB_6: [0.95702, 0.64005]
+      TB_7: [0.95709, 0.71447]
+      TB_8: [0.95696, 0.78839]
+      TB_9: [0.95684, 0.86196]
+  psu48:
+    file: img/psu48.webp
+    pins:
+      TB_1: [0.95612, 0.21768]
+      TB_2: [0.95603, 0.29687]
+      TB_3: [0.95603, 0.37579]
+      TB_4: [0.95608, 0.45462]
+      TB_5: [0.95612, 0.53338]
+      TB_6: [0.95615, 0.61345]
+      TB_7: [0.95603, 0.69296]
+      TB_8: [0.95607, 0.77186]
+      TB_9: [0.95612, 0.8507]
+  rpi4b:
+    file: img/rpi4b.webp
+  skr3_ez:
+    file: img/skr3_ez.webp
+    pins:
+      XM_1: [0.16443, 0.10152]
+      XM_2: [0.18949, 0.10152]
+      XM_3: [0.21455, 0.10152]
+      XM_4: [0.239, 0.10152]
+      YM_1: [0.32946, 0.10152]
+      YM_2: [0.35391, 0.10152]
+      YM_3: [0.37958, 0.10152]
+      YM_4: [0.40403, 0.10152]
+      ZMA_1: [0.49389, 0.10152]
+      ZMA_2: [0.51895, 0.10152]
+      ZMA_3: [0.54401, 0.10152]
+      ZMA_4: [0.56907, 0.10152]
+      E0M_1: [0.65892, 0.10152]
+      E0M_2: [0.68399, 0.10152]
+      E0M_3: [0.70844, 0.10152]
+      E0M_4: [0.7335, 0.10152]
+      E1M_1: [0.82335, 0.10152]
+      E1M_2: [0.84841, 0.10152]
+      E1M_3: [0.87347, 0.10152]
+      E1M_4: [0.89792, 0.10152]
+      MOT48_1: [0.14775, 0.91436]
+      MOT48_2: [0.21693, 0.91442]
+      PWR24_1: [0.31672, 0.91444]
+      PWR24_2: [0.38626, 0.91435]
+      HB_1: [0.48602, 0.91422]
+      HB_2: [0.55518, 0.91458]
+      HE0_1: [0.65514, 0.91435]
+      HE0_2: [0.72486, 0.91421]
+      CAN_1: [0.05929, 0.40124]
+      CAN_2: [0.05929, 0.42887]
+      CAN_3: [0.05929, 0.45511]
+      CAN_4: [0.05929, 0.48273]
+      CAN_5: [0.05929, 0.51036]
+      CAN_6: [0.05929, 0.5366]
+      USB_1: [0.015, 0.232]
+      FAN0_1: [0.95416, 0.18646]
+      FAN0_2: [0.95416, 0.20856]
+      FAN1_1: [0.95416, 0.25691]
+      FAN1_2: [0.95416, 0.27901]
+      TH0_1: [0.95416, 0.32735]
+      TH0_2: [0.95416, 0.34945]
+      THB_1: [0.95416, 0.39779]
+      THB_2: [0.95416, 0.41989]
+      XSTOP_1: [0.95416, 0.47238]
+      XSTOP_2: [0.95416, 0.49448]
+      XSTOP_3: [0.95416, 0.51657]
+      YSTOP_1: [0.95416, 0.56768]
+      YSTOP_2: [0.95416, 0.58978]
+      YSTOP_3: [0.95416, 0.61188]
+      ZSTOP_1: [0.95416, 0.66298]
+      ZSTOP_2: [0.95416, 0.68508]
+      ZSTOP_3: [0.95416, 0.70718]
+      SERVO_1: [0.95416, 0.75898]
+      SERVO_2: [0.95416, 0.78108]
+      SERVO_3: [0.95416, 0.80318]
+  spine_hat:
+    file: img/spine_hat.webp
+    pins:
+      XT60_48_1: [0.06458, 0.26174]
+      XT60_48_2: [0.06458, 0.34624]
+      XT60_24_1: [0.06458, 0.65141]
+      XT60_24_2: [0.06458, 0.73592]
+      CAN_Q1_1: [0.24306, 0.0716]
+      CAN_Q1_2: [0.26597, 0.0716]
+      CAN_Q1_3: [0.24306, 0.11033]
+      CAN_Q1_4: [0.26597, 0.11033]
+      CAN_Q2_1: [0.37222, 0.0716]
+      CAN_Q2_2: [0.39514, 0.0716]
+      CAN_Q2_3: [0.37222, 0.11033]
+      CAN_Q2_4: [0.39514, 0.11033]
+      CAN_Q3_1: [0.50139, 0.0716]
+      CAN_Q3_2: [0.52431, 0.0716]
+      CAN_Q3_3: [0.50139, 0.11033]
+      CAN_Q3_4: [0.52431, 0.11033]
+      CAN_Q4_1: [0.63056, 0.0716]
+      CAN_Q4_2: [0.65347, 0.0716]
+      CAN_Q4_3: [0.63056, 0.11033]
+      CAN_Q4_4: [0.65347, 0.11033]
+      ESTOP2_1: [0.76667, 0.09038]
+      ESTOP2_2: [0.78958, 0.09038]
+      LC_1_1: [0.25625, 0.88732]
+      LC_1_2: [0.27986, 0.88732]
+      LC_1_3: [0.25625, 0.92606]
+      LC_1_4: [0.27986, 0.92606]
+      LC_2_1: [0.38542, 0.88732]
+      LC_2_2: [0.40903, 0.88732]
+      LC_2_3: [0.38542, 0.92606]
+      LC_2_4: [0.40903, 0.92606]
+      LC_3_1: [0.51528, 0.88732]
+      LC_3_2: [0.53819, 0.88732]
+      LC_3_3: [0.51528, 0.92606]
+      LC_3_4: [0.53819, 0.92606]
+      PWR_Q1_1: [0.94097, 0.16901]
+      PWR_Q1_2: [0.94097, 0.21362]
+      PWR_Q1_3: [0.94097, 0.25939]
+      PWR_Q1_4: [0.91458, 0.16901]
+      PWR_Q1_5: [0.91458, 0.21362]
+      PWR_Q1_6: [0.91458, 0.25939]
+      PWR_Q2_1: [0.94097, 0.35798]
+      PWR_Q2_2: [0.94097, 0.40258]
+      PWR_Q2_3: [0.94097, 0.44836]
+      PWR_Q2_4: [0.91458, 0.35798]
+      PWR_Q2_5: [0.91458, 0.40258]
+      PWR_Q2_6: [0.91458, 0.44836]
+      PWR_Q3_1: [0.94097, 0.5493]
+      PWR_Q3_2: [0.94097, 0.5939]
+      PWR_Q3_3: [0.94097, 0.63967]
+      PWR_Q3_4: [0.91458, 0.5493]
+      PWR_Q3_5: [0.91458, 0.5939]
+      PWR_Q3_6: [0.91458, 0.63967]
+      PWR_Q4_1: [0.94097, 0.73826]
+      PWR_Q4_2: [0.94097, 0.78404]
+      PWR_Q4_3: [0.94097, 0.82864]
+      PWR_Q4_4: [0.91458, 0.73826]
+      PWR_Q4_5: [0.91458, 0.78404]
+      PWR_Q4_6: [0.91458, 0.82864]
+      CPAP_N_1: [0.82569, 0.63028]
+      CPAP_N_2: [0.82569, 0.67723]
+      CPAP_S_1: [0.82569, 0.79225]
+      CPAP_S_2: [0.82569, 0.83803]
+  ssr_omron:
+    file: img/ssr_omron.webp
+    pins:
+      AC_1: [0.256, 0.242]
+      AC_2: [0.744, 0.242]
+      DC_3: [0.256, 0.758]
+      DC_4: [0.744, 0.758]
+  toolhead_pcb:
+    file: img/toolhead_pcb.webp
+    pins:
+      UMB_1: [0.40063, 0.1988]
+      UMB_2: [0.49895, 0.1988]
+      UMB_3: [0.59728, 0.1988]
+      UMB_4: [0.40063, 0.34036]
+      UMB_5: [0.49895, 0.34036]
+      UMB_6: [0.59728, 0.34036]
+      CHC_1: [0.16841, 0.77108]
+      CHC_2: [0.26674, 0.77108]
+      NTC_1: [0.45807, 0.77108]
+      NTC_2: [0.53975, 0.77108]
+      FAN_1: [0.74059, 0.77108]
+      FAN_2: [0.82008, 0.77108]
+  wago_221:
+    file: img/wago_221.webp
+    pins:
+      LEVER_1: [0.13488, 0.90217]
+      LEVER_2: [0.31628, 0.90217]
+      LEVER_3: [0.49884, 0.90217]
+      LEVER_4: [0.6814, 0.90217]
+      LEVER_5: [0.86279, 0.90217]
+  ws7040_cpap:
+    file: img/ws7040_cpap.webp
+    pins:
+      PHASE_1: [0.06, 0.4204]
+      PHASE_2: [0.05, 0.45]
+      PHASE_3: [0.04, 0.4796]
+  ws7040_drv:
+    file: img/ws7040_drv.webp
+    pins:
+      PWR_1: [0.2103, 0.05]
+      PWR_2: [0.2897, 0.05]
+      PHASE_1: [0.2397, 0.9598]
+      PHASE_2: [0.5, 0.9598]
+      PHASE_3: [0.7603, 0.9598]
+      CTRL_1: [0.5397, 0.05]
+      CTRL_2: [0.6397, 0.05]
+      CTRL_3: [0.7397, 0.05]
+devices:
+  skr3_ez:
+    label: SKR 3 EZ
+    ports:
+      XM:
+        type: jst-xh-4
+        label: X motor
+        pins:
+          1: 2B
+          2: 2A
+          3: 1A
+          4: 1B
+      YM:
+        type: jst-xh-4
+        label: Y motor
+        pins:
+          1: 2B
+          2: 2A
+          3: 1A
+          4: 1B
+      ZMA:
+        type: jst-xh-4
+        label: Z motor A
+        pins:
+          1: 2B
+          2: 2A
+          3: 1A
+          4: 1B
+      E0M:
+        type: jst-xh-4
+        label: E0 motor
+        pins:
+          1: 2B
+          2: 2A
+          3: 1A
+          4: 1B
+      E1M:
+        type: jst-xh-4
+        label: E1 motor
+        pins:
+          1: 2B
+          2: 2A
+          3: 1A
+          4: 1B
+      MOT48:
+        type: screw-2
+        label: Motor power
+        pins:
+          1: +48V
+          2: 0V
+      PWR24:
+        type: screw-2
+        label: Main power
+        pins:
+          1: +24V
+          2: 0V
+      HB:
+        type: screw-2
+        label: Heated bed output
+        pins:
+          1: +24V
+          2: PD7, switched
+      HE0:
+        type: screw-2
+        label: Heater 0 output
+        pins:
+          1: +24V
+          2: PB3, switched
+      CAN:
+        type: jst-xh-6
+        label: CAN
+        pins:
+          3: CAN_L (PB8)
+          4: CAN_H (PB9)
+          5: GND
+        leave: [1, 2, 6]
+      USB:
+        type: usb-b
+        label: USB
+        pins:
+          1: USB
+      FAN0:
+        type: jst-xh-2
+        label: Fan 0
+        pins:
+          1: +24V
+          2: PB7, switched
+      FAN1:
+        type: jst-xh-2
+        label: Fan 1
+        pins:
+          1: +24V
+          2: PB6, switched
+      TH0:
+        type: jst-xh-2
+        label: Thermistor 0
+        pins:
+          1: PA2
+          2: GND
+      THB:
+        type: jst-xh-2
+        label: Bed thermistor
+        pins:
+          1: PA1
+          2: GND
+      XSTOP:
+        type: jst-xh-3
+        label: X endstop
+        pins:
+          1: +5V
+          2: GND
+          3: PC1
+        leave: [1]
+      YSTOP:
+        type: jst-xh-3
+        label: Y endstop
+        pins:
+          1: +5V
+          2: GND
+          3: PC3
+        leave: [1]
+      ZSTOP:
+        type: jst-xh-3
+        label: Z endstop
+        pins:
+          1: +5V
+          2: GND
+          3: PC0
+        leave: [1, 2]
+      SERVO:
+        type: jst-xh-3
+        label: Servos
+        pins:
+          1: GND
+          2: +5V
+          3: PE5
+        confirm: The harness list says to check the board's silkscreen with a meter before snapping the contacts in
+  spine_hat:
+    label: Spine HAT
+    ports:
+      XT60_48:
+        type: xt60-2
+        label: 48 V in
+        pins:
+          1: 0V
+          2: +48V
+      XT60_24:
+        type: xt60-2
+        label: 24 V in
+        pins:
+          1: 0V
+          2: +24V
+      ESTOP2:
+        type: micro-fit-2
+        label: Emergency stop
+        pins:
+          1: GPIO17
+          2: GND
+      CPAP_N:
+        type: mini-fit-2
+        label: CPAP power north
+        pins:
+          1: +24V
+          2: 0V
+      CPAP_S:
+        type: mini-fit-2
+        label: CPAP power south
+        pins:
+          1: +24V
+          2: 0V
+      CAN_Q1:
+        type: micro-fit-4
+        label: CAN, quadrant 1
+        pins:
+          1: CAN_H
+          2: CAN_L
+          3: Z_PROBE
+          4: GND
+      CAN_Q2:
+        type: micro-fit-4
+        label: CAN, quadrant 2
+        pins:
+          1: CAN_H
+          2: CAN_L
+          3: Z_PROBE
+          4: GND
+      CAN_Q3:
+        type: micro-fit-4
+        label: CAN, quadrant 3
+        pins:
+          1: CAN_H
+          2: CAN_L
+          3: Z_PROBE
+          4: GND
+      CAN_Q4:
+        type: micro-fit-4
+        label: CAN, quadrant 4
+        pins:
+          1: CAN_H
+          2: CAN_L
+          3: Z_PROBE
+          4: GND
+      LC_1:
+        type: micro-fit-4
+        label: Load cell 1
+        pins:
+          1: EXC+ 3.3V
+          2: GND
+          3: SIG-
+          4: SIG+
+      LC_2:
+        type: micro-fit-4
+        label: Load cell 2
+        pins:
+          1: EXC+ 3.3V
+          2: GND
+          3: SIG-
+          4: SIG+
+      LC_3:
+        type: micro-fit-4
+        label: Load cell 3
+        pins:
+          1: EXC+ 3.3V
+          2: GND
+          3: SIG-
+          4: SIG+
+      PWR_Q1:
+        type: mini-fit-6
+        label: Power, quadrant 1
+        pins:
+          1: +48V
+          2: 0V
+          3: +24V
+          4: +24V
+          5: 0V
+          6: 0V
+      PWR_Q2:
+        type: mini-fit-6
+        label: Power, quadrant 2
+        pins:
+          1: +48V
+          2: 0V
+          3: +24V
+          4: +24V
+          5: 0V
+          6: 0V
+      PWR_Q3:
+        type: mini-fit-6
+        label: Power, quadrant 3
+        pins:
+          1: +48V
+          2: 0V
+          3: +24V
+          4: +24V
+          5: 0V
+          6: 0V
+      PWR_Q4:
+        type: mini-fit-6
+        label: Power, quadrant 4
+        pins:
+          1: +48V
+          2: 0V
+          3: +24V
+          4: +24V
+          5: 0V
+          6: 0V
+  toolhead_pcb:
+    label: Toolhead board
+    ports:
+      UMB:
+        type: micro-fit-6
+        label: Umbilical
+        pins:
+          1: Heater +24V
+          2: Heater, switched
+          3: NTC
+          4: NTC GND
+          5: Fan +24V
+          6: Fan, switched
+      CHC:
+        type: plug-2
+        label: Heater
+        pins:
+          1: +24V
+          2: Switched
+      NTC:
+        type: jst-xh-2
+        label: Thermistor
+        pins:
+          1: NTC
+          2: GND
+      FAN:
+        type: jst-xh-2
+        label: Hotend fan
+        pins:
+          1: +24V
+          2: Switched
+  nema17_gt2:
+    label: XY motor
+    ports:
+      MOTOR:
+        type: jst-ph-6
+        label: Motor
+        pins:
+          1: Coil A+
+          3: Coil B+
+          4: Coil A-
+          6: Coil B-
+        leave: [2, 5]
+  nema17_bare:
+    label: Z motor
+    ports:
+      MOTOR:
+        type: jst-ph-6
+        label: Motor
+        pins:
+          1: Coil A+
+          3: Coil B+
+          4: Coil A-
+          6: Coil B-
+        leave: [2, 5]
+  bmg_motor:
+    label: Extruder motor
+    ports:
+      MOTOR:
+        type: jst-ph-6
+        label: Motor
+        pins:
+          1: Coil A+
+          3: Coil B+
+          4: Coil A-
+          6: Coil B-
+        leave: [2, 5]
+  load_cell:
+    label: Load cell
+    ports:
+      LEADS:
+        type: lead-4
+        label: Leads
+        pins:
+          E+: EXC+ 3.3V
+          E-: GND
+          S-: SIG-
+          S+: SIG+
+  omron_d2f:
+    label: Endstop switch
+    ports:
+      TABS:
+        type: solder-3
+        label: Tabs
+        pins:
+          COM: Common
+          NC: Normally closed
+          'NO': Normally open
+  fan_4010:
+    label: Bay fan
+    ports:
+      FAN:
+        type: lead-2
+        label: Leads
+        pins:
+          1: +24V
+          2: Switched
+  bed_stack:
+    label: Heated bed
+    ports:
+      NTC:
+        type: lead-2
+        label: Thermistor leads
+        pins:
+          1: NTC
+          2: NTC
+      HEAT:
+        type: lead-2
+        label: Heater leads
+        pins:
+          1: Line, switched
+          2: Neutral
+      EARTH:
+        type: stud-1
+        label: Earth lug
+        pins:
+          1: PE
+  ws7040_drv:
+    label: CPAP driver
+    ports:
+      PWR:
+        type: solder-2
+        label: Power
+        pins:
+          1: +24V
+          2: GND
+      PHASE:
+        type: micro-fit-row-3
+        label: Motor phases
+        pins:
+          1: U
+          2: V
+          3: W
+      CTRL:
+        type: solder-3
+        label: Speed control
+        pins:
+          1: GND
+          2: VSP, 0 to 5 V
+          3: +5V
+  ws7040_cpap:
+    label: CPAP blower
+    ports:
+      PHASE:
+        type: micro-fit-row-3
+        label: Motor phases
+        pins:
+          1: U
+          2: V
+          3: W
+  iec_c14:
+    label: AC inlet
+    ports:
+      AC:
+        type: spade-3
+        label: Terminals
+        pins:
+          L: Line
+          N: Neutral
+          PE: PE
+  wago_line:
+    label: Line
+    ports:
+      LEVER:
+        type: lever-5
+        label: Lever
+        pins:
+          1: Line
+          2: Line
+          3: Line
+          4: Line
+          5: Line
+  wago_neutral:
+    label: Neutral
+    ports:
+      LEVER:
+        type: lever-5
+        label: Lever
+        pins:
+          1: Neutral
+          2: Neutral
+          3: Neutral
+          4: Neutral
+          5: Neutral
+  pe_bar:
+    label: Earth bar
+    ports:
+      BAR:
+        type: stud-5
+        label: Stud
+        pins:
+          1: PE
+          2: PE
+          3: PE
+          4: PE
+          5: PE
+  psu48:
+    label: 48 V supply
+    ports:
+      TB:
+        type: stud-9
+        label: Terminals
+        pins:
+          1: +48V
+          2: +48V
+          3: +48V
+          4: 0V
+          5: 0V
+          6: 0V
+          7: PE
+          8: Neutral
+          9: Line
+  psu24:
+    label: 24 V supply
+    ports:
+      TB:
+        type: stud-9
+        label: Terminals
+        pins:
+          1: +24V
+          2: +24V
+          3: +24V
+          4: 0V
+          5: 0V
+          6: 0V
+          7: PE
+          8: Neutral
+          9: Line
+  ssr_omron:
+    label: Bed relay
+    ports:
+      AC:
+        type: stud-2
+        label: Switched side
+        pins:
+          1: Line
+          2: Line, switched
+      DC:
+        type: stud-4
+        label: Control side
+        pins:
+          3: DC+
+          4: PB3, switched
+  estop_2p:
+    label: Emergency stop
+    ports:
+      NC1:
+        type: stud-2
+        label: Contact 1
+        pins:
+          1: In
+          2: Out
+      NC2:
+        type: stud-2
+        label: Contact 2
+        pins:
+          1: GPIO17
+          2: GND
+  rpi4b:
+    label: Raspberry Pi 4B
+    ports:
+      USB2:
+        type: usb-a
+        label: USB 2
+        pins:
+          1: USB
+      USB3:
+        type: usb-a
+        label: USB 3
+        pins:
+          1: USB
+  arducam:
+    label: Bed camera
+    ports:
+      CAM:
+        type: plug-4
+        label: JST ZH
+        pins:
+          1: USB
+harnesses:
+- id: H-AC-IN
+  type: mains
+  label: Fused IEC C14 10A Switch Inlet → WAGO 221-415 & PE Earth Star Bar
+  gauge: 3× 14 AWG
+  length: 320 mm
+  colors: [BLK, WHT, PE]
+  ends: ['IEC C14 Rear 6.3mm Insulated Spades (L, N, PE · Built-In 10A Slow-Blow Fuse)', 'WAGO-L #1 · WAGO-N #1 · PE Stud S1']
+  protection: Built-In IEC 10A 250V Slow-Blow Fuse Protects All AC Branches (251 mm route + 69 mm slack)
+  note: The IEC C14 inlet's built-in 10A slow-blow fuse protects BOTH PSUs and the 500W bed SSR (eliminates any redundant inline AC fuse!). Use fully insulated 6.3mm spades, verify the rocker switch breaks
+    LINE (Black), torque M5 PE to < 0.1 Ω, and warm the bed before ramping all 4× hotends simultaneously.
+  pins:
+  - color: BLK
+    a: iec_c14.AC.L
+    b: wago_line.LEVER.1
+  - color: WHT
+    a: iec_c14.AC.N
+    b: wago_neutral.LEVER.1
+  - color: PE
+    a: iec_c14.AC.PE
+    b: pe_bar.BAR.1
+- id: H-AC-PSU48
+  type: mains
+  label: AC Mains → Mean Well LRS-350-48 (48V 350W PSU)
+  gauge: 3× 16 AWG
+  length: 320 mm
+  colors: [BLK, WHT, PE]
+  ends: ['WAGO-L #2 · WAGO-N #2 · PE Stud S2', 'LRS-350-48 Barrier T9(L), T8(N), T7(FG) M4 Forks']
+  protection: IEC 10A Upstream · Verify 115V Red Switch!
+  note: Confirm the red side voltage switch on LRS-350-48 is set to 115V before power-on. Use <=8 mm wide insulated M4 fork or ring lugs on T7/T8/T9 and M4×6 max base mounting screws.
+  pins:
+  - color: BLK
+    a: wago_line.LEVER.2
+    b: psu48.TB.9
+  - color: WHT
+    a: wago_neutral.LEVER.2
+    b: psu48.TB.8
+  - color: PE
+    a: pe_bar.BAR.2
+    b: psu48.TB.7
+- id: H-AC-PSU24
+  type: mains
+  label: AC Mains → Mean Well LRS-600-24 (24V 600W PSU)
+  gauge: 3× 14 AWG
+  length: 300 mm
+  colors: [BLK, WHT, PE]
+  ends: ['WAGO-L #3 · WAGO-N #3 · PE Stud S3', 'LRS-600-24 Barrier T9(L), T8(N), T7(FG) M4 Forks']
+  protection: IEC 10A Upstream · Verify 115V Red Switch!
+  note: Confirm the red side voltage switch on LRS-600-24 is set to 115V before power-on. Case 292 base screws MUST be M4×6 max (3.0 mm max chassis thread depth).
+  pins:
+  - color: BLK
+    a: wago_line.LEVER.3
+    b: psu24.TB.9
+  - color: WHT
+    a: wago_neutral.LEVER.3
+    b: psu24.TB.8
+  - color: PE
+    a: pe_bar.BAR.3
+    b: psu24.TB.7
+- id: H-AC-BED
+  type: mains
+  label: Omron G3NB-210B-1 SSR → Keenovo 500W 110V Bed + 125°C Cutoff + MIC-6 PE
+  gauge: 3× 16 AWG
+  length: 550 mm
+  colors: [BLK, WHT, PE]
+  ends: ['WAGO-L #4 → Omron AC1/AC2 · WAGO-N #4 · PE S4', Keenovo 500W Heater + 125°C Thermal Fuse + MIC-6 M4 PE]
+  protection: IEC C14 Built-In 10A Slow-Blow Fuse + 125°C Non-Resettable Thermal Cutoff on Bed
+  note: Over-current protection is handled cleanly by the IEC C14 inlet's built-in 10A slow-blow fuse (no extra inline AC fuse holder needed!). Bolt genuine Omron G3NB-210B-1 directly to the 3 mm Al tray
+    with thin thermal paste (~5.5 W @ 4.55 A). Keep and NEVER solder the 125°C thermal cutoff — crimp with bare high-temp metal barrels directly on the bed to guard against a shorted-ON SSR.
+  pins:
+  - color: BLK
+    a: wago_line.LEVER.4
+    b: ssr_omron.AC.1
+  - color: BLK
+    a: ssr_omron.AC.2
+    b: bed_stack.HEAT.1
+  - color: WHT
+    a: wago_neutral.LEVER.4
+    b: bed_stack.HEAT.2
+  - color: PE
+    a: pe_bar.BAR.4
+    b: bed_stack.EARTH.1
+- id: H-ESTOP-SSR
+  type: twisted
+  label: Q1 SKR 3 EZ HE0 (PB3) → E-Stop Pole 1 (NC) → Omron G3NB SSR Control
+  gauge: 2× 22 AWG
+  length: 820 mm
+  colors: [RED, BLK]
+  ends: ['Q1 SKR 3 EZ HE0 (22G Ferrules: +24V / PB3-)', E-Stop NC1 Forks (541 mm) → Omron SSR DC+(3)/DC-(4) (158 mm)]
+  protection: 'Hardware Failsafe: Pressing E-Stop Cuts SSR Coil Instantly (699 mm route + 121 mm slack)'
+  note: Runs +24V from Q1 HE0(+) through Mushroom E-Stop Pole 1 (NC) to Omron G3NB Pin 3 (DC+), with PB3 low-side MOSFET driving Pin 4 (DC-). Kills the 500W AC bed with zero firmware dependency.
+  pins:
+  - color: RED
+    a: skr3_ez.HE0.1
+    b: estop_2p.NC1.1
+  - color: RED
+    a: estop_2p.NC1.2
+    b: ssr_omron.DC.3
+  - color: BLK
+    a: skr3_ez.HE0.2
+    b: ssr_omron.DC.4
+- id: H-DC48-TRUNK
+  type: heatshrink
+  label: Mean Well LRS-350-48 → Central Spine HAT 48V XT60 Trunk
+  gauge: 2× 12 AWG
+  length: 260 mm
+  colors: [ORG, BLK]
+  ends: [LRS-350-48 T1/T2 (+48V) & T4/T5 (0V) M4 Ring Lugs, Central Spine HAT XT60_48 (Pin 1 0V Top · Pin 2 +48V Bot)]
+  protection: LRS-350-48 Built-in OCP + 4× 7A Nano2 154x on Spine HAT
+  note: Verify 48.0 V DC with a multimeter at the XT60 plug before mating to the Central Spine HAT. Label clearly so 48V and 24V XT60 trunks can never be swapped.
+  pins:
+  - color: BLK
+    a: psu48.TB.4
+    b: spine_hat.XT60_48.1
+  - color: ORG
+    a: psu48.TB.1
+    b: spine_hat.XT60_48.2
+- id: H-DC24-TRUNK
+  type: heatshrink
+  label: Mean Well LRS-600-24 → Central Spine HAT 24V XT60 Trunk
+  gauge: 2× 10 AWG
+  length: 260 mm
+  colors: [RED, BLK]
+  ends: [LRS-600-24 T1/T2 (+24V) & T4/T5 (0V) M4 Ring Lugs, Central Spine HAT XT60_24 (Pin 1 0V Top · Pin 2 +24V Bot)]
+  protection: LRS-600-24 Built-in OCP + 4× 15A (5×20mm) + F5 10A + F10 3A Nano2
+  note: 10 AWG soft silicone carries 25 A with < 0.04 V drop. The Spine HAT ties 48V 0V and 24V 0V cleanly on its 2 oz Cu internal star ground plane (no external ground stud bar needed).
+  pins:
+  - color: BLK
+    a: psu24.TB.4
+    b: spine_hat.XT60_24.1
+  - color: RED
+    a: psu24.TB.1
+    b: spine_hat.XT60_24.2
+- id: H-QUAD-PWR
+  type: braid
+  label: Central Spine HAT → Quadrant SKR 3 EZ Dual-Rail Power
+  count: ×4
+  gauge: 6× 16 AWG
+  length: 680 mm
+  colors: [ORG, BLK, RED]
+  ends: [Spine HAT PWR_Q1..Q4 (6P Molex Mini-Fit Jr. 39-01-2060), '90 mm Breakout: 2× Single 16G (48V MOT-PWR) + 2× Twin-16G (24V POWER)']
+  protection: 'Onboard 7A Nano2 (48V) + 15A 5×20mm (24V) · Q1 Solo Pilot: Leave F2–F4 Empty'
+  note: Worst-case Q4 route = 497 mm + 183 mm drop-deck service slack = 680 mm. Single 16G carries 48V (8A pin > 7A fuse); DOUBLED 2×16G carries 24V (16A > 15A fuse, 0.18 V drop @ 10A).
+  pins:
+  - color: ORG
+    a: spine_hat.PWR_Q1|PWR_Q2|PWR_Q3|PWR_Q4.1
+    b: skr3_ez.MOT48.1
+    amps: 7
+  - color: BLK
+    a: spine_hat.PWR_Q1|PWR_Q2|PWR_Q3|PWR_Q4.2
+    b: skr3_ez.MOT48.2
+    amps: 7
+  - color: RED
+    a: spine_hat.PWR_Q1|PWR_Q2|PWR_Q3|PWR_Q4.3
+    b: skr3_ez.PWR24.1
+    amps: 7.5
+    pair: true
+  - color: RED
+    a: spine_hat.PWR_Q1|PWR_Q2|PWR_Q3|PWR_Q4.4
+    b: skr3_ez.PWR24.1
+    amps: 7.5
+    pair: true
+  - color: BLK
+    a: spine_hat.PWR_Q1|PWR_Q2|PWR_Q3|PWR_Q4.5
+    b: skr3_ez.PWR24.2
+    amps: 7.5
+    pair: true
+  - color: BLK
+    a: spine_hat.PWR_Q1|PWR_Q2|PWR_Q3|PWR_Q4.6
+    b: skr3_ez.PWR24.2
+    amps: 7.5
+    pair: true
+  parts: [Wire_HQ_PWR]
+- id: H-DC24-CPAP
+  type: braid
+  label: Central Spine HAT F5 (10A) → North & South Top-Manifold WS7040 Drivers
+  count: ×2
+  gauge: 2× 16 AWG
+  length: 1,600 mm
+  colors: [RED, BLK]
+  ends: [Spine HAT CPAP_N / CPAP_S (2P Molex Mini-Fit Jr. 39-01-2020), WS7040 Top-Manifold Driver 2P Power Input (Tinned 6mm / Stock Jack)]
+  protection: Onboard F5 10A Nano2 154x Fuse (0.15 V drop @ 3.5A cruise / 0.32 V @ 5.5A peak)
+  note: North route = 1,353 mm, South route = 1,417 mm (+183 mm slack = 1,600 mm). Runs in its own dedicated Ø5.0 mm chase lane separate from the 3-wire CPAP speed control.
+  pins:
+  - color: RED
+    a: spine_hat.CPAP_N|CPAP_S.1
+    b: ws7040_drv.PWR.1
+  - color: BLK
+    a: spine_hat.CPAP_N|CPAP_S.2
+    b: ws7040_drv.PWR.2
+- id: H-USB-Q1
+  type: shielded
+  label: 'RPi 4B USB2 #1 → Q1 SKR 3 EZ (USB-A → Right-Angle USB Type-B)'
+  gauge: USB 2.0 (24/28G)
+  length: 600 mm
+  colors: [BLU]
+  ends: ['RPi 4B Native USB2 Port #1 (USB-A)', Q1 SKR 3 EZ Right-Angle USB Type-B (USB-PWR Jumper OFF!)]
+  protection: Eliminates 3× USB Cables + Powered USB Hub (449 mm route + 151 mm slack)
+  note: SKR 3 EZ uses native USB Type-B (not USB-C). Flash Q1 Klipper as 'USB to CAN bus bridge (PB8/PB9 @ 1 Mbps)' and leave the SKR USB-PWR jumper OFF.
+  pins:
+  - color: BLU
+    a: rpi4b.USB2.1
+    b: skr3_ez.USB.1
+- id: H-AI-CAM
+  type: shielded
+  label: 'RPi 4B USB2 #2 → Arducam B0202 1080p Low-Chamber AI Bed Camera'
+  gauge: USB 2.0 (28G)
+  length: 1.0 m stock
+  colors: [BLU]
+  ends: ['RPi 4B Native USB2 Port #2 (USB-A)', Arducam B0202 Rear JST-ZH 4P (Factory Stock Cable · 0 Crimps)]
+  protection: 5V <= 0.30 A via Native RPi USB2
+  note: 277 mm route from RPi 4B to the Q1 Low-Chamber mount (Z=28 mm, +3.3 mm below L-Gantry, 100% first-layer bed view). Coil the extra length of Arducam's stock 1.0 m shielded cable cleanly under the
+    deck.
+  pins:
+  - color: BLU
+    a: rpi4b.USB2.1
+    b: arducam.CAM.1
+- id: H-CALIB-USB
+  type: shielded
+  label: 'RPi 4B USB3 #1 → Front Skirt Panel-Mount USB-A Calib Bulkhead'
+  gauge: USB 3.0 (24/28G)
+  length: 750 mm
+  colors: [BLU]
+  ends: ['RPi 4B Native USB3 Port #1', Front Skirt Panel-Mount USB-A Bulkhead]
+  protection: Front Service Port (628 mm route + 122 mm slack)
+  note: Order a 750 mm panel-mount USB-A extension along the West + South deck channels so a temporary ADXL345 accelerometer or Axiscope puck plugs in from the front without dropping the tray.
+  pins:
+  - color: BLU
+    a: rpi4b.USB3.1
+- id: H-QUAD-CAN
+  type: twisted
+  label: Central Spine HAT → Quadrant SKR 3 EZ CAN-Bus (PB8/PB9) + Z_PROBE
+  count: ×4
+  gauge: 4× 22 AWG
+  wire: UL3135 silicone
+  length: 880 mm
+  colors: [YLW, GRN, BLU, BLK]
+  ends: [Spine HAT CAN_Q1..Q4 (4P Molex Micro-Fit 3.0 43025-0400), '120 mm Y-Breakout: JST XHP-6 (Pins 3,4,5) + JST XHP-3 Z-STOP (Pin 3 ONLY!)']
+  protection: 60 Ω Bus (Remove 120 Ω on Q1–Q3!) · Leave Z-STOP Pins 1 & 2 EMPTY!
+  note: Worst-case Q3 route = 736 mm + 144 mm slack = 880 mm. Twist YLW (CAN-H) and GRN (CAN-L) >= 1 twist/25 mm. Remove the 120 Ω resistor on Q1–Q3 so only Spine HAT + Q4 terminate the bus (60 Ω unpowered).
+    Populate Z-STOP Pin 3 (PC0) ONLY.
+  pins:
+  - color: YLW
+    a: spine_hat.CAN_Q1|CAN_Q2|CAN_Q3|CAN_Q4.1
+    b: skr3_ez.CAN.4
+  - color: GRN
+    a: spine_hat.CAN_Q1|CAN_Q2|CAN_Q3|CAN_Q4.2
+    b: skr3_ez.CAN.3
+  - color: BLU
+    a: spine_hat.CAN_Q1|CAN_Q2|CAN_Q3|CAN_Q4.3
+    b: skr3_ez.ZSTOP.3
+  - color: BLK
+    a: spine_hat.CAN_Q1|CAN_Q2|CAN_Q3|CAN_Q4.4
+    b: skr3_ez.CAN.5
+  parts: [Wire_HQ_CAN]
+- id: H-LC-CELL
+  type: shielded
+  label: 3× 55mm TAL220B Bed Load Cells → Spine HAT Plug-In Micro-Fit 3.0
+  count: ×3
+  gauge: 4× 26 AWG
+  length: 420 mm
+  colors: [RED, BLK, WHT, GRN]
+  ends: ['TAL220B 55mm Stock Shielded Leads (LC1 N, LC2 SW, LC3 SE)', 'Spine HAT LC_1, LC_2, LC_3 (3× 4P Micro-Fit 3.0 43025-0400)']
+  protection: Zero Splice · >= 62.8 mm Clear of 110V AC via Ø92 Bed Spider Bore
+  note: 'Routes: LC1=110 mm, LC2=285 mm, LC3=200 mm — factory 420 mm shielded leads reach with >= 135 mm slack. Order 55 mm TAL220B load cells (40 mm M5 bolt pitch), not 80 mm.'
+  pins:
+  - color: RED
+    a: load_cell.LEADS.E+
+    b: spine_hat.LC_1|LC_2|LC_3.1
+  - color: BLK
+    a: load_cell.LEADS.E-
+    b: spine_hat.LC_1|LC_2|LC_3.2
+  - color: WHT
+    a: load_cell.LEADS.S-
+    b: spine_hat.LC_1|LC_2|LC_3.3
+  - color: GRN
+    a: load_cell.LEADS.S+
+    b: spine_hat.LC_1|LC_2|LC_3.4
+- id: H-ESTOP-P2
+  type: twisted
+  label: E-Stop Pole 2 (NC) → Central Spine HAT Klipper Emergency Halt
+  gauge: 2× 22 AWG
+  wire: UL3135 silicone
+  length: 680 mm
+  colors: [VIO, BLK]
+  ends: [Mushroom E-Stop NC2-1 / NC2-2 (Insulated M3.5/M4 Forks), Spine HAT ESTOP2 (2P Molex Micro-Fit 3.0 → RPi GPIO17)]
+  protection: Opens on Press → Instant Klipper M112 Halt (576 mm route + 105 mm slack)
+  note: Routes along the West low-voltage corridor (576 mm + slack = 680 mm). Wired Normally-Closed (NC) so even a broken or unplugged E-Stop wire safely triggers an immediate Klipper halt.
+  pins:
+  - color: VIO
+    a: estop_2p.NC2.1
+    b: spine_hat.ESTOP2.1
+  - color: BLK
+    a: estop_2p.NC2.2
+    b: spine_hat.ESTOP2.2
+- id: H-CPAP-3PH-EXT
+  type: braid
+  label: WS7040 BLDC Driver → 3P Micro-Fit Service Break → WS7040 Blower + Air Hoses
+  count: ×2
+  gauge: 3× 20 AWG
+  wire: UL3135 silicone
+  length: 450 mm
+  colors: [RED, YLW, BLK]
+  ends: [WS7040 Top-Manifold Driver U/V/W (3P Micro-Fit 3.0 43645-0300), 3P Micro-Fit Plug (43640-0300) → Blower → 4× ~550 mm Ø15 mm Hoses]
+  protection: Locking Service Break for Blower Swap · Never Hot-Plug 3-Phase Wires!
+  note: Blower and driver co-mount on the top manifold, so 450 mm 3P Micro-Fit WTW gives generous bench disconnect slack. Cut 4× 15 mm ID / 19.5 mm OD corrugated CPAP air hoses to ~550 mm each.
+  pins:
+  - color: RED
+    a: ws7040_drv.PHASE.1
+    b: ws7040_cpap.PHASE.1
+  - color: YLW
+    a: ws7040_drv.PHASE.2
+    b: ws7040_cpap.PHASE.2
+  - color: BLK
+    a: ws7040_drv.PHASE.3
+    b: ws7040_cpap.PHASE.3
+- id: H-CPAP-PWM
+  type: twisted
+  label: SKR Q1 & Q3 (SERVOS PE5) → Inline BSS138 5V Shifter → WS7040 VSP
+  count: ×2
+  gauge: 3× 24 AWG
+  wire: UL3135 silicone
+  length: 1,350 mm
+  colors: [RED, BLK, YLW]
+  ends: ['SKR Q1 (North) & Q3 (South) SERVOS XHP-3 (Loose Housing — Verify Silkscreen w/ DMM: +5V Center Pin 2!)', Inline BSS138 3.3V→5V Shifter (10k Fail-OFF Pull-Down) → WS7040 Driver VSP (0–5V)]
+  protection: Order XHP-3 Uninserted + Verify BTT SERVOS Pin Order w/ DMM Before Snap-In!
+  note: 982 mm route in a dedicated low-voltage lane (+368 mm slack = 1,350 mm). BTT SKR 3 EZ SERVOS (PE5) puts +5V in center Pin 2 (outer GND / PE5 — verify silkscreen + DMM before inserting pre-crimped
+    SXH-001T-P0.6 leads into XHP-3!). Inline BSS138 shifter drives clean 0–5V for 100% CPAP airflow.
+  pins:
+  - color: BLK
+    a: skr3_ez.SERVO.1
+    b: ws7040_drv.CTRL.1
+  - color: RED
+    a: skr3_ez.SERVO.2
+    b: ws7040_drv.CTRL.3
+  - color: YLW
+    a: skr3_ez.SERVO.3
+    b: ws7040_drv.CTRL.2
+- id: H-Q-STEP-XY
+  type: ribbon
+  label: SKR 3 EZ XM & YM (48V EZ5160 Pro) → X & Y NEMA-17 Steppers (Crossed)
+  count: ×8
+  gauge: 4× 22 AWG
+  wire: UL3135 silicone
+  length: 1,200 mm
+  colors: [BLK, GRN, RED, BLU]
+  ends: [SKR 3 EZ XM & YM (JST XHP-4 · RED 48V MOT-PWR Jumpers!), 17HS16-2004S1 NEMA-17 JST PHR-6 (Pre-Made Crossed Ribbon)]
+  protection: 'EZ5160 Pro SPI (sense_resistor: 0.075 · 48V MOT-PWR)'
+  note: 'Worst-case Y motor route = 1,067 mm through the Z-Flex U-loop + 133 mm slack = 1,200 mm (standard 1.0 m stepper cables are too short!). Middle pair is crossed: XH 1-2-3-4 → PH 1-4-3-6.'
+  pins:
+  - color: BLK
+    a: skr3_ez.XM|YM.1
+    b: nema17_gt2.MOTOR.1
+  - color: GRN
+    a: skr3_ez.XM|YM.2
+    b: nema17_gt2.MOTOR.4
+  - color: RED
+    a: skr3_ez.XM|YM.3
+    b: nema17_gt2.MOTOR.3
+  - color: BLU
+    a: skr3_ez.XM|YM.4
+    b: nema17_gt2.MOTOR.6
+  parts: [Wire_HQ_MotX, Wire_HQ_MotY, Wire_HQ_ZFlexMove, Wire_HQ_ZFlexDrop]
+  amps: 2.0
+- id: H-Q-STEP-ZN
+  type: ribbon
+  label: SKR 3 EZ ZMA (24V EZ2209) → North Z Stepper (Motor_Z_N)
+  count: ×4
+  gauge: 4× 22 AWG
+  wire: UL3135 silicone
+  length: 460 mm
+  colors: [BLK, GRN, RED, BLU]
+  ends: [SKR 3 EZ ZMA (JST XHP-4 · BLUE 24V MAIN Jumper · ZMB Empty!), 17HS4401 North Base Z Motor JST PHR-6 (Crossed Ribbon)]
+  protection: 'CRITICAL: BLUE Z Jumper MUST Be on MAIN (24V) — 48V Fries EZ2209!'
+  note: Base floor route = 323 mm + 137 mm slack = 460 mm. Leave the ZMB socket empty so Z_N (ZMA) and Z_E (E0M) run independent Z_TILT_ADJUST.
+  pins:
+  - color: BLK
+    a: skr3_ez.ZMA.1
+    b: nema17_bare.MOTOR.1
+  - color: GRN
+    a: skr3_ez.ZMA.2
+    b: nema17_bare.MOTOR.4
+  - color: RED
+    a: skr3_ez.ZMA.3
+    b: nema17_bare.MOTOR.3
+  - color: BLU
+    a: skr3_ez.ZMA.4
+    b: nema17_bare.MOTOR.6
+  parts: [Wire_HQ_MotZN]
+- id: H-Q-STEP-ZE
+  type: ribbon
+  label: SKR 3 EZ E0M (24V EZ2209) → East Z Stepper (Motor_Z_E · Independent Z2)
+  count: ×4
+  gauge: 4× 22 AWG
+  wire: UL3135 silicone
+  length: 720 mm
+  colors: [BLK, GRN, RED, BLU]
+  ends: [SKR 3 EZ E0M (JST XHP-4 · BLUE 24V MAIN Jumper!), 17HS4401 East Base Z Motor JST PHR-6 (Crossed Ribbon)]
+  protection: 'CRITICAL: BLUE E0 Jumper MUST Be on MAIN (24V) — Independent Z_TILT!'
+  note: 'East skirt floor route = 594 mm + 126 mm slack = 720 mm. Crossed motor pinout: XH 1-2-3-4 → PH 1-4-3-6.'
+  pins:
+  - color: BLK
+    a: skr3_ez.E0M.1
+    b: nema17_bare.MOTOR.1
+  - color: GRN
+    a: skr3_ez.E0M.2
+    b: nema17_bare.MOTOR.4
+  - color: RED
+    a: skr3_ez.E0M.3
+    b: nema17_bare.MOTOR.3
+  - color: BLU
+    a: skr3_ez.E0M.4
+    b: nema17_bare.MOTOR.6
+  parts: [Wire_HQ_MotZE]
+- id: H-Q-STEP-E
+  type: ribbon
+  label: SKR 3 EZ E1M (24V EZ2209) → Top-Beam BMG 3:1 Bowden Extruder
+  count: ×4
+  gauge: 4× 22 AWG
+  wire: UL3135 silicone
+  length: 1,080 mm
+  colors: [BLK, GRN, RED, BLU]
+  ends: [SKR 3 EZ E1M (JST XHP-4 · BLUE 24V MAIN Jumper!), Top-Beam BMG Motor_E JST PHR-6 (Crossed Ribbon)]
+  protection: 'CRITICAL: BLUE E1 Jumper MUST Be on MAIN (24V) — 48V Fries EZ2209!'
+  note: NE corner chase route = 918 mm + 162 mm slack = 1,080 mm along Shelf Tier 3 into the concealed gable.
+  pins:
+  - color: BLK
+    a: skr3_ez.E1M.1
+    b: bmg_motor.MOTOR.1
+  - color: GRN
+    a: skr3_ez.E1M.2
+    b: bmg_motor.MOTOR.4
+  - color: RED
+    a: skr3_ez.E1M.3
+    b: bmg_motor.MOTOR.3
+  - color: BLU
+    a: skr3_ez.E1M.4
+    b: bmg_motor.MOTOR.6
+  parts: [Wire_HQ_MotE_Top, Wire_HQ_MotE_Drop]
+- id: H-Q-UMB
+  type: flex
+  label: SKR 3 EZ (HB PD7, TH0 PA2, FAN0 PB7) → ~3g Passive Toolhead Breakout PCB
+  count: ×4
+  gauge: 2×18G + 4×24G
+  length: 1,500 mm
+  colors: [RED, ORG, WHT, GRY, YLW, BLK]
+  ends: ['140 mm 3-Way Breakout: SKR HB (18G Ferrules) · TH0 (XHP-2) · FAN0 (XHP-2)', Toolhead PCB 6P Molex Micro-Fit 3.0 (Genuine 43030-0038 18G on Pins 1 & 2!)]
+  protection: 'HB PD7 10A MOSFET · 18G PTFE Drop: 0.28 V @ 3.5A / 0.42 V @ 5.3A @ 55°C'
+  note: Full-stroke umbilical route = 1,367 mm + 133 mm slack = 1,500 mm. Uses slick UL1332 PTFE cores inside a smooth snag-free tight-weave nylon multifilament jacket (or thin-wall Ø5×6 mm soft silicone
+    tube, <= Ø5.8 mm OD for the Ø6.2 mm umbilical clips; avoid rigid heat-shrink on the flex span). Stock CHC XL, NTC, and 2510 Fan click straight into the ~3 g PCB.
+  pins:
+  - color: RED
+    a: skr3_ez.HB.1
+    b: toolhead_pcb.UMB.1
+    gauge: 18 AWG
+    amps: 5.3
+  - color: ORG
+    a: skr3_ez.HB.2
+    b: toolhead_pcb.UMB.2
+    gauge: 18 AWG
+    amps: 5.3
+  - color: WHT
+    a: skr3_ez.TH0.1
+    b: toolhead_pcb.UMB.3
+    gauge: 24 AWG
+  - color: GRY
+    a: skr3_ez.TH0.2
+    b: toolhead_pcb.UMB.4
+    gauge: 24 AWG
+  - color: YLW
+    a: skr3_ez.FAN0.1
+    b: toolhead_pcb.UMB.5
+    gauge: 24 AWG
+  - color: BLK
+    a: skr3_ez.FAN0.2
+    b: toolhead_pcb.UMB.6
+    gauge: 24 AWG
+  parts: [Wire_HQ_UMB_Flex, Wire_HQ_UMB_Shelf, Wire_HQ_UMB_Drop]
+- id: H-Q-ENDSTOP
+  type: twisted
+  label: SKR 3 EZ X-STOP (PC1) & Y-STOP (PC3) → 2× Genuine Omron D2F-L Microswitches
+  count: ×8
+  gauge: 2× 24 AWG
+  wire: UL3135 silicone
+  length: 1,300 mm
+  colors: [BLK, GRN]
+  ends: [SKR X-STOP (^PC1) & Y-STOP (^PC3) JST XHP-3 (Pin 1 +5V EMPTY! · Pin 2 GND · Pin 3 SIG), 'Omron D2F-L COM & NC Silver Tabs (Solder + 2:1 Heatshrink)']
+  protection: 'CRITICAL: Leave XHP-3 Pin 1 (+5V) EMPTY! (Prevents +5V-to-GND Dead Short!)'
+  note: Worst-case Y endstop route = 1,149 mm (incl. L-gantry bridge + Z-Flex loop) + 151 mm slack = 1,300 mm. Populate ONLY Pin 2 (BLK → COM) and Pin 3 (GRN → NC) on the SKR 3-pin plug so broken wires
+    fail safe and Pin 1 never shorts +5V.
+  pins:
+  - color: BLK
+    a: skr3_ez.XSTOP|YSTOP.2
+    b: omron_d2f.TABS.COM
+  - color: GRN
+    a: skr3_ez.XSTOP|YSTOP.3
+    b: omron_d2f.TABS.NC
+  parts: [Wire_HQ_EndstopX, Wire_HQ_EndstopY]
+- id: H-Q-FAN4010
+  type: shielded
+  label: SKR 3 EZ FAN1 (PB6) → 4010 Bay Cooling Fan (Stock JST-XH 2P)
+  count: ×4
+  gauge: 2× 24 AWG
+  length: 100 mm
+  colors: [RED, BLK]
+  ends: [SKR 3 EZ FAN1 (PB6 · 24V PWM), 4010 Dual-Ball Fan in Bay Door Bezel (Stock Plug · 0 Crimps)]
+  protection: Direct Inward Airflow Over 2× 48V EZ5160 Pro Heatsinks
+  note: 100 mm door service loop inside the SKR bay lets the removable louvered door open freely without unplugging the fan.
+  pins:
+  - color: RED
+    a: skr3_ez.FAN1.1
+    b: fan_4010.FAN.1
+  - color: BLK
+    a: skr3_ez.FAN1.2
+    b: fan_4010.FAN.2
+  parts: [Wire_HQ_Fan4010]
+- id: H-Q1-AUX
+  type: shielded
+  label: 'Q1-Only Bed Thermistor: Keenovo 100K NTC → Q1 SKR 3 EZ THB (PA1)'
+  gauge: 2× 24 AWG
+  length: 600 mm stock
+  colors: [WHT, GRY]
+  ends: [Q1 SKR 3 EZ THB (JST-XH 2P · PA1), Keenovo 500W Built-In 100K NTC Stock Lead (0 Crimps)]
+  protection: 341 mm Route on North/West Low-Voltage Side (+259 mm Slack)
+  note: Keenovo's built-in 100K NTC lead plugs directly into Q1 SKR THB (XH2). Q2, Q3, and Q4 leave HE0 and THB empty; Q1 and Q3 drive the two CPAP blowers from SERVOS.
+  pins:
+  - color: WHT
+    a: skr3_ez.THB.1
+    b: bed_stack.NTC.1
+  - color: GRY
+    a: skr3_ez.THB.2
+    b: bed_stack.NTC.2
+- id: AIR-HOSE
+  type: hose
+  label: CPAP air hoses, blower to manifold to toolheads
+  note: 15 mm bore
+sheets:
+- title: Whole machine
+  boxes:
+  - id: inlet
+    image: iec_c14
+    at: [26, 190, 120, 83]
+    label: AC inlet
+    note: 10 A fused
+    text: [86, 290, middle]
+  - id: line
+    image: wago_221
+    at: [196, 78, 118, 76]
+    label: Line
+    note: WAGO 221
+    text: [255, 62, middle]
+    device: wago_line
+  - id: neutral
+    image: wago_221
+    at: [196, 424, 118, 76]
+    label: Neutral
+    note: WAGO 221
+    text: [255, 408, middle]
+    device: wago_neutral
+  - id: earth
+    image: pe_bar
+    at: [230, 206, 50, 154]
+    label: Earth bar
+    note: M5 studs
+    text: [255, 376, middle]
+  - id: psu48
+    image: psu48
+    at: [408, 96, 228, 125]
+    label: 48 V supply
+    note: LRS-350-48
+    text: [522, 74, middle]
+  - id: psu24
+    image: psu24
+    at: [408, 330, 228, 128]
+    label: 24 V supply
+    note: LRS-600-24
+    text: [522, 308, middle]
+  - id: relay
+    image: ssr_omron
+    at: [90, 650, 116, 156]
+    label: Bed relay
+    note: Omron G3NB-210B-1
+    text: [82, 720, end]
+  - id: bed
+    image: bed_stack
+    at: [316, 646, 264, 115]
+    label: Heated bed
+    note: Keenovo 500 W, load cells
+    text: [456, 630, middle]
+  - id: estop
+    image: estop_2p
+    at: [96, 974, 148, 102]
+    label: Emergency stop
+    note: Two NC poles
+    text: [170, 1094, middle]
+  - id: pi
+    image: rpi4b
+    at: [742, 86, 116, 179]
+    label: Raspberry Pi
+    note: 4B
+    text: [864, 140, start]
+  - id: camera
+    image: arducam
+    at: [938, 96, 118, 78]
+    label: Bed camera
+    note: Arducam B0202
+    text: [1066, 134, start]
+  - id: spine
+    image: spine_hat
+    at: [752, 356, 468, 277]
+    label: Spine HAT
+    note: Power and CAN split
+    text: [710, 650, start]
+  - id: lc1
+    image: load_cell
+    at: [716, 726, 152, 41]
+    label: Cell N
+    note: TAL220B
+    text: [792, 783, middle]
+  - id: lc2
+    image: load_cell
+    at: [896, 726, 152, 41]
+    label: Cell SW
+    note: TAL220B
+    text: [972, 783, middle]
+  - id: lc3
+    image: load_cell
+    at: [1076, 726, 152, 41]
+    label: Cell SE
+    note: TAL220B
+    text: [1152, 783, middle]
+  - id: driver-n
+    image: ws7040_drv
+    at: [794, 904, 78, 174]
+    label: CPAP driver
+    note: WS7040
+    text: [782, 992, end]
+  - id: blower
+    image: ws7040_cpap
+    at: [944, 948, 130, 108]
+    label: CPAP blower
+    note: WS7040
+    text: [1009, 1076, middle]
+  - id: manifold
+    image: cpap_manifold
+    at: [1138, 924, 184, 104]
+    label: CPAP manifold
+    note: 15 mm hoses
+    text: [1230, 906, middle]
+  - id: q1
+    image: skr3_ez
+    at: [1510, 244, 386, 342]
+    label: Quadrant 1 board
+    note: SKR 3 EZ
+    parts: [QuadMCU_PCB, QuadMCU_Pad1, QuadMCU_Pad1 (2), QuadMCU_Pad1 (3), QuadMCU_Pad1 (4), MCU_EZ5160_X_PCB, MCU_EZ5160_X_HS, MCU_EZ5160_Y_PCB, MCU_EZ5160_Y_HS, MCU_EZ2209_Z1_HS, MCU_EZ2209_Z2_HS, MCU_EZ2209_E_HS,
+      MCU_Term48V, MCU_Term24V, MCU_USB_B, MCU_MicroSD, MCU_CAN_XH6, MCU_JST_Hdrs, MCU_JST_Hdrs (2), MCU_JST_Hdrs (3), MCU_JST_Hdrs (4), MCU_JST_Hdrs (5), MCU_STM32_IC, MCU_Cap1, MCU_Cap1 (2), MCU_BladeFuse]
+  - id: motor-x
+    image: nema17_gt2
+    at: [1442, 68, 80, 106]
+    label: X motor
+    note: 48 V
+    text: [1482, 58, middle]
+    parts: [NEMA17_RearCap, NEMA17_FrontCap, NEMA17_Stator, NEMA17_JST_Housing, NEMA17_Shaft, GT2_20T_Pulley, GT2_Grub1, GT2_Grub2]
+  - id: motor-y
+    image: nema17_gt2
+    at: [1554, 68, 80, 106]
+    label: Y motor
+    note: 48 V
+    text: [1594, 58, middle]
+    parts: [NEMA17_RearCap (2), NEMA17_FrontCap (2), NEMA17_Stator (2), NEMA17_JST_Housing (2), NEMA17_Shaft (2), GT2_20T_Pulley (2), GT2_Grub1 (2), GT2_Grub2 (2)]
+  - id: motor-zn
+    image: nema17_bare
+    at: [1666, 70, 80, 103]
+    label: Z north
+    note: 24 V
+    text: [1706, 60, middle]
+    parts: [NEMA17_RearCap (3), NEMA17_FrontCap (3), NEMA17_Stator (3), NEMA17_JST_Housing (3), NEMA17_Shaft (3)]
+  - id: motor-ze
+    image: nema17_bare
+    at: [1778, 70, 80, 103]
+    label: Z east
+    note: 24 V
+    text: [1818, 60, middle]
+    parts: [NEMA17_RearCap (4), NEMA17_FrontCap (4), NEMA17_Stator (4), NEMA17_JST_Housing (4), NEMA17_Shaft (4)]
+  - id: extruder
+    image: bmg_motor
+    at: [1890, 64, 80, 107]
+    label: Extruder
+    note: BMG, 24 V
+    text: [1930, 54, middle]
+    parts: [NEMA17_RearCap (5), NEMA17_FrontCap (5), NEMA17_Stator (5), NEMA17_JST_Housing (5), NEMA17_Shaft (5)]
+  - id: toolhead
+    image: toolhead_pcb
+    at: [2054, 150, 174, 121]
+    label: Toolhead board
+    note: Passive breakout
+    text: [2141, 82, middle]
+    parts: [THPCB_Board, THPCB_MicroFit6P, THPCB_HX3001_Heater, THPCB_JST_NTC, THPCB_JST_Fan2510]
+  - id: hotend
+    image: chc_xl
+    at: [2040, 320, 76, 212]
+    label: Hotend
+    note: CHC XL 128 W
+    text: [2078, 548, middle]
+    parts: [CHC_Volcano_Nozzle, CHC_Cu_Sleeve, CHC_CopperCore, CHC_CeramicMCH, CHC_Clip1, CHC_Clip2, CHC_Clip3, CHC_SiliconeSock, CHC_WireLeadA_Stub, CHC_WireLeadB_Stub, CHC_WireZipCollar, CHC_Heatbreak_Ti,
+      CHC_Heatbreak_Cu, CHC_Heatsink]
+  - id: fan-hotend
+    image: fan_2510
+    at: [2170, 336, 90, 74]
+    label: Hotend fan
+    note: '2510'
+    text: [2215, 426, middle]
+    parts: [Fan_Housing, Fan_Rotor, Fan_HubSticker]
+  - id: fan-bay
+    image: fan_4010
+    at: [2266, 208, 90, 66]
+    label: Bay fan
+    note: '4010'
+    text: [2311, 288, middle]
+    parts: [Fan_Housing (2), Fan_Rotor (2), Fan_HubSticker (2)]
+  - id: stop-x
+    image: omron_d2f
+    at: [2174, 470, 94, 77]
+    label: X endstop
+    note: Omron D2F-L
+    text: [2306, 512, start]
+    parts: [Omron_D2FL_Lever, 'OMRON_D2F_Switch: Imported1', 'OMRON_D2F_Switch: Imported2', 'OMRON_D2F_Switch: Imported3', 'OMRON_D2F_Switch: Imported4', 'OMRON_D2F_Switch: Imported5']
+  - id: stop-y
+    image: omron_d2f
+    at: [2174, 584, 94, 77]
+    label: Y endstop
+    note: Omron D2F-L
+    text: [2306, 626, start]
+    parts: [Omron_D2FL_Lever (2), 'OMRON_D2F_Switch: Imported1 (2)', 'OMRON_D2F_Switch: Imported2 (2)', 'OMRON_D2F_Switch: Imported3 (2)', 'OMRON_D2F_Switch: Imported4 (2)', 'OMRON_D2F_Switch: Imported5
+        (2)']
+  - id: q2
+    image: skr3_ez
+    at: [1516, 970, 184, 163]
+    label: Quadrant 2 board
+    note: SKR 3 EZ
+    text: [1608, 960, middle]
+  - id: q3
+    image: skr3_ez
+    at: [1796, 970, 184, 163]
+    label: Quadrant 3 board
+    note: SKR 3 EZ
+    text: [1888, 960, middle]
+  - id: q4
+    image: skr3_ez
+    at: [2076, 970, 184, 163]
+    label: Quadrant 4 board
+    note: SKR 3 EZ
+    text: [2168, 960, middle]
+  runs:
+  - harness: H-AC-PSU48
+    trunk: [[376, 250], [662, 250], [662, 192]]
+    a:
+      at: [376, 250, L]
+      wires:
+      - to: line.LEVER_2
+        dir: R
+        color: BLK
+        via: [[233.3, 180], [340, 180], [340, 238]]
+      - to: earth.BAR_2
+        dir: R
+        color: PE
+        via: [[326, 256.8], [326, 250]]
+      - to: neutral.LEVER_2
+        dir: R
+        color: WHT
+        via: [[233.3, 528], [344, 528], [344, 262]]
+    b:
+      at: [662, 192, L]
+      wires:
+      - to: psu48.TB_7
+        dir: R
+        color: PE
+      - to: psu48.TB_8
+        dir: R
+        color: WHT
+      - to: psu48.TB_9
+        dir: R
+        color: BLK
+  - harness: H-AC-PSU24
+    trunk: [[392, 480], [662, 480], [662, 430]]
+    a:
+      at: [392, 480, L]
+      wires:
+      - to: line.LEVER_3
+        dir: R
+        color: BLK
+        via: [[254.9, 170], [358, 170], [358, 470]]
+      - to: earth.BAR_3
+        dir: R
+        color: PE
+        via: [[336, 282.9], [336, 480]]
+      - to: neutral.LEVER_3
+        dir: R
+        color: WHT
+        via: [[254.9, 540], [362, 540], [362, 490]]
+    b:
+      at: [662, 430, L]
+      wires:
+      - to: psu24.TB_7
+        dir: R
+        color: PE
+      - to: psu24.TB_8
+        dir: R
+        color: WHT
+      - to: psu24.TB_9
+        dir: R
+        color: BLK
+  - harness: H-DC48-TRUNK
+    trunk: [[678, 138], [728, 138], [728, 440], [744, 440]]
+    a:
+      at: [678, 138, L]
+      wires:
+      - to: psu48.TB_1
+        dir: R
+        color: ORG
+      - to: psu48.TB_4
+        dir: R
+        color: BLK
+    b:
+      at: [744, 440, R]
+      wires:
+      - to: spine.XT60_48_1
+        dir: L
+        color: BLK
+      - to: spine.XT60_48_2
+        dir: L
+        color: ORG
+  - harness: H-DC24-TRUNK
+    trunk: [[678, 378], [706, 378], [706, 548], [744, 548]]
+    a:
+      at: [678, 378, L]
+      wires:
+      - to: psu24.TB_1
+        dir: R
+        color: RED
+      - to: psu24.TB_4
+        dir: R
+        color: BLK
+    b:
+      at: [744, 548, R]
+      wires:
+      - to: spine.XT60_24_1
+        dir: L
+        color: BLK
+      - to: spine.XT60_24_2
+        dir: L
+        color: RED
+  - harness: H-ESTOP-P2
+    trunk: [[278, 1048], [644, 1048], [644, 324], [1116, 324], [1116, 344]]
+    a:
+      at: [278, 1048, L]
+      wires:
+      - to: estop.NC2_1
+        dir: R
+        color: VIO
+      - to: estop.NC2_2
+        dir: R
+        color: BLK
+    b:
+      at: [1116, 344, D]
+      wires:
+      - to: spine.ESTOP2_1
+        dir: U
+        color: VIO
+      - to: spine.ESTOP2_2
+        dir: U
+        color: BLK
+  - harness: H-LC-CELL
+    trunk: [[877.4, 654], [877.4, 676], [790.5, 676], [790.5, 698]]
+    a:
+      at: [877.4, 654, U]
+      wires:
+      - to: spine.LC_1_1
+        dir: D
+        color: RED
+        via: [[866.4, 601.8], [866.4, 632]]
+      - to: spine.LC_1_2
+        dir: D
+        color: BLK
+        via: [[888.5, 601.8], [888.5, 632]]
+      - to: spine.LC_1_3
+        dir: D
+        color: WHT
+        via: [[871.9, 632]]
+      - to: spine.LC_1_4
+        dir: D
+        color: GRN
+        via: [[883.0, 632]]
+    b:
+      at: [790.5, 698, D]
+      wires:
+      - to: lc1.LEADS_E+
+        dir: U
+        color: RED
+      - to: lc1.LEADS_E-
+        dir: U
+        color: BLK
+      - to: lc1.LEADS_S-
+        dir: U
+        color: WHT
+      - to: lc1.LEADS_S+
+        dir: U
+        color: GRN
+  - harness: H-LC-CELL
+    trunk: [[937.9, 654], [937.9, 676], [970.5, 676], [970.5, 698]]
+    a:
+      at: [937.9, 654, U]
+      wires:
+      - to: spine.LC_2_1
+        dir: D
+        color: RED
+        via: [[926.9, 601.8], [926.9, 632]]
+      - to: spine.LC_2_2
+        dir: D
+        color: BLK
+        via: [[948.9, 601.8], [948.9, 632]]
+      - to: spine.LC_2_3
+        dir: D
+        color: WHT
+        via: [[932.4, 632]]
+      - to: spine.LC_2_4
+        dir: D
+        color: GRN
+        via: [[943.4, 632]]
+    b:
+      at: [970.5, 698, D]
+      wires:
+      - to: lc2.LEADS_E+
+        dir: U
+        color: RED
+      - to: lc2.LEADS_E-
+        dir: U
+        color: BLK
+      - to: lc2.LEADS_S-
+        dir: U
+        color: WHT
+      - to: lc2.LEADS_S+
+        dir: U
+        color: GRN
+  - harness: H-LC-CELL
+    trunk: [[998.5, 654], [998.5, 676], [1150.5, 676], [1150.5, 698]]
+    a:
+      at: [998.5, 654, U]
+      wires:
+      - to: spine.LC_3_1
+        dir: D
+        color: RED
+        via: [[987.7, 601.8], [987.7, 632]]
+      - to: spine.LC_3_2
+        dir: D
+        color: BLK
+        via: [[1009.4, 601.8], [1009.4, 632]]
+      - to: spine.LC_3_3
+        dir: D
+        color: WHT
+        via: [[993.2, 632]]
+      - to: spine.LC_3_4
+        dir: D
+        color: GRN
+        via: [[1003.9, 632]]
+    b:
+      at: [1150.5, 698, D]
+      wires:
+      - to: lc3.LEADS_E+
+        dir: U
+        color: RED
+      - to: lc3.LEADS_E-
+        dir: U
+        color: BLK
+      - to: lc3.LEADS_S-
+        dir: U
+        color: WHT
+      - to: lc3.LEADS_S+
+        dir: U
+        color: GRN
+  - harness: H-DC24-CPAP
+    trunk: [[1112, 656], [1258, 656], [1258, 852], [814, 852], [814, 882]]
+    a:
+      at: [1112, 656, U]
+      wires:
+      - to: spine.CPAP_N_1
+        dir: D
+        color: RED
+        via: [[1116.4, 530.6], [1116.4, 636]]
+      - to: spine.CPAP_N_2
+        dir: D
+        color: BLK
+        via: [[1106.4, 543.6], [1106.4, 636]]
+    b:
+      at: [814, 882, D]
+      wires:
+      - to: driver-n.PWR_1
+        dir: U
+        color: RED
+      - to: driver-n.PWR_2
+        dir: U
+        color: BLK
+  - harness: H-CPAP-3PH-EXT
+    trunk: [[833, 1110], [912, 1110], [912, 996]]
+    a:
+      at: [833, 1110, U]
+      wires:
+      - to: driver-n.PHASE_1
+        dir: D
+        color: RED
+      - to: driver-n.PHASE_2
+        dir: D
+        color: YLW
+      - to: driver-n.PHASE_3
+        dir: D
+        color: BLK
+    b:
+      at: [912, 996, R]
+      wires:
+      - to: blower.PHASE_1
+        dir: L
+        color: RED
+      - to: blower.PHASE_2
+        dir: L
+        color: YLW
+      - to: blower.PHASE_3
+        dir: L
+        color: BLK
+  - harness: H-QUAD-PWR
+    trunk: [[1256, 427.9], [1386, 427.9], [1386, 650], [1612, 650], [1612, 616]]
+    a:
+      at: [1256, 427.9, L]
+      wires:
+      - to: spine.PWR_Q1_1
+        dir: R
+        color: ORG
+        via: [[1224, 402.8]]
+      - to: spine.PWR_Q1_2
+        dir: R
+        color: BLK
+        via: [[1224, 415.2]]
+      - to: spine.PWR_Q1_3
+        dir: R
+        color: RED
+        via: [[1224, 427.9]]
+      - to: spine.PWR_Q1_4
+        dir: R
+        color: RED
+        via: [[1180.0, 397.8], [1224, 397.8]]
+      - to: spine.PWR_Q1_5
+        dir: R
+        color: BLK
+        via: [[1180.0, 410.2], [1224, 410.2]]
+      - to: spine.PWR_Q1_6
+        dir: R
+        color: BLK
+        via: [[1180.0, 422.9], [1224, 422.9]]
+    b:
+      at: [1612, 616, U]
+      wires:
+      - to: q1.MOT48_1
+        dir: D
+        color: ORG
+      - to: q1.MOT48_2
+        dir: D
+        color: BLK
+      - to: q1.PWR24_1
+        dir: D
+        color: RED
+      - to: q1.PWR24_2
+        dir: D
+        color: BLK
+  - harness: H-QUAD-CAN
+    trunk: [[871.1, 336], [871.1, 200], [1446, 200], [1446, 409.1], [1474, 409.1]]
+    a:
+      at: [871.1, 336, D]
+      wires:
+      - to: spine.CAN_Q1_1
+        dir: U
+        color: YLW
+        via: [[865.8, 356]]
+      - to: spine.CAN_Q1_2
+        dir: U
+        color: GRN
+        via: [[876.5, 356]]
+      - to: spine.CAN_Q1_3
+        dir: U
+        color: BLU
+        via: [[860.8, 386.6], [860.8, 356]]
+      - to: spine.CAN_Q1_4
+        dir: U
+        color: BLK
+        via: [[881.5, 386.6], [881.5, 356]]
+    b:
+      at: [1474, 409.1, R]
+      wires:
+      - to: q1.CAN_3
+        dir: L
+        color: GRN
+      - to: q1.CAN_4
+        dir: L
+        color: YLW
+      - to: q1.CAN_5
+        dir: L
+        color: BLK
+  - harness: H-ESTOP-SSR
+    trunk: [[1776.3, 636], [1776.3, 706], [1326, 706], [1326, 1188], [326, 1188]]
+    a:
+      at: [1776.3, 636, U]
+      wires:
+      - to: q1.HE0_1
+        dir: D
+        color: RED
+      - to: q1.HE0_2
+        dir: D
+        color: BLK
+    b:
+      at: [326, 1188, L]
+      wires:
+      - to: estop.NC1_1
+        dir: R
+        color: RED
+        via: [[300, 999.4], [300, 1180]]
+      - to: relay.DC_4
+        dir: R
+        color: BLK
+        via: [[176.3, 862], [268, 862], [268, 1196], [300, 1196]]
+  - harness: H-Q1-AUX
+    trunk: [[1924, 383.8], [1924, 738], [1290, 738], [1290, 822], [520, 822]]
+    a:
+      at: [1924, 383.8, L]
+      wires:
+      - to: q1.THB_1
+        dir: R
+        color: WHT
+      - to: q1.THB_2
+        dir: R
+        color: GRY
+    b:
+      at: [520, 822, U]
+      wires:
+      - to: bed.NTC_1
+        dir: D
+        color: WHT
+      - to: bed.NTC_2
+        dir: D
+        color: GRY
+  - harness: H-CPAP-PWM
+    trunk: [[1942, 511.1], [1942, 758], [1308, 758], [1308, 876], [844, 876], [844, 888]]
+    a:
+      at: [1942, 511.1, L]
+      wires:
+      - to: q1.SERVO_1
+        dir: R
+        color: BLK
+      - to: q1.SERVO_2
+        dir: R
+        color: RED
+      - to: q1.SERVO_3
+        dir: R
+        color: YLW
+    b:
+      at: [844, 888, D]
+      wires:
+      - to: driver-n.CTRL_1
+        dir: U
+        color: BLK
+      - to: driver-n.CTRL_2
+        dir: U
+        color: YLW
+      - to: driver-n.CTRL_3
+        dir: U
+        color: RED
+  - harness: H-QUAD-PWR
+    trunk: [[1256, 480.2], [1372, 480.2], [1372, 1178], [1562, 1178], [1562, 1148]]
+    a:
+      at: [1256, 480.2, L]
+      wires:
+      - to: spine.PWR_Q2_1
+        dir: R
+        color: ORG
+        via: [[1224, 455.2]]
+      - to: spine.PWR_Q2_3
+        dir: R
+        color: RED
+        via: [[1224, 480.2]]
+      - to: spine.PWR_Q2_2
+        dir: R
+        color: BLK
+        via: [[1224, 467.5]]
+    b:
+      at: [1562, 1148, U]
+      wires:
+      - to: q2.MOT48_1
+        dir: D
+        color: ORG
+      - to: q2.PWR24_1
+        dir: D
+        color: RED
+      - to: q2.PWR24_2
+        dir: D
+        color: BLK
+  - harness: H-QUAD-CAN
+    trunk: [[931.6, 336], [931.6, 224], [1432, 224], [1432, 832], [1498, 832], [1498, 1048.7]]
+    a:
+      at: [931.6, 336, D]
+      wires:
+      - to: spine.CAN_Q2_1
+        dir: U
+        color: YLW
+        via: [[926.2, 356]]
+      - to: spine.CAN_Q2_2
+        dir: U
+        color: GRN
+        via: [[936.9, 356]]
+      - to: spine.CAN_Q2_3
+        dir: U
+        color: BLU
+        via: [[921.2, 386.6], [921.2, 356]]
+    b:
+      at: [1498, 1048.7, R]
+      wires:
+      - to: q2.CAN_4
+        dir: L
+        color: YLW
+      - to: q2.CAN_3
+        dir: L
+        color: GRN
+  - harness: H-QUAD-PWR
+    trunk: [[1256, 533.2], [1358, 533.2], [1358, 1192], [1842, 1192], [1842, 1148]]
+    a:
+      at: [1256, 533.2, L]
+      wires:
+      - to: spine.PWR_Q3_1
+        dir: R
+        color: ORG
+        via: [[1224, 508.2]]
+      - to: spine.PWR_Q3_3
+        dir: R
+        color: RED
+        via: [[1224, 533.2]]
+      - to: spine.PWR_Q3_2
+        dir: R
+        color: BLK
+        via: [[1224, 520.5]]
+    b:
+      at: [1842, 1148, U]
+      wires:
+      - to: q3.MOT48_1
+        dir: D
+        color: ORG
+      - to: q3.PWR24_1
+        dir: D
+        color: RED
+      - to: q3.PWR24_2
+        dir: D
+        color: BLK
+  - harness: H-QUAD-CAN
+    trunk: [[992.0, 336], [992.0, 240], [1418, 240], [1418, 848], [1778, 848], [1778, 1048.7]]
+    a:
+      at: [992.0, 336, D]
+      wires:
+      - to: spine.CAN_Q3_1
+        dir: U
+        color: YLW
+        via: [[986.7, 356]]
+      - to: spine.CAN_Q3_2
+        dir: U
+        color: GRN
+        via: [[997.4, 356]]
+      - to: spine.CAN_Q3_3
+        dir: U
+        color: BLU
+        via: [[981.7, 386.6], [981.7, 356]]
+    b:
+      at: [1778, 1048.7, R]
+      wires:
+      - to: q3.CAN_4
+        dir: L
+        color: YLW
+      - to: q3.CAN_3
+        dir: L
+        color: GRN
+  - harness: H-QUAD-PWR
+    trunk: [[1256, 585.5], [1344, 585.5], [1344, 1206], [2122, 1206], [2122, 1148]]
+    a:
+      at: [1256, 585.5, L]
+      wires:
+      - to: spine.PWR_Q4_1
+        dir: R
+        color: ORG
+        via: [[1224, 560.5]]
+      - to: spine.PWR_Q4_3
+        dir: R
+        color: RED
+        via: [[1224, 585.5]]
+      - to: spine.PWR_Q4_2
+        dir: R
+        color: BLK
+        via: [[1224, 573.2]]
+    b:
+      at: [2122, 1148, U]
+      wires:
+      - to: q4.MOT48_1
+        dir: D
+        color: ORG
+      - to: q4.PWR24_1
+        dir: D
+        color: RED
+      - to: q4.PWR24_2
+        dir: D
+        color: BLK
+  - harness: H-QUAD-CAN
+    trunk: [[1052.5, 336], [1052.5, 256], [1404, 256], [1404, 864], [2058, 864], [2058, 1048.7]]
+    a:
+      at: [1052.5, 336, D]
+      wires:
+      - to: spine.CAN_Q4_1
+        dir: U
+        color: YLW
+        via: [[1047.1, 356]]
+      - to: spine.CAN_Q4_2
+        dir: U
+        color: GRN
+        via: [[1057.8, 356]]
+      - to: spine.CAN_Q4_3
+        dir: U
+        color: BLU
+        via: [[1042.1, 386.6], [1042.1, 356]]
+    b:
+      at: [2058, 1048.7, R]
+      wires:
+      - to: q4.CAN_4
+        dir: L
+        color: YLW
+      - to: q4.CAN_3
+        dir: L
+        color: GRN
+  - harness: H-Q-STEP-XY
+    trunk: [[1461.0, 186], [1461.0, 217], [1587.9, 217], [1587.9, 232]]
+    a:
+      at: [1461.0, 186, U]
+      wires:
+      - to: motor-x.MOTOR_1
+        dir: D
+        color: BLK
+      - to: motor-x.MOTOR_4
+        dir: D
+        color: GRN
+      - to: motor-x.MOTOR_3
+        dir: D
+        color: RED
+      - to: motor-x.MOTOR_6
+        dir: D
+        color: BLU
+    b:
+      at: [1587.9, 232, D]
+      wires:
+      - to: q1.XM_1
+        dir: U
+        color: BLK
+      - to: q1.XM_2
+        dir: U
+        color: GRN
+      - to: q1.XM_3
+        dir: U
+        color: RED
+      - to: q1.XM_4
+        dir: U
+        color: BLU
+  - harness: H-Q-STEP-XY
+    trunk: [[1573.0, 186], [1573.0, 198], [1651.6, 198], [1651.6, 232]]
+    a:
+      at: [1573.0, 186, U]
+      wires:
+      - to: motor-y.MOTOR_1
+        dir: D
+        color: BLK
+      - to: motor-y.MOTOR_4
+        dir: D
+        color: GRN
+      - to: motor-y.MOTOR_3
+        dir: D
+        color: RED
+      - to: motor-y.MOTOR_6
+        dir: D
+        color: BLU
+    b:
+      at: [1651.6, 232, D]
+      wires:
+      - to: q1.YM_1
+        dir: U
+        color: BLK
+      - to: q1.YM_2
+        dir: U
+        color: GRN
+      - to: q1.YM_3
+        dir: U
+        color: RED
+      - to: q1.YM_4
+        dir: U
+        color: BLU
+  - harness: H-Q-STEP-ZN
+    trunk: [[1685.0, 186], [1685.0, 217], [1715.2, 217], [1715.2, 232]]
+    a:
+      at: [1685.0, 186, U]
+      wires:
+      - to: motor-zn.MOTOR_1
+        dir: D
+        color: BLK
+      - to: motor-zn.MOTOR_4
+        dir: D
+        color: GRN
+      - to: motor-zn.MOTOR_3
+        dir: D
+        color: RED
+      - to: motor-zn.MOTOR_6
+        dir: D
+        color: BLU
+    b:
+      at: [1715.2, 232, D]
+      wires:
+      - to: q1.ZMA_1
+        dir: U
+        color: BLK
+      - to: q1.ZMA_2
+        dir: U
+        color: GRN
+      - to: q1.ZMA_3
+        dir: U
+        color: RED
+      - to: q1.ZMA_4
+        dir: U
+        color: BLU
+  - harness: H-Q-STEP-ZE
+    trunk: [[1797.0, 186], [1797.0, 198], [1778.7, 198], [1778.7, 232]]
+    a:
+      at: [1797.0, 186, U]
+      wires:
+      - to: motor-ze.MOTOR_1
+        dir: D
+        color: BLK
+      - to: motor-ze.MOTOR_4
+        dir: D
+        color: GRN
+      - to: motor-ze.MOTOR_3
+        dir: D
+        color: RED
+      - to: motor-ze.MOTOR_6
+        dir: D
+        color: BLU
+    b:
+      at: [1778.7, 232, D]
+      wires:
+      - to: q1.E0M_1
+        dir: U
+        color: BLK
+      - to: q1.E0M_2
+        dir: U
+        color: GRN
+      - to: q1.E0M_3
+        dir: U
+        color: RED
+      - to: q1.E0M_4
+        dir: U
+        color: BLU
+  - harness: H-Q-STEP-E
+    trunk: [[1909.0, 186], [1909.0, 217], [1842.2, 217], [1842.2, 232]]
+    a:
+      at: [1909.0, 186, U]
+      wires:
+      - to: extruder.MOTOR_1
+        dir: D
+        color: BLK
+      - to: extruder.MOTOR_4
+        dir: D
+        color: GRN
+      - to: extruder.MOTOR_3
+        dir: D
+        color: RED
+      - to: extruder.MOTOR_6
+        dir: D
+        color: BLU
+    b:
+      at: [1842.2, 232, D]
+      wires:
+      - to: q1.E1M_1
+        dir: U
+        color: BLK
+      - to: q1.E1M_2
+        dir: U
+        color: GRN
+      - to: q1.E1M_3
+        dir: U
+        color: RED
+      - to: q1.E1M_4
+        dir: U
+        color: BLU
+  - harness: H-Q-UMB
+    trunk: [[2024, 360], [2024, 114], [2140, 114], [2140, 142]]
+    a:
+      at: [2024, 360, L]
+      wires:
+      - to: q1.HB_1
+        dir: U
+        color: RED
+        via: [[1697.6, 602], [2010, 602], [2010, 384]]
+      - to: q1.HB_2
+        dir: U
+        color: ORG
+        via: [[1724.3, 610], [2018, 610], [2018, 384]]
+      - to: q1.TH0_1
+        dir: R
+        color: WHT
+      - to: q1.TH0_2
+        dir: R
+        color: GRY
+      - to: q1.FAN0_1
+        dir: R
+        color: YLW
+      - to: q1.FAN0_2
+        dir: R
+        color: BLK
+    b:
+      at: [2140, 142, D]
+      wires:
+      - to: toolhead.UMB_1
+        dir: U
+        color: RED
+        via: [[2123.7, 162]]
+      - to: toolhead.UMB_2
+        dir: U
+        color: ORG
+        via: [[2140.8, 162]]
+      - to: toolhead.UMB_3
+        dir: U
+        color: WHT
+        via: [[2157.9, 162]]
+      - to: toolhead.UMB_4
+        dir: U
+        color: GRY
+        via: [[2116.7, 191.2], [2116.7, 162]]
+      - to: toolhead.UMB_5
+        dir: U
+        color: YLW
+        via: [[2148.8, 183.2], [2148.8, 162]]
+      - to: toolhead.UMB_6
+        dir: U
+        color: BLK
+        via: [[2164.9, 191.2], [2164.9, 162]]
+  - harness: H-Q-FAN4010
+    trunk: [[1986, 336], [1986, 62], [2246, 62], [2246, 241]]
+    a:
+      at: [1986, 336, L]
+      wires:
+      - to: q1.FAN1_1
+        dir: R
+        color: RED
+      - to: q1.FAN1_2
+        dir: R
+        color: BLK
+    b:
+      at: [2246, 241, R]
+      wires:
+      - to: fan-bay.FAN_1
+        dir: L
+        color: RED
+      - to: fan-bay.FAN_2
+        dir: L
+        color: BLK
+  - harness: H-Q-ENDSTOP
+    trunk: [[1978, 417], [1978, 584], [2146, 584], [2146, 512]]
+    a:
+      at: [1978, 417, L]
+      wires:
+      - to: q1.XSTOP_2
+        dir: R
+        color: BLK
+      - to: q1.XSTOP_3
+        dir: R
+        color: GRN
+    b:
+      at: [2146, 512, R]
+      wires:
+      - to: stop-x.TABS_COM
+        dir: L
+        color: BLK
+        via: [[2218.2, 456], [2160, 456]]
+      - to: stop-x.TABS_NC
+        dir: L
+        color: GRN
+        via: [[2296, 507.7], [2296, 566], [2160, 566]]
+  - harness: H-Q-ENDSTOP
+    trunk: [[1962, 450], [1962, 636], [2146, 636]]
+    a:
+      at: [1962, 450, L]
+      wires:
+      - to: q1.YSTOP_2
+        dir: R
+        color: BLK
+      - to: q1.YSTOP_3
+        dir: R
+        color: GRN
+    b:
+      at: [2146, 636, R]
+      wires:
+      - to: stop-y.TABS_COM
+        dir: L
+        color: BLK
+        via: [[2218.2, 574], [2160, 574]]
+      - to: stop-y.TABS_NC
+        dir: L
+        color: GRN
+        via: [[2296, 621.7], [2296, 678], [2160, 678]]
+  wires:
+  - harness: H-AC-IN
+    color: BLK
+    path: [[136.5, 208.3], [172, 208.3], [172, 168], [211.9, 168], [211.9, 146.6]]
+  - harness: H-AC-IN
+    color: PE
+    path: [[136.5, 231.4], [202, 231.4], [202, 230.8], [254.9, 230.8]]
+  - harness: H-AC-IN
+    color: WHT
+    path: [[136.5, 254.4], [172, 254.4], [172, 520], [211.9, 520], [211.9, 492.6]]
+  - harness: H-AC-BED
+    color: BLK
+    path: [[276.4, 146.6], [276.4, 160], [394, 160], [394, 578], [120, 578], [120, 687.8], [119.7, 687.8]]
+  - harness: H-AC-BED
+    color: BLK
+    path: [[176.3, 687.8], [176.3, 606], [276, 606], [276, 782], [395.2, 782], [395.2, 728.8]]
+  - harness: H-AC-BED
+    color: WHT
+    path: [[276.4, 492.6], [276.4, 552], [292, 552], [292, 822], [432.2, 822], [432.2, 735.7]]
+  - harness: H-AC-BED
+    color: PE
+    path: [[254.9, 308.9], [312, 308.9], [312, 624], [352, 624], [353.0, 710.4]]
+  - harness: H-USB-Q1
+    color: BLU
+    path: [[757.1, 89.6], [757.1, 46], [1392, 46], [1392, 323.3], [1515.8, 323.3]]
+  - harness: H-AI-CAM
+    color: BLU
+    path: [[769.8, 89.6], [769.8, 60], [906, 60], [906, 186], [978.1, 186], [978.1, 161.5]]
+  - harness: H-CALIB-USB
+    color: BLU
+    path: [[794.2, 89.6], [794.2, 72], [1166, 72]]
+  - harness: H-QUAD-CAN
+    color: BLU
+    path: [[1474, 409.1], [1474, 678], [1912, 678], [1912, 485.9], [1878.3, 485.9]]
+  - harness: H-ESTOP-SSR
+    color: RED
+    path: [[227.3, 999.4], [227.3, 916], [120, 916], [119.7, 768.2]]
+  - harness: H-QUAD-CAN
+    color: BLU
+    path: [[1498, 832], [1712, 832], [1712, 1085.3], [1691.6, 1085.3]]
+  - harness: H-QUAD-CAN
+    color: BLU
+    path: [[1778, 848], [1992, 848], [1992, 1085.3], [1971.6, 1085.3]]
+  - harness: H-QUAD-CAN
+    color: BLU
+    path: [[2058, 864], [2272, 864], [2272, 1085.3], [2251.6, 1085.3]]
+  - harness: H-Q-UMB
+    color: RED
+    path: [[2083.3, 243.3], [2083.3, 300], [2091.7, 300], [2091.7, 373]]
+  - harness: H-Q-UMB
+    color: ORG
+    path: [[2100.4, 243.3], [2100.4, 292], [2097.8, 292], [2097.8, 373]]
+  - harness: H-Q-UMB
+    color: WHT
+    path: [[2133.7, 243.3], [2133.7, 412], [2095.5, 412], [2095.5, 421.8]]
+  - harness: H-Q-UMB
+    color: GRY
+    path: [[2147.9, 243.3], [2147.9, 420], [2100.5, 420], [2100.5, 421.8]]
+  - harness: H-Q-UMB
+    color: YLW
+    path: [[2182.9, 243.3], [2182.9, 302], [2158, 302], [2158, 368.6], [2182.6, 368.6]]
+  - harness: H-Q-UMB
+    color: BLK
+    path: [[2196.7, 243.3], [2196.7, 294], [2150, 294], [2150, 377.4], [2182.6, 377.4]]
+  - harness: AIR-HOSE
+    path: [[1058.4, 1006.3], [1106, 1006.3], [1106, 948], [1244.7, 948], [1244.7, 967.7]]
+  - harness: AIR-HOSE
+    path: [[1182.2, 987.4], [1166.2, 1059.4], [1226, 1059.4]]
+  - harness: AIR-HOSE
+    path: [[1211.6, 998.9], [1203.6, 1080.9], [1226, 1080.9]]
+- title: Mains and bed
+  boxes:
+  - id: inlet
+    image: iec_c14
+    at: [48, 256, 162, 112]
+    label: AC inlet
+    note: 10 A fused
+    text: [128, 392, middle]
+  - id: line
+    image: wago_221
+    at: [318, 78, 158, 101]
+    label: Line
+    note: WAGO 221
+    text: [397, 54, middle]
+    device: wago_line
+  - id: neutral
+    image: wago_221
+    at: [318, 576, 158, 101]
+    label: Neutral
+    note: WAGO 221
+    text: [397, 558, middle]
+    device: wago_neutral
+  - id: earth
+    image: pe_bar
+    at: [368, 252, 68, 210]
+    label: Earth bar
+    note: M5 studs
+    text: [354, 480, end]
+  - id: psu48
+    image: psu48
+    at: [646, 78, 292, 160]
+    label: 48 V supply
+    note: LRS-350-48
+    text: [792, 54, middle]
+  - id: psu24
+    image: psu24
+    at: [646, 348, 292, 164]
+    label: 24 V supply
+    note: LRS-600-24
+    text: [792, 326, middle]
+  - id: estop
+    image: estop_2p
+    at: [664, 664, 192, 132]
+    label: Emergency stop
+    note: Two NC poles
+    text: [662, 822, start]
+  - id: relay
+    image: ssr_omron
+    at: [1094, 266, 148, 198]
+    label: Bed relay
+    note: Omron G3NB-210B-1
+    text: [1254, 420, start]
+  - id: bed
+    image: bed_stack
+    at: [1326, 170, 322, 140]
+    label: Heated bed
+    note: Keenovo 500 W, load cells
+    text: [1486, 144, middle]
+  runs:
+  - harness: H-AC-PSU48
+    trunk: [[566, 280], [984, 280], [984, 201]]
+    a:
+      at: [566, 280, L]
+      wires:
+      - to: line.LEVER_2
+        dir: R
+        color: BLK
+        via: [[368.0, 224], [520, 224], [520, 272]]
+      - to: earth.BAR_2
+        dir: R
+        color: PE
+        via: [[504, 321.3], [504, 286]]
+      - to: neutral.LEVER_2
+        dir: R
+        color: WHT
+        via: [[368.0, 718], [526, 718], [526, 300]]
+    b:
+      at: [984, 201, L]
+      wires:
+      - to: psu48.TB_7
+        dir: R
+        color: PE
+      - to: psu48.TB_8
+        dir: R
+        color: WHT
+      - to: psu48.TB_9
+        dir: R
+        color: BLK
+  - harness: H-AC-PSU24
+    trunk: [[588, 560], [984, 560], [984, 476]]
+    a:
+      at: [588, 560, L]
+      wires:
+      - to: line.LEVER_3
+        dir: R
+        color: BLK
+        via: [[396.8, 210], [548, 210], [548, 548]]
+      - to: earth.BAR_3
+        dir: R
+        color: PE
+        via: [[534, 356.9], [534, 560]]
+      - to: neutral.LEVER_3
+        dir: R
+        color: WHT
+        via: [[396.8, 732], [552, 732], [552, 572]]
+    b:
+      at: [984, 476, L]
+      wires:
+      - to: psu24.TB_7
+        dir: R
+        color: PE
+      - to: psu24.TB_8
+        dir: R
+        color: WHT
+      - to: psu24.TB_9
+        dir: R
+        color: BLK
+  - harness: H-ESTOP-P2
+    trunk: [[876, 848], [1052, 848]]
+    a:
+      at: [876, 848, L]
+      wires:
+      - to: estop.NC2_1
+        dir: R
+        color: VIO
+        via: [[795.4, 840]]
+      - to: estop.NC2_2
+        dir: R
+        color: BLK
+        via: [[834.6, 856]]
+  - harness: H-Q1-AUX
+    trunk: [[1540, 424], [1554, 424]]
+    a:
+      at: [1540, 424, U]
+      wires:
+      - to: bed.NTC_1
+        dir: D
+        color: WHT
+        via: [[1535.3, 392]]
+      - to: bed.NTC_2
+        dir: D
+        color: GRY
+        via: [[1545.3, 392]]
+  wires:
+  - harness: H-AC-IN
+    color: BLK
+    path: [[197.1, 280.8], [264, 280.8], [264, 210], [339.3, 210], [339.3, 169.1]]
+  - harness: H-AC-IN
+    color: PE
+    path: [[197.1, 311.8], [306, 311.8], [306, 285.8], [401.9, 285.8]]
+  - harness: H-AC-IN
+    color: WHT
+    path: [[197.1, 342.9], [264, 342.9], [264, 706], [339.3, 706], [339.3, 667.1]]
+  - harness: H-AC-BED
+    color: BLK
+    path: [[425.7, 169.1], [425.7, 196], [608, 196], [608, 26], [1132, 26], [1132, 313.9], [1131.9, 313.9]]
+  - harness: H-AC-BED
+    color: BLK
+    path: [[1204.1, 313.9], [1204.1, 118], [1282, 118], [1282, 356], [1422.6, 356], [1422.6, 270.8]]
+  - harness: H-AC-BED
+    color: WHT
+    path: [[425.7, 667.1], [425.7, 746], [610, 746], [610, 600], [1468, 600], [1468, 279.2], [1467.7, 279.2]]
+  - harness: H-AC-BED
+    color: PE
+    path: [[401.9, 392.4], [488, 392.4], [488, 307], [1038, 307], [1038, 224], [1346, 224], [1346, 248.4], [1371.1, 248.4]]
+  - harness: H-AC-BED
+    color: PE
+    path: [[401.9, 427.9], [480, 427.9], [480, 474]]
+  - harness: H-ESTOP-SSR
+    color: RED
+    path: [[1000, 694], [795.3, 694], [795.3, 696.9]]
+  - harness: H-ESTOP-SSR
+    color: RED
+    path: [[834.4, 696.9], [834.4, 644], [1132, 644], [1131.9, 416.1]]
+  - harness: H-ESTOP-SSR
+    color: BLK
+    path: [[1128, 714], [1204, 714], [1204.1, 416.1]]
+- title: DC power
+  boxes:
+  - id: psu48
+    image: psu48
+    at: [22, 120, 300, 164]
+    label: 48 V supply
+    note: LRS-350-48
+    text: [172, 98, middle]
+  - id: psu24
+    image: psu24
+    at: [22, 540, 300, 168]
+    label: 24 V supply
+    note: LRS-600-24
+    text: [172, 518, middle]
+  - id: spine
+    image: spine_hat
+    at: [502, 196, 660, 390]
+    label: Spine HAT
+    note: Power and CAN split
+    text: [832, 168, middle]
+  - id: driver-n
+    image: ws7040_drv
+    at: [1418, 580, 92, 205]
+    label: CPAP driver
+    note: WS7040
+    text: [1464, 804, middle]
+  - id: driver-s
+    image: ws7040_drv
+    at: [1554, 580, 92, 205]
+    label: CPAP driver south
+    note: WS7040
+    text: [1600, 804, middle]
+  runs:
+  - harness: H-DC48-TRUNK
+    trunk: [[358, 176], [412, 176], [412, 315], [478, 315]]
+    a:
+      at: [358, 176, L]
+      wires:
+      - to: psu48.TB_1
+        dir: R
+        color: ORG
+      - to: psu48.TB_4
+        dir: R
+        color: BLK
+    b:
+      at: [478, 315, R]
+      wires:
+      - to: spine.XT60_48_1
+        dir: L
+        color: BLK
+      - to: spine.XT60_48_2
+        dir: L
+        color: ORG
+  - harness: H-DC24-TRUNK
+    trunk: [[358, 604], [412, 604], [412, 467], [478, 467]]
+    a:
+      at: [358, 604, L]
+      wires:
+      - to: psu24.TB_1
+        dir: R
+        color: RED
+      - to: psu24.TB_4
+        dir: R
+        color: BLK
+    b:
+      at: [478, 467, R]
+      wires:
+      - to: spine.XT60_24_1
+        dir: L
+        color: BLK
+      - to: spine.XT60_24_2
+        dir: L
+        color: RED
+  - harness: H-QUAD-PWR
+    trunk: [[1198, 297.2], [1240, 297.2], [1240, 156], [1518, 156]]
+    a:
+      at: [1198, 297.2, L]
+      wires:
+      - to: spine.PWR_Q1_1
+        dir: R
+        color: ORG
+        via: [[1154, 261.9]]
+      - to: spine.PWR_Q1_2
+        dir: R
+        color: BLK
+        via: [[1154, 279.3]]
+      - to: spine.PWR_Q1_3
+        dir: R
+        color: RED
+        via: [[1154, 297.2]]
+      - to: spine.PWR_Q1_4
+        dir: R
+        color: RED
+        via: [[1105.6, 255.4], [1154, 255.4]]
+      - to: spine.PWR_Q1_5
+        dir: R
+        color: BLK
+        via: [[1105.6, 272.8], [1154, 272.8]]
+      - to: spine.PWR_Q1_6
+        dir: R
+        color: BLK
+        via: [[1105.6, 290.7], [1154, 290.7]]
+  - harness: H-QUAD-PWR
+    trunk: [[1198, 370.9], [1260, 370.9], [1260, 278], [1518, 278]]
+    a:
+      at: [1198, 370.9, L]
+      wires:
+      - to: spine.PWR_Q2_1
+        dir: R
+        color: ORG
+        via: [[1154, 335.6]]
+      - to: spine.PWR_Q2_2
+        dir: R
+        color: BLK
+        via: [[1154, 353.0]]
+      - to: spine.PWR_Q2_3
+        dir: R
+        color: RED
+        via: [[1154, 370.9]]
+      - to: spine.PWR_Q2_4
+        dir: R
+        color: RED
+        via: [[1105.6, 329.1], [1154, 329.1]]
+      - to: spine.PWR_Q2_5
+        dir: R
+        color: BLK
+        via: [[1105.6, 346.5], [1154, 346.5]]
+      - to: spine.PWR_Q2_6
+        dir: R
+        color: BLK
+        via: [[1105.6, 364.4], [1154, 364.4]]
+  - harness: H-QUAD-PWR
+    trunk: [[1198, 445.5], [1260, 445.5], [1260, 400], [1518, 400]]
+    a:
+      at: [1198, 445.5, L]
+      wires:
+      - to: spine.PWR_Q3_1
+        dir: R
+        color: ORG
+        via: [[1154, 410.2]]
+      - to: spine.PWR_Q3_2
+        dir: R
+        color: BLK
+        via: [[1154, 427.6]]
+      - to: spine.PWR_Q3_3
+        dir: R
+        color: RED
+        via: [[1154, 445.5]]
+      - to: spine.PWR_Q3_4
+        dir: R
+        color: RED
+        via: [[1105.6, 403.7], [1154, 403.7]]
+      - to: spine.PWR_Q3_5
+        dir: R
+        color: BLK
+        via: [[1105.6, 421.1], [1154, 421.1]]
+      - to: spine.PWR_Q3_6
+        dir: R
+        color: BLK
+        via: [[1105.6, 439.0], [1154, 439.0]]
+  - harness: H-QUAD-PWR
+    trunk: [[1198, 519.2], [1240, 519.2], [1240, 518], [1518, 518]]
+    a:
+      at: [1198, 519.2, L]
+      wires:
+      - to: spine.PWR_Q4_1
+        dir: R
+        color: ORG
+        via: [[1154, 483.9]]
+      - to: spine.PWR_Q4_2
+        dir: R
+        color: BLK
+        via: [[1154, 501.8]]
+      - to: spine.PWR_Q4_3
+        dir: R
+        color: RED
+        via: [[1154, 519.2]]
+      - to: spine.PWR_Q4_4
+        dir: R
+        color: RED
+        via: [[1105.6, 477.4], [1154, 477.4]]
+      - to: spine.PWR_Q4_5
+        dir: R
+        color: BLK
+        via: [[1105.6, 495.3], [1154, 495.3]]
+      - to: spine.PWR_Q4_6
+        dir: R
+        color: BLK
+        via: [[1105.6, 512.7], [1154, 512.7]]
+  - harness: H-DC24-CPAP
+    trunk: [[1014, 650], [1374, 650], [1374, 560], [1441, 560]]
+    a:
+      at: [1014, 650, U]
+      wires:
+      - to: spine.CPAP_N_1
+        dir: D
+        color: RED
+        via: [[1019.0, 441.8], [1019.0, 616]]
+      - to: spine.CPAP_N_2
+        dir: D
+        color: BLK
+        via: [[1009.0, 460.1], [1009.0, 616]]
+    b:
+      at: [1441, 560, D]
+      wires:
+      - to: driver-n.PWR_1
+        dir: U
+        color: RED
+      - to: driver-n.PWR_2
+        dir: U
+        color: BLK
+  - harness: H-DC24-CPAP
+    trunk: [[1046, 714], [1518, 714], [1518, 550], [1577, 550]]
+    a:
+      at: [1046, 714, U]
+      wires:
+      - to: spine.CPAP_S_1
+        dir: D
+        color: RED
+        via: [[1051.0, 680]]
+      - to: spine.CPAP_S_2
+        dir: D
+        color: BLK
+        via: [[1041.0, 680]]
+    b:
+      at: [1577, 550, D]
+      wires:
+      - to: driver-s.PWR_1
+        dir: U
+        color: RED
+      - to: driver-s.PWR_2
+        dir: U
+        color: BLK
+  wires: []
+- title: Pi, CAN and CPAP
+  boxes:
+  - id: pi
+    image: rpi4b
+    at: [64, 120, 174, 270]
+    label: Raspberry Pi
+    note: 4B
+    text: [164, 410, middle]
+  - id: camera
+    image: arducam
+    at: [66, 484, 170, 112]
+    label: Bed camera
+    note: Arducam B0202
+    text: [134, 616, start]
+  - id: estop
+    image: estop_2p
+    at: [70, 706, 158, 108]
+    label: Emergency stop
+    note: Two NC poles
+    text: [149, 834, middle]
+  - id: spine
+    image: spine_hat
+    at: [432, 266, 540, 320]
+    label: Spine HAT
+    note: Power and CAN split
+    text: [994, 304, start]
+  - id: lc1
+    image: load_cell
+    at: [344, 748, 176, 48]
+    label: Cell N
+    note: TAL220B
+    text: [432, 814, middle]
+  - id: lc2
+    image: load_cell
+    at: [576, 748, 176, 48]
+    label: Cell SW
+    note: TAL220B
+    text: [664, 814, middle]
+  - id: lc3
+    image: load_cell
+    at: [808, 748, 176, 48]
+    label: Cell SE
+    note: TAL220B
+    text: [896, 814, middle]
+  - id: driver-n
+    image: ws7040_drv
+    at: [1134, 506, 100, 224]
+    label: CPAP driver
+    note: WS7040
+    text: [1118, 614, end]
+  - id: blower
+    image: ws7040_cpap
+    at: [1334, 556, 156, 130]
+    label: CPAP blower
+    note: WS7040
+    text: [1412, 708, middle]
+  - id: manifold
+    image: cpap_manifold
+    at: [1418, 294, 224, 127]
+    label: CPAP manifold
+    note: 15 mm hoses
+    text: [1530, 276, middle]
+  runs:
+  - harness: H-ESTOP-P2
+    trunk: [[278, 785], [278, 224], [852, 224], [852, 248]]
+    a:
+      at: [278, 785, L]
+      wires:
+      - to: estop.NC2_1
+        dir: R
+        color: VIO
+      - to: estop.NC2_2
+        dir: R
+        color: BLK
+    b:
+      at: [852, 248, D]
+      wires:
+      - to: spine.ESTOP2_1
+        dir: U
+        color: VIO
+      - to: spine.ESTOP2_2
+        dir: U
+        color: BLK
+  - harness: H-QUAD-CAN
+    trunk: [[569.4, 240], [569.4, 84], [1488, 84]]
+    a:
+      at: [569.4, 240, D]
+      wires:
+      - to: spine.CAN_Q1_1
+        dir: U
+        color: YLW
+        via: [[563.3, 268]]
+      - to: spine.CAN_Q1_2
+        dir: U
+        color: GRN
+        via: [[575.6, 268]]
+      - to: spine.CAN_Q1_3
+        dir: U
+        color: BLU
+        via: [[556.8, 301.3], [556.8, 268]]
+      - to: spine.CAN_Q1_4
+        dir: U
+        color: BLK
+        via: [[582.1, 301.3], [582.1, 268]]
+  - harness: H-QUAD-CAN
+    trunk: [[639.2, 240], [639.2, 122], [1488, 122]]
+    a:
+      at: [639.2, 240, D]
+      wires:
+      - to: spine.CAN_Q2_1
+        dir: U
+        color: YLW
+        via: [[633.0, 268]]
+      - to: spine.CAN_Q2_2
+        dir: U
+        color: GRN
+        via: [[645.4, 268]]
+      - to: spine.CAN_Q2_3
+        dir: U
+        color: BLU
+        via: [[626.5, 301.3], [626.5, 268]]
+      - to: spine.CAN_Q2_4
+        dir: U
+        color: BLK
+        via: [[651.9, 301.3], [651.9, 268]]
+  - harness: H-QUAD-CAN
+    trunk: [[708.9, 240], [708.9, 160], [1488, 160]]
+    a:
+      at: [708.9, 240, D]
+      wires:
+      - to: spine.CAN_Q3_1
+        dir: U
+        color: YLW
+        via: [[702.8, 268]]
+      - to: spine.CAN_Q3_2
+        dir: U
+        color: GRN
+        via: [[715.1, 268]]
+      - to: spine.CAN_Q3_3
+        dir: U
+        color: BLU
+        via: [[696.3, 301.3], [696.3, 268]]
+      - to: spine.CAN_Q3_4
+        dir: U
+        color: BLK
+        via: [[721.6, 301.3], [721.6, 268]]
+  - harness: H-QUAD-CAN
+    trunk: [[778.7, 240], [778.7, 198], [1488, 198]]
+    a:
+      at: [778.7, 240, D]
+      wires:
+      - to: spine.CAN_Q4_1
+        dir: U
+        color: YLW
+        via: [[772.5, 268]]
+      - to: spine.CAN_Q4_2
+        dir: U
+        color: GRN
+        via: [[784.9, 268]]
+      - to: spine.CAN_Q4_3
+        dir: U
+        color: BLU
+        via: [[766.0, 301.3], [766.0, 268]]
+      - to: spine.CAN_Q4_4
+        dir: U
+        color: BLK
+        via: [[791.4, 301.3], [791.4, 268]]
+  - harness: H-LC-CELL
+    trunk: [[576.7, 616], [576.7, 662], [431.1, 662], [431.1, 704]]
+    a:
+      at: [576.7, 616, U]
+      wires:
+      - to: spine.LC_1_1
+        dir: D
+        color: RED
+        via: [[563.9, 549.9], [563.9, 584]]
+      - to: spine.LC_1_2
+        dir: D
+        color: BLK
+        via: [[589.6, 549.9], [589.6, 584]]
+      - to: spine.LC_1_3
+        dir: D
+        color: WHT
+        via: [[570.4, 584]]
+      - to: spine.LC_1_4
+        dir: D
+        color: GRN
+        via: [[583.1, 584]]
+    b:
+      at: [431.1, 704, D]
+      wires:
+      - to: lc1.LEADS_E+
+        dir: U
+        color: RED
+      - to: lc1.LEADS_E-
+        dir: U
+        color: BLK
+      - to: lc1.LEADS_S-
+        dir: U
+        color: WHT
+      - to: lc1.LEADS_S+
+        dir: U
+        color: GRN
+  - harness: H-LC-CELL
+    trunk: [[646.5, 616], [646.5, 662], [663.1, 662], [663.1, 704]]
+    a:
+      at: [646.5, 616, U]
+      wires:
+      - to: spine.LC_2_1
+        dir: D
+        color: RED
+        via: [[633.6, 549.9], [633.6, 584]]
+      - to: spine.LC_2_2
+        dir: D
+        color: BLK
+        via: [[659.4, 549.9], [659.4, 584]]
+      - to: spine.LC_2_3
+        dir: D
+        color: WHT
+        via: [[640.1, 584]]
+      - to: spine.LC_2_4
+        dir: D
+        color: GRN
+        via: [[652.9, 584]]
+    b:
+      at: [663.1, 704, D]
+      wires:
+      - to: lc2.LEADS_E+
+        dir: U
+        color: RED
+      - to: lc2.LEADS_E-
+        dir: U
+        color: BLK
+      - to: lc2.LEADS_S-
+        dir: U
+        color: WHT
+      - to: lc2.LEADS_S+
+        dir: U
+        color: GRN
+  - harness: H-LC-CELL
+    trunk: [[716.4, 616], [716.4, 662], [895.1, 662], [895.1, 704]]
+    a:
+      at: [716.4, 616, U]
+      wires:
+      - to: spine.LC_3_1
+        dir: D
+        color: RED
+        via: [[703.8, 549.9], [703.8, 584]]
+      - to: spine.LC_3_2
+        dir: D
+        color: BLK
+        via: [[729.1, 549.9], [729.1, 584]]
+      - to: spine.LC_3_3
+        dir: D
+        color: WHT
+        via: [[710.3, 584]]
+      - to: spine.LC_3_4
+        dir: D
+        color: GRN
+        via: [[722.6, 584]]
+    b:
+      at: [895.1, 704, D]
+      wires:
+      - to: lc3.LEADS_E+
+        dir: U
+        color: RED
+      - to: lc3.LEADS_E-
+        dir: U
+        color: BLK
+      - to: lc3.LEADS_S-
+        dir: U
+        color: WHT
+      - to: lc3.LEADS_S+
+        dir: U
+        color: GRN
+  - harness: H-CPAP-3PH-EXT
+    trunk: [[1184, 766], [1292, 766], [1292, 614]]
+    a:
+      at: [1184, 766, U]
+      wires:
+      - to: driver-n.PHASE_1
+        dir: D
+        color: RED
+      - to: driver-n.PHASE_2
+        dir: D
+        color: YLW
+      - to: driver-n.PHASE_3
+        dir: D
+        color: BLK
+    b:
+      at: [1292, 614, R]
+      wires:
+      - to: blower.PHASE_1
+        dir: L
+        color: RED
+      - to: blower.PHASE_2
+        dir: L
+        color: YLW
+      - to: blower.PHASE_3
+        dir: L
+        color: BLK
+  - harness: H-CPAP-PWM
+    trunk: [[1198, 464], [1258, 464]]
+    a:
+      at: [1198, 464, D]
+      wires:
+      - to: driver-n.CTRL_1
+        dir: U
+        color: BLK
+      - to: driver-n.CTRL_2
+        dir: U
+        color: YLW
+      - to: driver-n.CTRL_3
+        dir: U
+        color: RED
+  wires:
+  - harness: H-USB-Q1
+    color: BLU
+    path: [[86.6, 125.4], [86.6, 34], [1486, 34]]
+  - harness: H-AI-CAM
+    color: BLU
+    path: [[105.8, 125.4], [105.8, 56], [28, 56], [28, 646], [123.8, 646], [123.8, 578.1]]
+  - harness: H-CALIB-USB
+    color: BLU
+    path: [[142.3, 125.4], [142.3, 78], [286, 78]]
+  - harness: AIR-HOSE
+    path: [[1471.3, 626.2], [1548, 626.2], [1548, 347.3], [1547.9, 347.3]]
+  - harness: AIR-HOSE
+    path: [[1471.8, 371.5], [1425.8, 399.5], [1310, 399.5]]
+  - harness: AIR-HOSE
+    path: [[1507.6, 385.4], [1475.6, 429.4], [1310, 429.4]]
+- title: One quadrant
+  boxes:
+  - id: q1
+    image: skr3_ez
+    at: [432, 274, 486, 430]
+    label: Quadrant 1 board
+    note: SKR 3 EZ
+    parts: [QuadMCU_PCB, QuadMCU_Pad1, QuadMCU_Pad1 (2), QuadMCU_Pad1 (3), QuadMCU_Pad1 (4), MCU_EZ5160_X_PCB, MCU_EZ5160_X_HS, MCU_EZ5160_Y_PCB, MCU_EZ5160_Y_HS, MCU_EZ2209_Z1_HS, MCU_EZ2209_Z2_HS, MCU_EZ2209_E_HS,
+      MCU_Term48V, MCU_Term24V, MCU_USB_B, MCU_MicroSD, MCU_CAN_XH6, MCU_JST_Hdrs, MCU_JST_Hdrs (2), MCU_JST_Hdrs (3), MCU_JST_Hdrs (4), MCU_JST_Hdrs (5), MCU_STM32_IC, MCU_Cap1, MCU_Cap1 (2), MCU_BladeFuse]
+  - id: motor-x
+    image: nema17_gt2
+    at: [344, 54, 100, 133]
+    label: X motor
+    note: 48 V
+    text: [394, 33, middle]
+    parts: [NEMA17_RearCap, NEMA17_FrontCap, NEMA17_Stator, NEMA17_JST_Housing, NEMA17_Shaft, GT2_20T_Pulley, GT2_Grub1, GT2_Grub2]
+  - id: motor-y
+    image: nema17_gt2
+    at: [492, 54, 100, 133]
+    label: Y motor
+    note: 48 V
+    text: [542, 33, middle]
+    parts: [NEMA17_RearCap (2), NEMA17_FrontCap (2), NEMA17_Stator (2), NEMA17_JST_Housing (2), NEMA17_Shaft (2), GT2_20T_Pulley (2), GT2_Grub1 (2), GT2_Grub2 (2)]
+  - id: motor-zn
+    image: nema17_bare
+    at: [640, 56, 100, 129]
+    label: Z north
+    note: 24 V
+    text: [690, 35, middle]
+    parts: [NEMA17_RearCap (3), NEMA17_FrontCap (3), NEMA17_Stator (3), NEMA17_JST_Housing (3), NEMA17_Shaft (3)]
+  - id: motor-ze
+    image: nema17_bare
+    at: [788, 56, 100, 129]
+    label: Z east
+    note: 24 V
+    text: [838, 35, middle]
+    parts: [NEMA17_RearCap (4), NEMA17_FrontCap (4), NEMA17_Stator (4), NEMA17_JST_Housing (4), NEMA17_Shaft (4)]
+  - id: extruder
+    image: bmg_motor
+    at: [936, 54, 100, 134]
+    label: Extruder
+    note: BMG, 24 V
+    text: [986, 33, middle]
+    parts: [NEMA17_RearCap (5), NEMA17_FrontCap (5), NEMA17_Stator (5), NEMA17_JST_Housing (5), NEMA17_Shaft (5)]
+  - id: toolhead
+    image: toolhead_pcb
+    at: [1200, 142, 224, 156]
+    label: Toolhead board
+    note: Passive breakout
+    text: [1312, 76, middle]
+    parts: [THPCB_Board, THPCB_MicroFit6P, THPCB_HX3001_Heater, THPCB_JST_NTC, THPCB_JST_Fan2510]
+  - id: hotend
+    image: chc_xl
+    at: [1186, 356, 94, 260]
+    label: Hotend
+    note: CHC XL 128 W
+    text: [1233, 628, middle]
+    parts: [CHC_Volcano_Nozzle, CHC_Cu_Sleeve, CHC_CopperCore, CHC_CeramicMCH, CHC_Clip1, CHC_Clip2, CHC_Clip3, CHC_SiliconeSock, CHC_WireLeadA_Stub, CHC_WireLeadB_Stub, CHC_WireZipCollar, CHC_Heatbreak_Ti,
+      CHC_Heatbreak_Cu, CHC_Heatsink]
+  - id: fan-hotend
+    image: fan_2510
+    at: [1354, 374, 112, 92]
+    label: Hotend fan
+    note: '2510'
+    text: [1410, 484, middle]
+    parts: [Fan_Housing, Fan_Rotor, Fan_HubSticker]
+  - id: fan-bay
+    image: fan_4010
+    at: [1524, 266, 124, 90]
+    label: Bay fan
+    note: '4010'
+    text: [1586, 376, middle]
+    parts: [Fan_Housing (2), Fan_Rotor (2), Fan_HubSticker (2)]
+  - id: stop-x
+    image: omron_d2f
+    at: [1384, 542, 118, 97]
+    label: X endstop
+    note: Omron D2F-L
+    text: [1554, 588, start]
+    parts: [Omron_D2FL_Lever, 'OMRON_D2F_Switch: Imported1', 'OMRON_D2F_Switch: Imported2', 'OMRON_D2F_Switch: Imported3', 'OMRON_D2F_Switch: Imported4', 'OMRON_D2F_Switch: Imported5']
+  - id: stop-y
+    image: omron_d2f
+    at: [1384, 682, 118, 97]
+    label: Y endstop
+    note: Omron D2F-L
+    text: [1554, 728, start]
+    parts: [Omron_D2FL_Lever (2), 'OMRON_D2F_Switch: Imported1 (2)', 'OMRON_D2F_Switch: Imported2 (2)', 'OMRON_D2F_Switch: Imported3 (2)', 'OMRON_D2F_Switch: Imported4 (2)', 'OMRON_D2F_Switch: Imported5
+        (2)']
+  runs:
+  - harness: H-Q-STEP-XY
+    trunk: [[367.8, 204], [367.8, 242], [530.0, 242], [530.0, 258]]
+    a:
+      at: [367.8, 204, U]
+      wires:
+      - to: motor-x.MOTOR_1
+        dir: D
+        color: BLK
+      - to: motor-x.MOTOR_4
+        dir: D
+        color: GRN
+      - to: motor-x.MOTOR_3
+        dir: D
+        color: RED
+      - to: motor-x.MOTOR_6
+        dir: D
+        color: BLU
+    b:
+      at: [530.0, 258, D]
+      wires:
+      - to: q1.XM_1
+        dir: U
+        color: BLK
+      - to: q1.XM_2
+        dir: U
+        color: GRN
+      - to: q1.XM_3
+        dir: U
+        color: RED
+      - to: q1.XM_4
+        dir: U
+        color: BLU
+  - harness: H-Q-STEP-XY
+    trunk: [[515.8, 204], [515.8, 220], [610.2, 220], [610.2, 258]]
+    a:
+      at: [515.8, 204, U]
+      wires:
+      - to: motor-y.MOTOR_1
+        dir: D
+        color: BLK
+      - to: motor-y.MOTOR_4
+        dir: D
+        color: GRN
+      - to: motor-y.MOTOR_3
+        dir: D
+        color: RED
+      - to: motor-y.MOTOR_6
+        dir: D
+        color: BLU
+    b:
+      at: [610.2, 258, D]
+      wires:
+      - to: q1.YM_1
+        dir: U
+        color: BLK
+      - to: q1.YM_2
+        dir: U
+        color: GRN
+      - to: q1.YM_3
+        dir: U
+        color: RED
+      - to: q1.YM_4
+        dir: U
+        color: BLU
+  - harness: H-Q-STEP-ZN
+    trunk: [[663.8, 204], [663.8, 242], [690.3, 242], [690.3, 258]]
+    a:
+      at: [663.8, 204, U]
+      wires:
+      - to: motor-zn.MOTOR_1
+        dir: D
+        color: BLK
+      - to: motor-zn.MOTOR_4
+        dir: D
+        color: GRN
+      - to: motor-zn.MOTOR_3
+        dir: D
+        color: RED
+      - to: motor-zn.MOTOR_6
+        dir: D
+        color: BLU
+    b:
+      at: [690.3, 258, D]
+      wires:
+      - to: q1.ZMA_1
+        dir: U
+        color: BLK
+      - to: q1.ZMA_2
+        dir: U
+        color: GRN
+      - to: q1.ZMA_3
+        dir: U
+        color: RED
+      - to: q1.ZMA_4
+        dir: U
+        color: BLU
+  - harness: H-Q-STEP-ZE
+    trunk: [[811.8, 204], [811.8, 220], [770.4, 220], [770.4, 258]]
+    a:
+      at: [811.8, 204, U]
+      wires:
+      - to: motor-ze.MOTOR_1
+        dir: D
+        color: BLK
+      - to: motor-ze.MOTOR_4
+        dir: D
+        color: GRN
+      - to: motor-ze.MOTOR_3
+        dir: D
+        color: RED
+      - to: motor-ze.MOTOR_6
+        dir: D
+        color: BLU
+    b:
+      at: [770.4, 258, D]
+      wires:
+      - to: q1.E0M_1
+        dir: U
+        color: BLK
+      - to: q1.E0M_2
+        dir: U
+        color: GRN
+      - to: q1.E0M_3
+        dir: U
+        color: RED
+      - to: q1.E0M_4
+        dir: U
+        color: BLU
+  - harness: H-Q-STEP-E
+    trunk: [[959.8, 204], [959.8, 242], [850.3, 242], [850.3, 258]]
+    a:
+      at: [959.8, 204, U]
+      wires:
+      - to: extruder.MOTOR_1
+        dir: D
+        color: BLK
+      - to: extruder.MOTOR_4
+        dir: D
+        color: GRN
+      - to: extruder.MOTOR_3
+        dir: D
+        color: RED
+      - to: extruder.MOTOR_6
+        dir: D
+        color: BLU
+    b:
+      at: [850.3, 258, D]
+      wires:
+      - to: q1.E1M_1
+        dir: U
+        color: BLK
+      - to: q1.E1M_2
+        dir: U
+        color: GRN
+      - to: q1.E1M_3
+        dir: U
+        color: RED
+      - to: q1.E1M_4
+        dir: U
+        color: BLU
+  - harness: H-QUAD-CAN
+    trunk: [[198, 482], [356, 482]]
+    b:
+      at: [356, 482, R]
+      wires:
+      - to: q1.CAN_3
+        dir: L
+        color: GRN
+      - to: q1.CAN_4
+        dir: L
+        color: YLW
+      - to: q1.CAN_5
+        dir: L
+        color: BLK
+  - harness: H-QUAD-PWR
+    trunk: [[198, 710], [278, 710], [278, 804], [562, 804], [562, 756]]
+    b:
+      at: [562, 756, U]
+      wires:
+      - to: q1.MOT48_1
+        dir: D
+        color: ORG
+      - to: q1.MOT48_2
+        dir: D
+        color: BLK
+      - to: q1.PWR24_1
+        dir: D
+        color: RED
+      - to: q1.PWR24_2
+        dir: D
+        color: BLK
+  - harness: H-Q-UMB
+    trunk: [[1124, 420], [1124, 108], [1312, 108], [1312, 134]]
+    a:
+      at: [1124, 420, L]
+      wires:
+      - to: q1.HB_1
+        dir: U
+        color: RED
+        via: [[668.2, 736], [1096, 736], [1096, 444]]
+      - to: q1.HB_2
+        dir: U
+        color: ORG
+        via: [[701.8, 746], [1104, 746], [1104, 444]]
+      - to: q1.TH0_1
+        dir: R
+        color: WHT
+      - to: q1.TH0_2
+        dir: R
+        color: GRY
+      - to: q1.FAN0_1
+        dir: R
+        color: YLW
+      - to: q1.FAN0_2
+        dir: R
+        color: BLK
+    b:
+      at: [1312, 134, D]
+      wires:
+      - to: toolhead.UMB_1
+        dir: U
+        color: RED
+        via: [[1289.7, 158]]
+      - to: toolhead.UMB_2
+        dir: U
+        color: ORG
+        via: [[1311.8, 158]]
+      - to: toolhead.UMB_3
+        dir: U
+        color: WHT
+        via: [[1333.8, 158]]
+      - to: toolhead.UMB_4
+        dir: U
+        color: GRY
+        via: [[1281.7, 195.1], [1281.7, 158]]
+      - to: toolhead.UMB_5
+        dir: U
+        color: YLW
+        via: [[1321.8, 185.1], [1321.8, 158]]
+      - to: toolhead.UMB_6
+        dir: U
+        color: BLK
+        via: [[1341.8, 195.1], [1341.8, 158]]
+  - harness: H-Q-FAN4010
+    trunk: [[1040, 389], [1040, 36], [1490, 36], [1490, 311]]
+    a:
+      at: [1040, 389, L]
+      wires:
+      - to: q1.FAN1_1
+        dir: R
+        color: RED
+      - to: q1.FAN1_2
+        dir: R
+        color: BLK
+    b:
+      at: [1490, 311, R]
+      wires:
+      - to: fan-bay.FAN_1
+        dir: L
+        color: RED
+      - to: fan-bay.FAN_2
+        dir: L
+        color: BLK
+  - harness: H-Q-ENDSTOP
+    trunk: [[1058, 491], [1058, 654], [1348, 654], [1348, 594]]
+    a:
+      at: [1058, 491, L]
+      wires:
+      - to: q1.XSTOP_2
+        dir: R
+        color: BLK
+      - to: q1.XSTOP_3
+        dir: R
+        color: GRN
+    b:
+      at: [1348, 594, R]
+      wires:
+      - to: stop-x.TABS_COM
+        dir: L
+        color: BLK
+        via: [[1439.5, 526], [1366, 526]]
+      - to: stop-x.TABS_NC
+        dir: L
+        color: GRN
+        via: [[1542, 589.5], [1542, 654], [1366, 654]]
+  - harness: H-Q-ENDSTOP
+    trunk: [[1042, 532], [1042, 738], [1348, 738]]
+    a:
+      at: [1042, 532, L]
+      wires:
+      - to: q1.YSTOP_2
+        dir: R
+        color: BLK
+      - to: q1.YSTOP_3
+        dir: R
+        color: GRN
+    b:
+      at: [1348, 738, R]
+      wires:
+      - to: stop-y.TABS_COM
+        dir: L
+        color: BLK
+        via: [[1439.5, 668], [1366, 668]]
+      - to: stop-y.TABS_NC
+        dir: L
+        color: GRN
+        via: [[1542, 729.5], [1542, 800], [1366, 800]]
+  - harness: H-ESTOP-SSR
+    trunk: [[767, 756], [767, 858], [814, 858]]
+    a:
+      at: [767, 756, U]
+      wires:
+      - to: q1.HE0_1
+        dir: D
+        color: RED
+      - to: q1.HE0_2
+        dir: D
+        color: BLK
+  - harness: H-Q1-AUX
+    trunk: [[1010, 450], [1010, 828], [1166, 828]]
+    a:
+      at: [1010, 450, L]
+      wires:
+      - to: q1.THB_1
+        dir: R
+        color: WHT
+      - to: q1.THB_2
+        dir: R
+        color: GRY
+  - harness: H-CPAP-PWM
+    trunk: [[988, 610], [988, 882], [1164, 882]]
+    a:
+      at: [988, 610, L]
+      wires:
+      - to: q1.SERVO_1
+        dir: R
+        color: BLK
+      - to: q1.SERVO_2
+        dir: R
+        color: RED
+      - to: q1.SERVO_3
+        dir: R
+        color: YLW
+  wires:
+  - harness: H-USB-Q1
+    color: BLU
+    path: [[168, 373.8], [439.3, 373.8]]
+  - harness: H-QUAD-CAN
+    color: BLU
+    path: [[356, 482], [356, 764], [1024, 764], [1024, 578.1], [895.7, 578.1]]
+  - harness: H-Q-UMB
+    color: RED
+    path: [[1237.7, 262.3], [1237.7, 338], [1249.9, 338], [1249.9, 421]]
+  - harness: H-Q-UMB
+    color: ORG
+    path: [[1259.7, 262.3], [1259.7, 328], [1257.4, 328], [1257.4, 421]]
+  - harness: H-Q-UMB
+    color: WHT
+    path: [[1302.6, 262.3], [1302.6, 476], [1254.6, 476], [1254.6, 480.8]]
+  - harness: H-Q-UMB
+    color: GRY
+    path: [[1320.9, 262.3], [1320.9, 486], [1259.6, 486], [1259.6, 480.8]]
+  - harness: H-Q-UMB
+    color: YLW
+    path: [[1365.9, 262.3], [1365.9, 340], [1340, 340], [1340, 414.5], [1369.7, 414.5]]
+  - harness: H-Q-UMB
+    color: BLK
+    path: [[1383.7, 262.3], [1383.7, 330], [1330, 330], [1330, 425.5], [1369.7, 425.5]]

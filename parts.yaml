@@ -1,0 +1,16 @@
+# Materials come from docs/QUADRINATOR_BUILD_GUIDE.md, sections 1A and 1B. Groups are a first proposal.
+groups:
+  - {name: Frame, parts: [Q1_Frame_*, Q1_Top_Crown_Arch, Q1_ElecDoor_Bezel, Q1_SCS_TiePlate_N]}
+  - {name: Z drive, parts: [Q1_ZThrust_*, Q1_Ref_MGN12_*, Q1_Ref_Motor_Z_*, Q1_SCS_CornerFlexTab]}
+  - {name: XY gantry, parts: [Q1_LGantry_*, Q1_BeltTensioner_*, Q1_Ref_MGN9*, Q1_Ref_Motor_X, Q1_Ref_Motor_Y, Q1_SCS_MotorShim_*, Q1_SCS_ZTruss_*, Q1_SCS_RootBrkt_*, Q1_RootPlug_*, Q1_Ref_Omron_*, Q1_Motion_Hardware]}
+  - {name: Toolhead, parts: [Q1_Toolhead_*, Q1_Crossing_*, Q1_FanShroud_*, Q1_SCS_ThermalRing, Q1_Ref_CHC_XL, Q1_Ref_Fan_2510, Q1_Ref_Toolhead_PCB]}
+  - {name: Extruder, parts: [Q1_Bowden_Mount, Q1_Ref_Motor_E, Q1_Ref_BMG_Extruder]}
+  - {name: Electronics, parts: [Q1_Ref_Quad_MCU, Q1_Ref_Fan_4010, Q1_Wiring_Harness]}
+materials:
+  - {material: ASA, process: 3D print, parts: [Q1_Frame_*, Q1_Top_Crown_Arch, Q1_ElecDoor_Bezel]}
+  - {material: PAHT-CF, process: 3D print, parts: [Q1_ZThrust_*, Q1_Bowden_Mount, Q1_LGantry_*, Q1_BeltTensioner_*]}
+  - {material: PPA-CF, process: 3D print, parts: [Q1_Toolhead_Monolith, Q1_Crossing_Upper, Q1_FanShroud_*]}
+  - {material: 5052-H32, process: Sheet metal, parts: [Q1_SCS_*]}
+  - {material: 6061-T6, process: CNC, parts: [Q1_RootPlug_*]}
+  - {material: PTFE, process: Bought, parts: [Q1_Toolhead_PTFE]}
+  - {material: Bought, parts: [Q1_Ref_*]}
