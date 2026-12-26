@@ -6,7 +6,7 @@
 *.cmd  text eol=crlf
 *.bat  text eol=crlf
 *.bin  binary
-*.sc   binary
 *.png  binary
 *.jpg  binary
 *.pdf  binary
+*.sc   binary diff=solidcraft filter=veriment-cad
