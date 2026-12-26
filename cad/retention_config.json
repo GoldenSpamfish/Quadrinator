@@ -19,7 +19,8 @@
     "Pin_"
   ],
   "insert_prefixes": [
-    "Insert_"
+    "Insert_",
+    "Nut_"
   ],
   "ignore_prefixes": [
     "Wire_",
@@ -264,6 +265,30 @@
       "b": "Q1_POMNut_E",
       "mechanism": "factory_thread",
       "detail": "T8x8 trapezoidal 4-start leadscrew thread engagement inside flanged POM anti-backlash nut."
+    },
+    {
+      "a": "Crown_Arch_Arm",
+      "b": "Mag_CrownCorner_Arch",
+      "mechanism": "factory_seal",
+      "detail": "10x3 mm N52 magnet pressed into its pocket in the arch foot."
+    },
+    {
+      "a": "Q1_Corner_Tower",
+      "b": "Mag_CrownCorner_Tower",
+      "mechanism": "factory_seal",
+      "detail": "10x3 mm N52 magnet pressed into its pocket in the tower top."
+    },
+    {
+      "a": "Crown_Arch_Arm",
+      "b": "Dowel_CrownCorner",
+      "mechanism": "factory_seal",
+      "detail": "6x14 mm steel pin pressed 7 mm into the arch (6.06 mm bore). It slips into the tower."
+    },
+    {
+      "a": "Q1_Corner_Tower",
+      "b": "Crown_Arch_Arm",
+      "mechanism": "factory_seal",
+      "detail": "Lift-off roof: rests on the tower, located by the steel pin and held down only by the magnet pair. It is meant to come off by hand."
     }
   ]
 }

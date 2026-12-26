@@ -202,7 +202,14 @@ def run_printability_and_mass_audit() -> Dict[str, Any]:
     )
     eff_xy_moving_g = moving_toolhead_g + moving_arm_g
 
+    plastic = [r for r in printed_rows if r["material"] != "Al-6061"]
     report = {
+        # What VeriMent's printability check reads. The overhang is counted from 45 degrees, which is stricter than its 48.
+        "printability": {
+            "parts": {r["part"]: {"qty": r["qty"], "fits_bed": r["h2d_fit"], "overhang_gt48_pct": r["overhang_gt45_pct"]} for r in plastic},
+            "total_printed_mass_kg": round(tot_printed_g / 1000.0, 2),
+            "total_printed_vol_L": round(sum(r["vol_cm3"] * r["qty"] for r in plastic) / 1000.0, 2),
+        },
         "all_watertight": all_watertight,
         "all_h2d_fit": all_h2d_fit,
         "printed_parts": printed_rows,

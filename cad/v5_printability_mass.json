@@ -1,4 +1,155 @@
 {
+  "printability": {
+    "parts": {
+      "01_frame_base_q1.sc": {
+        "qty": 4,
+        "fits_bed": true,
+        "overhang_gt48_pct": 4.44
+      },
+      "01_frame_tower_q1.sc": {
+        "qty": 4,
+        "fits_bed": true,
+        "overhang_gt48_pct": 3.35
+      },
+      "01_elec_door_bezel.sc": {
+        "qty": 4,
+        "fits_bed": true,
+        "overhang_gt48_pct": 0.0
+      },
+      "01_z_thrust_cap.sc": {
+        "qty": 8,
+        "fits_bed": true,
+        "overhang_gt48_pct": 0.0
+      },
+      "01_bowden_extruder_mount.sc": {
+        "qty": 4,
+        "fits_bed": true,
+        "overhang_gt48_pct": 1.63
+      },
+      "01_bed_cam_mount.sc": {
+        "qty": 1,
+        "fits_bed": true,
+        "overhang_gt48_pct": 0.65
+      },
+      "01_lgantry_box_q1.sc": {
+        "qty": 4,
+        "fits_bed": true,
+        "overhang_gt48_pct": 10.49
+      },
+      "01_belt_tensioner_q1.sc": {
+        "qty": 8,
+        "fits_bed": true,
+        "overhang_gt48_pct": 2.75
+      },
+      "01_belt_clamp_gt2.sc": {
+        "qty": 8,
+        "fits_bed": true,
+        "overhang_gt48_pct": 0.0
+      },
+      "01_cpap_top_manifold.sc": {
+        "qty": 2,
+        "fits_bed": true,
+        "overhang_gt48_pct": 4.24
+      },
+      "01_cpap_blower_strap.sc": {
+        "qty": 2,
+        "fits_bed": true,
+        "overhang_gt48_pct": 0.49
+      },
+      "01_cpap_driver_strap.sc": {
+        "qty": 2,
+        "fits_bed": true,
+        "overhang_gt48_pct": 1.64
+      },
+      "01_fan_shroud_2510.sc": {
+        "qty": 4,
+        "fits_bed": true,
+        "overhang_gt48_pct": 2.99
+      },
+      "01_crossing_lower_pacf.sc": {
+        "qty": 4,
+        "fits_bed": true,
+        "overhang_gt48_pct": 4.1
+      },
+      "01_crossing_upper_pacf.sc": {
+        "qty": 4,
+        "fits_bed": true,
+        "overhang_gt48_pct": 1.15
+      },
+      "01_top_crown_arch.sc": {
+        "qty": 4,
+        "fits_bed": true,
+        "overhang_gt48_pct": 23.26
+      },
+      "01_top_crown_mid_arch.sc": {
+        "qty": 4,
+        "fits_bed": true,
+        "overhang_gt48_pct": 1.53
+      },
+      "01_crown_center_hub.sc": {
+        "qty": 1,
+        "fits_bed": true,
+        "overhang_gt48_pct": 1.42
+      },
+      "01_front_door_hinge_frame.sc": {
+        "qty": 2,
+        "fits_bed": true,
+        "overhang_gt48_pct": 0.41
+      },
+      "01_front_door_hinge_door.sc": {
+        "qty": 2,
+        "fits_bed": true,
+        "overhang_gt48_pct": 0.55
+      },
+      "01_front_door_latch_frame.sc": {
+        "qty": 2,
+        "fits_bed": true,
+        "overhang_gt48_pct": 1.03
+      },
+      "01_front_door_handle.sc": {
+        "qty": 2,
+        "fits_bed": true,
+        "overhang_gt48_pct": 1.13
+      },
+      "01_skirt_plate_iec_ac.sc": {
+        "qty": 1,
+        "fits_bed": true,
+        "overhang_gt48_pct": 0.0
+      },
+      "01_skirt_plate_front_io.sc": {
+        "qty": 1,
+        "fits_bed": true,
+        "overhang_gt48_pct": 0.0
+      },
+      "01_skirt_plate_blank.sc": {
+        "qty": 2,
+        "fits_bed": true,
+        "overhang_gt48_pct": 0.0
+      },
+      "01_cpap_umbilical_clip.sc": {
+        "qty": 4,
+        "fits_bed": true,
+        "overhang_gt48_pct": 0.0
+      },
+      "01_spool_dock_rail.sc": {
+        "qty": 4,
+        "fits_bed": true,
+        "overhang_gt48_pct": 0.0
+      },
+      "01_spool_arm_qd.sc": {
+        "qty": 4,
+        "fits_bed": true,
+        "overhang_gt48_pct": 13.96
+      },
+      "01_spool_bench_stand.sc": {
+        "qty": 1,
+        "fits_bed": true,
+        "overhang_gt48_pct": 3.27
+      }
+    },
+    "total_printed_mass_kg": 13.1,
+    "total_printed_vol_L": 19.96
+  },
   "all_watertight": true,
   "all_h2d_fit": true,
   "printed_parts": [
@@ -13,10 +164,10 @@
       ],
       "h2d_fit": true,
       "watertight": true,
-      "overhang_gt45_pct": 4.45,
-      "vol_cm3": 1889.3,
-      "mass_each_g": 1171.4,
-      "mass_total_g": 4685.5
+      "overhang_gt45_pct": 4.44,
+      "vol_cm3": 1889.0,
+      "mass_each_g": 1171.2,
+      "mass_total_g": 4684.8
     },
     {
       "part": "01_frame_tower_q1.sc",
@@ -136,15 +287,15 @@
       "material": "ASA",
       "bbox_mm": [
         8.0,
-        16.4,
+        18.4,
         4.2
       ],
       "h2d_fit": true,
       "watertight": true,
       "overhang_gt45_pct": 0.0,
-      "vol_cm3": 0.4,
-      "mass_each_g": 0.2,
-      "mass_total_g": 2.0
+      "vol_cm3": 0.5,
+      "mass_each_g": 0.3,
+      "mass_total_g": 2.3
     },
     {
       "part": "01_ztruss_root_plug.sc",
@@ -237,10 +388,10 @@
       ],
       "h2d_fit": true,
       "watertight": true,
-      "overhang_gt45_pct": 4.15,
-      "vol_cm3": 52.9,
-      "mass_each_g": 48.7,
-      "mass_total_g": 194.8
+      "overhang_gt45_pct": 4.1,
+      "vol_cm3": 53.4,
+      "mass_each_g": 49.1,
+      "mass_total_g": 196.4
     },
     {
       "part": "01_crossing_upper_pacf.sc",
@@ -253,7 +404,7 @@
       ],
       "h2d_fit": true,
       "watertight": true,
-      "overhang_gt45_pct": 1.13,
+      "overhang_gt45_pct": 1.15,
       "vol_cm3": 21.3,
       "mass_each_g": 19.6,
       "mass_total_g": 78.3
@@ -285,7 +436,7 @@
       ],
       "h2d_fit": true,
       "watertight": true,
-      "overhang_gt45_pct": 23.5,
+      "overhang_gt45_pct": 1.53,
       "vol_cm3": 174.0,
       "mass_each_g": 107.9,
       "mass_total_g": 431.5
@@ -477,10 +628,10 @@
       ],
       "h2d_fit": true,
       "watertight": true,
-      "overhang_gt45_pct": 2.45,
-      "vol_cm3": 1771.5,
-      "mass_each_g": 1098.3,
-      "mass_total_g": 1098.3
+      "overhang_gt45_pct": 3.27,
+      "vol_cm3": 1888.9,
+      "mass_each_g": 1171.1,
+      "mass_total_g": 1171.1
     }
   ],
   "scs_sheetmetal_parts": [
@@ -528,13 +679,13 @@
     }
   ],
   "mass_summary": {
-    "printed_total_kg": 13.03,
+    "printed_total_kg": 13.1,
     "cnc_metal_total_kg": 0.25,
     "scs_sheetmetal_total_kg": 1.36,
     "cots_total_kg": 16.57,
-    "full_machine_total_kg": 31.21,
-    "moving_toolhead_plus_crossing_g": 182.1,
+    "full_machine_total_kg": 31.28,
+    "moving_toolhead_plus_crossing_g": 182.5,
     "moving_arm_per_axis_g": 193.3,
-    "effective_single_axis_moving_mass_g": 375.4
+    "effective_single_axis_moving_mass_g": 375.8
   }
 }

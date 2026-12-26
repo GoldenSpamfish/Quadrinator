@@ -304,6 +304,9 @@ def build_motion_hardware_v5(
     # 3x Vertical M5x25 Base <-> Tower Tie Bolts (seated w/ 1.0 mm DIN 125 washer @ Z=54.95 -> +1.05 mm blind insert bore clearance!)
     for idx, (tx, ty) in enumerate([(24.0, 255.5), (255.5, 24.0), (242.0, 260.0)]):
         cmds.extend(c.shcs_z_cmds(f"Bolt_BaseTower_{idx}", tx, ty, 54.95, 25.0, size="M5", direction="up"))
+        # M5 washer, 10 mm wide. Needed: the hole above it is 6.2 mm
+        cmds.extend(th.cyl_z_cmds(f"Washer_BaseTower_{idx}", tx, ty, 10.0, 54.97, 55.97, color=c.COL_STEEL))
+        cmds.extend(th.cyl_z_cmds(f"Washer_BaseTower_{idx}_Bore", tx, ty, 5.3, 54.5, 56.5, op="cut", target=f"Washer_BaseTower_{idx}"))
     # 8x M3x10 Option A Dual Direct-Drive Z Stepper Bolts (monolithic Base Z-motor shelves -> -8 plates & -32 M4 bolts eliminated!)
     for idx, (sx, sy) in enumerate([(-1, -1), (1, -1), (1, 1), (-1, 1)]):
         cmds.extend(c.shcs_z_cmds(f"Bolt_ZMotN_{idx}", c.LS_XY + sx * 15.5, c.LS_BACK + sy * 15.5, -28.95, 10.5, size="M3", direction="down"))

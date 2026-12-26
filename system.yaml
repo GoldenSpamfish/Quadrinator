@@ -185,6 +185,9 @@ requirements:
 mechanical:
   assembly_sc: "cad/asm_quad_corner_module.sc"
   retention_config: "cad/retention_config.json"
+  run_live_cad: true
+  reports:
+    verification_summary: "cad/v5_printability_mass.json"
   part_files:
     - "cad/parts/01_crossing_lower_pacf.sc"
     - "cad/parts/01_crossing_upper_pacf.sc"
