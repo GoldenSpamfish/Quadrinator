@@ -1,0 +1,4316 @@
+[
+  {
+    "check_id": "sys.requirements_integrity",
+    "title": "Requirements Lockfile & Hard Safety-Floor Anti-Tamper Gate",
+    "discipline": "software",
+    "tier": 0,
+    "status": "WARN",
+    "summary": "0 hard floor violations, but lockfile status is ABSENT (2 notice(s) \u2014 pin via `env-lock.exe`).",
+    "solver": "env.requirements_lock",
+    "backend": "windows-native",
+    "margin": 0.0,
+    "confidence_note": "Guards against silent loosening of safety factors, thermal ceilings, HDT, or required control modes.",
+    "elapsed_s": 0.003,
+    "cache_key": "1c45896aa67d986b",
+    "cached": false,
+    "timestamp_utc": "2026-12-26T12:31:58.036191+00:00",
+    "metrics": [
+      {
+        "name": "Hard Safety Floor Violations",
+        "value": 0,
+        "unit": "",
+        "limit": "0",
+        "margin": 1.0,
+        "status": "PASS"
+      },
+      {
+        "name": "Requirements Lockfile Status",
+        "value": "ABSENT",
+        "unit": "",
+        "limit": "MATCH",
+        "margin": 0.0,
+        "status": "WARN"
+      },
+      {
+        "name": "Loosened Locked Limits",
+        "value": 0,
+        "unit": "",
+        "limit": "0",
+        "margin": 1.0,
+        "status": "PASS"
+      },
+      {
+        "name": "Snapshot SHA-256 (12)",
+        "value": "9819b4b4b72a",
+        "unit": "",
+        "limit": null,
+        "margin": null,
+        "status": "PASS"
+      }
+    ],
+    "culprits": [
+      {
+        "entity": "requirements.lock.json",
+        "message": "No `requirements.lock.json` found beside system.yaml \u2014 requirements are protected by hard domain floors only, not pinned against gradual spec drift.",
+        "severity": "WARN",
+        "location_xyz_mm": null,
+        "suggested_fix": "Run `env-lock.exe system.yaml` once your requirements are set so AI chats cannot silently loosen limits.",
+        "contribution_pct": null
+      },
+      {
+        "entity": "retention_declared_joints",
+        "message": "38 non-bolted declared_joint(s) in retention_config.json are not yet pinned in `requirements.lock.json`.",
+        "severity": "WARN",
+        "location_xyz_mm": null,
+        "suggested_fix": "Review the Declared Joints Quarantine table in readiness_dossier.html and run `env-lock.exe system.yaml`.",
+        "contribution_pct": null
+      }
+    ],
+    "artifacts": [],
+    "raw": {
+      "lock_path": "requirements.lock.json",
+      "lock_state": "ABSENT",
+      "floor_violations": 0,
+      "loosened_count": 0,
+      "changed_count": 0,
+      "current_sha256": "9819b4b4b72a60dcb948934991800534d588524b6b07bba4f5f9bf571c5a8d89",
+      "declared_joints_count": 38,
+      "declared_joints_sha256": "31b876e7b2c280652e46d90b205f92841e8f61ff0f2edfc07034cf29782f7c29"
+    }
+  },
+  {
+    "check_id": "sw.stack_compatibility_and_observability",
+    "title": "Electronics, Firmware & Sensor Observability Compatibility Gate",
+    "discipline": "software",
+    "tier": 0,
+    "status": "WARN",
+    "summary": "btt_skr3_ez + klipper v0.12.0 (stm32h743xx): 4/4 peripherals compatible, 13/13 control modes physically observable, dev burden=CUSTOM_MIXER, sim=PYTHON_SURROGATE (0 FAIL, 2 WARN).",
+    "solver": "env.software_stack_audit",
+    "backend": "windows-native",
+    "margin": 0.0,
+    "confidence_note": "Verified against library/software_stacks/compatibility_db.yaml; observability rules are strictly enforced inside physics simulators.",
+    "elapsed_s": 0.202,
+    "cache_key": "cb7379b19a60c6d3",
+    "cached": false,
+    "timestamp_utc": "2026-12-26T12:31:58.240171+00:00",
+    "metrics": [
+      {
+        "name": "Controller <-> Firmware Target",
+        "value": "btt_skr3_ez -> klipper (stm32h743xx)",
+        "unit": "",
+        "limit": "Supported",
+        "margin": null,
+        "status": "PASS"
+      },
+      {
+        "name": "Peripherals Compatible",
+        "value": "4/4",
+        "unit": "",
+        "limit": "100%",
+        "margin": null,
+        "status": "PASS"
+      },
+      {
+        "name": "Control Modes Observable",
+        "value": "13/13",
+        "unit": "",
+        "limit": "13/13",
+        "margin": 0.0,
+        "status": "PASS"
+      },
+      {
+        "name": "Firmware Dev Burden",
+        "value": "CUSTOM_MIXER",
+        "unit": "",
+        "limit": "STOCK_CONFIG",
+        "margin": null,
+        "status": "MARGINAL"
+      },
+      {
+        "name": "Simulation Fidelity",
+        "value": "PYTHON_SURROGATE",
+        "unit": "",
+        "limit": "FIRMWARE_SITL",
+        "margin": null,
+        "status": "WARN"
+      }
+    ],
+    "culprits": [
+      {
+        "entity": "Frame:crossed_cantilever_quad_independent_z on klipper",
+        "message": "DEV BURDEN = CUSTOM_MIXER: 'crossed_cantilever_quad_independent_z' is not in stock Klipper 3D Printer Firmware frames (['cartesian', 'corexy', 'corexz', 'delta']); requires custom motor matrix / kinematics config.",
+        "severity": "WARN",
+        "location_xyz_mm": null,
+        "suggested_fix": "Define & test custom motor matrix in firmware SITL before Gate-2 Bench HITL.",
+        "contribution_pct": null
+      },
+      {
+        "entity": "Simulation_Fidelity",
+        "message": "Closed-loop missions currently run on a PYTHON_SURROGATE autopilot rather than real klipper firmware SITL.",
+        "severity": "WARN",
+        "location_xyz_mm": null,
+        "suggested_fix": "Validate actual firmware binary via WSL2 SITL (ArduSub SITL / Renode) or Gate-2 Bench HITL (`env-pilot --ardupilot-udp 9002`).",
+        "contribution_pct": null
+      }
+    ],
+    "artifacts": [
+      {
+        "label": "Electronics, Driver & Observability Matrix",
+        "path": "reports/env_dossier/software_compatibility_matrix.png",
+        "kind": "image"
+      }
+    ],
+    "raw": {
+      "observable_states": [
+        "bed_z_height",
+        "gantry_vibration_fft",
+        "heater_temp_c",
+        "pilot_video_feed"
+      ],
+      "dev_burden": "CUSTOM_MIXER",
+      "sim_fidelity": "PYTHON_SURROGATE",
+      "mode_results": {
+        "bed_mesh_leveling": {
+          "title": "Automated 3D Printer Bed Mesh Leveling",
+          "required_states": [
+            "bed_z_height"
+          ],
+          "missing_states": [],
+          "observable": true,
+          "status": "PASS"
+        },
+        "input_shaping_calibration": {
+          "title": "Automated Input Shaper Resonance Measurement",
+          "required_states": [
+            "gantry_vibration_fft"
+          ],
+          "missing_states": [],
+          "observable": true,
+          "status": "PASS"
+        },
+        "thermal_runaway_protection": {
+          "title": "Closed-Loop Heater PID & Thermal Runaway Watchdog",
+          "required_states": [
+            "heater_temp_c"
+          ],
+          "missing_states": [],
+          "observable": true,
+          "status": "PASS"
+        },
+        "xy_outer_corner_homing": {
+          "title": "Per-Quadrant Outer-Corner XY Homing (Seam-Safe Direction)",
+          "required_states": [],
+          "missing_states": [],
+          "observable": true,
+          "status": "PASS"
+        },
+        "z_safe_retract_and_loadcell_homing": {
+          "title": "Sequential Heated-Nozzle Z-Homing via Stationary Under-Bed Load Cells",
+          "required_states": [
+            "bed_z_height"
+          ],
+          "missing_states": [],
+          "observable": true,
+          "status": "PASS"
+        },
+        "quad_independent_bed_mesh": {
+          "title": "4-Quadrant Independent Local Bed Mesh Compensation",
+          "required_states": [
+            "bed_z_height"
+          ],
+          "missing_states": [],
+          "observable": true,
+          "status": "PASS"
+        },
+        "nozzle_xy_camera_calibration": {
+          "title": "4-Nozzle Relative XY Seam Calibration (DIY Magnetic Upward Camera)",
+          "required_states": [
+            "pilot_video_feed"
+          ],
+          "missing_states": [],
+          "observable": true,
+          "status": "PASS"
+        },
+        "z_leadscrew_sync_check": {
+          "title": "Synced Dual-Leadscrew Corner-Gantry Tram Verification",
+          "required_states": [
+            "bed_z_height"
+          ],
+          "missing_states": [],
+          "observable": true,
+          "status": "PASS"
+        },
+        "quad_layer_sync_barrier": {
+          "title": "4-Instance Klipper Per-Layer Synchronization Coordinator (< 1 ms)",
+          "required_states": [],
+          "missing_states": [],
+          "observable": true,
+          "status": "PASS"
+        },
+        "seam_zone_collision_interlock": {
+          "title": "Cross-Quadrant Seam-Zone Yield & Keep-Out Collision Interlock",
+          "required_states": [],
+          "missing_states": [],
+          "observable": true,
+          "status": "PASS"
+        },
+        "global_emergency_stop_fanout": {
+          "title": "Synchronized 4-MCU Global E-Stop & Fault Broadcast",
+          "required_states": [
+            "heater_temp_c"
+          ],
+          "missing_states": [],
+          "observable": true,
+          "status": "PASS"
+        },
+        "heater_inrush_stagger_control": {
+          "title": "Coordinated 4-Hotend Warmup Sequencing & 24V Bus Protection",
+          "required_states": [
+            "heater_temp_c"
+          ],
+          "missing_states": [],
+          "observable": true,
+          "status": "PASS"
+        },
+        "shared_probe_bus_arbitration": {
+          "title": "Stationary Load-Cell Probe Single-Tap Mutex Arbitration",
+          "required_states": [
+            "bed_z_height"
+          ],
+          "missing_states": [],
+          "observable": true,
+          "status": "PASS"
+        }
+      }
+    }
+  },
+  {
+    "check_id": "sys.independent_adversarial_critic",
+    "title": "Independent Adversarial Hardware Critic Gate (Read-Only Subagent)",
+    "discipline": "assembly",
+    "tier": 1,
+    "status": "WARN",
+    "summary": "Independent read-only critic (112 total): 0 open CRITICAL, 9 open MAJOR, 18 open MINOR, 85 resolved.",
+    "solver": "env.adversarial_critic_gate",
+    "backend": "windows-native",
+    "margin": 1.0,
+    "confidence_note": "Fresh independent read-only subagent review required before Gate-1 hardware spend (0 open CRITICAL allowed).",
+    "elapsed_s": 0.004,
+    "cache_key": "45bfe515996ed8db",
+    "cached": false,
+    "timestamp_utc": "2026-12-26T12:31:58.283771+00:00",
+    "metrics": [
+      {
+        "name": "Open CRITICAL Defects",
+        "value": 0,
+        "unit": "",
+        "limit": "0",
+        "margin": 1.0,
+        "status": "PASS"
+      },
+      {
+        "name": "Open MAJOR Defects",
+        "value": 9,
+        "unit": "",
+        "limit": "0",
+        "margin": null,
+        "status": "WARN"
+      },
+      {
+        "name": "Resolved / Waived",
+        "value": 85,
+        "unit": "",
+        "limit": null,
+        "margin": null,
+        "status": "PASS"
+      },
+      {
+        "name": "Independent Read-Only",
+        "value": "YES",
+        "unit": "",
+        "limit": "YES",
+        "margin": null,
+        "status": "PASS"
+      },
+      {
+        "name": "Ledger Freshness",
+        "value": "FRESH",
+        "unit": "",
+        "limit": "FRESH",
+        "margin": null,
+        "status": "PASS"
+      }
+    ],
+    "culprits": [
+      {
+        "entity": "NEW-MAJ-02 (fea/fast_voxel_results/fea_voxel_rev71_5g.json)",
+        "message": "[MAJOR] Extreme 5.0G sprint nozzle-tip deflection regressed +11.1% to 0.0651 mm (> 0.050 mm), total bolt-preload vm_p99 is 41.02 MPa, and CalculiX case 2 / voxel modal still simplify hanging 82 g inertia @ fea/fast_voxel_results/fea_voxel_rev71_5g.json:9-19; fea/run_fast_toolhead_fea.py:96,294-297; fea/run_v51_fea.py:37,96-108 | Evidence: OPEN (2026-12-26): fea_voxel_rev77_5g.json: u_tip 0.06368 mm > 0.050 (u_tip_pass=false), only -2.2% from rev71 0.06512. Yield mismatch part IS fixed (run_v51_fea.py MAT_PPA_CF yield 85 MPa = run_fast_toolhead_fea.py 85; p99 37.17 MPa gives SF 2.29). Lumped 82 g on ceiling nodes in modal and bare single-body CalculiX case 2 are unchanged. | Before: OPEN in Rev 7.1 (non-blocking for locked 2.04G spec, tracked for high-G sprint headroom & solver fidelity). While locked 2.0G spec PASSES cleanly (0.02832 mm <= 0.050 mm), widening the Z=113 mm CPAP throat reduced crown bending stiffness: (1) 2.0G u_tip rose +14.7% (0.02469 -> 0.02832 mm) and extreme 5.0G peak sprint (fea_voxel_rev71_5g.json, F=5.739 N, M=102.55 N*mm) rose +11.1% from 0.05864 -> 0.06512 mm (> 0.050 mm, u_tip_pass=false, ceiling_tilt=0.0365 deg); (2) total preload+operating stress reports sigma_vm_p99=41.02 MPa (sigma_vm_max=115.5 MPa at Hex8 bolt patches), which gives SF=2.07x vs 85 MPa yield in run_fast_toolhead_fea.py:96 but 1.83x (< 2.0) vs the 75 MPa PPA-CF yield used in run_v51_fea.py:37 (material yield mismatch across scripts); (3) CalculiX case 2 (run_v51_fea.py:96-108) still tests bare single-body Lower Deck without Upper Deck/dowels or hanging 82 g hotend mass, and voxel modal eigsh (run_fast_toolhead_fea.py:295-297, f1=267.17 Hz) lumps the 82 g mass directly onto the ceiling mount nodes without the 23 mm hanging CG lever-arm rotational inertia (Rayleigh check from static 1G sway still estimates f1_loaded ~150+ Hz >> 100 Hz).",
+        "severity": "WARN",
+        "location_xyz_mm": null,
+        "suggested_fix": "Sync PPA-CF yield_MPa consistently across run_v51_fea.py and run_fast_toolhead_fea.py; verify whether 41 MPa preload p99 is a mesh-refined bolt-washer artifact or warrants washer/insert boss thickening; add a rigid remote mass element at p_hang_cg for exact coupled modal f1; if 5.0G sprint <= 0.050 mm is desired beyond the locked 2.04G spec, stiffen the Z=100..114 crown bridge.",
+        "contribution_pct": null
+      },
+      {
+        "entity": "V75-MAJ-04 (fea/v75_diag_spider_test/v75_production_spider_fea.json)",
+        "message": "[MAJOR] Top Spider FEA twin overstates hub volume +11.1% & tower mass 1.74x, ties 36 joints on single nodes, exceeds 0.1% equilibrium (0.25-0.68%), and docstrings cite 84.06 vs 78.51 Hz @ fea/v75_diag_spider_test/v75_production_spider_fea.json; cad/build_v5_frame.py:502,504,600,688 | Evidence: OPEN (2026-12-26): v75_production_spider_fea.json unchanged since 4acaec6: f_err 0.248% / 0.637% and m_err 0.684% / 0.572%, all above the 0.1% target. It also models bolted struts, not today's magnetic roof. | Before: OPEN (non-blocking Tier-2 FEA tie-patch mesh refinement backlog). fea_prod_cutout_hub V=+11.1% vs STL, 36 joints had slave_nodes=1, equilibrium 0.25-0.68%; production stiffness gain (+32% 3-PC / +27.6% 4-PC) is already large-margin and docstrings in PROJECT_STATE.md/Walkthrough report honest 65.90/78.51 Hz.",
+        "severity": "WARN",
+        "location_xyz_mm": null,
+        "suggested_fix": "Refine FEA tie patch mesh density (slave_nodes >= 4-8, F_err <= 0.1%) in future Tier-2 sweep.",
+        "contribution_pct": null
+      },
+      {
+        "entity": "V75-MAJ-08 (fea/run_fast_toolhead_fea.py)",
+        "message": "[MAJOR] NEW-MAJ-02 STILL OPEN: 5.0G sprint tip deflection (0.0651 > 0.050), 75 vs 85 MPa PPA-CF yield mismatch, and lumped 82 g mass BC untouched @ fea/run_fast_toolhead_fea.py:96,294-297; fea/run_v51_fea.py:37 | Evidence: OPEN (2026-12-26): Yield sync done (85 = 85 MPa). 5G tip 0.06368 > 0.050 mm and the lumped 82 g remain. | Before: OPEN (non-blocking Tier-2 sprint headroom backlog; locked 2.04G spec PASSES at 0.02832 mm <= 0.050 mm).",
+        "severity": "WARN",
+        "location_xyz_mm": null,
+        "suggested_fix": "Sync PPA-CF yield_MPa consistently across scripts (85 MPa Bambu PPA-CF datasheet) in future Tier-2 sweep.",
+        "contribution_pct": null
+      },
+      {
+        "entity": "V77-MAJ-02 (cad/build_v5_lgantry.py)",
+        "message": "[MAJOR] XY endstops may never trip: 0.40 mm of travel between lever and hard stop, against a +/-1.5 mm switch tolerance @ Omron D2F-L bosses / hard stops, stroke 126.30 to 126.70 | Evidence: Bracket meets modeled lever at 126.30 and gantry stop at 126.70. Modeled lever sits 6.70 mm from the screw line, i.e. at the datasheet nominal operating position (6.8 +/-1.5 mm, FP 10 max). A switch whose operating position is under about 6.3 mm cannot trip before the stop; low limit 5.3 falls 1.1 mm short. Eight switches are used.",
+        "severity": "WARN",
+        "location_xyz_mm": null,
+        "suggested_fix": "Slot the switch mount +/-2 mm, or move the switches about 1.5 mm inward and the stop outward; add a homing trip check per switch.",
+        "contribution_pct": null
+      },
+      {
+        "entity": "V77-MAJ-03 (system.yaml)",
+        "message": "[MAJOR] 20,000 mm/s2 ringing-free acceleration is not met near the center @ requirements per_head_xy_accel_mms2; views/shaper.values.json story | Evidence: Requirement >= 20,000. Project's own shaper study: about 5,700 at the center (28% of target, 3.5x short), 17,300-30,500 at the corner, modes at 27-63 Hz; 1 N moves the nozzle 97/129 um in X/Y. fea_v51_summary claims 118.5 Hz loaded from a single fixed beam. The center is where all four heads meet. The benchy time target depends on this.",
+        "severity": "WARN",
+        "location_xyz_mm": null,
+        "suggested_fix": "Owner decision: lower the requirement to a position-dependent limit, or stiffen the arm/crossing/toolhead chain (nozzle hangs 95 mm below the rails). Prove on one corner with an accelerometer before buying four.",
+        "contribution_pct": null
+      },
+      {
+        "entity": "V77-MAJ-05 (system.yaml)",
+        "message": "[MAJOR] 24 V supply is over its rating on the manifest's own numbers @ harness.branches vs bom_specs psu_24v | Evidence: Per-corner cruise 5.5 A x4 + CPAP 3.5 A = 25.5 A; peak 10 x4 + 5.5 = 45.5 A. LRS-600-24 is 25 A (docs/HARDWARE_BOM.md:109). Heaters alone 4x128 = 512 W, plus two 65 W blowers = 642 W > 600 W. The stagger mode covers warm-up only. No derating included.",
+        "severity": "WARN",
+        "location_xyz_mm": null,
+        "suggested_fix": "Size for the real duty cycle: cap heater max_power, or use a larger or second 24 V supply; add a bus power check.",
+        "contribution_pct": null
+      },
+      {
+        "entity": "V77-MAJ-07 (fea/run_v51_fea.py)",
+        "message": "[MAJOR] Stress runs treat 40-55% infill prints as solid plastic @ MAT_PPA_CF, MAT_PAHT_CF; also run_fast_toolhead_fea.py | Evidence: OPEN (2026-12-26): Half fixed. run_v51_fea.py now uses E x0.5 and print mass (676.8 g gantry, 49.1 g deck). fea/run_fast_toolhead_fea.py:92 still uses solid 5,500 MPa, and it is the source of the 2G tip-deflection PASS (0.0142 mm). | Before: FEA mass vs print mass: gantry 999.7 vs 677.0 g, lower deck 65.4 vs 49.1 g. Full modulus is used everywhere, while the project's own shaper model scales infill stiffness to 0.21 (PAHT) and 0.30 (PPA). Reported 0.0334 mm (case 2) and 0.0142 mm (2G) deflections are lower bounds.",
+        "severity": "WARN",
+        "location_xyz_mm": null,
+        "suggested_fix": "Use shell plus scaled infill as in fea/shaper/machine.py and re-check the 0.05 mm limit.",
+        "contribution_pct": null
+      },
+      {
+        "entity": "V77-MAJ-08 (cad/retention_config.json)",
+        "message": "[MAJOR] Roof joint is declared 'factory_seal' and carried as a stiff bond, but it is a loose magnet joint @ declared_joints Q1_Corner_Tower/Crown_Arch_Arm; fea/shaper/machine.py:53 | Evidence: OPEN (2026-12-26): Half fixed. Joint is now magnet_lift_off with honest text (measured magnets 0.35 mm apart, 100% in line) and the magnets are described as glued. fea/shaper/machine.py:53 still ties roof to tower with 50,000/20,000 N/mm springs that never slip or lift, so the shaper and roof frequencies remain optimistic. | Before: Measured: roof magnets 0.35 mm apart, dowel 0.12 mm radial play in the tower, printed faces 0.05 mm apart. The detail text is honest; the mechanism is not: nothing is sealed or pressed between arch and tower. machine.py joins it with 50,000/20,000 N/mm linear springs that never slip or lift. Magnets are 'pressed' into 10.10 mm pockets (0.10 mm loose in CAD); the guide correctly says glue them, the config does not.",
+        "severity": "WARN",
+        "location_xyz_mm": null,
+        "suggested_fix": "Add an honest 'magnet, gravity, lift-off' mechanism type; bound the shaper and frame results with the roof joint slipping; correct magnet text to glued.",
+        "contribution_pct": null
+      },
+      {
+        "entity": "V77R2-MAJ-01 (fea/v51_results/fea_v51_summary.json)",
+        "message": "[MAJOR] The honest stress runs now break the project's own 0.05 mm limit and the summary does not say so @ warren_lgantry_pahtcf, monolith_toolhead_pacf; system.yaml calculix.max_deflection_mm | Evidence: Gantry 0.0938 mm (at 185.4, 175.1, 176.5, mostly +Z 0.0835: the Y motor deck tilts) under 80 N per belt; toolhead 0.0673 mm under 10.5 N. Limit 0.050. Neither summary entry has a pass/fail field. The toolhead load is well above the 2G case; scaled to 2.3 N it is about 0.015 mm. The gantry load is steady belt pull, so this is mostly a pulley-tilt question.",
+        "severity": "WARN",
+        "location_xyz_mm": null,
+        "suggested_fix": "Write pass/fail per case. Set the gantry limit on pulley tilt, or stiffen the Y motor deck; state the toolhead load case.",
+        "contribution_pct": null
+      }
+    ],
+    "artifacts": [
+      {
+        "label": "Adversarial Critic Ledger JSON",
+        "path": "reports/adversarial_critic_ledger.json",
+        "kind": "json"
+      }
+    ],
+    "raw": {
+      "ledger_path": "reports/adversarial_critic_ledger.json",
+      "reviewer_mode": "independent_read_only_subagent",
+      "stale": false,
+      "open_critical": 0,
+      "open_major": 9,
+      "open_minor": 18,
+      "resolved": 85
+    }
+  },
+  {
+    "check_id": "printer.cnc_machinability",
+    "title": "CNC Machinability, Undercut & Setup Analysis (OCCT / 3-Axis)",
+    "discipline": "dfm",
+    "tier": 1,
+    "status": "WARN",
+    "summary": "Audited 1 CNC part(s) (0 FAIL, 1 WARN): worst undercut=0.0%, max clamping setups=2.",
+    "solver": "solvers.analysis_situs_cnc",
+    "backend": "windows-native",
+    "margin": 1.0,
+    "confidence_note": "Exact 6-axis (\u00b1X/\u00b1Y/\u00b1Z) ray-cast tool accessibility + concave pocket corner + thin-wall audit (OCCT B-Rep via Gmsh for STEP files).",
+    "elapsed_s": 3.8,
+    "cache_key": "77d100ef5861f3f0",
+    "cached": false,
+    "timestamp_utc": "2026-12-26T12:32:02.086599+00:00",
+    "metrics": [
+      {
+        "name": "CNC Parts Audited",
+        "value": 1,
+        "unit": "",
+        "limit": null,
+        "margin": null,
+        "status": "PASS"
+      },
+      {
+        "name": "Worst Undercut Area",
+        "value": 0.0,
+        "unit": "%",
+        "limit": "<= 2.0%",
+        "margin": null,
+        "status": "PASS"
+      },
+      {
+        "name": "Max Clamping Setups",
+        "value": 2,
+        "unit": "setups",
+        "limit": "<= 3",
+        "margin": null,
+        "status": "PASS"
+      },
+      {
+        "name": "FAIL / WARN Parts",
+        "value": "0 / 1",
+        "unit": "",
+        "limit": "0 FAIL",
+        "margin": null,
+        "status": "PASS"
+      }
+    ],
+    "culprits": [
+      {
+        "entity": "01_cnc_root_saddle_6061_qty8:C4_Internal Corner Radii & Flute L:D",
+        "message": "min R=3.00 mm | max L:D=4.1:1 (2 fillets) \u2014 max corner flute L:D=4.1:1 (>4.0:1).",
+        "severity": "WARN",
+        "location_xyz_mm": null,
+        "suggested_fix": "Meet C4 limit (R>=0.5 mm (1.5 rec), L:D<=6.0:1).",
+        "contribution_pct": null
+      },
+      {
+        "entity": "01_cnc_root_saddle_6061_qty8:C7_Drilled & Tapped Holes (Charts & L/D)",
+        "message": "10 holes (2 tapped) | max L/D=4.3\u00d7 | 0 off-axis \u2014 2 deep hole(s) L/D>4\u00d7 (peck drilling).",
+        "severity": "WARN",
+        "location_xyz_mm": null,
+        "suggested_fix": "Meet C7 limit (\u00d8>=1.0 mm, drill L/D<=10\u00d7, blind tap<=3.0\u00d7\u00d8).",
+        "contribution_pct": null
+      }
+    ],
+    "artifacts": [
+      {
+        "label": "CNC Machinability & Setup Diagnostic",
+        "path": "reports/env_dossier/cnc_machinability.png",
+        "kind": "image"
+      },
+      {
+        "label": "CNC Machinability JSON",
+        "path": "reports/env_dossier/cnc_machinability_report.json",
+        "kind": "json"
+      },
+      {
+        "label": "CNC 10-Gate Pre-Flight: 01_cnc_root_saddle_6061_qty8",
+        "path": "reports/env_dossier/01_cnc_root_saddle_6061_qty8_cnc_dfm.png",
+        "kind": "image"
+      }
+    ],
+    "raw": {
+      "parts": [
+        {
+          "part": "01_cnc_root_saddle_6061_qty8",
+          "status": "WARN",
+          "extents_mm": [
+            28.92,
+            31.9,
+            26.1
+          ],
+          "volume_cm3": 11.49,
+          "buy_to_fly_ratio": 2.1,
+          "undercut_pct": 0.0,
+          "n_setups": 2,
+          "setups": [
+            "-Y (Front)",
+            "+X (Right)"
+          ],
+          "sharp_internal_corner_len_mm": 0.0,
+          "sharp_internal_corner_edges": 0,
+          "small_brep_radii_count": 2,
+          "min_wall_mm": null,
+          "brep_faces": 10,
+          "cnc_10gate_report": {
+            "verdict": "WARN",
+            "cnc_order_ready": true,
+            "counts": {
+              "CRIT": 0,
+              "FAIL": 0,
+              "WARN": 2,
+              "PASS": 8
+            },
+            "step_file": "manufacturing/cnc/01_cnc_root_saddle_6061_qty8.step",
+            "stl_file": "/tmp/ag_cnc_stp_avhyvpbh/01_cnc_root_saddle_6061_qty8.stl",
+            "material": "6061-T6 Aluminum",
+            "material_category": "aluminum",
+            "extents_mm": [
+              28.92,
+              31.9,
+              26.1
+            ],
+            "mass_g": 31.02,
+            "buy_to_fly_ratio": 2.1,
+            "cost_index": 1.0,
+            "setups": [
+              "-Y (Front)",
+              "+X (Right)"
+            ],
+            "n_setups": 2,
+            "undercut_pct": 0.0,
+            "tooling": [
+              "Flat Endmill <= \u00d85.0 mm (corners R3.00)",
+              "45\u00b0 Spot/Chamfer Mill",
+              "Taps: M4",
+              "Drills: \u00d83.40, \u00d84.40, \u00d85.60"
+            ],
+            "unmachinable_corners": [],
+            "internal_fillets": [
+              {
+                "face_id": 761,
+                "radius_mm": 3.0,
+                "height_mm": 24.7,
+                "sweep_deg": 50.2,
+                "flute_ld": 4.12,
+                "xyz": [
+                  -8.64,
+                  188.69,
+                  88.64
+                ]
+              },
+              {
+                "face_id": 820,
+                "radius_mm": 3.0,
+                "height_mm": 24.7,
+                "sweep_deg": 39.8,
+                "flute_ld": 4.12,
+                "xyz": [
+                  -5.74,
+                  185.36,
+                  88.8
+                ]
+              }
+            ],
+            "slots": [],
+            "holes": [
+              {
+                "id": 0,
+                "diameter_mm": 3.4,
+                "radius_mm": 1.7,
+                "depth_mm": 7.8,
+                "ld_ratio": 2.29,
+                "tap_ld_ratio": null,
+                "kind": "clearance",
+                "spec": "M3 CLR",
+                "nominal_mm": null,
+                "is_blind": false,
+                "axis": [
+                  0.0,
+                  1.0,
+                  0.0
+                ],
+                "axis_label": "+Y (Back)",
+                "off_axis_deg": 0.0,
+                "angled_entry": false,
+                "p0": [
+                  -17.0,
+                  189.1,
+                  95.75
+                ],
+                "p1": [
+                  -17.0,
+                  196.9,
+                  95.75
+                ],
+                "center": [
+                  -17.0,
+                  193.0,
+                  95.75
+                ],
+                "face_indices": [
+                  4
+                ],
+                "min_wall_mm": 1.55,
+                "min_wall_ref": "Exterior Wall Face#1337"
+              },
+              {
+                "id": 1,
+                "diameter_mm": 3.4,
+                "radius_mm": 1.7,
+                "depth_mm": 7.8,
+                "ld_ratio": 2.29,
+                "tap_ld_ratio": null,
+                "kind": "clearance",
+                "spec": "M3 CLR",
+                "nominal_mm": null,
+                "is_blind": false,
+                "axis": [
+                  0.0,
+                  1.0,
+                  0.0
+                ],
+                "axis_label": "+Y (Back)",
+                "off_axis_deg": 0.0,
+                "angled_entry": false,
+                "p0": [
+                  -17.0,
+                  189.1,
+                  80.75
+                ],
+                "p1": [
+                  -17.0,
+                  196.9,
+                  80.75
+                ],
+                "center": [
+                  -17.0,
+                  193.0,
+                  80.75
+                ],
+                "face_indices": [
+                  6
+                ],
+                "min_wall_mm": 2.8,
+                "min_wall_ref": "Exterior Wall Face#1288"
+              },
+              {
+                "id": 4,
+                "diameter_mm": 4.4,
+                "radius_mm": 2.2,
+                "depth_mm": 12.92,
+                "ld_ratio": 2.94,
+                "tap_ld_ratio": null,
+                "kind": "clearance",
+                "spec": "M4 CLR",
+                "nominal_mm": null,
+                "is_blind": false,
+                "axis": [
+                  1.0,
+                  0.0,
+                  0.0
+                ],
+                "axis_label": "+X (Right)",
+                "off_axis_deg": 0.0,
+                "angled_entry": false,
+                "p0": [
+                  -5.5,
+                  171.5,
+                  88.0
+                ],
+                "p1": [
+                  7.42,
+                  171.5,
+                  88.0
+                ],
+                "center": [
+                  0.96,
+                  171.5,
+                  88.0
+                ],
+                "face_indices": [
+                  11
+                ],
+                "min_wall_mm": 2.51,
+                "min_wall_ref": "Hole#10 (M5 CLR)"
+              },
+              {
+                "id": 5,
+                "diameter_mm": 3.3,
+                "radius_mm": 1.65,
+                "depth_mm": 4.2,
+                "ld_ratio": 1.27,
+                "tap_ld_ratio": 1.05,
+                "kind": "tapped",
+                "spec": "M4",
+                "nominal_mm": 4.0,
+                "is_blind": true,
+                "axis": [
+                  1.0,
+                  0.0,
+                  0.0
+                ],
+                "axis_label": "+X (Right)",
+                "off_axis_deg": 0.0,
+                "angled_entry": false,
+                "p0": [
+                  3.22,
+                  187.8,
+                  93.0
+                ],
+                "p1": [
+                  7.42,
+                  187.8,
+                  93.0
+                ],
+                "center": [
+                  5.32,
+                  187.8,
+                  93.0
+                ],
+                "face_indices": [
+                  13
+                ],
+                "min_wall_mm": 1.68,
+                "min_wall_ref": "Hole#8 (M5 CLR)"
+              },
+              {
+                "id": 6,
+                "diameter_mm": 3.3,
+                "radius_mm": 1.65,
+                "depth_mm": 4.2,
+                "ld_ratio": 1.27,
+                "tap_ld_ratio": 1.05,
+                "kind": "tapped",
+                "spec": "M4",
+                "nominal_mm": 4.0,
+                "is_blind": true,
+                "axis": [
+                  1.0,
+                  0.0,
+                  0.0
+                ],
+                "axis_label": "+X (Right)",
+                "off_axis_deg": 0.0,
+                "angled_entry": false,
+                "p0": [
+                  3.22,
+                  187.8,
+                  83.0
+                ],
+                "p1": [
+                  7.42,
+                  187.8,
+                  83.0
+                ],
+                "center": [
+                  5.32,
+                  187.8,
+                  83.0
+                ],
+                "face_indices": [
+                  15
+                ],
+                "min_wall_mm": 1.59,
+                "min_wall_ref": "Hole#10 (M5 CLR)"
+              },
+              {
+                "id": 7,
+                "diameter_mm": 4.4,
+                "radius_mm": 2.2,
+                "depth_mm": 12.92,
+                "ld_ratio": 2.94,
+                "tap_ld_ratio": null,
+                "kind": "clearance",
+                "spec": "M4 CLR",
+                "nominal_mm": null,
+                "is_blind": false,
+                "axis": [
+                  1.0,
+                  0.0,
+                  0.0
+                ],
+                "axis_label": "+X (Right)",
+                "off_axis_deg": 0.0,
+                "angled_entry": false,
+                "p0": [
+                  -5.5,
+                  180.5,
+                  88.0
+                ],
+                "p1": [
+                  7.42,
+                  180.5,
+                  88.0
+                ],
+                "center": [
+                  0.96,
+                  180.5,
+                  88.0
+                ],
+                "face_indices": [
+                  17
+                ],
+                "min_wall_mm": 2.33,
+                "min_wall_ref": "Hole#10 (M5 CLR)"
+              },
+              {
+                "id": 8,
+                "diameter_mm": 5.6,
+                "radius_mm": 2.8,
+                "depth_mm": 24.1,
+                "ld_ratio": 4.3,
+                "tap_ld_ratio": null,
+                "kind": "clearance",
+                "spec": "M5 CLR",
+                "nominal_mm": null,
+                "is_blind": false,
+                "axis": [
+                  -0.0,
+                  1.0,
+                  -0.0
+                ],
+                "axis_label": "+Y (Back)",
+                "off_axis_deg": 0.0,
+                "angled_entry": false,
+                "p0": [
+                  -1.0,
+                  165.0,
+                  95.75
+                ],
+                "p1": [
+                  -1.0,
+                  189.1,
+                  95.75
+                ],
+                "center": [
+                  -1.0,
+                  177.05,
+                  95.75
+                ],
+                "face_indices": [
+                  28
+                ],
+                "min_wall_mm": 1.68,
+                "min_wall_ref": "Hole#5 (M4)"
+              },
+              {
+                "id": 9,
+                "diameter_mm": 3.4,
+                "radius_mm": 1.7,
+                "depth_mm": 7.8,
+                "ld_ratio": 2.29,
+                "tap_ld_ratio": null,
+                "kind": "clearance",
+                "spec": "M3 CLR",
+                "nominal_mm": null,
+                "is_blind": false,
+                "axis": [
+                  0.0,
+                  1.0,
+                  0.0
+                ],
+                "axis_label": "+Y (Back)",
+                "off_axis_deg": 0.0,
+                "angled_entry": false,
+                "p0": [
+                  -1.0,
+                  189.1,
+                  95.75
+                ],
+                "p1": [
+                  -1.0,
+                  196.9,
+                  95.75
+                ],
+                "center": [
+                  -1.0,
+                  193.0,
+                  95.75
+                ],
+                "face_indices": [
+                  30
+                ],
+                "min_wall_mm": 2.77,
+                "min_wall_ref": "Hole#5 (M4)"
+              },
+              {
+                "id": 10,
+                "diameter_mm": 5.6,
+                "radius_mm": 2.8,
+                "depth_mm": 24.1,
+                "ld_ratio": 4.3,
+                "tap_ld_ratio": null,
+                "kind": "clearance",
+                "spec": "M5 CLR",
+                "nominal_mm": null,
+                "is_blind": false,
+                "axis": [
+                  -0.0,
+                  1.0,
+                  -0.0
+                ],
+                "axis_label": "+Y (Back)",
+                "off_axis_deg": 0.0,
+                "angled_entry": false,
+                "p0": [
+                  -1.0,
+                  165.0,
+                  80.75
+                ],
+                "p1": [
+                  -1.0,
+                  189.1,
+                  80.75
+                ],
+                "center": [
+                  -1.0,
+                  177.05,
+                  80.75
+                ],
+                "face_indices": [
+                  31
+                ],
+                "min_wall_mm": 1.59,
+                "min_wall_ref": "Hole#6 (M4)"
+              },
+              {
+                "id": 11,
+                "diameter_mm": 3.4,
+                "radius_mm": 1.7,
+                "depth_mm": 7.8,
+                "ld_ratio": 2.29,
+                "tap_ld_ratio": null,
+                "kind": "clearance",
+                "spec": "M3 CLR",
+                "nominal_mm": null,
+                "is_blind": false,
+                "axis": [
+                  0.0,
+                  1.0,
+                  0.0
+                ],
+                "axis_label": "+Y (Back)",
+                "off_axis_deg": 0.0,
+                "angled_entry": false,
+                "p0": [
+                  -1.0,
+                  189.1,
+                  80.75
+                ],
+                "p1": [
+                  -1.0,
+                  196.9,
+                  80.75
+                ],
+                "center": [
+                  -1.0,
+                  193.0,
+                  80.75
+                ],
+                "face_indices": [
+                  33
+                ],
+                "min_wall_mm": 2.65,
+                "min_wall_ref": "Hole#6 (M4)"
+              }
+            ],
+            "knife_edges": [],
+            "slender_bosses": [],
+            "checks": [
+              {
+                "gate": "C1",
+                "title": "Solid Integrity & Billet Envelope",
+                "status": "PASS",
+                "measured": "28.9\u00d731.9\u00d726.1 mm | 31.0g | BtF=2.1:1",
+                "limit": "1 watertight solid, <=600\u00d7400\u00d7200 mm std, BtF<=8:1",
+                "detail": "Single watertight billet solid (31.0 g in 6061-T6 Aluminum, Buy-to-Fly 2.10:1)."
+              },
+              {
+                "gate": "C2",
+                "title": "3-Axis Accessibility & Setup Count",
+                "status": "PASS",
+                "measured": "2 setups (-Y (Front), +X (Right)) | 0.0% undercut",
+                "limit": "<=0.5% undercut, <=3 setups (3-axis)",
+                "detail": "100% 3-axis reachable (0.0% undercut) in 2 setup(s): -Y (Front), +X (Right)."
+              },
+              {
+                "gate": "C3",
+                "title": "Internal Pocket Corner Machinability",
+                "status": "PASS",
+                "measured": "0 sharp 3-way corners | 2 open flat-mill steps",
+                "limit": "0 unmachinable sharp 3-way concave corners",
+                "detail": "0 unmachinable sharp 3-way pocket corners (2 machinable open 2.5D shoulder step(s))."
+              },
+              {
+                "gate": "C4",
+                "title": "Internal Corner Radii & Flute L:D",
+                "status": "WARN",
+                "measured": "min R=3.00 mm | max L:D=4.1:1 (2 fillets)",
+                "limit": "R>=0.5 mm (1.5 rec), L:D<=6.0:1",
+                "detail": "max corner flute L:D=4.1:1 (>4.0:1)."
+              },
+              {
+                "gate": "C5",
+                "title": "Pocket & Slot Depth-to-Width",
+                "status": "PASS",
+                "measured": "max D/W=0.0:1 | min W=n/a (0 slots)",
+                "limit": "W>=1.5 mm, D/W<=6.0:1 (4.0 rec)",
+                "detail": "All 0 detected recessed channel(s)/pocket(s) within safe D/W <= 4.0:1."
+              },
+              {
+                "gate": "C6",
+                "title": "Min CNC Wall Thickness (6061-T6 Aluminum)",
+                "status": "PASS",
+                "measured": "min=>=1.00 mm | 0 fail / 0 warn samples",
+                "limit": ">=0.80 mm hard (1.00 mm rec)",
+                "detail": "All walls/floors >= 1.00 mm recommended for 6061-T6 Aluminum (min=>=1.00 mm, 0 thin fail samples)."
+              },
+              {
+                "gate": "C7",
+                "title": "Drilled & Tapped Holes (Charts & L/D)",
+                "status": "WARN",
+                "measured": "10 holes (2 tapped) | max L/D=4.3\u00d7 | 0 off-axis",
+                "limit": "\u00d8>=1.0 mm, drill L/D<=10\u00d7, blind tap<=3.0\u00d7\u00d8",
+                "detail": "2 deep hole(s) L/D>4\u00d7 (peck drilling)."
+              },
+              {
+                "gate": "C8",
+                "title": "Hole-to-Wall & Cross-Hole Clearance",
+                "status": "PASS",
+                "measured": "min bridge=1.55 mm across 10 holes",
+                "limit": ">=1.00 mm solid wall (6061-T6 Aluminum)",
+                "detail": "All 10 holes maintain >= 1.00 mm solid wall to edges & cross-holes (min=1.55 mm)."
+              },
+              {
+                "gate": "C9",
+                "title": "Knife-Edges, Bosses & 3D Surfacing",
+                "status": "PASS",
+                "measured": "0 knife | 0 slender bosses | 0 3D splines",
+                "limit": "0 wedges <30\u00b0, boss H/D<=4:1, 2.5D chamfers preferred",
+                "detail": "0 razor knife-edges, 0 slender bosses, pure 2.5D prismatic/chamfered toolpaths (0 freeform faces)."
+              },
+              {
+                "gate": "C10",
+                "title": "Machine-Shop Quote Readiness",
+                "status": "PASS",
+                "measured": "ORDER-READY=YES | CostIdx=1.00\u00d7 | 4 tool groups",
+                "limit": "0 CRIT & 0 FAIL gates",
+                "detail": "CNC Quote Ready (2 setups, cost index 1.00\u00d7 vs 2-op 6061 baseline). Tooling: Flat Endmill <= \u00d85.0 mm (corners R3.00); 45\u00b0 Spot/Chamfer Mill; Taps: M4; Drills: \u00d83.40, \u00d84.40, \u00d85.60."
+              }
+            ]
+          },
+          "issues": [
+            {
+              "severity": "WARN",
+              "entity": "01_cnc_root_saddle_6061_qty8:C4_Internal Corner Radii & Flute L:D",
+              "message": "min R=3.00 mm | max L:D=4.1:1 (2 fillets) \u2014 max corner flute L:D=4.1:1 (>4.0:1).",
+              "fix": "Meet C4 limit (R>=0.5 mm (1.5 rec), L:D<=6.0:1)."
+            },
+            {
+              "severity": "WARN",
+              "entity": "01_cnc_root_saddle_6061_qty8:C7_Drilled & Tapped Holes (Charts & L/D)",
+              "message": "10 holes (2 tapped) | max L/D=4.3\u00d7 | 0 off-axis \u2014 2 deep hole(s) L/D>4\u00d7 (peck drilling).",
+              "fix": "Meet C7 limit (\u00d8>=1.0 mm, drill L/D<=10\u00d7, blind tap<=3.0\u00d7\u00d8)."
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "check_id": "sys.artifact_provenance_and_consistency",
+    "title": "Artifact Provenance, Freshness & CAD/KiCad Cross-Verification",
+    "discipline": "assembly",
+    "tier": 1,
+    "status": "WARN",
+    "summary": "Audited 15 ingested report(s) (0 stale, 0 critical), 0 cross-domain physics parity checks (0 mismatch), 2 direct CAD/KiCad ground-truth checks (1 issue), 0 hidden KiCad waiver(s).",
+    "solver": "env.integrity_audit",
+    "backend": "windows-native",
+    "margin": 0.0,
+    "confidence_note": "Verifies reports are fresher than CAD/KiCad source edits and cross-checks system.yaml against real CAD bodies & placed KiCad symbols.",
+    "elapsed_s": 20.339,
+    "cache_key": "aaef4413ed43dde7",
+    "cached": false,
+    "timestamp_utc": "2026-12-26T12:32:22.427138+00:00",
+    "metrics": [
+      {
+        "name": "Stale Critical Reports",
+        "value": 0,
+        "unit": "",
+        "limit": "0",
+        "margin": 1.0,
+        "status": "PASS"
+      },
+      {
+        "name": "Cross-Domain Parity Checks",
+        "value": "0/0",
+        "unit": "",
+        "limit": "100%",
+        "margin": null,
+        "status": "PASS"
+      },
+      {
+        "name": "Direct CAD/KiCad Ground-Truth",
+        "value": "1/2",
+        "unit": "",
+        "limit": "100%",
+        "margin": null,
+        "status": "FAIL"
+      },
+      {
+        "name": "Hidden KiCad ERC/DRC Waivers",
+        "value": 0,
+        "unit": "",
+        "limit": "0",
+        "margin": null,
+        "status": "PASS"
+      },
+      {
+        "name": "Placed KiCad Schematic Parts",
+        "value": 116,
+        "unit": "",
+        "limit": null,
+        "margin": null,
+        "status": "PASS"
+      }
+    ],
+    "culprits": [
+      {
+        "entity": "ParityDRC_Warn:Central_Spine_HAT",
+        "message": "DRC report `drc_report.json` on Central_Spine_HAT has 4 schematic parity warning(s) (non-error).",
+        "severity": "WARN",
+        "location_xyz_mm": null,
+        "suggested_fix": "Align symbol footprint_filters if zero-warning ERC/DRC parity is required.",
+        "contribution_pct": null
+      },
+      {
+        "entity": "COTS_Unverified_Specs",
+        "message": "32/32 COTS entries in `bom_specs` lack `datasheet_verified: true` / `datasheet_url` / `verified_source`: Trianglelab CHC XL Air-Cooled, 21 mm Plated-Copper Volcano Nozzle (Bondtech CHT / Trianglelab) + Cu Sleeve, HIWIN MGN9 Linear Rail (8x 191 mm Cantilever + 8x 200 mm Outer), HIWIN MGN9H Outer Carriage, HIWIN MGN9C Crossing Carriage, SendCutSend 0.080 in 5052-H32 Tapered Z-Truss + Root Bracket Set, 2510 24V Axial Heatsink Cooling Fan (25x25x10 mm), 4010 24V Axial MCU Bay Cooling Fan (40x40x10 mm) ...",
+        "severity": "WARN",
+        "location_xyz_mm": null,
+        "suggested_fix": "Verify dimensions, electrical limits, and masses from official datasheets and mark `datasheet_verified: true` + `datasheet_url`.",
+        "contribution_pct": null
+      }
+    ],
+    "artifacts": [
+      {
+        "label": "Anti-Cheat Provenance & Parity Dashboard",
+        "path": "reports/env_dossier/integrity_provenance_audit.png",
+        "kind": "image"
+      }
+    ],
+    "raw": {
+      "pillars": {
+        "CAD Provenance": "PASS",
+        "EDA Provenance": "WARN",
+        "Physics Parity": "PASS",
+        "CAD/KiCad Truth": "WARN"
+      },
+      "stale_reports": [],
+      "excluded_eda_waivers": 0,
+      "kicad_placed_count": 116
+    }
+  },
+  {
+    "check_id": "mech.sketch_hygiene",
+    "title": "Sketch Hygiene (0 Fix / 0 DOF / 0 Custom Planes)",
+    "discipline": "dfm",
+    "tier": 1,
+    "status": "PASS",
+    "summary": "Audited 573 sketches across 38 part files (Fix=0, DOF!=0=0, custom_planes=0).",
+    "solver": "cad_adapters.solidcraft.sketch_audit",
+    "backend": "windows-native",
+    "margin": 1.0,
+    "confidence_note": "",
+    "elapsed_s": 79.01,
+    "cache_key": "e88e6a45f91bfd2d",
+    "cached": false,
+    "timestamp_utc": "2026-12-26T12:33:41.441623+00:00",
+    "metrics": [
+      {
+        "name": "Sketches Audited",
+        "value": 573,
+        "unit": "",
+        "limit": null,
+        "margin": null,
+        "status": "PASS"
+      },
+      {
+        "name": "Hidden Fix Points",
+        "value": 0,
+        "unit": "",
+        "limit": "0",
+        "margin": 1.0,
+        "status": "PASS"
+      },
+      {
+        "name": "Non-Zero DOF Sketches",
+        "value": 0,
+        "unit": "",
+        "limit": "0",
+        "margin": 1.0,
+        "status": "PASS"
+      },
+      {
+        "name": "Floating Custom Planes",
+        "value": 0,
+        "unit": "",
+        "limit": "0",
+        "margin": 1.0,
+        "status": "PASS"
+      }
+    ],
+    "culprits": [],
+    "artifacts": [],
+    "raw": {}
+  },
+  {
+    "check_id": "mech.dfm_lint",
+    "title": "B-Rep DFM & Flat-Bed Printability Audit",
+    "discipline": "dfm",
+    "tier": 1,
+    "status": "WARN",
+    "summary": "29 unique (97 total) printed parts; bed fit=YES; max overhang >48\u00b0 = 23.26%; total printed mass = 13.10 kg.",
+    "solver": "cad_adapters.solidcraft.dfm_lint",
+    "backend": "windows-native",
+    "margin": -3.65,
+    "confidence_note": "B-Rep/STL print-bed fit & overhang orientation verified on production parts.",
+    "elapsed_s": 113.492,
+    "cache_key": "e88e6a45f91bfd2d",
+    "cached": false,
+    "timestamp_utc": "2026-12-26T12:33:41.442153+00:00",
+    "metrics": [
+      {
+        "name": "Unique Printed Parts",
+        "value": 29,
+        "unit": "",
+        "limit": null,
+        "margin": null,
+        "status": "PASS"
+      },
+      {
+        "name": "All Fit Print Bed",
+        "value": "YES",
+        "unit": "",
+        "limit": "YES",
+        "margin": 1.0,
+        "status": "PASS"
+      },
+      {
+        "name": "Max Overhang >48\u00b0",
+        "value": 23.26,
+        "unit": "%",
+        "limit": "<= 5.0%",
+        "margin": -3.65,
+        "status": "WARN"
+      },
+      {
+        "name": "Total Printed Mass",
+        "value": 13.1,
+        "unit": "kg",
+        "limit": null,
+        "margin": null,
+        "status": "PASS"
+      },
+      {
+        "name": "Total Printed Vol",
+        "value": 19.96,
+        "unit": "L",
+        "limit": null,
+        "margin": null,
+        "status": "PASS"
+      }
+    ],
+    "culprits": [],
+    "artifacts": [],
+    "raw": {}
+  },
+  {
+    "check_id": "mech.mate_continuity",
+    "title": "Screwed Parts Touch",
+    "discipline": "assembly",
+    "tier": 1,
+    "status": "PASS",
+    "summary": "Measured the clamped stack at 164 of 164 screws: 0 gap(s) over 0.25 mm, 0 screw(s) with nothing to thread into.",
+    "solver": "env_core.mate_gap",
+    "backend": "windows-native",
+    "margin": 1.0,
+    "confidence_note": "",
+    "elapsed_s": 30.159,
+    "cache_key": "e88e6a45f91bfd2d",
+    "cached": false,
+    "timestamp_utc": "2026-12-26T12:37:21.494679+00:00",
+    "metrics": [
+      {
+        "name": "Screws measured",
+        "value": 164,
+        "unit": "",
+        "limit": "164",
+        "margin": null,
+        "status": "PASS"
+      },
+      {
+        "name": "Gaps over 0.25 mm",
+        "value": 0,
+        "unit": "",
+        "limit": "0",
+        "margin": 1.0,
+        "status": "PASS"
+      }
+    ],
+    "culprits": [],
+    "artifacts": [],
+    "raw": {}
+  },
+  {
+    "check_id": "mech.retention_graph",
+    "title": "6-DOF Structural Retention, Load-Path & Declared-Joint B-Rep Proof",
+    "discipline": "assembly",
+    "tier": 1,
+    "status": "WARN",
+    "summary": "Audited 83 structural bodies (83/83 grounded, 0 detached), 166 fasteners & 97 joint links: 0 FAIL, 93 WARN; declared joints proof: 38/38 PASS (0 FAIL).",
+    "solver": "cad_adapters.solidcraft.retention_audit + retention_joint_proof",
+    "backend": "windows-native",
+    "margin": -1.0,
+    "confidence_note": "",
+    "elapsed_s": 113.492,
+    "cache_key": "e88e6a45f91bfd2d",
+    "cached": false,
+    "timestamp_utc": "2026-12-26T12:41:48.755444+00:00",
+    "metrics": [
+      {
+        "name": "Structural Bodies Grounded",
+        "value": "83/83",
+        "unit": "",
+        "limit": "83/83",
+        "margin": 1.0,
+        "status": "PASS"
+      },
+      {
+        "name": "Fasteners Audited",
+        "value": 166,
+        "unit": "",
+        "limit": null,
+        "margin": null,
+        "status": "PASS"
+      },
+      {
+        "name": "Verified Joint Links",
+        "value": 97,
+        "unit": "",
+        "limit": null,
+        "margin": null,
+        "status": "PASS"
+      },
+      {
+        "name": "CRITICAL/FAIL Defects",
+        "value": 0,
+        "unit": "",
+        "limit": "0",
+        "margin": 1.0,
+        "status": "PASS"
+      },
+      {
+        "name": "Warnings",
+        "value": 93,
+        "unit": "",
+        "limit": "0",
+        "margin": 0.0,
+        "status": "WARN"
+      },
+      {
+        "name": "Declared Joints B-Rep Proof",
+        "value": "38/38 OK",
+        "unit": "",
+        "limit": "38/38 backed",
+        "margin": 1.0,
+        "status": "PASS"
+      }
+    ],
+    "culprits": [
+      {
+        "entity": "Bolt_BaseTower_0",
+        "message": "Fastener `Bolt_BaseTower_0` head bearing ring only 50% supported (6/12 probes) at (24.0, 255.5, 54.9) \u2014 check counterbore breach or edge overhang!",
+        "severity": "WARN",
+        "location_xyz_mm": null,
+        "suggested_fix": null,
+        "contribution_pct": null
+      },
+      {
+        "entity": "Bolt_BaseTower_1",
+        "message": "Fastener `Bolt_BaseTower_1` head bearing ring only 67% supported (8/12 probes) at (255.5, 24.0, 54.9) \u2014 check counterbore breach or edge overhang!",
+        "severity": "WARN",
+        "location_xyz_mm": null,
+        "suggested_fix": null,
+        "contribution_pct": null
+      },
+      {
+        "entity": "Bolt_BaseTower_2",
+        "message": "Fastener `Bolt_BaseTower_2` head bearing ring only 67% supported (8/12 probes) at (242.0, 260.0, 54.9) \u2014 check counterbore breach or edge overhang!",
+        "severity": "WARN",
+        "location_xyz_mm": null,
+        "suggested_fix": null,
+        "contribution_pct": null
+      },
+      {
+        "entity": "Bolt_LGMGN12N_0",
+        "message": "Fastener `Bolt_LGMGN12N_0` head bearing ring only 50% supported (6/12 probes) at (4.0, 224.9, 109.0) \u2014 check counterbore breach or edge overhang!",
+        "severity": "WARN",
+        "location_xyz_mm": null,
+        "suggested_fix": null,
+        "contribution_pct": null
+      },
+      {
+        "entity": "Bolt_LGMGN12E_0",
+        "message": "Fastener `Bolt_LGMGN12E_0` head bearing ring only 50% supported (6/12 probes) at (224.9, 4.0, 109.0) \u2014 check counterbore breach or edge overhang!",
+        "severity": "WARN",
+        "location_xyz_mm": null,
+        "suggested_fix": null,
+        "contribution_pct": null
+      },
+      {
+        "entity": "Bolt_LGMGN12N_1",
+        "message": "Fastener `Bolt_LGMGN12N_1` head bearing ring only 50% supported (6/12 probes) at (24.0, 224.9, 109.0) \u2014 check counterbore breach or edge overhang!",
+        "severity": "WARN",
+        "location_xyz_mm": null,
+        "suggested_fix": null,
+        "contribution_pct": null
+      },
+      {
+        "entity": "Bolt_LGMGN12E_1",
+        "message": "Fastener `Bolt_LGMGN12E_1` head bearing ring only 50% supported (6/12 probes) at (224.9, 24.0, 109.0) \u2014 check counterbore breach or edge overhang!",
+        "severity": "WARN",
+        "location_xyz_mm": null,
+        "suggested_fix": null,
+        "contribution_pct": null
+      },
+      {
+        "entity": "Bolt_LGMGN12N_2",
+        "message": "Fastener `Bolt_LGMGN12N_2` head bearing ring only 50% supported (6/12 probes) at (24.0, 224.9, 129.0) \u2014 check counterbore breach or edge overhang!",
+        "severity": "WARN",
+        "location_xyz_mm": null,
+        "suggested_fix": null,
+        "contribution_pct": null
+      },
+      {
+        "entity": "Bolt_LGMGN12E_2",
+        "message": "Fastener `Bolt_LGMGN12E_2` head bearing ring only 50% supported (6/12 probes) at (224.9, 24.0, 129.0) \u2014 check counterbore breach or edge overhang!",
+        "severity": "WARN",
+        "location_xyz_mm": null,
+        "suggested_fix": null,
+        "contribution_pct": null
+      },
+      {
+        "entity": "Bolt_LGMGN12N_3",
+        "message": "Fastener `Bolt_LGMGN12N_3` head bearing ring only 50% supported (6/12 probes) at (4.0, 224.9, 129.0) \u2014 check counterbore breach or edge overhang!",
+        "severity": "WARN",
+        "location_xyz_mm": null,
+        "suggested_fix": null,
+        "contribution_pct": null
+      }
+    ],
+    "artifacts": [],
+    "raw": {
+      "declared_joint_audit": {
+        "total_declared_joints": 38,
+        "passed": 38,
+        "failed": 0,
+        "warned": 0,
+        "meshes_verified": true,
+        "pass": true,
+        "joints": [
+          {
+            "a": "BMG_Body",
+            "b": "BMG_PC4_M10",
+            "mechanism": "factory_thread",
+            "force_source": "Coaxial Thread / Seal (`factory_thread`)",
+            "proof_summary": "gap=0.05 mm (<=1.0 mm) | coaxial overlap=0.0 mm (0.00\u00d7\u00d8)",
+            "status": "PASS",
+            "code": "VERIFIED",
+            "locked": false,
+            "note": ""
+          },
+          {
+            "a": "Crossing_Upper_Deck",
+            "b": "TH_PC4_M10",
+            "mechanism": "factory_thread",
+            "force_source": "Coaxial Thread / Seal (`factory_thread`)",
+            "proof_summary": "gap=0.04 mm (<=1.0 mm) | coaxial overlap=11.8 mm (1.09\u00d7\u00d8)",
+            "status": "PASS",
+            "code": "VERIFIED",
+            "locked": false,
+            "note": ""
+          },
+          {
+            "a": "Crossing_Lower_Deck",
+            "b": "Dowel_CrossShear_0",
+            "mechanism": "captive_bearing_stack",
+            "force_source": "B-Rep 6-Dir Escape Proof (`captive_bearing_stack`)",
+            "proof_summary": "Captured on Z-axis (6/6 dirs blocked; hits={'+Z': 19, '-Z': 19})",
+            "status": "PASS",
+            "code": "VERIFIED",
+            "locked": false,
+            "note": ""
+          },
+          {
+            "a": "Crossing_Lower_Deck",
+            "b": "Dowel_CrossShear_1",
+            "mechanism": "captive_bearing_stack",
+            "force_source": "B-Rep 6-Dir Escape Proof (`captive_bearing_stack`)",
+            "proof_summary": "Captured on X-axis (6/6 dirs blocked; hits={'+X': 18, '-X': 18})",
+            "status": "PASS",
+            "code": "VERIFIED",
+            "locked": false,
+            "note": ""
+          },
+          {
+            "a": "Q1_Leadscrew_N",
+            "b": "Q1_ZCollar_N",
+            "mechanism": "factory_thread",
+            "force_source": "Coaxial Thread / Seal (`factory_thread`)",
+            "proof_summary": "gap=0.07 mm (<=1.0 mm) | coaxial overlap=8.0 mm (0.50\u00d7\u00d8)",
+            "status": "PASS",
+            "code": "VERIFIED",
+            "locked": false,
+            "note": ""
+          },
+          {
+            "a": "Q1_Leadscrew_E",
+            "b": "Q1_ZCollar_E",
+            "mechanism": "factory_thread",
+            "force_source": "Coaxial Thread / Seal (`factory_thread`)",
+            "proof_summary": "gap=0.07 mm (<=1.0 mm) | coaxial overlap=8.0 mm (0.50\u00d7\u00d8)",
+            "status": "PASS",
+            "code": "VERIFIED",
+            "locked": false,
+            "note": ""
+          },
+          {
+            "a": "MGN12_Rail",
+            "b": "MGN12H_SteelCore",
+            "mechanism": "factory_seal",
+            "force_source": "Coaxial Thread / Seal (`factory_seal`)",
+            "proof_summary": "gap=0.15 mm (<=1.0 mm) | coaxial overlap=33.4 mm (1.19\u00d7\u00d8)",
+            "status": "PASS",
+            "code": "VERIFIED",
+            "locked": false,
+            "note": ""
+          },
+          {
+            "a": "MGN12_Rail (2)",
+            "b": "MGN12H_SteelCore (2)",
+            "mechanism": "factory_seal",
+            "force_source": "Coaxial Thread / Seal (`factory_seal`)",
+            "proof_summary": "gap=0.15 mm (<=1.0 mm) | coaxial overlap=33.4 mm (1.19\u00d7\u00d8)",
+            "status": "PASS",
+            "code": "VERIFIED",
+            "locked": false,
+            "note": ""
+          },
+          {
+            "a": "MGN12_Rail (3)",
+            "b": "MGN12H_SteelCore (3)",
+            "mechanism": "factory_seal",
+            "force_source": "Coaxial Thread / Seal (`factory_seal`)",
+            "proof_summary": "gap=0.15 mm (<=1.0 mm) | coaxial overlap=33.4 mm (1.19\u00d7\u00d8)",
+            "status": "PASS",
+            "code": "VERIFIED",
+            "locked": false,
+            "note": ""
+          },
+          {
+            "a": "MGN9_Rail_H",
+            "b": "MGN9H_SteelCore",
+            "mechanism": "factory_seal",
+            "force_source": "Coaxial Thread / Seal (`factory_seal`)",
+            "proof_summary": "gap=0.15 mm (<=1.0 mm) | coaxial overlap=30.0 mm (1.44\u00d7\u00d8)",
+            "status": "PASS",
+            "code": "VERIFIED",
+            "locked": false,
+            "note": ""
+          },
+          {
+            "a": "MGN9_Rail_H (2)",
+            "b": "MGN9H_SteelCore (2)",
+            "mechanism": "factory_seal",
+            "force_source": "Coaxial Thread / Seal (`factory_seal`)",
+            "proof_summary": "gap=0.15 mm (<=1.0 mm) | coaxial overlap=30.0 mm (1.44\u00d7\u00d8)",
+            "status": "PASS",
+            "code": "VERIFIED",
+            "locked": false,
+            "note": ""
+          },
+          {
+            "a": "MGN9_Rail_C",
+            "b": "MGN9C_SteelCore",
+            "mechanism": "factory_seal",
+            "force_source": "Coaxial Thread / Seal (`factory_seal`)",
+            "proof_summary": "gap=0.15 mm (<=1.0 mm) | coaxial overlap=19.0 mm (0.91\u00d7\u00d8)",
+            "status": "PASS",
+            "code": "VERIFIED",
+            "locked": false,
+            "note": ""
+          },
+          {
+            "a": "MGN9_Rail_C (2)",
+            "b": "MGN9C_SteelCore (2)",
+            "mechanism": "factory_seal",
+            "force_source": "Coaxial Thread / Seal (`factory_seal`)",
+            "proof_summary": "gap=0.15 mm (<=1.0 mm) | coaxial overlap=19.0 mm (0.91\u00d7\u00d8)",
+            "status": "PASS",
+            "code": "VERIFIED",
+            "locked": false,
+            "note": ""
+          },
+          {
+            "a": "NEMA17_FrontCap",
+            "b": "NEMA17_Shaft",
+            "mechanism": "factory_seal",
+            "force_source": "Coaxial Thread / Seal (`factory_seal`)",
+            "proof_summary": "gap=0.19 mm (<=1.0 mm) | coaxial overlap=9.2 mm (1.84\u00d7\u00d8)",
+            "status": "PASS",
+            "code": "VERIFIED",
+            "locked": false,
+            "note": ""
+          },
+          {
+            "a": "NEMA17_FrontCap (2)",
+            "b": "NEMA17_Shaft (2)",
+            "mechanism": "factory_seal",
+            "force_source": "Coaxial Thread / Seal (`factory_seal`)",
+            "proof_summary": "gap=0.19 mm (<=1.0 mm) | coaxial overlap=9.2 mm (1.84\u00d7\u00d8)",
+            "status": "PASS",
+            "code": "VERIFIED",
+            "locked": false,
+            "note": ""
+          },
+          {
+            "a": "NEMA17_FrontCap (3)",
+            "b": "NEMA17_Shaft (3)",
+            "mechanism": "factory_seal",
+            "force_source": "Coaxial Thread / Seal (`factory_seal`)",
+            "proof_summary": "gap=0.19 mm (<=1.0 mm) | coaxial overlap=9.2 mm (1.84\u00d7\u00d8)",
+            "status": "PASS",
+            "code": "VERIFIED",
+            "locked": false,
+            "note": ""
+          },
+          {
+            "a": "NEMA17_FrontCap (4)",
+            "b": "NEMA17_Shaft (4)",
+            "mechanism": "factory_seal",
+            "force_source": "Coaxial Thread / Seal (`factory_seal`)",
+            "proof_summary": "gap=0.19 mm (<=1.0 mm) | coaxial overlap=9.2 mm (1.84\u00d7\u00d8)",
+            "status": "PASS",
+            "code": "VERIFIED",
+            "locked": false,
+            "note": ""
+          },
+          {
+            "a": "NEMA17_FrontCap (5)",
+            "b": "NEMA17_Shaft (5)",
+            "mechanism": "factory_seal",
+            "force_source": "Coaxial Thread / Seal (`factory_seal`)",
+            "proof_summary": "gap=0.19 mm (<=1.0 mm) | coaxial overlap=9.2 mm (1.84\u00d7\u00d8)",
+            "status": "PASS",
+            "code": "VERIFIED",
+            "locked": false,
+            "note": ""
+          },
+          {
+            "a": "NEMA17_Shaft (3)",
+            "b": "Q1_JawCoupler_N",
+            "mechanism": "factory_thread",
+            "force_source": "Coaxial Thread / Seal (`factory_thread`)",
+            "proof_summary": "gap=0.07 mm (<=1.0 mm) | coaxial overlap=9.4 mm (0.49\u00d7\u00d8)",
+            "status": "PASS",
+            "code": "VERIFIED",
+            "locked": false,
+            "note": ""
+          },
+          {
+            "a": "Q1_JawCoupler_N",
+            "b": "Q1_JawSpider_N",
+            "mechanism": "factory_seal",
+            "force_source": "Coaxial Thread / Seal (`factory_seal`)",
+            "proof_summary": "gap=0.10 mm (<=1.0 mm) | coaxial overlap=0.0 mm (0.00\u00d7\u00d8)",
+            "status": "PASS",
+            "code": "VERIFIED",
+            "locked": false,
+            "note": ""
+          },
+          {
+            "a": "Q1_JawSpider_N",
+            "b": "Q1_JawCoupler_N (2)",
+            "mechanism": "factory_seal",
+            "force_source": "Coaxial Thread / Seal (`factory_seal`)",
+            "proof_summary": "gap=0.10 mm (<=1.0 mm) | coaxial overlap=0.0 mm (0.00\u00d7\u00d8)",
+            "status": "PASS",
+            "code": "VERIFIED",
+            "locked": false,
+            "note": ""
+          },
+          {
+            "a": "Q1_JawCoupler_N (2)",
+            "b": "Q1_Leadscrew_N",
+            "mechanism": "factory_thread",
+            "force_source": "Coaxial Thread / Seal (`factory_thread`)",
+            "proof_summary": "gap=0.07 mm (<=1.0 mm) | coaxial overlap=9.3 mm (1.16\u00d7\u00d8)",
+            "status": "PASS",
+            "code": "VERIFIED",
+            "locked": false,
+            "note": ""
+          },
+          {
+            "a": "Q1_ZThrust_Cap",
+            "b": "Q1_ZBear608_N",
+            "mechanism": "captive_bearing_stack",
+            "force_source": "B-Rep 6-Dir Escape Proof (`captive_bearing_stack`)",
+            "proof_summary": "Captured on Z-axis (6/6 dirs blocked; hits={'+Z': 18, '-Z': 18})",
+            "status": "PASS",
+            "code": "VERIFIED",
+            "locked": false,
+            "note": ""
+          },
+          {
+            "a": "Q1_ZThrust_Cap",
+            "b": "Q1_ZThrustF8_N",
+            "mechanism": "captive_bearing_stack",
+            "force_source": "B-Rep 6-Dir Escape Proof (`captive_bearing_stack`)",
+            "proof_summary": "Captured on Z-axis (6/6 dirs blocked; hits={'+Z': 17, '-Z': 17})",
+            "status": "PASS",
+            "code": "VERIFIED",
+            "locked": false,
+            "note": ""
+          },
+          {
+            "a": "Q1_ZThrustF8_N",
+            "b": "Q1_ZCollar_N",
+            "mechanism": "captive_bearing_stack",
+            "force_source": "B-Rep 6-Dir Escape Proof (`captive_bearing_stack`)",
+            "proof_summary": "Captured on Z-axis (6/6 dirs blocked; hits={'+Z': 19, '-Z': 19})",
+            "status": "PASS",
+            "code": "VERIFIED",
+            "locked": false,
+            "note": ""
+          },
+          {
+            "a": "Q1_Leadscrew_N",
+            "b": "Q1_POMNut_N",
+            "mechanism": "factory_thread",
+            "force_source": "Coaxial Thread / Seal (`factory_thread`)",
+            "proof_summary": "gap=0.15 mm (<=1.0 mm) | coaxial overlap=10.5 mm (0.46\u00d7\u00d8)",
+            "status": "PASS",
+            "code": "VERIFIED",
+            "locked": false,
+            "note": ""
+          },
+          {
+            "a": "NEMA17_Shaft (4)",
+            "b": "Q1_JawCoupler_E",
+            "mechanism": "factory_thread",
+            "force_source": "Coaxial Thread / Seal (`factory_thread`)",
+            "proof_summary": "gap=0.07 mm (<=1.0 mm) | coaxial overlap=9.4 mm (0.49\u00d7\u00d8)",
+            "status": "PASS",
+            "code": "VERIFIED",
+            "locked": false,
+            "note": ""
+          },
+          {
+            "a": "Q1_JawCoupler_E",
+            "b": "Q1_JawSpider_E",
+            "mechanism": "factory_seal",
+            "force_source": "Coaxial Thread / Seal (`factory_seal`)",
+            "proof_summary": "gap=0.10 mm (<=1.0 mm) | coaxial overlap=0.0 mm (0.00\u00d7\u00d8)",
+            "status": "PASS",
+            "code": "VERIFIED",
+            "locked": false,
+            "note": ""
+          },
+          {
+            "a": "Q1_JawSpider_E",
+            "b": "Q1_JawCoupler_E (2)",
+            "mechanism": "factory_seal",
+            "force_source": "Coaxial Thread / Seal (`factory_seal`)",
+            "proof_summary": "gap=0.10 mm (<=1.0 mm) | coaxial overlap=0.0 mm (0.00\u00d7\u00d8)",
+            "status": "PASS",
+            "code": "VERIFIED",
+            "locked": false,
+            "note": ""
+          },
+          {
+            "a": "Q1_JawCoupler_E (2)",
+            "b": "Q1_Leadscrew_E",
+            "mechanism": "factory_thread",
+            "force_source": "Coaxial Thread / Seal (`factory_thread`)",
+            "proof_summary": "gap=0.07 mm (<=1.0 mm) | coaxial overlap=9.3 mm (1.16\u00d7\u00d8)",
+            "status": "PASS",
+            "code": "VERIFIED",
+            "locked": false,
+            "note": ""
+          },
+          {
+            "a": "Q1_ZThrust_Cap (2)",
+            "b": "Q1_ZBear608_E",
+            "mechanism": "captive_bearing_stack",
+            "force_source": "B-Rep 6-Dir Escape Proof (`captive_bearing_stack`)",
+            "proof_summary": "Captured on Z-axis (6/6 dirs blocked; hits={'+Z': 20, '-Z': 20})",
+            "status": "PASS",
+            "code": "VERIFIED",
+            "locked": false,
+            "note": ""
+          },
+          {
+            "a": "Q1_ZThrust_Cap (2)",
+            "b": "Q1_ZThrustF8_E",
+            "mechanism": "captive_bearing_stack",
+            "force_source": "B-Rep 6-Dir Escape Proof (`captive_bearing_stack`)",
+            "proof_summary": "Captured on Z-axis (6/6 dirs blocked; hits={'+Z': 19, '-Z': 19})",
+            "status": "PASS",
+            "code": "VERIFIED",
+            "locked": false,
+            "note": ""
+          },
+          {
+            "a": "Q1_ZThrustF8_E",
+            "b": "Q1_ZCollar_E",
+            "mechanism": "captive_bearing_stack",
+            "force_source": "B-Rep 6-Dir Escape Proof (`captive_bearing_stack`)",
+            "proof_summary": "Captured on Z-axis (6/6 dirs blocked; hits={'+Z': 20, '-Z': 20})",
+            "status": "PASS",
+            "code": "VERIFIED",
+            "locked": false,
+            "note": ""
+          },
+          {
+            "a": "Q1_Leadscrew_E",
+            "b": "Q1_POMNut_E",
+            "mechanism": "factory_thread",
+            "force_source": "Coaxial Thread / Seal (`factory_thread`)",
+            "proof_summary": "gap=0.15 mm (<=1.0 mm) | coaxial overlap=10.7 mm (0.47\u00d7\u00d8)",
+            "status": "PASS",
+            "code": "VERIFIED",
+            "locked": false,
+            "note": ""
+          },
+          {
+            "a": "Crown_Arch_Arm",
+            "b": "Mag_CrownCorner_Arch",
+            "mechanism": "factory_seal",
+            "force_source": "Coaxial Thread / Seal (`factory_seal`)",
+            "proof_summary": "gap=0.01 mm (<=1.0 mm) | coaxial overlap=3.0 mm (0.30\u00d7\u00d8)",
+            "status": "PASS",
+            "code": "VERIFIED",
+            "locked": false,
+            "note": ""
+          },
+          {
+            "a": "Q1_Corner_Tower",
+            "b": "Mag_CrownCorner_Tower",
+            "mechanism": "factory_seal",
+            "force_source": "Coaxial Thread / Seal (`factory_seal`)",
+            "proof_summary": "gap=0.00 mm (<=1.0 mm) | coaxial overlap=3.0 mm (0.30\u00d7\u00d8)",
+            "status": "PASS",
+            "code": "VERIFIED",
+            "locked": false,
+            "note": ""
+          },
+          {
+            "a": "Crown_Arch_Arm",
+            "b": "Dowel_CrownCorner",
+            "mechanism": "factory_seal",
+            "force_source": "Coaxial Thread / Seal (`factory_seal`)",
+            "proof_summary": "gap=0.00 mm (<=1.0 mm) | coaxial overlap=7.1 mm (1.18\u00d7\u00d8)",
+            "status": "PASS",
+            "code": "VERIFIED",
+            "locked": false,
+            "note": ""
+          },
+          {
+            "a": "Q1_Corner_Tower",
+            "b": "Crown_Arch_Arm",
+            "mechanism": "magnet_lift_off",
+            "force_source": "Magnet pair and the part's own weight",
+            "proof_summary": "Magnets 0.35 mm apart, 100% in line. Holds against lifting only by magnet pull and weight.",
+            "status": "PASS",
+            "code": "VERIFIED",
+            "locked": false,
+            "note": ""
+          }
+        ]
+      }
+    }
+  },
+  {
+    "check_id": "mech.assembly_sequence",
+    "title": "Build Order, Tool Room & Clear Way In",
+    "discipline": "assembly",
+    "tier": 1,
+    "status": "WARN",
+    "summary": "40 steps: 168 of 168 screws can be reached with 7 tools. 0 problem(s).",
+    "solver": "env_core.assembly",
+    "backend": "windows-native",
+    "margin": 0.0,
+    "confidence_note": "Hands, bending parts and tilting a part in are not checked.",
+    "elapsed_s": 1.123,
+    "cache_key": "e88e6a45f91bfd2d",
+    "cached": false,
+    "timestamp_utc": "2026-12-26T12:41:49.887784+00:00",
+    "metrics": [
+      {
+        "name": "Screws reached",
+        "value": 168,
+        "unit": "",
+        "limit": "168",
+        "margin": 1.0,
+        "status": "PASS"
+      }
+    ],
+    "culprits": [
+      {
+        "entity": "couplers",
+        "message": "JawCoupler N catches on a lip about 4.8 mm wide from there. It may go in tilted. In the way: Frame Base ASA",
+        "severity": "WARN",
+        "location_xyz_mm": null,
+        "suggested_fix": null,
+        "contribution_pct": null
+      }
+    ],
+    "artifacts": [],
+    "raw": {}
+  },
+  {
+    "check_id": "elec.kicad_erc_drc",
+    "title": "KiCad 10 Schematic ERC & PCB DRC (2 Boards)",
+    "discipline": "power",
+    "tier": 1,
+    "status": "UNVERIFIED",
+    "summary": "[ingested report] ERC errors=0 (warn=4, excl=0), DRC errors=0 (warn=4, excl=0), unconnected=0, parity=0. [Central_Spine_HAT(ingested): ERC=0, DRC=0, unconn=0; Toolhead_Breakout(ingested): ERC=0, DRC=0, unconn=0]",
+    "solver": "kicad_10_erc_drc",
+    "backend": "windows-native",
+    "margin": 1.0,
+    "confidence_note": "Ingested pre-generated JSON report (no live .kicad_sch/.kicad_pcb executed).",
+    "elapsed_s": 0.704,
+    "cache_key": "b1ca05be55e084b6",
+    "cached": false,
+    "timestamp_utc": "2026-12-26T12:41:50.115081+00:00",
+    "metrics": [
+      {
+        "name": "ERC Errors",
+        "value": 0,
+        "unit": "",
+        "limit": "0",
+        "margin": 1.0,
+        "status": "PASS"
+      },
+      {
+        "name": "DRC Errors",
+        "value": 0,
+        "unit": "",
+        "limit": "0",
+        "margin": 1.0,
+        "status": "PASS"
+      },
+      {
+        "name": "Unconnected Nets",
+        "value": 0,
+        "unit": "",
+        "limit": "0",
+        "margin": 1.0,
+        "status": "PASS"
+      },
+      {
+        "name": "Schematic Parity Mismatches",
+        "value": 0,
+        "unit": "",
+        "limit": "0",
+        "margin": 1.0,
+        "status": "PASS"
+      },
+      {
+        "name": "ERC/DRC Warnings",
+        "value": 8,
+        "unit": "",
+        "limit": "0",
+        "margin": 0.0,
+        "status": "WARN"
+      },
+      {
+        "name": "Excluded/Waived Violations",
+        "value": 0,
+        "unit": "",
+        "limit": "0",
+        "margin": 0.5,
+        "status": "PASS"
+      }
+    ],
+    "culprits": [
+      {
+        "entity": "Central_Spine_HAT",
+        "message": "These boards were saved by KiCad 10, and this computer has KiCad 7. Run this check on a computer that has it.",
+        "severity": "UNVERIFIED",
+        "location_xyz_mm": null,
+        "suggested_fix": null,
+        "contribution_pct": null
+      },
+      {
+        "entity": "Toolhead_Breakout",
+        "message": "These boards were saved by KiCad 10, and this computer has KiCad 7. Run this check on a computer that has it.",
+        "severity": "UNVERIFIED",
+        "location_xyz_mm": null,
+        "suggested_fix": null,
+        "contribution_pct": null
+      },
+      {
+        "entity": "Central_Spine_HAT",
+        "message": "4 schematic-to-PCB parity warning(s) \u2014 verify KiCad 'Update PCB from Schematic'.",
+        "severity": "WARN",
+        "location_xyz_mm": null,
+        "suggested_fix": null,
+        "contribution_pct": null
+      }
+    ],
+    "artifacts": [
+      {
+        "label": "Central_Spine_HAT 3D Isometric Render",
+        "path": "eda/central_spine_hat/exports/central_spine_hat_3d_iso.png",
+        "kind": "image"
+      },
+      {
+        "label": "Central_Spine_HAT 3D Top View",
+        "path": "eda/central_spine_hat/exports/central_spine_hat_3d_top.png",
+        "kind": "image"
+      },
+      {
+        "label": "Central_Spine_HAT Schematic PDF",
+        "path": "eda/central_spine_hat/exports/central_spine_hat_schematic.pdf",
+        "kind": "pdf"
+      },
+      {
+        "label": "Toolhead_Breakout 3D Isometric Render",
+        "path": "eda/toolhead_breakout/exports/toolhead_breakout_3d_iso.png",
+        "kind": "image"
+      },
+      {
+        "label": "Toolhead_Breakout 3D Top View",
+        "path": "eda/toolhead_breakout/exports/toolhead_breakout_3d_top.png",
+        "kind": "image"
+      },
+      {
+        "label": "Toolhead_Breakout Schematic PDF",
+        "path": "eda/toolhead_breakout/exports/toolhead_breakout_schematic.pdf",
+        "kind": "pdf"
+      }
+    ],
+    "raw": {
+      "live_erc": false,
+      "live_drc": false,
+      "live_tool_fails": 0,
+      "excluded_total": 0,
+      "boards": [
+        "Central_Spine_HAT(ingested): ERC=0, DRC=0, unconn=0",
+        "Toolhead_Breakout(ingested): ERC=0, DRC=0, unconn=0"
+      ]
+    }
+  },
+  {
+    "check_id": "elec.conducted_emi_spice",
+    "title": "Conducted EMI, Middlebrook Stability & Surge Transients (ngspice)",
+    "discipline": "emi",
+    "tier": 1,
+    "status": "PASS",
+    "summary": "[LIVE ngspice.dll] CISPR-32 Class B AVG margin=+23.1 dB (HF 2-28 MHz=23.2 dBuV), Middlebrook=33.9 dB, surge headroom=19.61 V, primary rail min=5.046 V.",
+    "solver": "ngspice.dll_live_suite",
+    "backend": "windows-native",
+    "margin": 2.85,
+    "confidence_note": "Executed live in-process via KiCad 10 ngspice.dll from system.yaml `electronics.ngspice` parameters.",
+    "elapsed_s": 0.704,
+    "cache_key": "b1ca05be55e084b6",
+    "cached": false,
+    "timestamp_utc": "2026-12-26T12:41:51.298013+00:00",
+    "metrics": [
+      {
+        "name": "CISPR-32 Class B AVG Margin",
+        "value": 23.1,
+        "unit": "dB",
+        "limit": ">= 6.0 dB",
+        "margin": 2.85,
+        "status": "PASS"
+      },
+      {
+        "name": "HF 2-28MHz Filtered",
+        "value": 23.2,
+        "unit": "dB\u00b5V",
+        "limit": "<= 40 dB\u00b5V",
+        "margin": 0.42,
+        "status": "PASS"
+      },
+      {
+        "name": "Middlebrook Stability Margin",
+        "value": 33.9,
+        "unit": "dB",
+        "limit": ">= 6.0 dB",
+        "margin": 4.65,
+        "status": "PASS"
+      },
+      {
+        "name": "Surge TVS Headroom",
+        "value": 19.61,
+        "unit": "V",
+        "limit": ">= 5.0 V",
+        "margin": 2.92,
+        "status": "PASS"
+      },
+      {
+        "name": "+5V1_RPi_Buck Step Min",
+        "value": 5.046,
+        "unit": "V",
+        "limit": ">= 4.85 V",
+        "margin": 0.81,
+        "status": "PASS"
+      },
+      {
+        "name": "+3V3_ANA_LDO Step Min",
+        "value": 3.281,
+        "unit": "V",
+        "limit": ">= 3.15 V",
+        "margin": 0.66,
+        "status": "PASS"
+      }
+    ],
+    "culprits": [],
+    "artifacts": [
+      {
+        "label": "ngspice EMI, Middlebrook & Transient Report",
+        "path": "reports/env_dossier/live_ngspice_emi_report.png",
+        "kind": "image"
+      }
+    ],
+    "raw": {
+      "live_ngspice": true,
+      "board_name": "Central_Spine_HAT",
+      "emi_ac": {
+        "dm_il_300khz_db": -124.7,
+        "dm_il_500khz_db": -79.6,
+        "dm_il_10mhz_homeplug_db": -131.3,
+        "cm_il_300khz_db": 0.0,
+        "cm_il_10mhz_homeplug_db": 0.0,
+        "middlebrook_z_out_peak_ohm": 0.43,
+        "middlebrook_f_peak_hz": 13489.6,
+        "middlebrook_z_in_min_ohm": 21.21,
+        "middlebrook_margin_db": 33.9
+      },
+      "cispr32_fft": {
+        "unfiltered_peak_150k_30m_dbuv": 91.4,
+        "filtered_peak_150k_30m_dbuv": 27.6,
+        "noise_reduction_db": 63.8,
+        "min_margin_below_class_b_qp_db": 33.1,
+        "min_margin_below_class_b_avg_db": 23.1,
+        "homeplug_2_28mhz_unfiltered_dbuv": 70.0,
+        "homeplug_2_28mhz_filtered_dbuv": 23.2
+      },
+      "surge_transient": {
+        "hotplug_overshoot_v": 28.0,
+        "regen_peak_u1_v": 40.39,
+        "tvs_node_peak_v": 39.27,
+        "converter_abs_max_v": 60.0,
+        "headroom_below_75v_v": 19.61
+      },
+      "load_step_and_leak": {
+        "rail_5v_min_v": 5.046,
+        "rail_5v_max_v": 5.106,
+        "rail_5v_droop_mv": 54.2,
+        "rail_5v_min_limit_v": 4.85,
+        "rail_12v_min_v": 3.281,
+        "rail_12v_max_v": 3.312,
+        "rail_12v_droop_mv": 19.2,
+        "rail_12v_min_limit_v": 3.15,
+        "rails": [
+          {
+            "name": "+5V1_RPi_Buck",
+            "v_nom_v": 5.1,
+            "v_min_v": 5.046,
+            "v_max_v": 5.106,
+            "droop_mv": 54.2,
+            "v_min_limit_v": 4.85,
+            "critical": true
+          },
+          {
+            "name": "+3V3_ANA_LDO",
+            "v_nom_v": 3.3,
+            "v_min_v": 3.281,
+            "v_max_v": 3.312,
+            "droop_mv": 19.2,
+            "v_min_limit_v": 3.15,
+            "critical": true
+          }
+        ]
+      },
+      "plot_path": "reports/env_dossier/live_ngspice_emi_report.png",
+      "defaulted_filter_keys": [
+        "r_fuse_shunt_ohm",
+        "c_x1_uf",
+        "r_bat_harness_ohm",
+        "l_bat_harness_uh"
+      ],
+      "report_path": "reports/env_dossier/live_ngspice_summary.json"
+    }
+  },
+  {
+    "check_id": "mech.fillets",
+    "title": "Fillets and corners",
+    "discipline": "dfm",
+    "tier": 1,
+    "status": "WARN",
+    "summary": "38 part files checked: 0 rounds that stop short, 4 corners that miss a rim, 0 radius jumps, 276 sharp inside corners.",
+    "solver": "solvers.fillet_audit",
+    "backend": "windows-native",
+    "margin": null,
+    "confidence_note": "Reads shape only. How much an inside corner matters depends on the load, so check the worst with FEA.",
+    "elapsed_s": 29.946,
+    "cache_key": "0550cbecb3f57fc3",
+    "cached": false,
+    "timestamp_utc": "2026-12-26T12:42:21.247246+00:00",
+    "metrics": [
+      {
+        "name": "Rounds that stop short",
+        "value": 0,
+        "unit": "",
+        "limit": "0",
+        "margin": null,
+        "status": "PASS"
+      },
+      {
+        "name": "Corners that miss a rim",
+        "value": 4,
+        "unit": "",
+        "limit": "0",
+        "margin": null,
+        "status": "WARN"
+      },
+      {
+        "name": "Radius jumps",
+        "value": 0,
+        "unit": "",
+        "limit": "0",
+        "margin": null,
+        "status": "PASS"
+      },
+      {
+        "name": "Sharp inside corners",
+        "value": 276,
+        "unit": "",
+        "limit": null,
+        "margin": null,
+        "status": "PASS"
+      }
+    ],
+    "culprits": [
+      {
+        "entity": "Q1_Corner_Tower",
+        "message": "This corner stops 0.50 mm short of the rim it stands on",
+        "severity": "WARN",
+        "location_xyz_mm": [
+          228.0,
+          256.0,
+          384.5
+        ],
+        "suggested_fix": "Make the two outlines line up, or slope one into the other with a flare.",
+        "contribution_pct": null
+      },
+      {
+        "entity": "Q1_BedCam_Mount",
+        "message": "This corner stops 0.20 mm short of the rim it stands on",
+        "severity": "WARN",
+        "location_xyz_mm": [
+          230.51,
+          138.7,
+          7.7
+        ],
+        "suggested_fix": "Make the two outlines line up, or slope one into the other with a flare.",
+        "contribution_pct": null
+      },
+      {
+        "entity": "Q1_BedCam_Mount",
+        "message": "This corner stops 0.20 mm short of the rim it stands on",
+        "severity": "WARN",
+        "location_xyz_mm": [
+          238.49,
+          123.69,
+          7.7
+        ],
+        "suggested_fix": "Make the two outlines line up, or slope one into the other with a flare.",
+        "contribution_pct": null
+      },
+      {
+        "entity": "CPAP_Clip",
+        "message": "This corner stops 0.45 mm short of the rim it stands on",
+        "severity": "WARN",
+        "location_xyz_mm": [
+          -11.43,
+          4.8,
+          -4.05
+        ],
+        "suggested_fix": "Make the two outlines line up, or slope one into the other with a flare.",
+        "contribution_pct": null
+      },
+      {
+        "entity": "CPAP_Y_Body",
+        "message": "A sharp inside corner, 85 mm long",
+        "severity": "WARN",
+        "location_xyz_mm": [
+          -42.5,
+          266.0,
+          389.5
+        ],
+        "suggested_fix": "Add a fillet here if nothing has to seat in the corner. Compare the stress before and after.",
+        "contribution_pct": null
+      },
+      {
+        "entity": "CPAP_Y_Body",
+        "message": "A sharp inside corner, 26 mm long",
+        "severity": "WARN",
+        "location_xyz_mm": [
+          18.74,
+          226.0,
+          413.0
+        ],
+        "suggested_fix": "Add a fillet here if nothing has to seat in the corner. Compare the stress before and after.",
+        "contribution_pct": null
+      },
+      {
+        "entity": "Q1_LGantry_Box",
+        "message": "A sharp inside corner, 26 mm long",
+        "severity": "WARN",
+        "location_xyz_mm": [
+          194.0,
+          216.8,
+          78.5
+        ],
+        "suggested_fix": "Add a fillet here if nothing has to seat in the corner. Compare the stress before and after.",
+        "contribution_pct": null
+      },
+      {
+        "entity": "Q1_LGantry_Box",
+        "message": "A sharp inside corner, 25 mm long",
+        "severity": "WARN",
+        "location_xyz_mm": [
+          4.5,
+          223.8,
+          54.3
+        ],
+        "suggested_fix": "Add a fillet here if nothing has to seat in the corner. Compare the stress before and after.",
+        "contribution_pct": null
+      },
+      {
+        "entity": "Q1_LGantry_Box",
+        "message": "A sharp inside corner, 25 mm long",
+        "severity": "WARN",
+        "location_xyz_mm": [
+          223.8,
+          4.5,
+          183.7
+        ],
+        "suggested_fix": "Add a fillet here if nothing has to seat in the corner. Compare the stress before and after.",
+        "contribution_pct": null
+      },
+      {
+        "entity": "Q1_LGantry_Box",
+        "message": "A sharp inside corner, 23 mm long",
+        "severity": "WARN",
+        "location_xyz_mm": [
+          4.5,
+          223.8,
+          76.8
+        ],
+        "suggested_fix": "Add a fillet here if nothing has to seat in the corner. Compare the stress before and after.",
+        "contribution_pct": null
+      },
+      {
+        "entity": "Q1_LGantry_Box",
+        "message": "A sharp inside corner, 22 mm long",
+        "severity": "WARN",
+        "location_xyz_mm": [
+          223.8,
+          4.5,
+          161.2
+        ],
+        "suggested_fix": "Add a fillet here if nothing has to seat in the corner. Compare the stress before and after.",
+        "contribution_pct": null
+      },
+      {
+        "entity": "Q1_LGantry_Box",
+        "message": "A sharp inside corner, 22 mm long",
+        "severity": "WARN",
+        "location_xyz_mm": [
+          26.5,
+          223.8,
+          76.8
+        ],
+        "suggested_fix": "Add a fillet here if nothing has to seat in the corner. Compare the stress before and after.",
+        "contribution_pct": null
+      },
+      {
+        "entity": "Q1_Frame_Base",
+        "message": "A sharp inside corner, 108 mm long",
+        "severity": "WARN",
+        "location_xyz_mm": [
+          14.0,
+          247.5,
+          -74.0
+        ],
+        "suggested_fix": "Add a fillet here if nothing has to seat in the corner. Compare the stress before and after.",
+        "contribution_pct": null
+      },
+      {
+        "entity": "Q1_Frame_Base",
+        "message": "A sharp inside corner, 108 mm long",
+        "severity": "WARN",
+        "location_xyz_mm": [
+          14.0,
+          260.4,
+          34.0
+        ],
+        "suggested_fix": "Add a fillet here if nothing has to seat in the corner. Compare the stress before and after.",
+        "contribution_pct": null
+      },
+      {
+        "entity": "Q1_Frame_Base",
+        "message": "A sharp inside corner, 108 mm long",
+        "severity": "WARN",
+        "location_xyz_mm": [
+          61.5,
+          247.5,
+          -74.0
+        ],
+        "suggested_fix": "Add a fillet here if nothing has to seat in the corner. Compare the stress before and after.",
+        "contribution_pct": null
+      },
+      {
+        "entity": "Q1_Frame_Base",
+        "message": "A sharp inside corner, 108 mm long",
+        "severity": "WARN",
+        "location_xyz_mm": [
+          61.5,
+          260.4,
+          -74.0
+        ],
+        "suggested_fix": "Add a fillet here if nothing has to seat in the corner. Compare the stress before and after.",
+        "contribution_pct": null
+      },
+      {
+        "entity": "Q1_Frame_Base",
+        "message": "A sharp inside corner, 108 mm long",
+        "severity": "WARN",
+        "location_xyz_mm": [
+          247.5,
+          14.0,
+          -74.0
+        ],
+        "suggested_fix": "Add a fillet here if nothing has to seat in the corner. Compare the stress before and after.",
+        "contribution_pct": null
+      },
+      {
+        "entity": "Q1_Frame_Base",
+        "message": "A sharp inside corner, 108 mm long",
+        "severity": "WARN",
+        "location_xyz_mm": [
+          247.5,
+          61.5,
+          34.0
+        ],
+        "suggested_fix": "Add a fillet here if nothing has to seat in the corner. Compare the stress before and after.",
+        "contribution_pct": null
+      },
+      {
+        "entity": "Q1_Corner_Tower",
+        "message": "A sharp inside corner, 22 mm long",
+        "severity": "WARN",
+        "location_xyz_mm": [
+          256.0,
+          228.0,
+          385.0
+        ],
+        "suggested_fix": "Add a fillet here if nothing has to seat in the corner. Compare the stress before and after.",
+        "contribution_pct": null
+      },
+      {
+        "entity": "Q1_Corner_Tower",
+        "message": "A sharp inside corner, 21 mm long",
+        "severity": "WARN",
+        "location_xyz_mm": [
+          228.0,
+          256.0,
+          384.5
+        ],
+        "suggested_fix": "Add a fillet here if nothing has to seat in the corner. Compare the stress before and after.",
+        "contribution_pct": null
+      },
+      {
+        "entity": "Crown_Mid_Arch",
+        "message": "A sharp inside corner, 20 mm long",
+        "severity": "WARN",
+        "location_xyz_mm": [
+          -14.0,
+          245.0,
+          463.0
+        ],
+        "suggested_fix": "Add a fillet here if nothing has to seat in the corner. Compare the stress before and after.",
+        "contribution_pct": null
+      },
+      {
+        "entity": "Crown_Mid_Arch",
+        "message": "A sharp inside corner, 20 mm long",
+        "severity": "WARN",
+        "location_xyz_mm": [
+          14.0,
+          245.0,
+          442.8
+        ],
+        "suggested_fix": "Add a fillet here if nothing has to seat in the corner. Compare the stress before and after.",
+        "contribution_pct": null
+      },
+      {
+        "entity": "Spool_Bench_Stand",
+        "message": "A sharp inside corner, 102 mm long",
+        "severity": "WARN",
+        "location_xyz_mm": [
+          50.83,
+          140.0,
+          8.5
+        ],
+        "suggested_fix": "Add a fillet here if nothing has to seat in the corner. Compare the stress before and after.",
+        "contribution_pct": null
+      },
+      {
+        "entity": "Crossing_Lower_Deck",
+        "message": "A leftover strip 0.14 mm wide and 27 mm long",
+        "severity": "WARN",
+        "location_xyz_mm": [
+          40.6,
+          63.08,
+          114.0
+        ],
+        "suggested_fix": "Move one of the two shapes so their faces meet exactly.",
+        "contribution_pct": null
+      },
+      {
+        "entity": "Crossing_Lower_Deck",
+        "message": "A leftover strip 0.16 mm wide and 1 mm long",
+        "severity": "WARN",
+        "location_xyz_mm": [
+          40.6,
+          36.0,
+          113.53
+        ],
+        "suggested_fix": "Move one of the two shapes so their faces meet exactly.",
+        "contribution_pct": null
+      },
+      {
+        "entity": "Crossing_Upper_Deck",
+        "message": "A leftover strip 0.13 mm wide and 7 mm long",
+        "severity": "WARN",
+        "location_xyz_mm": [
+          32.06,
+          34.84,
+          131.7
+        ],
+        "suggested_fix": "Move one of the two shapes so their faces meet exactly.",
+        "contribution_pct": null
+      },
+      {
+        "entity": "Crossing_Upper_Deck",
+        "message": "A leftover strip 0.13 mm wide and 7 mm long",
+        "severity": "WARN",
+        "location_xyz_mm": [
+          34.84,
+          32.06,
+          124.55
+        ],
+        "suggested_fix": "Move one of the two shapes so their faces meet exactly.",
+        "contribution_pct": null
+      },
+      {
+        "entity": "Crossing_Upper_Deck",
+        "message": "A leftover strip 0.07 mm wide and 5 mm long",
+        "severity": "WARN",
+        "location_xyz_mm": [
+          38.95,
+          36.35,
+          127.8
+        ],
+        "suggested_fix": "Move one of the two shapes so their faces meet exactly.",
+        "contribution_pct": null
+      },
+      {
+        "entity": "Crossing_Upper_Deck",
+        "message": "A leftover strip 0.22 mm wide and 1 mm long",
+        "severity": "WARN",
+        "location_xyz_mm": [
+          32.2,
+          38.22,
+          132.4
+        ],
+        "suggested_fix": "Move one of the two shapes so their faces meet exactly.",
+        "contribution_pct": null
+      },
+      {
+        "entity": "TH_FanShroud",
+        "message": "A leftover strip 0.07 mm wide and 25 mm long",
+        "severity": "WARN",
+        "location_xyz_mm": [
+          17.5,
+          -12.31,
+          54.21
+        ],
+        "suggested_fix": "Move one of the two shapes so their faces meet exactly.",
+        "contribution_pct": null
+      },
+      {
+        "entity": "CPAP_Y_Body",
+        "message": "A leftover strip 0.13 mm wide and 1 mm long",
+        "severity": "WARN",
+        "location_xyz_mm": [
+          49.5,
+          266.6,
+          388.7
+        ],
+        "suggested_fix": "Move one of the two shapes so their faces meet exactly.",
+        "contribution_pct": null
+      },
+      {
+        "entity": "CPAP_Y_Body",
+        "message": "A leftover strip 0.13 mm wide and 1 mm long",
+        "severity": "WARN",
+        "location_xyz_mm": [
+          -25.5,
+          316.0,
+          388.7
+        ],
+        "suggested_fix": "Move one of the two shapes so their faces meet exactly.",
+        "contribution_pct": null
+      },
+      {
+        "entity": "CPAP_Y_Body",
+        "message": "A leftover strip 0.13 mm wide and 1 mm long",
+        "severity": "WARN",
+        "location_xyz_mm": [
+          -66.5,
+          266.6,
+          388.7
+        ],
+        "suggested_fix": "Move one of the two shapes so their faces meet exactly.",
+        "contribution_pct": null
+      },
+      {
+        "entity": "CPAP_Y_Body",
+        "message": "A leftover strip 0.13 mm wide and 1 mm long",
+        "severity": "WARN",
+        "location_xyz_mm": [
+          -49.5,
+          267.4,
+          389.5
+        ],
+        "suggested_fix": "Move one of the two shapes so their faces meet exactly.",
+        "contribution_pct": null
+      },
+      {
+        "entity": "Q1_Corner_Tower",
+        "message": "A leftover strip 0.14 mm wide and 1 mm long",
+        "severity": "WARN",
+        "location_xyz_mm": [
+          252.43,
+          262.12,
+          148.12
+        ],
+        "suggested_fix": "Move one of the two shapes so their faces meet exactly.",
+        "contribution_pct": null
+      },
+      {
+        "entity": "Q1_Corner_Tower",
+        "message": "A leftover strip 0.14 mm wide and 1 mm long",
+        "severity": "WARN",
+        "location_xyz_mm": [
+          253.21,
+          263.19,
+          143.6
+        ],
+        "suggested_fix": "Move one of the two shapes so their faces meet exactly.",
+        "contribution_pct": null
+      },
+      {
+        "entity": "Q1_Corner_Tower",
+        "message": "A leftover strip 0.14 mm wide and 1 mm long",
+        "severity": "WARN",
+        "location_xyz_mm": [
+          263.19,
+          253.21,
+          148.4
+        ],
+        "suggested_fix": "Move one of the two shapes so their faces meet exactly.",
+        "contribution_pct": null
+      },
+      {
+        "entity": "Q1_ElecDoor_Bezel",
+        "message": "A leftover strip 0.04 mm wide and 3 mm long",
+        "severity": "WARN",
+        "location_xyz_mm": [
+          146.0,
+          269.05,
+          -62.52
+        ],
+        "suggested_fix": "Move one of the two shapes so their faces meet exactly.",
+        "contribution_pct": null
+      },
+      {
+        "entity": "Q1_ElecDoor_Bezel",
+        "message": "A leftover strip 0.04 mm wide and 3 mm long",
+        "severity": "WARN",
+        "location_xyz_mm": [
+          164.0,
+          269.05,
+          -62.48
+        ],
+        "suggested_fix": "Move one of the two shapes so their faces meet exactly.",
+        "contribution_pct": null
+      },
+      {
+        "entity": "Q1_ElecDoor_Bezel",
+        "message": "A leftover strip 0.04 mm wide and 3 mm long",
+        "severity": "WARN",
+        "location_xyz_mm": [
+          140.0,
+          269.05,
+          -55.82
+        ],
+        "suggested_fix": "Move one of the two shapes so their faces meet exactly.",
+        "contribution_pct": null
+      },
+      {
+        "entity": "Q1_ElecDoor_Bezel",
+        "message": "A leftover strip 0.04 mm wide and 3 mm long",
+        "severity": "WARN",
+        "location_xyz_mm": [
+          170.0,
+          269.05,
+          -55.78
+        ],
+        "suggested_fix": "Move one of the two shapes so their faces meet exactly.",
+        "contribution_pct": null
+      },
+      {
+        "entity": "Q1_ElecDoor_Bezel",
+        "message": "A leftover strip 0.04 mm wide and 3 mm long",
+        "severity": "WARN",
+        "location_xyz_mm": [
+          138.5,
+          269.05,
+          -49.02
+        ],
+        "suggested_fix": "Move one of the two shapes so their faces meet exactly.",
+        "contribution_pct": null
+      },
+      {
+        "entity": "Q1_ElecDoor_Bezel",
+        "message": "A leftover strip 0.04 mm wide and 3 mm long",
+        "severity": "WARN",
+        "location_xyz_mm": [
+          171.5,
+          269.05,
+          -48.98
+        ],
+        "suggested_fix": "Move one of the two shapes so their faces meet exactly.",
+        "contribution_pct": null
+      },
+      {
+        "entity": "Spool_Arm_QD",
+        "message": "A leftover strip 0.04 mm wide and 3 mm long",
+        "severity": "WARN",
+        "location_xyz_mm": [
+          22.5,
+          1.62,
+          -16.92
+        ],
+        "suggested_fix": "Move one of the two shapes so their faces meet exactly.",
+        "contribution_pct": null
+      },
+      {
+        "entity": "Q1_LGantry_Box",
+        "message": "10 more corners like these",
+        "severity": "WARN",
+        "location_xyz_mm": null,
+        "suggested_fix": null,
+        "contribution_pct": null
+      },
+      {
+        "entity": "Q1_Frame_Base",
+        "message": "37 more corners like these",
+        "severity": "WARN",
+        "location_xyz_mm": null,
+        "suggested_fix": null,
+        "contribution_pct": null
+      },
+      {
+        "entity": "Q1_Corner_Tower",
+        "message": "1 more corners like these",
+        "severity": "WARN",
+        "location_xyz_mm": null,
+        "suggested_fix": null,
+        "contribution_pct": null
+      },
+      {
+        "entity": "Q1_ElecDoor_Bezel",
+        "message": "4 more corners like these",
+        "severity": "WARN",
+        "location_xyz_mm": null,
+        "suggested_fix": null,
+        "contribution_pct": null
+      }
+    ],
+    "artifacts": [],
+    "raw": {
+      "scrap": 35,
+      "inside": 276,
+      "near": 4
+    }
+  },
+  {
+    "check_id": "elec.harness_power_flow",
+    "title": "Harness Power Flow, Voltage Drop & Fuse Coordination",
+    "discipline": "power",
+    "tier": 1,
+    "status": "PASS",
+    "summary": "Audited 4 CAD-measured power branches @ 60\u00b0C Cu: min ampacity SF=2.91x, total harness loss=2.4W cruise / 6.4W peak, 0 finding(s).",
+    "solver": "env.harness_power",
+    "backend": "windows-native",
+    "margin": 0.79,
+    "confidence_note": "Uses CAD-extracted lengths + 60\u00b0C copper resistivity + connector contact resistance.",
+    "elapsed_s": 0.143,
+    "cache_key": "7478393118ad2d0d",
+    "cached": false,
+    "timestamp_utc": "2026-12-26T12:42:21.392206+00:00",
+    "metrics": [
+      {
+        "name": "Branches Audited",
+        "value": 4,
+        "unit": "",
+        "limit": null,
+        "margin": null,
+        "status": "PASS"
+      },
+      {
+        "name": "Min Ampacity SF",
+        "value": 2.91,
+        "unit": "x",
+        "limit": ">= 1.25x",
+        "margin": 1.66,
+        "status": "PASS"
+      },
+      {
+        "name": "Cruise Harness Loss",
+        "value": 2.4,
+        "unit": "W",
+        "limit": null,
+        "margin": null,
+        "status": "PASS"
+      },
+      {
+        "name": "Peak Burst Harness Loss",
+        "value": 6.36,
+        "unit": "W",
+        "limit": null,
+        "margin": null,
+        "status": "PASS"
+      }
+    ],
+    "culprits": [],
+    "artifacts": [
+      {
+        "label": "Harness Voltage Drop & Ampacity Chart",
+        "path": "reports/env_dossier/harness_power_flow.png",
+        "kind": "image"
+      }
+    ],
+    "raw": {
+      "branches": [
+        {
+          "name": "24V PSU -> Q1-Q4 5-Driver MCU (Each: 128W CHC XL + Z1/Z2/E Steppers + Fans)",
+          "v_nom": 24.0,
+          "v_min_req": 22.0,
+          "v_load_peak": 23.806,
+          "dv_cruise_v": 0.107,
+          "dv_peak_v": 0.194,
+          "dv_peak_pct": 0.81,
+          "r_branch_mohm": 19.42,
+          "r_eff_mohm": 19.42,
+          "length_mm": 1400.0,
+          "min_awg": 14,
+          "ampacity_cont_a": 22.099999999999998,
+          "i_cruise_a": 5.5,
+          "i_peak_a": 10.0,
+          "amp_sf": 4.02,
+          "p_loss_cruise_w": 0.59,
+          "p_loss_peak_w": 1.94,
+          "status": "PASS"
+        },
+        {
+          "name": "48V PSU -> Q1-Q4 5-Driver MCU (Each: 2x 48V TMC5160 XY Steppers)",
+          "v_nom": 48.0,
+          "v_min_req": 44.0,
+          "v_load_peak": 47.891,
+          "dv_cruise_v": 0.06,
+          "dv_peak_v": 0.109,
+          "dv_peak_pct": 0.23,
+          "r_branch_mohm": 27.34,
+          "r_eff_mohm": 27.34,
+          "length_mm": 1400.0,
+          "min_awg": 16,
+          "ampacity_cont_a": 15.299999999999999,
+          "i_cruise_a": 2.2,
+          "i_peak_a": 4.0,
+          "amp_sf": 6.95,
+          "p_loss_cruise_w": 0.13,
+          "p_loss_peak_w": 0.44,
+          "status": "PASS"
+        },
+        {
+          "name": "24V PSU -> 2x WS7040 Remote CPAP Blowers (3D CAD Routed via NE Raceway)",
+          "v_nom": 24.0,
+          "v_min_req": 22.0,
+          "v_load_peak": 23.688,
+          "dv_cruise_v": 0.199,
+          "dv_peak_v": 0.312,
+          "dv_peak_pct": 1.3,
+          "r_branch_mohm": 56.77,
+          "r_eff_mohm": 56.77,
+          "length_mm": 3200.0,
+          "min_awg": 16,
+          "ampacity_cont_a": 15.299999999999999,
+          "i_cruise_a": 3.5,
+          "i_peak_a": 5.5,
+          "amp_sf": 4.37,
+          "p_loss_cruise_w": 0.7,
+          "p_loss_peak_w": 1.72,
+          "status": "PASS"
+        },
+        {
+          "name": "SKR 3 EZ HB -> Toolhead CHC XL 128W Heater (H-Q-UMB 18 AWG UL1332 PTFE)",
+          "v_nom": 24.0,
+          "v_min_req": 22.0,
+          "v_load_peak": 23.572,
+          "dv_cruise_v": 0.283,
+          "dv_peak_v": 0.428,
+          "dv_peak_pct": 1.78,
+          "r_branch_mohm": 80.73,
+          "r_eff_mohm": 80.73,
+          "length_mm": 3000.0,
+          "min_awg": 18,
+          "ampacity_cont_a": 10.2,
+          "i_cruise_a": 3.5,
+          "i_peak_a": 5.3,
+          "amp_sf": 2.91,
+          "p_loss_cruise_w": 0.99,
+          "p_loss_peak_w": 2.27,
+          "status": "PASS"
+        }
+      ]
+    }
+  },
+  {
+    "check_id": "elec.pcb_3d_em_si",
+    "title": "PCB 2D FEM EM, SI/Eye/TDR & PDN Audit (2 boards)",
+    "discipline": "emi",
+    "tier": 1,
+    "status": "PASS",
+    "summary": "Central_Spine_HAT: links 2/2 PASS, PDN 2/2 PASS | Toolhead_Breakout: links 1/1 PASS, PDN 0/0 PASS",
+    "solver": "veriment.pcb_em_si_fem",
+    "backend": "windows-native",
+    "margin": 1.0,
+    "confidence_note": "2D Laplace FEM field solve + real filled-polygon RPD + via-stub resonance + FEM crosstalk + Causal ABCD/IFFT PRBS-7 Eye/TDR (ngspice O/T sanity) + live ngspice.dll PDN sweep.",
+    "elapsed_s": 2.729,
+    "cache_key": "58753daa68a39b08",
+    "cached": false,
+    "timestamp_utc": "2026-12-26T12:42:24.122382+00:00",
+    "metrics": [
+      {
+        "name": "Worst Impedance Deviation",
+        "value": 3.49,
+        "unit": "%",
+        "limit": null,
+        "margin": null,
+        "status": "PASS"
+      },
+      {
+        "name": "Return-Path Discontinuities",
+        "value": 0,
+        "unit": "",
+        "limit": "0",
+        "margin": null,
+        "status": "PASS"
+      },
+      {
+        "name": "Min PRBS-7 Eye Height",
+        "value": 1988.1,
+        "unit": "mV",
+        "limit": null,
+        "margin": null,
+        "status": "PASS"
+      },
+      {
+        "name": "Min PRBS-7 Eye Width",
+        "value": 0.923,
+        "unit": "UI",
+        "limit": null,
+        "margin": null,
+        "status": "PASS"
+      },
+      {
+        "name": "Peak Adjacent Crosstalk",
+        "value": 0.02,
+        "unit": "%",
+        "limit": null,
+        "margin": null,
+        "status": "PASS"
+      },
+      {
+        "name": "PDN Target Violations",
+        "value": 0,
+        "unit": "",
+        "limit": "0",
+        "margin": null,
+        "status": "PASS"
+      }
+    ],
+    "culprits": [],
+    "artifacts": [
+      {
+        "label": "Central_Spine_HAT EM/SI/Eye/PDN Report",
+        "path": "reports/env_dossier/pcb_em_si_central_spine_hat.png",
+        "kind": "image"
+      },
+      {
+        "label": "Toolhead_Breakout EM/SI/Eye/PDN Report",
+        "path": "reports/env_dossier/pcb_em_si_toolhead_breakout.png",
+        "kind": "image"
+      }
+    ],
+    "raw": {
+      "boards": {
+        "Central_Spine_HAT": {
+          "channels": [
+            {
+              "name": "CAN_Bus_1Mbps",
+              "mode": "high_speed",
+              "nets": [
+                "CAN_H",
+                "CAN_L"
+              ],
+              "layer": "F.Cu",
+              "topology": "diff_microstrip",
+              "width_mm": 0.24,
+              "pair_gap_mm": 1.981,
+              "length_mm": 75.87,
+              "skew_mm": 1.025,
+              "skew_ps": 6.1,
+              "z_target_ohm": 110.0,
+              "z_fem_ohm": 113.84,
+              "z_err_pct": 3.49,
+              "analytic_delta_pct": 1.65,
+              "rpd_count": 0,
+              "rpd_events": [],
+              "return_via_gap_mm": 9.44,
+              "worst_via_stub_mm": 0.0,
+              "via_stub_res_ghz": null,
+              "crosstalk": [],
+              "worst_next_mv": 0.0,
+              "worst_fext_mv": 0.0,
+              "il_nyquist_db": 0.04,
+              "rl_nyquist_db": 38.85,
+              "z_tdr_min_ohm": 115.9,
+              "z_tdr_max_ohm": 116.9,
+              "eye_height_mv": 1988.1,
+              "eye_width_ui": 0.923,
+              "eye_width_ps": 18460.0,
+              "passed": true,
+              "failures": []
+            },
+            {
+              "name": "SPI0_ADS1220_CLK",
+              "mode": "high_speed",
+              "nets": [
+                "SPI0_SCLK"
+              ],
+              "layer": "F.Cu",
+              "topology": "microstrip",
+              "width_mm": 0.34,
+              "pair_gap_mm": null,
+              "length_mm": 50.59,
+              "skew_mm": 0.0,
+              "skew_ps": 0.0,
+              "z_target_ohm": 50.0,
+              "z_fem_ohm": 48.86,
+              "z_err_pct": 2.29,
+              "analytic_delta_pct": 0.11,
+              "rpd_count": 0,
+              "rpd_events": [],
+              "return_via_gap_mm": 0.0,
+              "worst_via_stub_mm": 0.0,
+              "via_stub_res_ghz": null,
+              "crosstalk": [],
+              "worst_next_mv": 0.0,
+              "worst_fext_mv": 0.0,
+              "il_nyquist_db": 0.02,
+              "rl_nyquist_db": 51.79,
+              "z_tdr_min_ohm": 49.6,
+              "z_tdr_max_ohm": 49.8,
+              "eye_height_mv": 3293.9,
+              "eye_width_ui": 0.985,
+              "eye_width_ps": 19700.0,
+              "passed": true,
+              "failures": []
+            }
+          ],
+          "pdn": [
+            {
+              "net": "+5V1",
+              "v_nom_v": 5.1,
+              "cap_count": 13,
+              "caps": [
+                {
+                  "ref": "C_OUT1",
+                  "val": "22uF_25V",
+                  "c_f": 1.76e-05,
+                  "esl_h": 2.560000000000002e-09,
+                  "esr": 0.012,
+                  "d_pwr_mm": 1.2,
+                  "d_gnd_mm": 1.6
+                },
+                {
+                  "ref": "C_5V_HF7",
+                  "val": "100nF",
+                  "c_f": 9.000000000000001e-08,
+                  "esl_h": 1.9099991e-09,
+                  "esr": 0.035,
+                  "d_pwr_mm": 1.2,
+                  "d_gnd_mm": 1.2
+                },
+                {
+                  "ref": "C_OUT2",
+                  "val": "22uF_25V",
+                  "c_f": 1.76e-05,
+                  "esl_h": 2.7821085978324555e-09,
+                  "esr": 0.012,
+                  "d_pwr_mm": 1.894,
+                  "d_gnd_mm": 1.4
+                },
+                {
+                  "ref": "C_5V_HF1",
+                  "val": "1uF",
+                  "c_f": 7e-07,
+                  "esl_h": 2.18e-09,
+                  "esr": 0.035,
+                  "d_pwr_mm": 1.5,
+                  "d_gnd_mm": 1.5
+                },
+                {
+                  "ref": "C_OUT3",
+                  "val": "100nF_50V",
+                  "c_f": 9.000000000000001e-08,
+                  "esl_h": 1.9100000000000023e-09,
+                  "esr": 0.035,
+                  "d_pwr_mm": 1.2,
+                  "d_gnd_mm": 1.2
+                },
+                {
+                  "ref": "C_5V_HF4",
+                  "val": "1uF",
+                  "c_f": 7e-07,
+                  "esl_h": 2.18e-09,
+                  "esr": 0.035,
+                  "d_pwr_mm": 1.5,
+                  "d_gnd_mm": 1.5
+                },
+                {
+                  "ref": "C_LDO_IN",
+                  "val": "1uF",
+                  "c_f": 7e-07,
+                  "esl_h": 1.8199999999999995e-09,
+                  "esr": 0.035,
+                  "d_pwr_mm": 0.8,
+                  "d_gnd_mm": 1.4
+                },
+                {
+                  "ref": "C_5V_HF8",
+                  "val": "100nF",
+                  "c_f": 9.000000000000001e-08,
+                  "esl_h": 1.9099991e-09,
+                  "esr": 0.035,
+                  "d_pwr_mm": 1.2,
+                  "d_gnd_mm": 1.2
+                },
+                {
+                  "ref": "C_5V_HF3",
+                  "val": "1uF",
+                  "c_f": 7e-07,
+                  "esl_h": 2.1800000000001496e-09,
+                  "esr": 0.035,
+                  "d_pwr_mm": 1.5,
+                  "d_gnd_mm": 1.5
+                },
+                {
+                  "ref": "C_5V_HF2",
+                  "val": "1uF",
+                  "c_f": 7e-07,
+                  "esl_h": 2.18e-09,
+                  "esr": 0.035,
+                  "d_pwr_mm": 1.5,
+                  "d_gnd_mm": 1.5
+                },
+                {
+                  "ref": "C_BULK_5V",
+                  "val": "220uF_35V",
+                  "c_f": 0.00021999999999999998,
+                  "esl_h": 5.85e-09,
+                  "esr": 0.035,
+                  "d_pwr_mm": 2.0,
+                  "d_gnd_mm": 2.0
+                },
+                {
+                  "ref": "C_5V_HF5",
+                  "val": "100nF",
+                  "c_f": 9.000000000000001e-08,
+                  "esl_h": 1.9099999999999994e-09,
+                  "esr": 0.035,
+                  "d_pwr_mm": 1.2,
+                  "d_gnd_mm": 1.2
+                },
+                {
+                  "ref": "C_5V_HF6",
+                  "val": "100nF",
+                  "c_f": 9.000000000000001e-08,
+                  "esl_h": 1.9099999999999994e-09,
+                  "esr": 0.035,
+                  "d_pwr_mm": 1.2,
+                  "d_gnd_mm": 1.2
+                }
+              ],
+              "c_plane_pf": 340.97,
+              "z_target_ohm": 0.0612,
+              "z_peak_ohm": 0.0518,
+              "f_peak_mhz": 50.0,
+              "margin_ohm": 0.0094,
+              "passed": true
+            },
+            {
+              "net": "+3V3_ANA",
+              "v_nom_v": 3.3,
+              "cap_count": 3,
+              "caps": [
+                {
+                  "ref": "C_AVDD_HF",
+                  "val": "100nF",
+                  "c_f": 9.000000000000001e-08,
+                  "esl_h": 1.3249995499999997e-09,
+                  "esr": 0.035,
+                  "d_pwr_mm": 0.3,
+                  "d_gnd_mm": 0.8
+                },
+                {
+                  "ref": "C_LDO_OUT",
+                  "val": "10uF_50V",
+                  "c_f": 8e-06,
+                  "esl_h": 1.5700000000000002e-09,
+                  "esr": 0.012,
+                  "d_pwr_mm": 0.3,
+                  "d_gnd_mm": 0.3
+                },
+                {
+                  "ref": "C_AVDD",
+                  "val": "100nF",
+                  "c_f": 9.000000000000001e-08,
+                  "esl_h": 1.3249995499999997e-09,
+                  "esr": 0.035,
+                  "d_pwr_mm": 0.3,
+                  "d_gnd_mm": 0.8
+                }
+              ],
+              "c_plane_pf": 0.0,
+              "z_target_ohm": 0.198,
+              "z_peak_ohm": 0.196,
+              "f_peak_mhz": 8.32,
+              "margin_ohm": 0.002,
+              "passed": true
+            }
+          ]
+        },
+        "Toolhead_Breakout": {
+          "channels": [
+            {
+              "name": "NTC_Analog_Crosstalk",
+              "mode": "crosstalk_only",
+              "nets": [
+                "NTC_PA2"
+              ],
+              "layer": "B.Cu",
+              "topology": "microstrip",
+              "width_mm": 0.3,
+              "pair_gap_mm": null,
+              "length_mm": 20.55,
+              "skew_mm": 0.0,
+              "skew_ps": 0.0,
+              "z_target_ohm": 50.0,
+              "z_fem_ohm": 117.62,
+              "z_err_pct": 0.0,
+              "analytic_delta_pct": 1.2,
+              "rpd_count": 0,
+              "rpd_events": [],
+              "return_via_gap_mm": 0.0,
+              "worst_via_stub_mm": 0.0,
+              "via_stub_res_ghz": null,
+              "crosstalk": [
+                {
+                  "aggressor_net": "FAN_+24V",
+                  "layer": "B.Cu",
+                  "coupling_mode": "coplanar",
+                  "edge_gap_mm": 3.999,
+                  "coupled_len_mm": 6.0,
+                  "k_c": 0.0223,
+                  "k_l": 0.0721,
+                  "agg_swing_mv": 24000.0,
+                  "next_mv": 0.8,
+                  "fext_mv": 0.4,
+                  "victim_swing_pct": 0.02
+                },
+                {
+                  "aggressor_net": "FAN_PB7-",
+                  "layer": "F.Cu",
+                  "coupling_mode": "coplanar",
+                  "edge_gap_mm": 4.757,
+                  "coupled_len_mm": 3.8,
+                  "k_c": 0.0151,
+                  "k_l": 0.0574,
+                  "agg_swing_mv": 24000.0,
+                  "next_mv": 0.4,
+                  "fext_mv": 0.2,
+                  "victim_swing_pct": 0.01
+                }
+              ],
+              "worst_next_mv": 0.8,
+              "worst_fext_mv": 0.4,
+              "il_nyquist_db": 0.0,
+              "rl_nyquist_db": 99.0,
+              "z_tdr_min_ohm": 117.62,
+              "z_tdr_max_ohm": 117.62,
+              "eye_height_mv": 3300.0,
+              "eye_width_ui": 1.0,
+              "eye_width_ps": 0.0,
+              "passed": true,
+              "failures": []
+            }
+          ],
+          "pdn": []
+        }
+      }
+    }
+  },
+  {
+    "check_id": "elec.pcb_power_thermal",
+    "title": "PCB Multi-Layer DC IR-Drop, 2.5D Thermal & HV Clearance (2 boards)",
+    "discipline": "power",
+    "tier": 1,
+    "status": "PASS",
+    "summary": "Central_Spine_HAT: \u0394Vmax=23.1mV, Tmax=82.1\u00b0C, HV_viol=0 | Toolhead_Breakout: \u0394Vmax=10.0mV, Tmax=57.9\u00b0C, HV_viol=0",
+    "solver": "veriment.pcb_physics_fvm",
+    "backend": "windows-native",
+    "margin": 1.0,
+    "confidence_note": "Extracted directly from `.kicad_pcb` tracks, vias, pads & filled zones using VOF multi-layer FVM + coupled 2.5D heat equation + IPC-2221B geometry scan.",
+    "elapsed_s": 3.298,
+    "cache_key": "7668fd55fe3897bc",
+    "cached": false,
+    "timestamp_utc": "2026-12-26T12:42:27.422205+00:00",
+    "metrics": [
+      {
+        "name": "Worst Rail DC IR Drop",
+        "value": 23.1,
+        "unit": "mV",
+        "limit": null,
+        "margin": null,
+        "status": "PASS"
+      },
+      {
+        "name": "Peak Coupled PCB Temp",
+        "value": 82.1,
+        "unit": "\u00b0C",
+        "limit": null,
+        "margin": null,
+        "status": "PASS"
+      },
+      {
+        "name": "Peak Copper Current Density",
+        "value": 61.6,
+        "unit": "A/mm\u00b2",
+        "limit": null,
+        "margin": null,
+        "status": "PASS"
+      },
+      {
+        "name": "Peak Single-Via Current",
+        "value": 2.87,
+        "unit": "A",
+        "limit": null,
+        "margin": null,
+        "status": "PASS"
+      },
+      {
+        "name": "HV Clearance Violations",
+        "value": 0,
+        "unit": "",
+        "limit": "0",
+        "margin": null,
+        "status": "PASS"
+      },
+      {
+        "name": "Min HV Clearance Margin",
+        "value": 0.043,
+        "unit": "mm",
+        "limit": null,
+        "margin": null,
+        "status": "PASS"
+      }
+    ],
+    "culprits": [],
+    "artifacts": [
+      {
+        "label": "Central_Spine_HAT Power/Thermal Map",
+        "path": "reports/env_dossier/pcb_power_thermal_central_spine_hat.png",
+        "kind": "image"
+      },
+      {
+        "label": "Toolhead_Breakout Power/Thermal Map",
+        "path": "reports/env_dossier/pcb_power_thermal_toolhead_breakout.png",
+        "kind": "image"
+      }
+    ],
+    "raw": {
+      "boards": {
+        "Central_Spine_HAT": {
+          "rails": [
+            {
+              "net": "+48V_IN",
+              "v_drop_mv": 14.49,
+              "r_mohm": 1.862,
+              "j_max_a_mm2": 46.12,
+              "i_via_max_a": 1.45
+            },
+            {
+              "net": "+24V_IN",
+              "v_drop_mv": 23.07,
+              "r_mohm": 0.764,
+              "j_max_a_mm2": 61.59,
+              "i_via_max_a": 2.87
+            },
+            {
+              "net": "+5V1",
+              "v_drop_mv": 13.09,
+              "r_mohm": 3.268,
+              "j_max_a_mm2": 40.65,
+              "i_via_max_a": 2.01
+            }
+          ],
+          "t_max_c": 82.14,
+          "hv_violations": 0,
+          "min_hv_margin_mm": 0.043,
+          "hot_loops": []
+        },
+        "Toolhead_Breakout": {
+          "rails": [
+            {
+              "net": "HEATER_+24V",
+              "v_drop_mv": 6.83,
+              "r_mohm": 1.281,
+              "j_max_a_mm2": 40.73,
+              "i_via_max_a": 0.21
+            },
+            {
+              "net": "HEATER_PD7-",
+              "v_drop_mv": 10.03,
+              "r_mohm": 1.881,
+              "j_max_a_mm2": 58.38,
+              "i_via_max_a": 0.86
+            }
+          ],
+          "t_max_c": 57.92,
+          "hv_violations": 0,
+          "min_hv_margin_mm": 0.425,
+          "hot_loops": []
+        }
+      }
+    }
+  },
+  {
+    "check_id": "elec.pcb_mechanical_envelope",
+    "title": "PCB-to-CAD Mechanical Envelope, RPi4 Keepout & Fastener Clearance Gate",
+    "discipline": "power",
+    "tier": 1,
+    "status": "PASS",
+    "summary": "HAT 85x145mm (max comp 12.80mm, STEP z_max=10.50mm <= 14.5mm, RPi4 B.Cu viol=0, M2.5 clr=6.73mm); Toolhead 32x22mm (max comp 9.90mm, STEP z_max=6.90mm <= 12.0mm, M2.5 clr=3.20mm).",
+    "solver": "quadrinator_pcb_envelope",
+    "backend": "python-kicad-step",
+    "margin": 0.0,
+    "confidence_note": "",
+    "elapsed_s": 0.339,
+    "cache_key": "f6a996f3a3527587",
+    "cached": false,
+    "timestamp_utc": "2026-12-26T12:42:27.763120+00:00",
+    "metrics": [
+      {
+        "name": "hat_tallest_component_mm",
+        "value": 12.8,
+        "unit": "mm",
+        "limit": "<= 14.50",
+        "margin": 0.117,
+        "status": "PASS"
+      },
+      {
+        "name": "hat_effective_max_z_mm",
+        "value": 12.8,
+        "unit": "mm",
+        "limit": "<= 14.50",
+        "margin": 0.117,
+        "status": "PASS"
+      },
+      {
+        "name": "hat_rpi_mated_stack_spacing_mm",
+        "value": 16.04,
+        "unit": "mm",
+        "limit": ">= 16.00",
+        "margin": 0.002,
+        "status": "PASS"
+      },
+      {
+        "name": "hat_step_models_on_disk_pct",
+        "value": 0.0,
+        "unit": "%",
+        "limit": "info (stock KiCad 3dmodels)",
+        "margin": null,
+        "status": "WARN"
+      },
+      {
+        "name": "hat_rpi4_bcu_keepout_violations",
+        "value": 0,
+        "unit": "count",
+        "limit": "0",
+        "margin": 1.0,
+        "status": "PASS"
+      },
+      {
+        "name": "hat_m25_screw_min_non_gnd_clearance_mm",
+        "value": 6.728,
+        "unit": "mm",
+        "limit": ">= 3.20",
+        "margin": 1.102,
+        "status": "PASS"
+      },
+      {
+        "name": "toolhead_tallest_component_mm",
+        "value": 9.9,
+        "unit": "mm",
+        "limit": "<= 12.00",
+        "margin": 0.175,
+        "status": "PASS"
+      },
+      {
+        "name": "toolhead_effective_max_z_mm",
+        "value": 9.9,
+        "unit": "mm",
+        "limit": "<= 12.00",
+        "margin": 0.175,
+        "status": "PASS"
+      },
+      {
+        "name": "toolhead_step_models_on_disk_pct",
+        "value": 0.0,
+        "unit": "%",
+        "limit": "info (stock KiCad 3dmodels)",
+        "margin": null,
+        "status": "WARN"
+      },
+      {
+        "name": "toolhead_m25_screw_min_clearance_mm",
+        "value": 3.2,
+        "unit": "mm",
+        "limit": ">= 3.20",
+        "margin": 0.0,
+        "status": "PASS"
+      }
+    ],
+    "culprits": [],
+    "artifacts": [
+      {
+        "label": "Mechanical Envelope Audit JSON",
+        "path": "eda/mechanical_envelope_audit.json",
+        "kind": "json"
+      }
+    ],
+    "raw": {
+      "timestamp_utc": "2026-12-26T12:42:27Z",
+      "passed": true,
+      "central_spine_hat": {
+        "board": "central_spine_hat",
+        "dims_mm": [
+          85.0,
+          145.0
+        ],
+        "mounting_holes_mm": [
+          [
+            5.0,
+            5.0
+          ],
+          [
+            5.0,
+            140.0
+          ],
+          [
+            80.0,
+            5.0
+          ],
+          [
+            80.0,
+            140.0
+          ]
+        ],
+        "tallest_top_component_mm": 12.8,
+        "tallest_refs": [
+          "J_CPAP_N (12.80 mm)",
+          "J_CPAP_S (12.80 mm)",
+          "J_PWR_Q1 (12.80 mm)",
+          "J_PWR_Q2 (12.80 mm)",
+          "J_PWR_Q3 (12.80 mm)",
+          "J_PWR_Q4 (12.80 mm)"
+        ],
+        "unmapped_footprints": [],
+        "step_model_audit": {
+          "total_real_footprints": 99,
+          "with_model_tag_count": 99,
+          "step_files_on_disk_count": 0,
+          "wrl_only_on_disk_count": 0,
+          "models_missing_on_disk_count": 99,
+          "models_missing_on_disk": [
+            "C_CAN_SPLIT:Capacitor_SMD.3dshapes/C_0603_1608Metric.step (KiCad 3dmodels root not found)",
+            "C_OUT1:Capacitor_SMD.3dshapes/C_1206_3216Metric.step (KiCad 3dmodels root not found)",
+            "C_5V_HF7:Capacitor_SMD.3dshapes/C_0603_1608Metric.step (KiCad 3dmodels root not found)",
+            "F10:Fuse.3dshapes/Fuseholder_Littelfuse_Nano2_154x.step (KiCad 3dmodels root not found)",
+            "C_DVDD:Capacitor_SMD.3dshapes/C_0603_1608Metric.step (KiCad 3dmodels root not found)",
+            "C_IN2:Capacitor_SMD.3dshapes/C_0603_1608Metric.step (KiCad 3dmodels root not found)",
+            "J_CAN_Q2:Connector_Molex.3dshapes/Molex_Micro-Fit_3.0_43045-0400_2x02_P3.00mm_Horizontal.step (KiCad 3dmodels root not found)",
+            "R_FB1:Resistor_SMD.3dshapes/R_0603_1608Metric.step (KiCad 3dmodels root not found)",
+            "J_CAN_Q3:Connector_Molex.3dshapes/Molex_Micro-Fit_3.0_43045-0400_2x02_P3.00mm_Horizontal.step (KiCad 3dmodels root not found)",
+            "C_OUT2:Capacitor_SMD.3dshapes/C_1206_3216Metric.step (KiCad 3dmodels root not found)",
+            "J_CAN_Q4:Connector_Molex.3dshapes/Molex_Micro-Fit_3.0_43045-0400_2x02_P3.00mm_Horizontal.step (KiCad 3dmodels root not found)",
+            "L_EMI_24:Inductor_SMD.3dshapes/L_Bourns_SRR1260.step (KiCad 3dmodels root not found)",
+            "F9:Fuse.3dshapes/Fuseholder_Clip-5x20mm_Keystone_3517_Inline_P23.11x6.76mm_D1.70mm_Horizontal.step (KiCad 3dmodels root not found)",
+            "J_24V_IN:Connector_AMASS.3dshapes/AMASS_XT60PW-M_1x02_P7.20mm_Horizontal.step (KiCad 3dmodels root not found)",
+            "J_PWR_Q2:Connector_Molex.3dshapes/Molex_Mini-Fit_Jr_5569-06A2_2x03_P4.20mm_Horizontal.step (KiCad 3dmodels root not found)",
+            "R_ZP1:Resistor_SMD.3dshapes/R_0603_1608Metric.step (KiCad 3dmodels root not found)",
+            "C_5V_HF1:Capacitor_SMD.3dshapes/C_0603_1608Metric.step (KiCad 3dmodels root not found)",
+            "R_EN_B:Resistor_SMD.3dshapes/R_0603_1608Metric.step (KiCad 3dmodels root not found)",
+            "R_ZP3:Resistor_SMD.3dshapes/R_0603_1608Metric.step (KiCad 3dmodels root not found)",
+            "C_OUT3:Capacitor_SMD.3dshapes/C_0603_1608Metric.step (KiCad 3dmodels root not found)",
+            "C_5V_HF4:Capacitor_SMD.3dshapes/C_0603_1608Metric.step (KiCad 3dmodels root not found)",
+            "R_LED_STAT:Resistor_SMD.3dshapes/R_0603_1608Metric.step (KiCad 3dmodels root not found)",
+            "U_LDO:Package_TO_SOT_SMD.3dshapes/SOT-23-5.step (KiCad 3dmodels root not found)",
+            "R_AGND_TIE:Resistor_SMD.3dshapes/R_0805_2012Metric.step (KiCad 3dmodels root not found)",
+            "R_ESTOP_S:Resistor_SMD.3dshapes/R_0603_1608Metric.step (KiCad 3dmodels root not found)",
+            "C_AVDD_HF:Capacitor_SMD.3dshapes/C_0603_1608Metric.step (KiCad 3dmodels root not found)",
+            "R_LCS1N:Resistor_SMD.3dshapes/R_0603_1608Metric.step (KiCad 3dmodels root not found)",
+            "D_LC3N:Diode_SMD.3dshapes/D_SOD-323.step (KiCad 3dmodels root not found)",
+            "J_LC1:Connector_Molex.3dshapes/Molex_Micro-Fit_3.0_43045-0410_2x02-1MP_P3.00mm_Horizontal.step (KiCad 3dmodels root not found)",
+            "J_PWR_Q4:Connector_Molex.3dshapes/Molex_Mini-Fit_Jr_5569-06A2_2x03_P4.20mm_Horizontal.step (KiCad 3dmodels root not found)",
+            "D_ESTOP:Diode_SMD.3dshapes/D_SOD-323.step (KiCad 3dmodels root not found)",
+            "F6:Fuse.3dshapes/Fuseholder_Clip-5x20mm_Keystone_3517_Inline_P23.11x6.76mm_D1.70mm_Horizontal.step (KiCad 3dmodels root not found)",
+            "R_ESTOP_PU:Resistor_SMD.3dshapes/R_0603_1608Metric.step (KiCad 3dmodels root not found)",
+            "R_LCS3N:Resistor_SMD.3dshapes/R_0603_1608Metric.step (KiCad 3dmodels root not found)",
+            "D_LC1N:Diode_SMD.3dshapes/D_SOD-323.step (KiCad 3dmodels root not found)",
+            "J_PWR_Q1:Connector_Molex.3dshapes/Molex_Mini-Fit_Jr_5569-06A2_2x03_P4.20mm_Horizontal.step (KiCad 3dmodels root not found)",
+            "C_LDO_IN:Capacitor_SMD.3dshapes/C_0603_1608Metric.step (KiCad 3dmodels root not found)",
+            "D_CAN_ESD:Package_TO_SOT_SMD.3dshapes/SOT-23.step (KiCad 3dmodels root not found)",
+            "R_EN_T:Resistor_SMD.3dshapes/R_0603_1608Metric.step (KiCad 3dmodels root not found)",
+            "U_BUCK:Package_SO.3dshapes/HSOP-8-1EP_3.9x4.9mm_P1.27mm_EP2.41x3.1mm.step (KiCad 3dmodels root not found)",
+            "D_LC3P:Diode_SMD.3dshapes/D_SOD-323.step (KiCad 3dmodels root not found)",
+            "J_ESTOP2:Connector_Molex.3dshapes/Molex_Micro-Fit_3.0_43045-0210_2x01-1MP_P3.00mm_Horizontal.step (KiCad 3dmodels root not found)",
+            "R_AA_N:Resistor_SMD.3dshapes/R_0603_1608Metric.step (KiCad 3dmodels root not found)",
+            "D_LC2N:Diode_SMD.3dshapes/D_SOD-323.step (KiCad 3dmodels root not found)",
+            "R_LCS3P:Resistor_SMD.3dshapes/R_0603_1608Metric.step (KiCad 3dmodels root not found)",
+            "L_BUCK:Inductor_SMD.3dshapes/L_Bourns_SRR1260.step (KiCad 3dmodels root not found)",
+            "R_ZP2:Resistor_SMD.3dshapes/R_0603_1608Metric.step (KiCad 3dmodels root not found)",
+            "C_DAMP_24:Capacitor_SMD.3dshapes/CP_Elec_8x10.5.step (KiCad 3dmodels root not found)",
+            "J_LC2:Connector_Molex.3dshapes/Molex_Micro-Fit_3.0_43045-0410_2x02-1MP_P3.00mm_Horizontal.step (KiCad 3dmodels root not found)",
+            "R_LCS2P:Resistor_SMD.3dshapes/R_0603_1608Metric.step (KiCad 3dmodels root not found)",
+            "J_CPAP_S:Connector_Molex.3dshapes/Molex_Mini-Fit_Jr_5569-02A2_2x01_P4.20mm_Horizontal.step (KiCad 3dmodels root not found)",
+            "C_5V_HF8:Capacitor_SMD.3dshapes/C_0603_1608Metric.step (KiCad 3dmodels root not found)",
+            "R_AA_P:Resistor_SMD.3dshapes/R_0603_1608Metric.step (KiCad 3dmodels root not found)",
+            "J_48V_IN:Connector_AMASS.3dshapes/AMASS_XT60PW-M_1x02_P7.20mm_Horizontal.step (KiCad 3dmodels root not found)",
+            "U_ADC:Package_SO.3dshapes/TSSOP-16_4.4x5mm_P0.65mm.step (KiCad 3dmodels root not found)",
+            "C_5V_HF3:Capacitor_SMD.3dshapes/C_0603_1608Metric.step (KiCad 3dmodels root not found)",
+            "C_5V_HF2:Capacitor_SMD.3dshapes/C_0603_1608Metric.step (KiCad 3dmodels root not found)",
+            "R_CAN_L:Resistor_SMD.3dshapes/R_0603_1608Metric.step (KiCad 3dmodels root not found)",
+            "C_ADC_CM_N:Capacitor_SMD.3dshapes/C_0603_1608Metric.step (KiCad 3dmodels root not found)",
+            "R_CAN_H:Resistor_SMD.3dshapes/R_0603_1608Metric.step (KiCad 3dmodels root not found)",
+            "R_FB2:Resistor_SMD.3dshapes/R_0603_1608Metric.step (KiCad 3dmodels root not found)",
+            "C_COMP:Capacitor_SMD.3dshapes/C_0603_1608Metric.step (KiCad 3dmodels root not found)",
+            "D_ZP_ESD:Diode_SMD.3dshapes/D_SOD-323.step (KiCad 3dmodels root not found)",
+            "R_ZP4:Resistor_SMD.3dshapes/R_0603_1608Metric.step (KiCad 3dmodels root not found)",
+            "C_ADC_CM_P:Capacitor_SMD.3dshapes/C_0603_1608Metric.step (KiCad 3dmodels root not found)",
+            "F5:Fuse.3dshapes/Fuseholder_Littelfuse_Nano2_154x.step (KiCad 3dmodels root not found)",
+            "R_RT:Resistor_SMD.3dshapes/R_0603_1608Metric.step (KiCad 3dmodels root not found)",
+            "J_PWR_Q3:Connector_Molex.3dshapes/Molex_Mini-Fit_Jr_5569-06A2_2x03_P4.20mm_Horizontal.step (KiCad 3dmodels root not found)",
+            "F3:Fuse.3dshapes/Fuseholder_Littelfuse_Nano2_154x.step (KiCad 3dmodels root not found)",
+            "J_CPAP_N:Connector_Molex.3dshapes/Molex_Mini-Fit_Jr_5569-02A2_2x01_P4.20mm_Horizontal.step (KiCad 3dmodels root not found)",
+            "C_BOOT:Capacitor_SMD.3dshapes/C_0603_1608Metric.step (KiCad 3dmodels root not found)",
+            "C_ESTOP:Capacitor_SMD.3dshapes/C_0603_1608Metric.step (KiCad 3dmodels root not found)",
+            "C_X0:Capacitor_SMD.3dshapes/C_1206_3216Metric.step (KiCad 3dmodels root not found)",
+            "D_LC2P:Diode_SMD.3dshapes/D_SOD-323.step (KiCad 3dmodels root not found)",
+            "F2:Fuse.3dshapes/Fuseholder_Littelfuse_Nano2_154x.step (KiCad 3dmodels root not found)",
+            "D_STAT:LED_SMD.3dshapes/LED_0603_1608Metric.step (KiCad 3dmodels root not found)",
+            "R_DAMP_24:Resistor_SMD.3dshapes/R_2512_6332Metric.step (KiCad 3dmodels root not found)",
+            "C_BULK_5V:Capacitor_SMD.3dshapes/CP_Elec_8x10.5.step (KiCad 3dmodels root not found)",
+            "J_CAN_Q1:Connector_Molex.3dshapes/Molex_Micro-Fit_3.0_43045-0400_2x02_P3.00mm_Horizontal.step (KiCad 3dmodels root not found)",
+            "F7:Fuse.3dshapes/Fuseholder_Clip-5x20mm_Keystone_3517_Inline_P23.11x6.76mm_D1.70mm_Horizontal.step (KiCad 3dmodels root not found)",
+            "R_LCS2N:Resistor_SMD.3dshapes/R_0603_1608Metric.step (KiCad 3dmodels root not found)",
+            "F4:Fuse.3dshapes/Fuseholder_Littelfuse_Nano2_154x.step (KiCad 3dmodels root not found)",
+            "JP_CAN_TERM:Connector_PinHeader_2.54mm.3dshapes/PinHeader_1x02_P2.54mm_Vertical.step (KiCad 3dmodels root not found)",
+            "D_LC1P:Diode_SMD.3dshapes/D_SOD-323.step (KiCad 3dmodels root not found)",
+            "J_LC3:Connector_Molex.3dshapes/Molex_Micro-Fit_3.0_43045-0410_2x02-1MP_P3.00mm_Horizontal.step (KiCad 3dmodels root not found)",
+            "R_ZP_PU:Resistor_SMD.3dshapes/R_0603_1608Metric.step (KiCad 3dmodels root not found)",
+            "C_ADC_DIFF:Capacitor_SMD.3dshapes/C_0603_1608Metric.step (KiCad 3dmodels root not found)",
+            "R_LCS1P:Resistor_SMD.3dshapes/R_0603_1608Metric.step (KiCad 3dmodels root not found)",
+            "D_CATCH:Diode_SMD.3dshapes/D_SMC.step (KiCad 3dmodels root not found)",
+            "C_LDO_OUT:Capacitor_SMD.3dshapes/C_1206_3216Metric.step (KiCad 3dmodels root not found)",
+            "C_IN1:Capacitor_SMD.3dshapes/C_1206_3216Metric.step (KiCad 3dmodels root not found)",
+            "D_TVS_24:Diode_SMD.3dshapes/D_SMB.step (KiCad 3dmodels root not found)",
+            "F8:Fuse.3dshapes/Fuseholder_Clip-5x20mm_Keystone_3517_Inline_P23.11x6.76mm_D1.70mm_Horizontal.step (KiCad 3dmodels root not found)",
+            "C_AVDD:Capacitor_SMD.3dshapes/C_0603_1608Metric.step (KiCad 3dmodels root not found)",
+            "R_COMP:Resistor_SMD.3dshapes/R_0603_1608Metric.step (KiCad 3dmodels root not found)",
+            "C_5V_HF5:Capacitor_SMD.3dshapes/C_0603_1608Metric.step (KiCad 3dmodels root not found)",
+            "C_5V_HF6:Capacitor_SMD.3dshapes/C_0603_1608Metric.step (KiCad 3dmodels root not found)",
+            "F1:Fuse.3dshapes/Fuseholder_Littelfuse_Nano2_154x.step (KiCad 3dmodels root not found)",
+            "J_RPI:Connector_PinSocket_2.54mm.3dshapes/PinSocket_2x20_P2.54mm_Vertical.step (KiCad 3dmodels root not found)"
+          ],
+          "step_model_complete_on_disk": false,
+          "envelope_governed_by": "datasheet_height_rules_and_step_max"
+        },
+        "rpi_mated_stack_spacing_mm": 16.04,
+        "rpi_stack_note": "KiCad stock PinSocket_2x20 lacks a 3D .step file on disk so STEP z_min (-3.107 mm) excludes J_RPI; mated PCB spacing (16.04 mm >= 16.00 mm over RPi4 USB3/RJ45) is governed by Adafruit 1979 13.50 mm body + 2.54 mm pin seat.",
+        "height_limit_mm": 14.5,
+        "effective_max_z_mm": 12.8,
+        "z_headroom_mm": 1.7,
+        "step_bbox_mm": {
+          "exists": true,
+          "point_count": 10888,
+          "x_min": -6.25,
+          "x_max": 82.0,
+          "y_min": -142.0,
+          "y_max": 6.25,
+          "z_min": -3.107,
+          "z_max": 10.5
+        },
+        "step_z_min_mm": -3.107,
+        "rpi4_bcu_keepout_min_south_gap_mm": 0.16,
+        "rpi4_bcu_keepout_violations": [],
+        "m25_screw_min_non_gnd_clearance_mm": 6.728,
+        "m25_screw_violations": [],
+        "checks": {
+          "board_dims_85x145": true,
+          "mounting_holes_match_cad": true,
+          "all_footprints_height_mapped": true,
+          "component_height_within_14_5mm": true,
+          "step_z_within_14_5mm": true,
+          "rpi_mated_stack_clears_16mm": true,
+          "rpi4_bcu_keepout_clean": true,
+          "m25_screw_keepout_non_gnd_clean": true
+        },
+        "passed": true
+      },
+      "toolhead_breakout": {
+        "board": "toolhead_breakout",
+        "dims_mm": [
+          32.0,
+          22.0
+        ],
+        "mounting_holes_mm": [
+          [
+            3.0,
+            11.0
+          ],
+          [
+            29.0,
+            11.0
+          ]
+        ],
+        "tallest_top_component_mm": 9.9,
+        "tallest_refs": [
+          "J1 (9.90 mm)",
+          "J2 (9.90 mm)"
+        ],
+        "unmapped_footprints": [],
+        "step_model_audit": {
+          "total_real_footprints": 6,
+          "with_model_tag_count": 6,
+          "step_files_on_disk_count": 0,
+          "wrl_only_on_disk_count": 0,
+          "models_missing_on_disk_count": 6,
+          "models_missing_on_disk": [
+            "C_NTC:Capacitor_SMD.3dshapes/C_0603_1608Metric.step (KiCad 3dmodels root not found)",
+            "J2:Connector_Molex.3dshapes/Molex_Micro-Fit_3.0_43650-0215_1x02_P3.00mm_Vertical.step (KiCad 3dmodels root not found)",
+            "D_FAN:Diode_SMD.3dshapes/D_SOD-123.step (KiCad 3dmodels root not found)",
+            "J3:Connector_JST.3dshapes/JST_XH_B2B-XH-A_1x02_P2.50mm_Vertical.step (KiCad 3dmodels root not found)",
+            "J1:Connector_Molex.3dshapes/Molex_Micro-Fit_3.0_43045-0612_2x03_P3.00mm_Vertical.step (KiCad 3dmodels root not found)",
+            "J4:Connector_JST.3dshapes/JST_XH_B2B-XH-A_1x02_P2.50mm_Vertical.step (KiCad 3dmodels root not found)"
+          ],
+          "step_model_complete_on_disk": false,
+          "envelope_governed_by": "datasheet_height_rules_and_step_max"
+        },
+        "height_limit_mm": 12.0,
+        "effective_max_z_mm": 9.9,
+        "z_headroom_mm": 2.1,
+        "step_bbox_mm": {
+          "exists": true,
+          "point_count": 807,
+          "x_min": -2.45,
+          "x_max": 30.5,
+          "y_min": -20.5,
+          "y_max": 2.35,
+          "z_min": -3.482,
+          "z_max": 6.9
+        },
+        "step_z_min_mm": -3.482,
+        "tht_tail_protrusion_below_bcu_mm": 1.882,
+        "tht_tail_trim_note": "STEP z_min=-3.482 mm (1.88 mm THT lead protrusion below 1.6 mm B.Cu; trim THT tails <= 1.2 mm before mounting against rear heatsink fan).",
+        "m25_screw_min_clearance_mm": 3.2,
+        "m25_screw_violations": [],
+        "checks": {
+          "board_dims_32x22": true,
+          "mounting_holes_26mm_pitch": true,
+          "all_footprints_height_mapped": true,
+          "component_height_within_12mm": true,
+          "step_z_within_12mm": true,
+          "m25_screw_keepout_all_copper_clean": true
+        },
+        "passed": true
+      }
+    }
+  },
+  {
+    "check_id": "mech.thin_wall_sharp_edges",
+    "title": "3D Thin-Wall, Knife-Edge & Sharp-Corner Audit",
+    "discipline": "dfm",
+    "tier": 1,
+    "status": "WARN",
+    "summary": "Audited 38 fabricated bodies via 3D ray-casting + mesh dihedral check (0 FAIL, 36 WARN): worst min_wall=1.36 mm, total acute knife-edges (<38\u00b0)=6.0 mm, major exposed sharp ridges=74269 mm.",
+    "solver": "solvers.thin_wall_audit",
+    "backend": "windows-native",
+    "margin": -0.09,
+    "confidence_note": "Vectorized M\u00f6ller-Trumbore ray-cast (6000 pts/body) + tuned dihedral audit (<38\u00b0 hard, 38\u201355\u00b0 w/ thin wall; 0/38 bodies from incremental content-hash cache).",
+    "elapsed_s": 19.619,
+    "cache_key": "ffc323c3fd125537",
+    "cached": false,
+    "timestamp_utc": "2026-12-26T12:42:47.387091+00:00",
+    "metrics": [
+      {
+        "name": "Bodies Audited",
+        "value": 38,
+        "unit": "",
+        "limit": null,
+        "margin": null,
+        "status": "PASS"
+      },
+      {
+        "name": "Worst Min Wall",
+        "value": "1.36 mm",
+        "unit": "",
+        "limit": ">= 1.5 mm",
+        "margin": -0.09,
+        "status": "FAIL"
+      },
+      {
+        "name": "Acute Knife-Edges",
+        "value": 6.0,
+        "unit": "mm",
+        "limit": "<= 12 mm/part",
+        "margin": 0.53,
+        "status": "WARN"
+      },
+      {
+        "name": "Major Exposed Sharp Ridges",
+        "value": 74268.9,
+        "unit": "mm",
+        "limit": null,
+        "margin": null,
+        "status": "PASS"
+      },
+      {
+        "name": "FAIL / WARN Bodies",
+        "value": "0 / 36",
+        "unit": "",
+        "limit": "0 FAIL",
+        "margin": null,
+        "status": "PASS"
+      }
+    ],
+    "culprits": [
+      {
+        "entity": "Crossing_Lower_Deck",
+        "message": "min_wall=1.61mm (< 2.0mm target); unfilleted sharp exterior ridges=921mm",
+        "severity": "WARN",
+        "location_xyz_mm": null,
+        "suggested_fix": "Break exposed 90-deg handling corners with R=1.2-2.5mm fillets or chamfers.",
+        "contribution_pct": null
+      },
+      {
+        "entity": "Crossing_Upper_Deck",
+        "message": "min_wall=1.75mm (< 2.0mm target); unfilleted sharp exterior ridges=756mm",
+        "severity": "WARN",
+        "location_xyz_mm": null,
+        "suggested_fix": "Break exposed 90-deg handling corners with R=1.2-2.5mm fillets or chamfers.",
+        "contribution_pct": null
+      },
+      {
+        "entity": "TH_FanShroud",
+        "message": "min_wall=1.56mm (< 2.0mm target); unfilleted sharp exterior ridges=785mm",
+        "severity": "WARN",
+        "location_xyz_mm": null,
+        "suggested_fix": "Break exposed 90-deg handling corners with R=1.2-2.5mm fillets or chamfers.",
+        "contribution_pct": null
+      },
+      {
+        "entity": "CPAP_Y_Body",
+        "message": "min_wall=1.66mm (< 2.0mm target); unfilleted sharp exterior ridges=539mm",
+        "severity": "WARN",
+        "location_xyz_mm": null,
+        "suggested_fix": "Break exposed 90-deg handling corners with R=1.2-2.5mm fillets or chamfers.",
+        "contribution_pct": null
+      },
+      {
+        "entity": "Q1_LGantry_Box",
+        "message": "min_wall=1.36mm (< 2.0mm target); unfilleted sharp exterior ridges=8872mm; prints_on_supports=14078mm\u00b2 @ Z=71.0mm; steep_>45.6deg_overhang=16503mm\u00b2",
+        "severity": "WARN",
+        "location_xyz_mm": null,
+        "suggested_fix": "Break exposed 90-deg handling corners with R=1.2-2.5mm fillets or chamfers.",
+        "contribution_pct": null
+      },
+      {
+        "entity": "Tensioner_Cartridge_Body",
+        "message": "min_wall=1.65mm (< 2.0mm target); unfilleted sharp exterior ridges=579mm",
+        "severity": "WARN",
+        "location_xyz_mm": null,
+        "suggested_fix": "Break exposed 90-deg handling corners with R=1.2-2.5mm fillets or chamfers.",
+        "contribution_pct": null
+      }
+    ],
+    "artifacts": [
+      {
+        "label": "3D Thin-Wall & Knife-Edge Diagnostic Chart",
+        "path": "reports/env_dossier/thin_wall_sharp_edges.png",
+        "kind": "image"
+      }
+    ],
+    "raw": {
+      "parts_audited": 38,
+      "fail_parts": 0,
+      "warn_parts": 36,
+      "min_wall_mm": 1.359,
+      "total_knife_edge_mm": 6.0,
+      "max_part_knife_edge_mm": 5.7,
+      "total_major_sharp_edge_mm": 74268.9
+    }
+  },
+  {
+    "check_id": "sys.adversarial_stress_suite",
+    "title": "Adversarial Off-Nominal Stress-Test Holdout Suite",
+    "discipline": "dynamics",
+    "tier": 2,
+    "status": "PASS",
+    "summary": "Survived 2/2 stacked off-nominal stress scenarios (0 FAIL, 0 WARN).",
+    "solver": "env.stress_holdout",
+    "backend": "windows-native",
+    "margin": 0.68,
+    "confidence_note": "Immutable perturbations (+10\u00b0C thermal, 20% SoC 1.4x ESR, 115% pressure/ovality, 1024x +15%\u03c3 tolerances, plus optional project fault hooks).",
+    "elapsed_s": 7.945,
+    "cache_key": "bcb140583ca4bbbe",
+    "cached": false,
+    "timestamp_utc": "2026-12-26T12:42:55.334993+00:00",
+    "metrics": [
+      {
+        "name": "Stress Harness (20% SoC / 1.4x ESR)",
+        "value": "PASS",
+        "unit": "",
+        "limit": "No brownout",
+        "margin": 0.68,
+        "status": "PASS"
+      },
+      {
+        "name": "Stress Tolerance Yield (1024x, +15% \u03c3)",
+        "value": 93.5,
+        "unit": "%",
+        "limit": ">= 90.0%",
+        "margin": 0.35,
+        "status": "PASS"
+      }
+    ],
+    "culprits": [],
+    "artifacts": [
+      {
+        "label": "Adversarial Stress-Test Survival Dashboard",
+        "path": "reports/env_dossier/adversarial_stress_suite.png",
+        "kind": "image"
+      }
+    ],
+    "raw": {
+      "scenarios": [
+        {
+          "name": "Aged 20% SoC + 1.4x ESR + 80\u00b0C Cu",
+          "margin": 0.68,
+          "status": "PASS",
+          "detail": "Audited 4 CAD-measured power branches @ 80\u00b0C Cu: min ampacity SF=2.91x, total harness loss=2.5W"
+        },
+        {
+          "name": "1,024x Tolerance (+15% Lot Drift)",
+          "margin": 0.68,
+          "status": "PASS",
+          "detail": "Worst lot-drift yield = 93.5% on `base_tower`"
+        }
+      ]
+    }
+  },
+  {
+    "check_id": "mech.tolerance_stackup",
+    "title": "Monte Carlo Tolerance-Perturbed Assembly & Motion",
+    "discipline": "assembly",
+    "tier": 2,
+    "status": "PASS",
+    "summary": "Simulated 5 critical interfaces \u00d7 256 LHS trials using published process cards: worst yield=96.5% (governing: base_tower, p05 clearance=+0.029 mm).",
+    "solver": "env.tolerance_sim",
+    "backend": "windows-native",
+    "margin": 0.15,
+    "confidence_note": "Published Bambu ASA/PETG, SendCutSend laser/bend (\u00b11\u00b0), and ISO 2768-m CNC distributions \u2014 zero manual CMM needed.",
+    "elapsed_s": 2.045,
+    "cache_key": "949648f764a66a59",
+    "cached": false,
+    "timestamp_utc": "2026-12-26T12:42:57.405725+00:00",
+    "metrics": [
+      {
+        "name": "Interfaces Simulated",
+        "value": 5,
+        "unit": "",
+        "limit": null,
+        "margin": null,
+        "status": "PASS"
+      },
+      {
+        "name": "LHS Monte Carlo Trials",
+        "value": 256,
+        "unit": "",
+        "limit": null,
+        "margin": null,
+        "status": "PASS"
+      },
+      {
+        "name": "Worst Assembly Yield",
+        "value": 96.5,
+        "unit": "%",
+        "limit": ">= 95%",
+        "margin": 0.15,
+        "status": "PASS"
+      },
+      {
+        "name": "Worst 5th-Pct Clearance",
+        "value": 0.011,
+        "unit": "mm",
+        "limit": ">= 0.00 mm",
+        "margin": 0.011,
+        "status": "PASS"
+      },
+      {
+        "name": "Yield: root_bracket",
+        "value": 100.0,
+        "unit": "%",
+        "limit": "p05=+0.12mm",
+        "margin": 0.5,
+        "status": "PASS"
+      },
+      {
+        "name": "Yield: gantry_rails",
+        "value": 98.4,
+        "unit": "%",
+        "limit": "p05=+0.08mm",
+        "margin": 0.34,
+        "status": "PASS"
+      },
+      {
+        "name": "Yield: gantry_z",
+        "value": 100.0,
+        "unit": "%",
+        "limit": "p05=+0.10mm",
+        "margin": 0.5,
+        "status": "PASS"
+      },
+      {
+        "name": "Yield: toolhead_pins",
+        "value": 97.7,
+        "unit": "%",
+        "limit": "p05=+0.01mm",
+        "margin": 0.27,
+        "status": "PASS"
+      },
+      {
+        "name": "Yield: base_tower",
+        "value": 96.5,
+        "unit": "%",
+        "limit": "p05=+0.03mm",
+        "margin": 0.15,
+        "status": "PASS"
+      }
+    ],
+    "culprits": [],
+    "artifacts": [
+      {
+        "label": "Tolerance Yield, Clearance & Culprit Pareto",
+        "path": "reports/env_dossier/tolerance_sim.png",
+        "kind": "image"
+      }
+    ],
+    "raw": {
+      "interfaces": [
+        {
+          "id": "root_bracket",
+          "title": "Root bracket on MGN9H",
+          "kind": "bolt_pattern",
+          "yield_pct": 100.0,
+          "p05_clearance_mm": 0.119,
+          "p50_clearance_mm": 0.161,
+          "p95_bind_force_n": 0.0,
+          "nominal_rad_clr_mm": 0.2,
+          "pareto": [
+            [
+              "root bracket bore dia error",
+              79.41048783381744
+            ],
+            [
+              "root bracket hole pos jitter",
+              11.425614513978818
+            ],
+            [
+              "MGN9H carriage setup/pos jitter",
+              9.163897652203733
+            ]
+          ],
+          "suggested_fix": ""
+        },
+        {
+          "id": "gantry_rails",
+          "title": "Gantry across both Z rails",
+          "kind": "bolt_pattern",
+          "yield_pct": 98.4,
+          "p05_clearance_mm": 0.077,
+          "p50_clearance_mm": 0.339,
+          "p95_bind_force_n": 0.0,
+          "nominal_rad_clr_mm": 0.7,
+          "pareto": [
+            [
+              "tower rails scale/shrink Y",
+              42.80008970878006
+            ],
+            [
+              "tower rails scale/shrink X",
+              42.70292852170677
+            ],
+            [
+              "gantry scale/shrink Y",
+              7.1120444425332945
+            ],
+            [
+              "gantry scale/shrink X",
+              4.8941819133045925
+            ]
+          ],
+          "suggested_fix": ""
+        },
+        {
+          "id": "gantry_z",
+          "title": "Gantry on MGN12H",
+          "kind": "bolt_pattern",
+          "yield_pct": 100.0,
+          "p05_clearance_mm": 0.101,
+          "p50_clearance_mm": 0.13,
+          "p95_bind_force_n": 0.0,
+          "nominal_rad_clr_mm": 0.2,
+          "pareto": [
+            [
+              "gantry bore dia error",
+              85.35218579173471
+            ],
+            [
+              "gantry hole pos jitter",
+              7.148510424112744
+            ],
+            [
+              "MGN12H carriage setup/pos jitter",
+              4.80133024012267
+            ],
+            [
+              "gantry scale/shrink Y",
+              2.696896790768289
+            ]
+          ],
+          "suggested_fix": ""
+        },
+        {
+          "id": "toolhead_pins",
+          "title": "Toolhead steel pins",
+          "kind": "bolt_pattern",
+          "yield_pct": 97.7,
+          "p05_clearance_mm": 0.011,
+          "p50_clearance_mm": 0.043,
+          "p95_bind_force_n": 0.0,
+          "nominal_rad_clr_mm": 0.103,
+          "pareto": [
+            [
+              "upper deck bore dia error",
+              88.51453302939643
+            ],
+            [
+              "upper deck scale/shrink X",
+              3.457193605716205
+            ],
+            [
+              "upper deck hole pos jitter",
+              3.040801478988893
+            ],
+            [
+              "lower deck scale/shrink Y",
+              2.3999447556893507
+            ]
+          ],
+          "suggested_fix": ""
+        },
+        {
+          "id": "base_tower",
+          "title": "Base to tower M5",
+          "kind": "bolt_pattern",
+          "yield_pct": 96.5,
+          "p05_clearance_mm": 0.029,
+          "p50_clearance_mm": 0.29,
+          "p95_bind_force_n": 0.0,
+          "nominal_rad_clr_mm": 0.6,
+          "pareto": [
+            [
+              "base bore dia error",
+              76.55883059067573
+            ],
+            [
+              "base scale/shrink X",
+              20.519412545686762
+            ],
+            [
+              "tower setup/pos jitter",
+              1.6791151906333714
+            ],
+            [
+              "tower scale/shrink X",
+              0.7326838948924356
+            ]
+          ],
+          "suggested_fix": ""
+        }
+      ]
+    }
+  }
+]

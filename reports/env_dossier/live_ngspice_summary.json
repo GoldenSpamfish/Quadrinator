@@ -14,28 +14,28 @@
   },
   "cispr32_fft": {
     "unfiltered_peak_150k_30m_dbuv": 91.4,
-    "filtered_peak_150k_30m_dbuv": 25.1,
-    "noise_reduction_db": 66.2,
-    "min_margin_below_class_b_qp_db": 36.0,
-    "min_margin_below_class_b_avg_db": 26.0,
+    "filtered_peak_150k_30m_dbuv": 27.6,
+    "noise_reduction_db": 63.8,
+    "min_margin_below_class_b_qp_db": 33.1,
+    "min_margin_below_class_b_avg_db": 23.1,
     "homeplug_2_28mhz_unfiltered_dbuv": 70.0,
-    "homeplug_2_28mhz_filtered_dbuv": 20.7
+    "homeplug_2_28mhz_filtered_dbuv": 23.2
   },
   "surge_transient": {
-    "hotplug_overshoot_v": 28.03,
-    "regen_peak_u1_v": 40.41,
-    "tvs_node_peak_v": 39.26,
+    "hotplug_overshoot_v": 28.0,
+    "regen_peak_u1_v": 40.39,
+    "tvs_node_peak_v": 39.27,
     "converter_abs_max_v": 60.0,
-    "headroom_below_75v_v": 19.59
+    "headroom_below_75v_v": 19.61
   },
   "load_step_and_leak": {
     "rail_5v_min_v": 5.046,
     "rail_5v_max_v": 5.106,
-    "rail_5v_droop_mv": 54.3,
+    "rail_5v_droop_mv": 54.2,
     "rail_5v_min_limit_v": 4.85,
     "rail_12v_min_v": 3.281,
     "rail_12v_max_v": 3.312,
-    "rail_12v_droop_mv": 19.0,
+    "rail_12v_droop_mv": 19.2,
     "rail_12v_min_limit_v": 3.15,
     "rails": [
       {
@@ -43,7 +43,7 @@
         "v_nom_v": 5.1,
         "v_min_v": 5.046,
         "v_max_v": 5.106,
-        "droop_mv": 54.3,
+        "droop_mv": 54.2,
         "v_min_limit_v": 4.85,
         "critical": true
       },
@@ -52,18 +52,18 @@
         "v_nom_v": 3.3,
         "v_min_v": 3.281,
         "v_max_v": 3.312,
-        "droop_mv": 19.0,
+        "droop_mv": 19.2,
         "v_min_limit_v": 3.15,
         "critical": true
       }
     ]
   },
-  "plot_path": "C:\\Engineering\\Quadrinator\\reports\\env_dossier\\live_ngspice_emi_report.png",
+  "plot_path": "reports/env_dossier/live_ngspice_emi_report.png",
   "defaulted_filter_keys": [
     "r_fuse_shunt_ohm",
     "c_x1_uf",
     "r_bat_harness_ohm",
     "l_bat_harness_uh"
   ],
-  "report_path": "C:\\Engineering\\Quadrinator\\reports\\env_dossier\\live_ngspice_summary.json"
+  "report_path": "reports/env_dossier/live_ngspice_summary.json"
 }

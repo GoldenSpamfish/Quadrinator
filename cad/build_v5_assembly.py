@@ -194,7 +194,7 @@ def build_motion_hardware_v5(
         *th.cyl_z_cmds("Q1_IdlerX_FlTop", c.IDLER_XY, c.MX_Y, 15.0, zn + 3.9, zn + 5.0, op="join", target="Q1_IdlerX_Bear"),
         *th.cyl_z_cmds("Q1_IdlerX_Bore", c.IDLER_XY, c.MX_Y, 5.1, zn - 6.0, zn + 6.0, op="cut", target="Q1_IdlerX_Bear"),
         # Side-pull ISO 7380 M3x12 button-head @ Y=MX_Y+12.0 (219.5): engages 2.1mm housing + 3.4mm stroke + 5.7mm solid M3 insert!
-        *_shcs_x_cmds("Bolt_TensX", 2.4, c.MX_Y + 12.0, zn, 11.2, size="M3", direction="+x", button_head=True),
+        *_shcs_x_cmds("Bolt_TensX", 1.7, c.MX_Y + 12.0, zn, 11.2, size="M3", direction="+x", button_head=True),
         # 6 mm GT2 Belt Loop X (Z = 62.5..68.5 + dz, OD=15.0/ID=12.70 wraps cleanly around Ø12.6 idler & Ø12.22 pulley!)
         *th.box_cmds("Belt_X_Loop", c.IDLER_XY, c.MX_X, b_front0, b_front1, zn - 3.0, zn + 3.0, color=c.COL_BELT),
         *th.box_cmds("Belt_X_Ret", c.IDLER_XY, c.MX_X, b_ret0, b_ret1, zn - 3.0, zn + 3.0, op="join", target="Belt_X_Loop"),
@@ -202,15 +202,15 @@ def build_motion_hardware_v5(
         *th.cyl_z_cmds("Belt_X_WrapR", c.MX_X, c.MX_Y, 14.8, zn - 3.0, zn + 3.0, op="join", target="Belt_X_Loop"),
         *th.cyl_z_cmds("Belt_X_CutL", c.IDLER_XY, c.MX_Y, 12.70, zn - 3.5, zn + 3.5, op="cut", target="Belt_X_Loop"),
         *th.cyl_z_cmds("Belt_X_CutR", c.MX_X, c.MX_Y, 12.60, zn - 3.5, zn + 3.5, op="cut", target="Belt_X_Loop"),
-        # Straddling GT2 Belt Clamp X behind front belt (`u=-13..-7` -> clears cartridge X=25.4 @ -10 crossover!, bolts at u=-10, Z=zn+-5.2!)
+        # Straddling GT2 Belt Clamp X behind front belt (`u=-13.2..-5.2`: 1.65 mm of plastic beside each insert, was 0.65; bolts at u=-9.2, Z=zn+-5.2!)
         *th.poly_y_cmds(
             "Q1_BeltClamp_X",
-            [(cx_w - 13.0, zn - 8.2), (cx_w - 7.0, zn - 8.2), (cx_w - 7.0, zn + 8.2), (cx_w - 13.0, zn + 8.2)],
+            [(cx_w - 13.2, zn - 9.2), (cx_w - 5.2, zn - 9.2), (cx_w - 5.2, zn + 9.2), (cx_w - 13.2, zn + 9.2)],
             clamp_y0, clamp_y1, radii=1.0, color=c.COL_ORANGE,
         ),
-        *th.multi_hole_y_cmds("Q1_BeltClamp_X_M3", clamp_y0 - 0.5, clamp_y1 + 0.5, [(cx_w - 10.0, zn - 5.2), (cx_w - 10.0, zn + 5.2)], c.M3_INSERT, target="Q1_BeltClamp_X"),
-        *_shcs_y_cmds("Bolt_BeltClampX_0", cx_w - 10.0, sm.RB_Y_FRONT - 0.05, zn - 5.2, 8.6, size="M3", direction="+y"),
-        *_shcs_y_cmds("Bolt_BeltClampX_1", cx_w - 10.0, sm.RB_Y_FRONT - 0.05, zn + 5.2, 8.6, size="M3", direction="+y"),
+        *th.multi_hole_y_cmds("Q1_BeltClamp_X_M3", clamp_y0 - 0.5, clamp_y1 + 0.5, [(cx_w - 9.2, zn - 5.2), (cx_w - 9.2, zn + 5.2)], c.M3_INSERT, target="Q1_BeltClamp_X"),
+        *_shcs_y_cmds("Bolt_BeltClampX_0", cx_w - 9.2, sm.RB_Y_FRONT - 0.05, zn - 5.2, 8.6, size="M3", direction="+y"),
+        *_shcs_y_cmds("Bolt_BeltClampX_1", cx_w - 9.2, sm.RB_Y_FRONT - 0.05, zn + 5.2, 8.6, size="M3", direction="+y"),
 
         # --- 2. CLOSE-COUPLED OPEN-TROUGH EAST Y-DRIVE (`MY_X=207.5`, `IDLER_XY=18.0`, FULL 4.0 mm take-up stroke + 6-flat M5 hex nut! CRIT-01!) ---
         *th.cyl_z_cmds("Pin_IdlerY", c.MY_X, c.IDLER_XY, 5.0, ze - 10.5, ze + 10.5, color=c.COL_STEEL),
@@ -225,7 +225,7 @@ def build_motion_hardware_v5(
         *th.cyl_z_cmds("Q1_IdlerY_FlBot", c.MY_X, c.IDLER_XY, 15.0, ze - 5.0, ze - 3.9, op="join", target="Q1_IdlerY_Bear"),
         *th.cyl_z_cmds("Q1_IdlerY_FlTop", c.MY_X, c.IDLER_XY, 15.0, ze + 3.9, ze + 5.0, op="join", target="Q1_IdlerY_Bear"),
         *th.cyl_z_cmds("Q1_IdlerY_Bore", c.MY_X, c.IDLER_XY, 5.1, ze - 6.0, ze + 6.0, op="cut", target="Q1_IdlerY_Bear"),
-        *_shcs_y_cmds("Bolt_TensY", c.MY_X + 12.0, 2.4, ze, 11.2, size="M3", direction="+y", button_head=True),
+        *_shcs_y_cmds("Bolt_TensY", c.MY_X + 12.0, 1.7, ze, 11.2, size="M3", direction="+y", button_head=True),
         *th.box_cmds("Belt_Y_Loop", b_front0, b_front1, c.IDLER_XY, c.MY_Y, ze - 3.0, ze + 3.0, color=c.COL_BELT),
         *th.box_cmds("Belt_Y_Ret", b_ret0, b_ret1, c.IDLER_XY, c.MY_Y, ze - 3.0, ze + 3.0, op="join", target="Belt_Y_Loop"),
         *th.cyl_z_cmds("Belt_Y_WrapL", c.MY_X, c.IDLER_XY, 14.8, ze - 3.0, ze + 3.0, op="join", target="Belt_Y_Loop"),
@@ -234,12 +234,12 @@ def build_motion_hardware_v5(
         *th.cyl_z_cmds("Belt_Y_CutR", c.MY_X, c.MY_Y, 12.60, ze - 3.5, ze + 3.5, op="cut", target="Belt_Y_Loop"),
         *th.poly_x_cmds(
             "Q1_BeltClamp_Y",
-            [(cy_w - 13.0, ze - 8.2), (cy_w - 7.0, ze - 8.2), (cy_w - 7.0, ze + 8.2), (cy_w - 13.0, ze + 8.2)],
+            [(cy_w - 13.2, ze - 9.2), (cy_w - 5.2, ze - 9.2), (cy_w - 5.2, ze + 9.2), (cy_w - 13.2, ze + 9.2)],
             clamp_y0, clamp_y1, radii=1.0, color=c.COL_ORANGE,
         ),
-        *th.multi_hole_x_cmds("Q1_BeltClamp_Y_M3", clamp_y0 - 0.5, clamp_y1 + 0.5, [(cy_w - 10.0, ze - 5.2), (cy_w - 10.0, ze + 5.2)], c.M3_INSERT, target="Q1_BeltClamp_Y"),
-        *_shcs_x_cmds("Bolt_BeltClampY_0", sm.RB_Y_FRONT - 0.05, cy_w - 10.0, ze - 5.2, 8.6, size="M3", direction="+x"),
-        *_shcs_x_cmds("Bolt_BeltClampY_1", sm.RB_Y_FRONT - 0.05, cy_w - 10.0, ze + 5.2, 8.6, size="M3", direction="+x"),
+        *th.multi_hole_x_cmds("Q1_BeltClamp_Y_M3", clamp_y0 - 0.5, clamp_y1 + 0.5, [(cy_w - 9.2, ze - 5.2), (cy_w - 9.2, ze + 5.2)], c.M3_INSERT, target="Q1_BeltClamp_Y"),
+        *_shcs_x_cmds("Bolt_BeltClampY_0", sm.RB_Y_FRONT - 0.05, cy_w - 9.2, ze - 5.2, 8.6, size="M3", direction="+x"),
+        *_shcs_x_cmds("Bolt_BeltClampY_1", sm.RB_Y_FRONT - 0.05, cy_w - 9.2, ze + 5.2, 8.6, size="M3", direction="+x"),
 
         # --- 3. OPTION A: DUAL DIRECT-DRIVE Z LEADSCREWS + GROUNDED THRUST CAP (`CRIT-03` FIXED!) ---
         # Split Jaw Coupler hubs (-24..-14.6 & -8.4..+1.0) strictly clear of 98A spider (-14.5..-8.5) -> 0.00 mm³ overlap!
@@ -304,6 +304,9 @@ def build_motion_hardware_v5(
     # 3x Vertical M5x25 Base <-> Tower Tie Bolts (seated w/ 1.0 mm DIN 125 washer @ Z=54.95 -> +1.05 mm blind insert bore clearance!)
     for idx, (tx, ty) in enumerate([(24.0, 255.5), (255.5, 24.0), (242.0, 260.0)]):
         cmds.extend(c.shcs_z_cmds(f"Bolt_BaseTower_{idx}", tx, ty, 54.95, 25.0, size="M5", direction="up"))
+        # M5 washer, 10 mm wide. Needed: the hole above it is 6.2 mm
+        cmds.extend(th.cyl_z_cmds(f"Washer_BaseTower_{idx}", tx, ty, 10.0, 54.97, 55.97, color=c.COL_STEEL))
+        cmds.extend(th.cyl_z_cmds(f"Washer_BaseTower_{idx}_Bore", tx, ty, 5.3, 54.5, 56.5, op="cut", target=f"Washer_BaseTower_{idx}"))
     # 8x M3x10 Option A Dual Direct-Drive Z Stepper Bolts (monolithic Base Z-motor shelves -> -8 plates & -32 M4 bolts eliminated!)
     for idx, (sx, sy) in enumerate([(-1, -1), (1, -1), (1, 1), (-1, 1)]):
         cmds.extend(c.shcs_z_cmds(f"Bolt_ZMotN_{idx}", c.LS_XY + sx * 15.5, c.LS_BACK + sy * 15.5, -28.95, 10.5, size="M3", direction="down"))

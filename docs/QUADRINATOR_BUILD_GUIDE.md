@@ -21,7 +21,7 @@
 
 ### 1A. Bambu Lab H2D Printed Parts (29 Standalone Printable STLs — `100%` Watertight, ZERO PET-CF!)
 > **Print Settings:** `0.4 mm` hardened nozzle, `0.20 mm` layer height. **ASA:** `4` walls, `40%` gyroid (NO oven annealing!). **PAHT-CF:** `4` walls, `45%` gyroid. **PPA-CF:** `5` walls, `55%` gyroid.
-> **H2D Dual-Nozzle Support Policy (`CRIT-06` Authorized):** Monolithic `Frame_Base`, `Frame_Tower`, `LGantry_Box`, and upright `Top_Crown_*` vault struts use Bambu H2D dual-extruder breakaway/soluble interface support on horizontal ledges. **Zero buildplate fillets** — every bed-contact edge carries a crisp `0.45–0.50 mm` 45° chamfer.
+> **H2D Dual-Nozzle Support Policy (`CRIT-06` Authorized):** Monolithic `Frame_Base`, `LGantry_Box`, `Spool_Arm_QD`, and the upright `Top_Crown_Arch` struts use Bambu H2D dual-extruder breakaway/soluble interface support on horizontal ledges. **Zero buildplate fillets** — every bed-contact edge carries a crisp `0.45–0.50 mm` 45° chamfer.
 
 | Group | Qty | Part STL (`manufacturing/stl/`) | Material | H2D Print Orientation (`+Z` Up) | Anneal? | Net Mass (Total) | Role & Notes |
 |---|---:|---|---|---|:---:|---:|---|
@@ -35,7 +35,7 @@
 | | **1** | `01_skirt_plate_front_io.stl` | **ASA (Org)** | Flat back down (`+X` up, `0%` ov) | No | `11.7 g` | **Q4 Front-Right** — `Ø22.3` keyed 22 mm E-Stop + `29 mm`-pitch USB-A 3.0 bulkhead (`>= 4.05 mm` wall!) |
 | | **2** | `01_skirt_plate_blank.stl` | **ASA** | Flat back down (`+X` up, `0%` ov) | No | `25.7 g` | **Q2 & Q3** — Flush blanking covers over identical C4 `88×52 mm` skirt accessory ports |
 | **Magnetic Roof Hat** | **4** | `01_top_crown_arch.stl` | **ASA** | Upright (`+Z` up, H2D supp.) | No | `504 g` | Quick-detach vault corner strut (`1× Ø10×3` N52 magnet + `1× Ø6×14` steel shear dowel, `+10.61 mm` clear `Motor_Y @ Z200`) |
-| | **4** | `01_top_crown_mid_arch.stl` | **ASA** | Upright (`+Z` up, H2D supp.) | No | `432 g` | Triangulated A-frame mid-arch (`1× Ø10×3` N52 magnet + `1× Ø6×14` steel shear dowel, `>= 12.98 mm` upper legs) |
+| | **4** | `01_top_crown_mid_arch.stl` | **ASA** | On its leg face (`-Y` up, no supports) | No | `432 g` | Triangulated A-frame mid-arch (`1× Ø10×3` N52 magnet + `1× Ø6×14` steel shear dowel, `>= 12.98 mm` upper legs) |
 | | **1** | `01_crown_center_hub.stl` | **ASA** | **INVERTED** (`-Z` up, `1.4%` ov) | No | `242 g` | Sculpted 8-arm star hub locking all 8 struts into one `1.18 kg` ASA / `1.26 kg` assembled lift-off roof hat |
 | **Front PC Door** | **2** | `01_front_door_hinge_frame.stl` | **ASA** | Flat bottom down (`+Z` up, `0.4%` ov) | No | `7.2 g` | Outboard SW corner clamp (`(-272.5,-280.5)` pin, `M3×20`) w/ stepped parting seam & `Ø4×24` lift-off pin |
 | | **2** | `01_front_door_hinge_door.stl` | **ASA (Org)** | Flat bottom down (`+Z` up, `0.5%` ov) | No | `5.7 g` | Prismatic `5.4 mm` left door leaf (`M3×12` + M3 nut + Loctite 243) — swings `0°..218°` w/ spools (`0°..260°` Race Mode)! |
@@ -43,15 +43,15 @@
 | | **2** | `01_front_door_handle.stl` | **ASA (Org)** | Flat bottom down (`+Z` up, `1.1%` ov) | No | `9.2 g` | Flush `5.4 mm` right door handle (`M3×12` + nut + Loctite 243) w/ N52 magnet & **V-shear receiver pocket** (`+1.20 mm` closed tip relief, `min_wall=1.824 mm`) |
 | **Gantry & Motion** | **4** | `01_lgantry_box_q1.stl` | **PAHT-CF** | Upright (`+Z` up, H2D supp.) | **YES** | `2,725 g` | Monolithic L-gantry w/ Warren trusses, direct-tap MGN9H + POM bores, 4× zip slots (`0` thin walls!) |
 | | **8** | `01_belt_tensioner_q1.stl` | **PAHT-CF** | Flat on `+Y` chamfer (`-Y` up) | Rec. | `37 g` | Sliding open-trough GT2 belt tensioner cartridge (`4.0 mm` take-up stroke) |
-| | **8** | `01_belt_clamp_gt2.stl` | **ASA (Org)** | Flat bottom down (`+Z` up, `0%` ov) | No | `1.3 g` | Standalone `6 × 16.4 × 4.2 mm` straddling GT2 belt clamps (`2× M3×5×4` inserts each) |
-| **Toolhead & CPAP** | **4** | `01_crossing_lower_pacf.stl` | **PPA-CF** | **INVERTED** (`Z=119` on bed!) | **YES** | `194 g` | Unified tapered monoblock w/ integrated aero-wings (`5.64 CFM`, `42.8 m/s` bead) |
+| | **8** | `01_belt_clamp_gt2.stl` | **ASA (Org)** | Flat bottom down (`+Z` up, `0%` ov) | No | `1.3 g` | Standalone `8 × 18.4 × 4.2 mm` straddling GT2 belt clamps (`2× M3×5×4` inserts each) |
+| **Toolhead & CPAP** | **4** | `01_crossing_lower_pacf.stl` | **PPA-CF** | **INVERTED** (`Z=119` on bed!) | **YES** | `194 g` | Unified tapered monoblock w/ integrated aero-wings (`5.75 CFM`, `43.8 m/s` bead) |
 | | **4** | `01_crossing_upper_pacf.stl` | **PPA-CF** | Flat split face down (`+Z` up) | **YES** | `78 g` | Upper crossing deck w/ `M6×1.0` PC4-M6 boss, cable arch & Breakout PCB bosses |
 | | **4** | `01_fan_shroud_2510.stl` | **PPA-CF** | Flat fan face down (`-X` up) | **YES** | `21 g` | `2510` cold-end shroud (`5.23 mm` clear of CHC XL hotzone!) |
 | | **2** | `01_cpap_top_manifold.stl` | **ASA (Org)** | Flat bottom down (`+Z` up) | No | `197 g` | North & South 18°-angled Y-manifold + WS7040 blower & driver deck |
 | | **2+2** | `01_cpap_blower_strap.stl` & `01_cpap_driver_strap.stl` | **PAHT-CF** | Flat side down (`+Z` up, `0%` ov) | No | `13.9 g` | Standalone over-housing clamping bridges for WS7040 blower & BLDC driver PCB |
 | | **4** | `01_cpap_umbilical_clip.stl` | **ASA (Org)** | Flat (`+Z` up, `0%` ov) | No | `5 g` | Tri-channel open-C clip (`Ø20.3` hose snap + `Ø5.8` PTFE + `Ø6.2` snug `H-Q-UMB` cradle) |
 | **Spools** | **4** | `01_spool_dock_rail.stl` | **ASA** | Flat back down (`+X` up) | No | `70 g` | Low-CG Quick-Detach dovetail wall socket (2× East + 2× West) |
-| | **4** | `01_spool_arm_qd.stl` | **PAHT-CF** | Upright (`+Z` up) | Rec. | `181 g` | Tool-free QD spool arm w/ twin `608-2Z` bearings & cleared `PC4-M6` Bowden lug |
+| | **4** | `01_spool_arm_qd.stl` | **PAHT-CF** | Upright (`+Z` up, H2D supp.) | Rec. | `181 g` | Tool-free QD spool arm w/ twin `608-2Z` bearings & cleared `PC4-M6` Bowden lug |
 | | **1** | `01_spool_bench_stand.stl` | **ASA** | Upright (`+Z` up) | No | `1,098 g` | Optional standalone 4-spool tabletop rack for Speed-Benchy Race Mode (`-4.8 kg` off frame!) |
 
 ### 1B. Custom CNC & SendCutSend Sheet-Metal / Polycarbonate Parts
@@ -297,6 +297,7 @@ Complete ALL 5 bench-prep steps before assembling any quadrant. Doing this on an
    - Plug `H-Q-STEP-XY` (**`1,200 mm`**) into `Motor_Y` (JST `+X`) and zip-tie to **`LG_ZipE_MotY`** (`(231, 168.5, 159)`) → **`LG_ZipE_Flex`** (`(231, 204, 119)`), then sweep up & around above `NEFlexPad` (`Z = 170.5`, `+15 mm` clear of `FlexTab` bolts!) to join the common Z-Flex takeoff bundle at **`LG_ZipN_Flex` (`(204, 235, 121.5)`)**!
 5. **Drop L-Gantry into Tower, Thread Leadscrews & Anchor Constant-Length Z-Flex U-Loop:**
    - Lower the L-Gantry cleanly straight down into the open Tower top (**BEFORE mounting BMG extruders!**). **First** bolt `02_scs_corner_flex_tab` (`0.100"` Al) to the open 45° `MGN12H_NE` carriage (**`4× M3×6 SHCS`**): the gantry covers these screws once it is in. Lower the gantry about `5 mm` toward the machine center, then push it outward so the tab's screw heads drop into the gantry's pocket. Drive the **`4× M3×10 SHCS`** into the L-Gantry NE inserts **from outside, through the four `Ø7.6 mm` driver holes in the tower's NE corner**, before any wire goes in the NE raceway. Then bolt the L-Gantry to the North & East `MGN12H` carriages (**`8× M3×10 SHCS`** through inner CBs).
+   - **Gantry to MGN12H screws (`32× M3×10`): `0.25 N·m`, no more.** The holes are slots, so the head presses on about 11 mm² of plastic. Leave all eight per gantry loose, slide the gantry through its full Z travel, then tighten.
    - Thread both `390 mm` T8×8 leadscrews down through the POM nuts, `8 mm` shaft collars, `F8-16M` thrust bearings, `608-2Z` bearings, and into the `D19L25` jaw couplers. Push each leadscrew down firmly against the `F8-16M` thrust stack, lock the `8 mm` shaft collar set screw (carrying 100% of Z gravity load!), and reach straight through the **`15 × 16 mm` front Base hex-key window (`Q1_ZThrustN/E_GrubWin`)** to tighten the upper jaw coupler grub screw!
    - Form the **`~255 mm` constant-length teardrop Z-Flex U-loop** (`R_bend >= 25 mm`) from `LG_ZipN_Flex` to **`Tow_ZFlexAnchor`** (`(222, 256, 185)` on Tower NE column), zip-tie firmly, and route the stationary `Wire_HQ_ZFlexDrop` tail straight down `(210, 241.5)` into Base Floor Lane #6 (`X = 166, Z = -101.2`) → East SKR riser `(192, 243.5)`! Move the gantry manually from `Z = 0` to `Z = 200` to confirm zero snagging or tension at `Z = 0`, `95`, and `200 mm`!
 6. **Install `4×` Top-Beam BMG Bowden Extruders (NOW That All 4 L-Gantries Are Seated!):**

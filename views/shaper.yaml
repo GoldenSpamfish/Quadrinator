@@ -1,0 +1,7 @@
+title: Shaper
+area: Mechanical
+kind: page
+layout: full
+order: 12
+page: shaper.html
+summary: How the four-corner machine vibrates, and what Klipper's input shaper would do with it.

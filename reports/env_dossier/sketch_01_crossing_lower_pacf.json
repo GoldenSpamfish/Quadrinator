@@ -1,10 +1,10 @@
 {
-  "sc_path": "C:\\Engineering\\Quadrinator\\cad\\parts\\01_crossing_lower_pacf.sc",
+  "sc_path": "cad/parts/01_crossing_lower_pacf.sc",
   "pass": true,
-  "elapsed_s": 0.86,
+  "elapsed_s": 10.42,
   "summary": {
     "components_audited": 1,
-    "sketches_audited": 63,
+    "sketches_audited": 85,
     "offending_sketches": 0,
     "bad_fixed_pts": 0,
     "nonzero_dof_sketches": 0,
@@ -12,15 +12,15 @@
     "axis_aligned_custom_planes": 0,
     "compound_custom_planes_allowed": 0,
     "root_sketches": 0,
-    "visible_dims": 451,
-    "edge_or_local_dims": 159,
-    "origin_dims": 292,
-    "proj_curves": 2
+    "visible_dims": 552,
+    "edge_or_local_dims": 212,
+    "origin_dims": 340,
+    "proj_curves": 3
   },
   "per_component": {
-    "Toolhead_Monocoque_PACF_V63": {
-      "sketches_total": 63,
-      "sketches_audited": 63,
+    "Toolhead_Monoblock_PACF_V69": {
+      "sketches_total": 85,
+      "sketches_audited": 85,
       "procedural_sketches_skipped": 0,
       "custom_planes": 0,
       "axis_aligned_custom_planes": 0,
@@ -29,11 +29,11 @@
       "nonzero_dof_sketches": 0,
       "bad_status_sketches": 0,
       "zero_dim_no_proj_sketches": 0,
-      "visible_dims": 451,
-      "edge_or_local_dims": 159,
-      "origin_dims": 292,
-      "proj_curves": 2,
-      "proj_pts": 4
+      "visible_dims": 552,
+      "edge_or_local_dims": 212,
+      "origin_dims": 340,
+      "proj_curves": 3,
+      "proj_pts": 6
     }
   },
   "offenders": [],

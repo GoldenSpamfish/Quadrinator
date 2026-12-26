@@ -167,8 +167,8 @@ def build_spool_bench_stand_v73() -> Path:
         *th.poly_z_cmds("Spool_Bench_Stand", base_xy, 0.0, 8.5, radii=8.0, color=c.COL_ASA_DARK),
         *th.poly_y_cmds("Stand_AFrameSpine", spine_xz, -140.0, 140.0, radii=[0.0, 0.0, 6.0, 3.0, 3.0, 6.0], op="join", target="Spool_Bench_Stand"),
         sc.fillet_edges([[-47.66, 0.0, 8.5], [47.66, 0.0, 8.5]], 6.0, body="Spool_Bench_Stand", tangent_chain=False, corner="rolling", name="Stand_SpineRootFil"),
-        # Central aerospace weight-reduction cutout through the A-frame spine (Y = -66..+66, Z = 24..148)
-        *th.poly_x_cmds("Stand_CenterCut", [(-64.0, 26.0), (64.0, 26.0), (64.0, 146.0), (-64.0, 146.0)], -55.0, 55.0, radii=16.0, op="cut", target="Spool_Bench_Stand"),
+        # Window through the spine. Its top is a 45 degree gable, so it prints without supports
+        *th.poly_x_cmds("Stand_CenterCut", [(-64.0, 26.0), (64.0, 26.0), (64.0, 88.0), (6.0, 146.0), (-6.0, 146.0), (-64.0, 88.0)], -55.0, 55.0, radii=[16.0, 16.0, 12.0, 4.0, 4.0, 12.0], op="cut", target="Spool_Bench_Stand"),
     ]
     # Cut 4x exact female 60° dovetail sockets (2 on +X face @ X=+18, 2 on -X face @ X=-18; Y = ±105 mm, Z = z_hub - 15 .. z_hub + 23!)
     for idx, yc in enumerate([-105.0, +105.0]):
@@ -217,7 +217,7 @@ def build_standalone_clamps_and_straps_v75() -> List[Path]:
     out_belt = c.PARTS_DIR / "01_belt_clamp_gt2.sc"
     sc.run_script([
         sc.new_component("Belt_Clamp_GT2_V75", parent="root", activate=True, grounded=True),
-        *th.poly_z_cmds("Belt_Clamp_GT2", [(-3.0, -8.2), (3.0, -8.2), (3.0, 8.2), (-3.0, 8.2)], 0.0, 4.2, radii=1.0, color=c.COL_ORANGE),
+        *th.poly_z_cmds("Belt_Clamp_GT2", [(-4.0, -9.2), (4.0, -9.2), (4.0, 9.2), (-4.0, 9.2)], 0.0, 4.2, radii=1.0, color=c.COL_ORANGE),
         *th.multi_hole_z_cmds("BeltClamp_M3", [(0.0, -5.2), (0.0, 5.2)], c.M3_INSERT, -0.5, 4.7, target="Belt_Clamp_GT2"),
     ], save_file=out_belt, force_overwrite=True)
 

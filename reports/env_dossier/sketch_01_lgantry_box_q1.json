@@ -1,10 +1,10 @@
 {
-  "sc_path": "C:\\Engineering\\Quadrinator\\cad\\parts\\01_lgantry_box_q1.sc",
+  "sc_path": "cad/parts/01_lgantry_box_q1.sc",
   "pass": true,
-  "elapsed_s": 1.03,
+  "elapsed_s": 4.21,
   "summary": {
     "components_audited": 1,
-    "sketches_audited": 66,
+    "sketches_audited": 96,
     "offending_sketches": 0,
     "bad_fixed_pts": 0,
     "nonzero_dof_sketches": 0,
@@ -12,15 +12,15 @@
     "axis_aligned_custom_planes": 0,
     "compound_custom_planes_allowed": 0,
     "root_sketches": 0,
-    "visible_dims": 609,
-    "edge_or_local_dims": 203,
-    "origin_dims": 406,
+    "visible_dims": 771,
+    "edge_or_local_dims": 265,
+    "origin_dims": 506,
     "proj_curves": 4
   },
   "per_component": {
     "Q1_LGantry_Box_PACF_V6": {
-      "sketches_total": 66,
-      "sketches_audited": 66,
+      "sketches_total": 96,
+      "sketches_audited": 96,
       "procedural_sketches_skipped": 0,
       "custom_planes": 0,
       "axis_aligned_custom_planes": 0,
@@ -29,9 +29,9 @@
       "nonzero_dof_sketches": 0,
       "bad_status_sketches": 0,
       "zero_dim_no_proj_sketches": 0,
-      "visible_dims": 609,
-      "edge_or_local_dims": 203,
-      "origin_dims": 406,
+      "visible_dims": 771,
+      "edge_or_local_dims": 265,
+      "origin_dims": 506,
       "proj_curves": 4,
       "proj_pts": 8
     }

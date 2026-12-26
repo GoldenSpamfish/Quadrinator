@@ -7,8 +7,8 @@
     "WARN": 0,
     "PASS": 10
   },
-  "step_file": "C:\\Engineering\\Quadrinator\\manufacturing\\sendcutsend\\02_scs_root_bracket_5052_0080in.step",
-  "dxf_file": "C:\\Engineering\\Quadrinator\\manufacturing\\sendcutsend\\02_scs_root_bracket_flat.dxf",
+  "step_file": "manufacturing/sendcutsend/02_scs_root_bracket_5052_0080in.step",
+  "dxf_file": "manufacturing/sendcutsend/02_scs_root_bracket_flat.dxf",
   "material": "5052 Aluminum",
   "thickness_in": 0.08,
   "thickness_mm": 2.032,
@@ -127,8 +127,8 @@
       "tap_spec": null,
       "tap_major_mm": null,
       "pct_thickness": 159.9,
-      "flat_dist_to_bend_center_mm": 20.091,
-      "flat_dist_to_bend_edge_mm": 18.466,
+      "flat_dist_to_bend_center_mm": 19.291,
+      "flat_dist_to_bend_edge_mm": 17.666,
       "min_edge_center_mm": 3.8,
       "min_web_mm": 2.175,
       "min_web_xT": 1.07
@@ -142,11 +142,11 @@
       "tap_spec": null,
       "tap_major_mm": null,
       "pct_thickness": 159.9,
-      "flat_dist_to_bend_center_mm": 20.091,
-      "flat_dist_to_bend_edge_mm": 18.466,
-      "min_edge_center_mm": 6.5,
-      "min_web_mm": 4.875,
-      "min_web_xT": 2.4
+      "flat_dist_to_bend_center_mm": 19.291,
+      "flat_dist_to_bend_edge_mm": 17.666,
+      "min_edge_center_mm": 5.7,
+      "min_web_mm": 4.075,
+      "min_web_xT": 2.01
     },
     {
       "id": 6,

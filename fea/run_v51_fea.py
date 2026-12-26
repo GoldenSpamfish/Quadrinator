@@ -12,7 +12,7 @@ import json
 import math
 import sys
 from pathlib import Path
-from typing import Any, Dict
+from typing import Any, Dict, List, Tuple
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "cad"))
 import v5_common as c  # noqa: E402
@@ -41,6 +41,34 @@ MAT_PAHT_CF = {
     "E_xy_MPa": 4200.0, "E_z_MPa": 2400.0, "nu": 0.36, "density_kg_m3": 1150.0,
     "yield_MPa": 65.0, "interlayer_yield_MPa": 36.0,
 }
+
+
+# Prints are skins over gyroid, not solid. Half the solid stiffness is a round figure for walls this thick (the shaper study
+# models skin and infill apart). Weight comes from the print estimate. Neither has been measured on a coupon.
+PRINT_STIFFNESS = 0.5
+
+
+def _print_g(part: str) -> float:
+    rows = json.loads((PROJ_ROOT / "cad" / "v5_printability_mass.json").read_text(encoding="utf-8"))["printed_parts"]
+    return next(q["mass_each_g"] for q in rows if q["part"] == part)
+
+
+def _as_printed(mat: Dict[str, Any], part: str, solid_g: float) -> Dict[str, Any]:
+    ratio = _print_g(part) / solid_g
+    return {**mat, "id": mat["id"] + "_printed", "name": mat["name"] + ", as printed",
+            "E_xy_MPa": mat["E_xy_MPa"] * PRINT_STIFFNESS, "E_z_MPa": mat["E_z_MPa"] * PRINT_STIFFNESS,
+            "density_kg_m3": mat["density_kg_m3"] * ratio}
+
+
+def _motor_seats(cx: float, cy: float, z0: float, z1: float, pull: Tuple[float, float], arm: float) -> List[Dict[str, Any]]:
+    """Belt pull on a motor's four screw seats. The belt runs `arm` mm above them, so one pair is also pushed and the other pulled."""
+    out = []
+    for sx in (-1, 1):
+        for sy in (-1, 1):
+            tilt = (pull[0] * sx + pull[1] * sy) * arm / 31.0 / 2.0
+            x, y = cx + 15.5 * sx, cy + 15.5 * sy
+            out.append({"kind": "box", "min_mm": [x - 4.5, y - 4.5, z0], "max_mm": [x + 4.5, y + 4.5, z1], "force_N": [pull[0] / 4.0, pull[1] / 4.0, tilt * -1.0]})
+    return out
 
 
 def _pack(r: Dict[str, Any]) -> Dict[str, Any]:
@@ -100,14 +128,14 @@ def main() -> None:
     r_mono = run_calculix_fea(
         m_mono, FEA_OUT / "02_monolith_toolhead_pacf",
         name="Rev 7.0 Unified Monolithic PPA-CF Toolhead (MGN9C Pad BC, 5G @ Hotend Ceiling)",
-        material=MAT_PPA_CF,
+        material=_as_printed(MAT_PPA_CF, "01_crossing_lower_pacf.sc", mono_mass_g),
         fixed_regions=[{"kind": "box", "min_mm": [c.CX_NOM - 10.5, c.CY_NOM - 15.0, 113.5], "max_mm": [c.CX_NOM + 10.5, c.CY_NOM + 15.0, bmax[2] + 1.0]}],
         load_regions=[{"kind": "box", "min_mm": [12.0, 12.0, 74.0], "max_mm": [48.0, 48.0, 96.0], "force_N": [-7.0, -7.0, -3.5]}],
         mesh_size_mm=4.5, element_order=2, n_modes=6, timeout=300,
         min_safety_factor=2.0, max_deflection_mm=0.05, min_first_mode_hz=100.0,
     )
     summary["monolith_toolhead_pacf"] = _pack(r_mono)
-    summary["monolith_toolhead_pacf"]["mass_g"] = round(mono_mass_g, 1)
+    summary["monolith_toolhead_pacf"]["mass_g"] = _print_g("01_crossing_lower_pacf.sc")
 
     # 3. Rev 5.3 Flat-Base 23 mm Warren-Truss PAHT-CF L-Gantry (`01_lgantry_box_q1.sc`, Z=71..167) — load on actual M4 motor-bracket pads Z=[71,79]! (`CRIT-05`!)
     m_lg = load_cached_sc_meshes(PARTS_DIR / "01_lgantry_box_q1.sc", ["Q1_LGantry_Box"], CACHE_DIR, chord=0.25)["Q1_LGantry_Box"]
@@ -116,19 +144,23 @@ def main() -> None:
     print(f"[FEA 3/3] Rev 7.0 23 mm Warren-Truss L-Gantry: mass={lg_mass_g:.1f} g, tris={len(m_lg.faces)}, WT={m_lg.is_watertight}", flush=True)
     r_lg = run_calculix_fea(
         m_lg, FEA_OUT / "03_warren_lgantry_pahtcf",
-        name="Rev 7.0 23 mm Warren-Truss PAHT-CF L-Gantry (80 N Belt + Accel @ M4 Pads)",
-        material=MAT_PAHT_CF,
+        name="Rev 7.0 23 mm Warren-Truss PAHT-CF L-Gantry (80 N Belt Pull on Both Motor Decks)",
+        material=_as_printed(MAT_PAHT_CF, "01_lgantry_box_q1.sc", lg_mass_g),
         fixed_regions=[
             {"kind": "box", "min_mm": [0.0, 224.0, 100.0], "max_mm": [32.0, 234.0, 138.0]},
             {"kind": "box", "min_mm": [224.0, 0.0, 100.0], "max_mm": [234.0, 32.0, 138.0]},
             {"kind": "box", "min_mm": [216.0, 216.0, 92.0], "max_mm": [244.0, 244.0, 146.0]},
         ],
-        load_regions=[{"kind": "box", "min_mm": [160.0, 190.0, 70.5], "max_mm": [232.0, 232.5, 79.5], "force_N": [-60.0, -25.0, -15.0]}],
+        # 80 N of belt pull on both motor decks at once, at the height of each belt
+        load_regions=_motor_seats(194.0, 207.5, 55.0, 62.0, (-80.0, 0.0), 65.5 - 58.5) + _motor_seats(207.5, 194.0, 176.0, 183.5, (0.0, -80.0), 172.5 - 179.7),
         mesh_size_mm=9.5, element_order=2, n_modes=6, timeout=360,
         min_safety_factor=2.0, max_deflection_mm=0.05, min_first_mode_hz=100.0,
     )
     summary["warren_lgantry_pahtcf"] = _pack(r_lg)
-    summary["warren_lgantry_pahtcf"]["mass_g"] = round(lg_mass_g, 1)
+    summary["warren_lgantry_pahtcf"]["mass_g"] = _print_g("01_lgantry_box_q1.sc")
+    for q in summary.values():
+        if "u_max_mm" in q:
+            q["within_0.05_mm"] = q["u_max_mm"] <= 0.05  # each case has its own load, so read this next to it
 
     (FEA_OUT / "fea_v51_summary.json").write_text(json.dumps(summary, indent=2), encoding="utf-8")
     print("\n=== REV 5.1 CALCULIX C3D10 FEA SUMMARY ===", flush=True)

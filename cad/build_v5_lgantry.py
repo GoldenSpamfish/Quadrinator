@@ -289,8 +289,9 @@ def build_lgantry_box_v5() -> Path:
             [(13.0, c.MX_Y - 5.1), (22.5, c.MX_Y - 5.1), (22.5, c.MX_Y + 5.1), (13.0, c.MX_Y + 5.1)],
             51.0, 55.0, radii=4.5, op="cut", target="Q1_LGantry_Box",
         ),
-        *th.cyl_x_cmds("Q1_LG_TensScrN", 2.0, 5.0, c.MX_Y + 12.0, c.Z_BELT_N_CTR, 3.25, op="cut", target="Q1_LGantry_Box"),
-        *th.cyl_x_cmds("Q1_LG_TensScrCBN", -0.5, 2.4, c.MX_Y + 12.0, c.Z_BELT_N_CTR, 5.8, op="cut", target="Q1_LGantry_Box"),
+        # The button head sits only as deep as it needs, flush with the wall's end. That leaves 2.8 mm of plastic behind it, not 2.1.
+        *th.cyl_x_cmds("Q1_LG_TensScrN", 1.0, 5.0, c.MX_Y + 12.0, c.Z_BELT_N_CTR, 3.25, op="cut", target="Q1_LGantry_Box"),
+        *th.cyl_x_cmds("Q1_LG_TensScrCBN", -0.5, 1.7, c.MX_Y + 12.0, c.Z_BELT_N_CTR, 5.8, op="cut", target="Q1_LGantry_Box"),
         # Symmetric East closed-top captive C-channel (2.5 mm solid top retaining cap Z=183.7..186.2 + elongated M5 slide slot!)
         *th.box_cmds("Q1_LG_TensCutE", c.MY_X - 8.4, c.MY_X + 16.3, 4.5, 26.5, 161.2, 183.7, op="cut", target="Q1_LGantry_Box"),
         *th.poly_z_cmds(
@@ -298,8 +299,8 @@ def build_lgantry_box_v5() -> Path:
             [(c.MY_X - 5.1, 13.0), (c.MY_X + 5.1, 13.0), (c.MY_X + 5.1, 22.5), (c.MY_X - 5.1, 22.5)],
             183.0, 187.0, radii=4.5, op="cut", target="Q1_LGantry_Box",
         ),
-        *th.cyl_y_cmds("Q1_LG_TensScrE", c.MY_X + 12.0, c.Z_BELT_E_CTR, 2.0, 5.0, 3.25, op="cut", target="Q1_LGantry_Box"),
-        *th.cyl_y_cmds("Q1_LG_TensScrCBE", c.MY_X + 12.0, c.Z_BELT_E_CTR, -0.5, 2.4, 5.8, op="cut", target="Q1_LGantry_Box"),
+        *th.cyl_y_cmds("Q1_LG_TensScrE", c.MY_X + 12.0, c.Z_BELT_E_CTR, 1.0, 5.0, 3.25, op="cut", target="Q1_LGantry_Box"),
+        *th.cyl_y_cmds("Q1_LG_TensScrCBE", c.MY_X + 12.0, c.Z_BELT_E_CTR, -0.5, 1.7, 5.8, op="cut", target="Q1_LGantry_Box"),
 
         # --- 4. FILLETED OMRON D2F-L BOSSES + POSITIVE MGN9H HARD-STOP BUMPERS (`CRIT-02`!) ---
         *th.poly_z_cmds("Q1_LG_OmronBossN", [(187.0, 202.2), (196.0, 202.2), (196.0, c.WALL_IN + 1.0), (187.0, c.WALL_IN + 1.0)], 101.0, 114.0, radii=[1.5, 1.5, 0.0, 0.0], op="join", target="Q1_LGantry_Box"),
@@ -316,7 +317,7 @@ def build_lgantry_box_v5() -> Path:
         *th.poly_y_cmds(
             "Q1_LG_MotToolWinX",
             [(175.0, 61.5), (c.MX_X + 20.5, 61.5), (c.MX_X + 20.5, 102.0), (177.2, 102.0), (177.2, 76.0), (175.0, 74.0)],
-            219.5, c.WALL_OUT + 1.5, radii=[0.0, 0.0, 4.5, 4.5, 1.5, 1.5], op="cut", target="Q1_LGantry_Box",
+            219.5, c.WALL_OUT + 14.0, radii=[0.0, 0.0, 4.5, 4.5, 1.5, 1.5], op="cut", target="Q1_LGantry_Box",
         ),
         # Roots of the two columns that carry the deck. These come after the window: made before it, the cut left them as thin fins.
         sc.fillet_edges([[169.0, 219.5, 61.5], [214.5, 204.0, 61.5], [169.0, 219.5, z_bot], [214.5, 200.0, z_bot]], 1.5, body="Q1_LGantry_Box", tangent_chain=True, corner="rolling", name="LG_DeckRootFilN"),
@@ -337,7 +338,7 @@ def build_lgantry_box_v5() -> Path:
         *th.poly_x_cmds(
             "Q1_LG_MotToolWinY",
             [(177.2, 136.0), (c.MY_Y + 20.5, 136.0), (c.MY_Y + 20.5, 176.5), (175.0, 176.5), (175.0, 164.0), (177.2, 162.0)],
-            219.5, c.WALL_OUT + 1.5, radii=[4.5, 4.5, 0.0, 0.0, 1.5, 1.5], op="cut", target="Q1_LGantry_Box",
+            219.5, c.WALL_OUT + 14.0, radii=[4.5, 4.5, 0.0, 0.0, 1.5, 1.5], op="cut", target="Q1_LGantry_Box",
         ),
         sc.fillet_edges([[219.5, 169.0, 176.5], [204.0, 214.5, 176.5], [219.5, 169.0, z_top], [200.0, 214.5, z_top]], 1.5, body="Q1_LGantry_Box", tangent_chain=True, corner="rolling", name="LG_DeckRootFilE"),
         sc.fillet_edges([[219.5, 195.0, 136.0]], 1.5, body="Q1_LGantry_Box", tangent_chain=True, corner="rolling", name="LG_ToolWinY_FlFil"),
@@ -350,17 +351,18 @@ def build_lgantry_box_v5() -> Path:
         ),
 
         # --- 6. TRUE FULL-EDGE BALANCED ONSHAPE-`LIGHTEN` WARREN TRUSS ON NORTH & EAST 23 mm WALLS (Rev 7.5 direct-tap depth = 9.8 mm!) ---
+        # Three near-equal triangles. Two bays gave five thin ones with 15 mm-wide slivers at the ends, for the same weight and stiffness.
         # Symmetrical borders: +8.6 mm from POM-nut boss (X=64.0), +9.5 mm solid pier before motor window (X=164.0),
         # 8.0 mm uniform top/bottom chords (Z=79.0..159.0), 9.8 mm depth -> 13.2 mm solid wall behind direct-tapped MGN9H (+1.80 mm wall past 11.4 mm bore)!
         *lighten_warren_bay_cmds(
             "LG_LightenN", "XZ", c.WALL_OUT, 64.0, 164.0, 79.0, 159.0, 9.8,
-            target_body="Q1_LGantry_Box", n_bays=2, strut_w=8.0, corner_r=3.5,
-            floor_r=1.6, rim_chamfer=0.60, direction="negative", flip_v=True,
+            target_body="Q1_LGantry_Box", n_bays=1, strut_w=9.0, corner_r=6.0,
+            floor_r=2.0, rim_chamfer=0.60, direction="negative", flip_v=True,
         ),
         *lighten_warren_bay_cmds(
             "LG_LightenE", "YZ", c.WALL_OUT, 64.0, 164.0, 79.0, 159.0, 9.8,
-            target_body="Q1_LGantry_Box", n_bays=2, strut_w=8.0, corner_r=3.5,
-            floor_r=1.6, rim_chamfer=0.60, direction="negative", flip_v=False,
+            target_body="Q1_LGantry_Box", n_bays=1, strut_w=9.0, corner_r=6.0,
+            floor_r=2.0, rim_chamfer=0.60, direction="negative", flip_v=False,
         ),
 
         # --- 6B. REV 7.5 INTEGRAL ZIP-TIE ANCHOR SLOTS FOR MOVING XY MOTORS & OMRON ENDSTOPS (4x ZERO-SUPPORT SADDLES!) ---
@@ -386,12 +388,20 @@ def build_lgantry_box_v5() -> Path:
         *th.multi_hole_y_cmds("Q1_LG_MGN9N_TapThru",  c.WALL_IN - 0.5, 220.2, mgn9_n_thru_xz, c.M3_TAP_PLASTIC, target="Q1_LGantry_Box"),
         *th.multi_hole_x_cmds("Q1_LG_MGN9E_TapBlind", c.WALL_IN - 0.5, c.WALL_IN + 10.6, mgn9_e_blind_yz, c.M3_TAP_PLASTIC, target="Q1_LGantry_Box"),
         *th.multi_hole_x_cmds("Q1_LG_MGN9E_TapThru",  c.WALL_IN - 0.5, 220.2, mgn9_e_thru_yz, c.M3_TAP_PLASTIC, target="Q1_LGantry_Box"),
-        *th.multi_hole_y_cmds("Q1_LG_MGN12N_Clear", c.WALL_IN - 0.5, c.WALL_OUT + 1.0, mgn12_n_xz, c.M3_CLEAR, target="Q1_LGantry_Box"),
-        *th.multi_hole_y_cmds("Q1_LG_MGN12N_CB", c.WALL_IN - 0.5, c.WALL_OUT - 7.0, mgn12_n_xz, 5.8, target="Q1_LGantry_Box"),
+        # Slots, 1 mm longer than wide. The two rails are 308 mm apart and the prints can shrink differently by 0.4 mm
+        *[q for i, (u, w) in enumerate(mgn12_n_xz) for q in th.box_cmds(f"Q1_LG_MGN12N_Slot{i}", u - 0.5, u + 0.5, c.WALL_IN - 0.5, c.WALL_OUT + 1.0, w - 1.7, w + 1.7, op="cut", target="Q1_LGantry_Box")],
+        *th.multi_hole_y_cmds("Q1_LG_MGN12N_ClearA", c.WALL_IN - 0.5, c.WALL_OUT + 1.0, [(u - 0.5, w) for u, w in mgn12_n_xz], c.M3_CLEAR, target="Q1_LGantry_Box"),
+        *th.multi_hole_y_cmds("Q1_LG_MGN12N_ClearB", c.WALL_IN - 0.5, c.WALL_OUT + 1.0, [(u + 0.5, w) for u, w in mgn12_n_xz], c.M3_CLEAR, target="Q1_LGantry_Box"),
+        # The head recess is a slot too, or the head would stop the screw from moving
+        *[q for i, (u, w) in enumerate(mgn12_n_xz) for q in th.box_cmds(f"Q1_LG_MGN12N_HeadSlot{i}", u - 0.5, u + 0.5, c.WALL_IN - 0.5, c.WALL_OUT - 7.0, w - 2.9, w + 2.9, op="cut", target="Q1_LGantry_Box")],
+        *[q for k, d in enumerate((-0.5, 0.5)) for q in th.multi_hole_y_cmds(f"Q1_LG_MGN12N_CB{k}", c.WALL_IN - 0.5, c.WALL_OUT - 7.0, [(u + d, w) for u, w in mgn12_n_xz], 5.8, target="Q1_LGantry_Box")],
         *th.box_cmds("Q1_LG_MGN12N_CBSlot0", 0.0, 4.0, c.WALL_IN - 0.5, c.WALL_OUT - 7.0, z_mid - 12.9, z_mid - 7.1, op="cut", target="Q1_LGantry_Box"),
         *th.box_cmds("Q1_LG_MGN12N_CBSlot1", 0.0, 4.0, c.WALL_IN - 0.5, c.WALL_OUT - 7.0, z_mid + 7.1, z_mid + 12.9, op="cut", target="Q1_LGantry_Box"),
-        *th.multi_hole_x_cmds("Q1_LG_MGN12E_Clear", c.WALL_IN - 0.5, c.WALL_OUT + 1.0, mgn12_e_yz, c.M3_CLEAR, target="Q1_LGantry_Box"),
-        *th.multi_hole_x_cmds("Q1_LG_MGN12E_CB", c.WALL_IN - 0.5, c.WALL_OUT - 7.0, mgn12_e_yz, 5.8, target="Q1_LGantry_Box"),
+        *[q for i, (u, w) in enumerate(mgn12_e_yz) for q in th.box_cmds(f"Q1_LG_MGN12E_Slot{i}", c.WALL_IN - 0.5, c.WALL_OUT + 1.0, u - 0.5, u + 0.5, w - 1.7, w + 1.7, op="cut", target="Q1_LGantry_Box")],
+        *th.multi_hole_x_cmds("Q1_LG_MGN12E_ClearA", c.WALL_IN - 0.5, c.WALL_OUT + 1.0, [(u - 0.5, w) for u, w in mgn12_e_yz], c.M3_CLEAR, target="Q1_LGantry_Box"),
+        *th.multi_hole_x_cmds("Q1_LG_MGN12E_ClearB", c.WALL_IN - 0.5, c.WALL_OUT + 1.0, [(u + 0.5, w) for u, w in mgn12_e_yz], c.M3_CLEAR, target="Q1_LGantry_Box"),
+        *[q for i, (u, w) in enumerate(mgn12_e_yz) for q in th.box_cmds(f"Q1_LG_MGN12E_HeadSlot{i}", c.WALL_IN - 0.5, c.WALL_OUT - 7.0, u - 0.5, u + 0.5, w - 2.9, w + 2.9, op="cut", target="Q1_LGantry_Box")],
+        *[q for k, d in enumerate((-0.5, 0.5)) for q in th.multi_hole_x_cmds(f"Q1_LG_MGN12E_CB{k}", c.WALL_IN - 0.5, c.WALL_OUT - 7.0, [(u + d, w) for u, w in mgn12_e_yz], 5.8, target="Q1_LGantry_Box")],
         *th.box_cmds("Q1_LG_MGN12E_CBSlot0", c.WALL_IN - 0.5, c.WALL_OUT - 7.0, 0.0, 4.0, z_mid - 12.9, z_mid - 7.1, op="cut", target="Q1_LGantry_Box"),
         *th.box_cmds("Q1_LG_MGN12E_CBSlot1", c.WALL_IN - 0.5, c.WALL_OUT - 7.0, 0.0, 4.0, z_mid + 7.1, z_mid + 12.9, op="cut", target="Q1_LGantry_Box"),
         sc.cmd("sketch.create", plane="LG_FlexNE_Pl", name="LG_FlexNE_Sk"),

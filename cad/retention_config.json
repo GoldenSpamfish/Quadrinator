@@ -58,7 +58,9 @@
     "THPCB_HX3001",
     "THPCB_JST",
     "BMG_GearCap",
-    "BMG_TensionKnob"
+    "BMG_TensionKnob",
+    "Nut_Fan4010",
+    "Washer_"
   ],
   "declared_joints": [
     {
@@ -264,6 +266,34 @@
       "b": "Q1_POMNut_E",
       "mechanism": "factory_thread",
       "detail": "T8x8 trapezoidal 4-start leadscrew thread engagement inside flanged POM anti-backlash nut."
+    },
+    {
+      "a": "Crown_Arch_Arm",
+      "b": "Mag_CrownCorner_Arch",
+      "mechanism": "factory_seal",
+      "detail": "10x3 mm N52 magnet pressed and glued into its pocket in the arch foot."
+    },
+    {
+      "a": "Q1_Corner_Tower",
+      "b": "Mag_CrownCorner_Tower",
+      "mechanism": "factory_seal",
+      "detail": "10x3 mm N52 magnet pressed and glued into its pocket in the tower top."
+    },
+    {
+      "a": "Crown_Arch_Arm",
+      "b": "Dowel_CrownCorner",
+      "mechanism": "factory_seal",
+      "detail": "6x14 mm steel pin pressed 7 mm into the arch (6.06 mm bore). It slips into the tower."
+    },
+    {
+      "a": "Q1_Corner_Tower",
+      "b": "Crown_Arch_Arm",
+      "mechanism": "magnet_lift_off",
+      "detail": "Lift-off roof. It rests on the tower, a steel pin locates it with 0.12 mm of play, and the magnet pair and its weight hold it down. It comes off by hand.",
+      "magnets": [
+        "Mag_CrownCorner_Tower",
+        "Mag_CrownCorner_Arch"
+      ]
     }
   ]
 }

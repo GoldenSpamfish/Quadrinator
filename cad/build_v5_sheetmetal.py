@@ -271,14 +271,14 @@ def build_scs_root_bracket_v5() -> Tuple[Path, Path]:
 
     # Holes on Flange A (perpendicular to Y):
     # 4x HIWIN MGN9H M3 clearance holes (16x15 mm centered on u=-9.0, w=88.25 -> d_flat_edge = 9.47 mm!)
-    # + 2x M3 GT2 belt-clamp clearance holes STRADDLING the 6 mm belt at w = Z_BELT_N_CTR +- 5.2 (60.3 & 70.7 mm, u=-10.0 -> ZERO cord piercing!)
+    # + 2x M3 GT2 belt-clamp clearance holes STRADDLING the 6 mm belt at w = Z_BELT_N_CTR +- 5.2 (60.3 & 70.7 mm, u=-9.2 -> ZERO cord piercing!)
     flange_a_m3 = [
         (RB_MGN9H_U_CTR - 8.0, RB_MGN9H_W_CTR - 7.5),
         (RB_MGN9H_U_CTR + 8.0, RB_MGN9H_W_CTR - 7.5),
         (RB_MGN9H_U_CTR + 8.0, RB_MGN9H_W_CTR + 7.5),
         (RB_MGN9H_U_CTR - 8.0, RB_MGN9H_W_CTR + 7.5),
-        (-10.0, Z_BELT_N_CTR - 5.2),
-        (-10.0, Z_BELT_N_CTR + 5.2),
+        (-9.2, Z_BELT_N_CTR - 5.2),
+        (-9.2, Z_BELT_N_CTR + 5.2),
     ]
     flange_b_m4 = [(RB_M4_Y, RB_M4_WS[0]), (RB_M4_Y, RB_M4_WS[1])]
 

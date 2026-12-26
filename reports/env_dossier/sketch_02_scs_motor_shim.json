@@ -1,7 +1,7 @@
 {
-  "sc_path": "C:\\Engineering\\Quadrinator\\cad\\parts\\02_scs_motor_shim.sc",
+  "sc_path": "cad/parts/02_scs_motor_shim.sc",
   "pass": true,
-  "elapsed_s": 0.12,
+  "elapsed_s": 0.07,
   "summary": {
     "components_audited": 1,
     "sketches_audited": 3,
