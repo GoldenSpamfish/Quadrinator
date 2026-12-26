@@ -590,6 +590,9 @@ def build_fan_shroud_2510_v6() -> Path:
         *th.poly_x_cmds("Shroud_FrontExh", [(-12.6, z_bot - 0.5), (5.5, z_bot - 0.5), (5.5, z_top + 0.6), (-12.6, z_top + 0.6)], -15.5, -2.5, radii=0.0, op="cut", target="TH_FanShroud"),
         sc.chamfer_edges([[xf, 0.0, zf + 7.3]], 0.50, body="TH_FanShroud", tangent_chain=True, name="FanShroud_InletBedCh"),
 
+        # Relief between the top screws. The full edge hit the root saddle 0.3 mm before the end of travel
+        *th.poly_x_cmds("Shroud_SaddleRelief", [(-7.9, z_top), (7.9, z_top), (9.9, zf + 14.5), (-9.9, zf + 14.5)], xf - 6.0, xf + 1.0, radii=0.0, op="cut", target="TH_FanShroud"),
+
         # 7. 4x M2.5 Direct-Tap Bores (`Ø2.30`, `3.0 mm` deep -> exact match to Sunon/GDSTIME 2510 Ø2.8 mm holes!) + Twin Ear M3 Clearances!
         *th.multi_hole_x_cmds("Shroud_FanM25", xf - 3.0, xf + 0.8, fan_yz, 2.30, target="TH_FanShroud"),
         *th.multi_hole_z_cmds("Shroud_EarM3", [(0.0, -15.5), (0.0, +15.5)], c.M3_CLEAR, 71.0, z_top + 0.8, target="TH_FanShroud"),
@@ -829,6 +832,8 @@ def build_crossing_and_umbilicals_v5(
         sc.fillet_edges([p_noz_out_r, p_noz_out_l], 0.55, body="Crossing_Lower_Deck", tangent_chain=True, name="Mono_NozOutRimFil"),
         sc.fillet_edges([p_noz_in_r, p_noz_in_l], 0.35, body="Crossing_Lower_Deck", tangent_chain=True, name="Mono_NozInRimFil"),
 
+        # Room for the end seal of the lower carriage, which sits against the crown
+        *th.box_cmds("Mono_SealRelief", cx_w - 10.4, cx_w + 14.0, cy_w - 15.0, cy_w + 14.0, c.CZ_LOW_BOT - 8.8, c.CZ_LOW_BOT, op="cut", target="Crossing_Lower_Deck"),
         # J. Precision McMaster 98381A261 DIN 6325 Shear-Dowel Sockets (`Ø5.05 x 3.25 mm` -> +0.5 mm bottoming clearance for real off-the-shelf Ø5.0x6.0 mm pins!)
         *th.multi_hole_z_cmds("Lower_ShearDowelSkt", shear_dowels, 5.05, c.CZ_SPLIT - 3.25, c.CZ_SPLIT + 0.5, target="Crossing_Lower_Deck"),
         *th.multi_hole_z_cmds("Lower_MGN9C_M3", low_mgn9c_holes, c.M3_CLEAR, c.CZ_LOW_BOT - 1.0, c.CZ_SPLIT + 0.5, target="Crossing_Lower_Deck"),

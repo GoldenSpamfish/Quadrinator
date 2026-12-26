@@ -44,14 +44,14 @@
 | **Gantry & Motion** | **4** | `01_lgantry_box_q1.stl` | **PAHT-CF** | Upright (`+Z` up, H2D supp.) | **YES** | `2,725 g` | Monolithic L-gantry w/ Warren trusses, direct-tap MGN9H + POM bores, 4× zip slots (`0` thin walls!) |
 | | **8** | `01_belt_tensioner_q1.stl` | **PAHT-CF** | Flat on `+Y` chamfer (`-Y` up) | Rec. | `37 g` | Sliding open-trough GT2 belt tensioner cartridge (`4.0 mm` take-up stroke) |
 | | **8** | `01_belt_clamp_gt2.stl` | **ASA (Org)** | Flat bottom down (`+Z` up, `0%` ov) | No | `1.3 g` | Standalone `8 × 18.4 × 4.2 mm` straddling GT2 belt clamps (`2× M3×5×4` inserts each) |
-| **Toolhead & CPAP** | **4** | `01_crossing_lower_pacf.stl` | **PPA-CF** | **INVERTED** (`Z=119` on bed!) | **YES** | `194 g` | Unified tapered monoblock w/ integrated aero-wings (`5.64 CFM`, `42.8 m/s` bead) |
+| **Toolhead & CPAP** | **4** | `01_crossing_lower_pacf.stl` | **PPA-CF** | **INVERTED** (`Z=119` on bed!) | **YES** | `194 g` | Unified tapered monoblock w/ integrated aero-wings (`5.75 CFM`, `43.8 m/s` bead) |
 | | **4** | `01_crossing_upper_pacf.stl` | **PPA-CF** | Flat split face down (`+Z` up) | **YES** | `78 g` | Upper crossing deck w/ `M6×1.0` PC4-M6 boss, cable arch & Breakout PCB bosses |
 | | **4** | `01_fan_shroud_2510.stl` | **PPA-CF** | Flat fan face down (`-X` up) | **YES** | `21 g` | `2510` cold-end shroud (`5.23 mm` clear of CHC XL hotzone!) |
 | | **2** | `01_cpap_top_manifold.stl` | **ASA (Org)** | Flat bottom down (`+Z` up) | No | `197 g` | North & South 18°-angled Y-manifold + WS7040 blower & driver deck |
 | | **2+2** | `01_cpap_blower_strap.stl` & `01_cpap_driver_strap.stl` | **PAHT-CF** | Flat side down (`+Z` up, `0%` ov) | No | `13.9 g` | Standalone over-housing clamping bridges for WS7040 blower & BLDC driver PCB |
 | | **4** | `01_cpap_umbilical_clip.stl` | **ASA (Org)** | Flat (`+Z` up, `0%` ov) | No | `5 g` | Tri-channel open-C clip (`Ø20.3` hose snap + `Ø5.8` PTFE + `Ø6.2` snug `H-Q-UMB` cradle) |
 | **Spools** | **4** | `01_spool_dock_rail.stl` | **ASA** | Flat back down (`+X` up) | No | `70 g` | Low-CG Quick-Detach dovetail wall socket (2× East + 2× West) |
-| | **4** | `01_spool_arm_qd.stl` | **PAHT-CF** | Upright (`+Z` up) | Rec. | `181 g` | Tool-free QD spool arm w/ twin `608-2Z` bearings & cleared `PC4-M6` Bowden lug |
+| | **4** | `01_spool_arm_qd.stl` | **PAHT-CF** | Upright (`+Z` up, H2D supp.) | Rec. | `181 g` | Tool-free QD spool arm w/ twin `608-2Z` bearings & cleared `PC4-M6` Bowden lug |
 | | **1** | `01_spool_bench_stand.stl` | **ASA** | Upright (`+Z` up) | No | `1,098 g` | Optional standalone 4-spool tabletop rack for Speed-Benchy Race Mode (`-4.8 kg` off frame!) |
 
 ### 1B. Custom CNC & SendCutSend Sheet-Metal / Polycarbonate Parts

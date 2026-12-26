@@ -271,13 +271,13 @@
       "a": "Crown_Arch_Arm",
       "b": "Mag_CrownCorner_Arch",
       "mechanism": "factory_seal",
-      "detail": "10x3 mm N52 magnet pressed into its pocket in the arch foot."
+      "detail": "10x3 mm N52 magnet pressed and glued into its pocket in the arch foot."
     },
     {
       "a": "Q1_Corner_Tower",
       "b": "Mag_CrownCorner_Tower",
       "mechanism": "factory_seal",
-      "detail": "10x3 mm N52 magnet pressed into its pocket in the tower top."
+      "detail": "10x3 mm N52 magnet pressed and glued into its pocket in the tower top."
     },
     {
       "a": "Crown_Arch_Arm",
@@ -288,8 +288,12 @@
     {
       "a": "Q1_Corner_Tower",
       "b": "Crown_Arch_Arm",
-      "mechanism": "factory_seal",
-      "detail": "Lift-off roof: rests on the tower, located by the steel pin and held down only by the magnet pair. It is meant to come off by hand."
+      "mechanism": "magnet_lift_off",
+      "detail": "Lift-off roof. It rests on the tower, a steel pin locates it with 0.12 mm of play, and the magnet pair and its weight hold it down. It comes off by hand.",
+      "magnets": [
+        "Mag_CrownCorner_Tower",
+        "Mag_CrownCorner_Arch"
+      ]
     }
   ]
 }

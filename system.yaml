@@ -256,7 +256,7 @@ mechanical:
     01_skirt_plate_blank.sc: {up: [1, 0, 0]}
     01_cpap_umbilical_clip.sc: {up: [0, 0, 1]}
     01_spool_dock_rail.sc: {up: [1, 0, 0]}
-    01_spool_arm_qd.sc: {up: [0, 0, 1]}
+    01_spool_arm_qd.sc: {up: [0, 0, 1], supports: true}
     01_spool_bench_stand.sc: {up: [0, 0, 1]}
   calculix:
     min_safety_factor: 2.0
@@ -274,6 +274,8 @@ tolerance:
   interfaces:
     # Hole centres are measured from the middle of each pattern. Spread comes from VeriMent's process cards.
     - {id: root_bracket, title: "Root bracket on MGN9H", kind: bolt_pattern, part_a: MGN9H carriage, part_b: root bracket, process_a: cnc_iso2768m, process_b: sendcutsend_laser_bend, bolt_xy_mm: [[-8, -7.5], [8, -7.5], [8, 7.5], [-8, 7.5]], fastener_dia_mm: 3.0, clearance_hole_dia_mm: 3.4}
+    # The gantry's holes are slots, 4.4 mm along the direction that shrinks. Seen from above, each rail is one end of the pattern.
+    - {id: gantry_rails, title: "Gantry across both Z rails", kind: bolt_pattern, part_a: tower rails, part_b: gantry, process_a: bambu_asa, process_b: bambu_pla_cf, bolt_xy_mm: [[-119, 109], [-99, 109], [109, -119], [109, -99]], fastener_dia_mm: 3.0, clearance_hole_dia_mm: 4.4}
     - {id: gantry_z, title: "Gantry on MGN12H", kind: bolt_pattern, part_a: MGN12H carriage, part_b: gantry, process_a: cnc_iso2768m, process_b: bambu_pla_cf, bolt_xy_mm: [[-10, -10], [10, -10], [10, 10], [-10, 10]], fastener_dia_mm: 3.0, clearance_hole_dia_mm: 3.4}
     - {id: toolhead_pins, title: "Toolhead steel pins", kind: bolt_pattern, part_a: lower deck, part_b: upper deck, process_a: bambu_pla_cf, process_b: bambu_pla_cf, bolt_xy_mm: [[-26.75, 0.25], [26.75, -0.25]], fastener_dia_mm: 4.995, clearance_hole_dia_mm: 5.2}
     - {id: base_tower, title: "Base to tower M5", kind: bolt_pattern, part_a: tower, part_b: base, process_a: bambu_asa, process_b: bambu_asa, bolt_xy_mm: [[-149.8, 75.7], [81.7, -155.8], [68.2, 80.2]], fastener_dia_mm: 5.0, clearance_hole_dia_mm: 6.2}

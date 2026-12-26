@@ -34,7 +34,7 @@
       "01_lgantry_box_q1.sc": {
         "qty": 4,
         "fits_bed": true,
-        "overhang_gt48_pct": 10.49
+        "overhang_gt48_pct": 10.53
       },
       "01_belt_tensioner_q1.sc": {
         "qty": 8,
@@ -64,12 +64,12 @@
       "01_fan_shroud_2510.sc": {
         "qty": 4,
         "fits_bed": true,
-        "overhang_gt48_pct": 2.99
+        "overhang_gt48_pct": 2.94
       },
       "01_crossing_lower_pacf.sc": {
         "qty": 4,
         "fits_bed": true,
-        "overhang_gt48_pct": 4.1
+        "overhang_gt48_pct": 4.11
       },
       "01_crossing_upper_pacf.sc": {
         "qty": 4,
@@ -260,10 +260,10 @@
       ],
       "h2d_fit": true,
       "watertight": true,
-      "overhang_gt45_pct": 10.49,
-      "vol_cm3": 867.9,
-      "mass_each_g": 677.0,
-      "mass_total_g": 2707.9
+      "overhang_gt45_pct": 10.53,
+      "vol_cm3": 867.7,
+      "mass_each_g": 676.8,
+      "mass_total_g": 2707.3
     },
     {
       "part": "01_belt_tensioner_q1.sc",
@@ -372,10 +372,10 @@
       ],
       "h2d_fit": true,
       "watertight": true,
-      "overhang_gt45_pct": 2.99,
-      "vol_cm3": 6.4,
-      "mass_each_g": 5.9,
-      "mass_total_g": 23.5
+      "overhang_gt45_pct": 2.94,
+      "vol_cm3": 6.2,
+      "mass_each_g": 5.7,
+      "mass_total_g": 22.9
     },
     {
       "part": "01_crossing_lower_pacf.sc",
@@ -388,7 +388,7 @@
       ],
       "h2d_fit": true,
       "watertight": true,
-      "overhang_gt45_pct": 4.1,
+      "overhang_gt45_pct": 4.11,
       "vol_cm3": 53.4,
       "mass_each_g": 49.1,
       "mass_total_g": 196.4
@@ -684,8 +684,8 @@
     "scs_sheetmetal_total_kg": 1.36,
     "cots_total_kg": 16.57,
     "full_machine_total_kg": 31.28,
-    "moving_toolhead_plus_crossing_g": 182.5,
+    "moving_toolhead_plus_crossing_g": 182.3,
     "moving_arm_per_axis_g": 193.3,
-    "effective_single_axis_moving_mass_g": 375.8
+    "effective_single_axis_moving_mass_g": 375.6
   }
 }

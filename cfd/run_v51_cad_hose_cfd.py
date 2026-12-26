@@ -1,4 +1,4 @@
-"""Quadrinator Rev 5.1 — TRUE CAD-Extracted OpenFOAM v2606 RANS CFD Including Curved Upstream CPAP Hose.
+"""Quadrinator Rev 5.1 — TRUE CAD-Extracted OpenFOAM RANS CFD Including Curved Upstream CPAP Hose.
 
 Directly fixes the Rev 5.0 CFD blindspot called out during live CAD inspection:
   - NO synthetic hand-typed duct stub starting at Z_local=54 mm!
@@ -175,10 +175,10 @@ def build_real_cad_hose_cfd_stl(case_tag: str = "v51_real_cad_hose") -> Tuple[Pa
     s2 = math.sqrt(2.0)
     p_cheek_l = (c.TIP_NOMINAL[0] + (19.2 + 10.6) / s2, c.TIP_NOMINAL[1] + (19.2 - 10.6) / s2, c.TIP_NOMINAL[2] + 6.0)
     p_cheek_r = (c.TIP_NOMINAL[0] + (19.2 - 10.6) / s2, c.TIP_NOMINAL[1] + (19.2 + 10.6) / s2, c.TIP_NOMINAL[2] + 6.0)
-    p_cheek_l_mid = th.apply_mat(m_sad, (17.6, -14.4, 27.2))
-    p_cheek_r_mid = th.apply_mat(m_sad, (17.6, +14.4, 27.2))
-    p_arm_l_mid = th.apply_mat(m_sad, (18.2, -21.8, 51.0))
-    p_arm_r_mid = th.apply_mat(m_sad, (18.2, +21.8, 51.0))
+    p_cheek_l_mid = th.apply_mat(m_sad, (16.74, -13.34, 19.40))
+    p_cheek_r_mid = th.apply_mat(m_sad, (16.74, +13.34, 19.40))
+    p_arm_l_mid = th.apply_mat(m_sad, (20.68, -21.57, 46.15))
+    p_arm_r_mid = th.apply_mat(m_sad, (20.68, +21.57, 46.15))
     p_bead = (c.TIP_NOMINAL[0], c.TIP_NOMINAL[1], 19.2)   # 1.05 mm directly under nozzle tip, 1.2 mm above bed!
     p_tip_edge = (c.TIP_NOMINAL[0] + 1.5, c.TIP_NOMINAL[1] + 1.5, 20.0)
 
@@ -220,7 +220,7 @@ def run_openfoam_cad_hose(
     q_in_ls: float = 2.50,
     n_iter: int = 380,
 ) -> Dict[str, Any]:
-    """Mesh and solve true CAD+hose fluid chain with OpenFOAM v2606 (`blockMesh` + `snappyHexMesh` + `simpleFoam`)."""
+    """Mesh and solve true CAD+hose fluid chain with OpenFOAM (`blockMesh` + `snappyHexMesh` + `simpleFoam`)."""
     if case_dir.exists():
         shutil.rmtree(case_dir)
     for sub in ("0", "constant/triSurface", "system"):
@@ -592,7 +592,7 @@ functions
         encoding="utf-8",
     )
 
-    # Run inside OpenFOAM v2606 Docker (`ag-env-tier2:latest`) with 6-core MPI acceleration!
+    # Run inside OpenFOAM Docker (`ag-env-tier2:latest`) with 6-core MPI acceleration!
     bash_cmd = (
         "set -e; "
         "blockMesh > log.blockMesh 2>&1; "
@@ -615,7 +615,7 @@ functions
         "fi; "
         "echo CFD_DONE"
     ).replace("NCORES", str(N_CORES))
-    print(f"  [OpenFOAM v2606] Running {N_CORES}-core MPI blockMesh + snappyHexMesh + simpleFoam ({n_iter} iters) in {case_dir.name}...", flush=True)
+    print(f"  [OpenFOAM] Running {N_CORES}-core MPI blockMesh + snappyHexMesh + simpleFoam ({n_iter} iters) in {case_dir.name}...", flush=True)
     res = run_in_docker(bash_cmd, case_dir, timeout=5400)
     if res.returncode != 0 or "CFD_DONE" not in res.stdout:
         tail = (case_dir / "log.simpleFoam").read_text(encoding="utf-8", errors="replace")[-1200:] if (case_dir / "log.simpleFoam").exists() else ""
@@ -846,7 +846,7 @@ def render_v51_cfd_plate(case_dir: Path, meta: Dict[str, Any], res: Dict[str, An
 
 
 def main() -> None:
-    print("=== Step 4: Quadrinator Rev 5.1 TRUE CAD+Hose OpenFOAM v2606 RANS CFD ===", flush=True)
+    print("=== Step 4: Quadrinator Rev 5.1 TRUE CAD+Hose OpenFOAM RANS CFD ===", flush=True)
     stl_p, meta = build_real_cad_hose_cfd_stl("v51_real_cad_hose")
     print(f"  [CAD Export] Hose len={meta['hose_length_mm']:.1f} mm | Patch tris={meta['patch_tris']}", flush=True)
     case_dir = CFD_DIR / "case_v51_cad_hose"
@@ -854,7 +854,8 @@ def main() -> None:
     out_png = render_v51_cfd_plate(case_dir, meta, res)
     OUT_DIR.mkdir(parents=True, exist_ok=True)
     summary_p = OUT_DIR / "cfd_v51_summary.json"
-    summary_p.write_text(json.dumps({"meta": meta, "results": res}, indent=2), encoding="utf-8")
+    # allow_nan=False: a probe outside the air reads infinity, and that must stop the run
+    summary_p.write_text(json.dumps({"meta": meta, "results": res}, indent=2, allow_nan=False), encoding="utf-8")
     print("\n=== REV 5.1 TRUE CAD+HOSE CFD RESULTS ===", flush=True)
     for k, v in res.items():
         if k != "probes_at_qsim":
