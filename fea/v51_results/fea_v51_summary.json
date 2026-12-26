@@ -47,42 +47,42 @@
   },
   "monolith_toolhead_pacf": {
     "element_type": "C3D10",
-    "n_elements": 61558,
-    "n_nodes": 116162,
-    "u_max_mm": 0.03898,
-    "vm_p99_MPa": 0.2882,
-    "vm_max_MPa": 1.5526,
-    "safety_factor_p99": 294.934,
-    "safety_factor_z_peel": 563.758,
-    "first_mode_hz": 376.798,
+    "n_elements": 60619,
+    "n_nodes": 114602,
+    "u_max_mm": 0.03337,
+    "vm_p99_MPa": 0.2703,
+    "vm_max_MPa": 3.6582,
+    "safety_factor_p99": 314.465,
+    "safety_factor_z_peel": 614.934,
+    "first_mode_hz": 397.946,
     "modes": [
       {
         "mode": 1,
-        "freq_hz": 376.798
+        "freq_hz": 397.946
       },
       {
         "mode": 2,
-        "freq_hz": 543.73
+        "freq_hz": 548.764
       },
       {
         "mode": 3,
-        "freq_hz": 591.786
+        "freq_hz": 592.986
       },
       {
         "mode": 4,
-        "freq_hz": 609.214
+        "freq_hz": 610.055
       },
       {
         "mode": 5,
-        "freq_hz": 1076.8
+        "freq_hz": 1105.527
       },
       {
         "mode": 6,
-        "freq_hz": 1611.067
+        "freq_hz": 1668.072
       }
     ],
     "plot_path": "fea/v51_results/02_monolith_toolhead_pacf/calculix_fea_modal.png",
-    "mass_g": 64.9
+    "mass_g": 65.4
   },
   "warren_lgantry_pahtcf": {
     "element_type": "C3D10",

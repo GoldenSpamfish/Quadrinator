@@ -240,7 +240,8 @@ def build_frame_base_v5() -> Path:
         *th.poly_y_cmds("Q1_TieWin_N", [(17.0, 2.0), (31.0, 2.0), (31.0, 56.0), (17.0, 56.0)], c.ZPOST_IN + 5.0, c.FRAME_OUT + 1.0, radii=2.5, op="cut", target="Q1_Frame_Base"),
         *th.poly_x_cmds("Q1_TieWin_E", [(17.0, 2.0), (31.0, 2.0), (31.0, 56.0), (17.0, 56.0)], c.ZPOST_IN + 5.0, c.FRAME_OUT + 1.0, radii=2.5, op="cut", target="Q1_Frame_Base"),
         *th.poly_y_cmds("Q1_TieWin_NE", [(235.0, 2.0), (249.0, 2.0), (249.0, 56.0), (235.0, 56.0)], c.ZPOST_IN + 9.0, c.FRAME_OUT + 1.0, radii=2.5, op="cut", target="Q1_Frame_Base"),
-        *th.multi_hole_z_cmds("Q1_BaseTower_M5", tower_tie_m5, c.M5_CLEAR, 55.0, z_top + 1.0, target="Q1_Frame_Base"),
+        # 6.2 mm holes under 10 mm washers. The screws are 230 mm apart and two ASA prints can shrink differently by 0.3 mm
+        *th.multi_hole_z_cmds("Q1_BaseTower_M5", tower_tie_m5, 6.2, 55.0, z_top + 1.0, target="Q1_Frame_Base"),
         *th.poly_y_cmds("Q1_BaseSeamN_Win", [(14.0, -78.0), (61.5, -78.0), (61.5, 38.0), (14.0, 38.0)], c.ZPOST_IN + 2.5, 260.4, radii=4.0, op="cut", target="Q1_Frame_Base"),
         *th.poly_x_cmds("Q1_BaseSeamE_Win", [(14.0, -78.0), (61.5, -78.0), (61.5, 38.0), (14.0, 38.0)], c.ZPOST_IN + 2.5, 260.4, radii=4.0, op="cut", target="Q1_Frame_Base"),
 

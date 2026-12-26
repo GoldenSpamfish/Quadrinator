@@ -1,77 +1,77 @@
 {
-  "n_nodes": 116162,
-  "n_elements": 61558,
+  "n_nodes": 114602,
+  "n_elements": 60619,
   "element_type": "C3D10",
   "mesh_size_mm": 4.5,
-  "volume_cm3": 53.16,
-  "mass_g": 64.85,
-  "n_fixed_nodes": 2155,
-  "n_loaded_nodes": 12094,
+  "volume_cm3": 53.582,
+  "mass_g": 65.37,
+  "n_fixed_nodes": 2211,
+  "n_loaded_nodes": 12046,
   "total_applied_force_N": [
     -7.0,
     -7.0,
     -3.5
   ],
-  "u_max_mm": 0.03898,
+  "u_max_mm": 0.03337,
   "u_max_xyz_mm": [
     25.67,
     4.31,
     23.74
   ],
   "u_max_vec_mm": [
-    -0.03663,
-    -0.00973,
-    0.00912
+    -0.03125,
+    -0.00861,
+    0.00792
   ],
-  "vm_max_MPa": 1.5526,
-  "vm_p99_MPa": 0.2882,
-  "z_peel_max_MPa": 0.6113,
-  "z_peel_p99_MPa": 0.0745,
+  "vm_max_MPa": 3.6582,
+  "vm_p99_MPa": 0.2703,
+  "z_peel_max_MPa": 0.8204,
+  "z_peel_p99_MPa": 0.0683,
   "hotspots": [
     {
-      "vm_MPa": 1.553,
-      "szz_MPa": 0.405,
+      "vm_MPa": 3.658,
+      "szz_MPa": 0.661,
+      "u_mm": 0.0,
+      "xyz_mm": [
+        40.55,
+        46.42,
+        113.6
+      ]
+    },
+    {
+      "vm_MPa": 1.164,
+      "szz_MPa": 0.305,
       "u_mm": 0.0002,
       "xyz_mm": [
-        40.42,
-        39.95,
-        113.89
+        40.07,
+        64.02,
+        113.82
       ]
     },
     {
-      "vm_MPa": 1.16,
-      "szz_MPa": 0.29,
-      "u_mm": 0.0002,
+      "vm_MPa": 0.57,
+      "szz_MPa": 0.161,
+      "u_mm": 0.0007,
       "xyz_mm": [
-        39.65,
-        60.61,
-        113.92
-      ]
-    },
-    {
-      "vm_MPa": 0.52,
-      "szz_MPa": 0.259,
-      "u_mm": 0.001,
-      "xyz_mm": [
-        43.49,
-        24.87,
-        113.68
-      ]
-    },
-    {
-      "vm_MPa": 0.282,
-      "szz_MPa": -0.006,
-      "u_mm": 0.0015,
-      "xyz_mm": [
-        29.83,
-        72.49,
-        119.0
+        42.03,
+        31.02,
+        113.74
       ]
     },
     {
       "vm_MPa": 0.231,
-      "szz_MPa": 0.013,
-      "u_mm": 0.0014,
+      "szz_MPa": 0.012,
+      "u_mm": 0.0029,
+      "xyz_mm": [
+        37.5,
+        12.15,
+        114.0
+      ]
+    },
+    {
+      "vm_MPa": 0.202,
+      "szz_MPa": 0.011,
+      "u_mm": 0.0012,
       "xyz_mm": [
         62.08,
         20.02,
@@ -82,30 +82,30 @@
   "modes": [
     {
       "mode": 1,
-      "freq_hz": 376.798
+      "freq_hz": 397.946
     },
     {
       "mode": 2,
-      "freq_hz": 543.73
+      "freq_hz": 548.764
     },
     {
       "mode": 3,
-      "freq_hz": 591.786
+      "freq_hz": 592.986
     },
     {
       "mode": 4,
-      "freq_hz": 609.214
+      "freq_hz": 610.055
     },
     {
       "mode": 5,
-      "freq_hz": 1076.8
+      "freq_hz": 1105.527
     },
     {
       "mode": 6,
-      "freq_hz": 1611.067
+      "freq_hz": 1668.072
     }
   ],
-  "first_mode_hz": 376.798,
+  "first_mode_hz": 397.946,
   "part_name": "Rev 7.0 Unified Monolithic PPA-CF Toolhead (MGN9C Pad BC, 5G @ Hotend Ceiling)",
   "ran_on": "",
   "material": {
@@ -118,14 +118,14 @@
     "interlayer_yield_MPa": 42.0,
     "orthotropic": true
   },
-  "safety_factor_p99": 294.934,
-  "safety_factor_peak": 54.747,
-  "safety_factor_z_peel": 563.758,
+  "safety_factor_p99": 314.465,
+  "safety_factor_peak": 23.235,
+  "safety_factor_z_peel": 614.934,
   "min_safety_factor": 2.0,
   "max_deflection_mm": 0.05,
   "min_first_mode_hz": 100.0,
   "excitation_hz": null,
-  "elapsed_s": 66.9,
+  "elapsed_s": 70.0,
   "resonance_separation_pct": null,
   "plot_path": "fea/v51_results/02_monolith_toolhead_pacf/calculix_fea_modal.png",
   "scene3d_path": "fea/v51_results/02_monolith_toolhead_pacf/calculix_fea_scene3d.json",

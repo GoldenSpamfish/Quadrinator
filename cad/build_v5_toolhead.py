@@ -651,8 +651,9 @@ def build_crossing_and_umbilicals_v5(
     th_r = math.radians(c.TILT_DEG)
     ct_r, st_r = math.cos(th_r), math.sin(th_r)
     # One tube cut square to its own path. Level circles left a 0.2 mm lip where the filament tube could catch
-    ptfe_cut_pts: List[Tuple[float, float, float]] = [tuple(c_collet[k] - 1.2 * m_sad[4 * k + 2] for k in range(3))]
-    ptfe_cut_tgs: List[Tuple[float, float, float]] = [(m_sad[2], m_sad[6], m_sad[10])]
+    low = 81.5 + s - (z_deck_bot - 0.5)
+    ptfe_cut_pts: List[Tuple[float, float, float]] = [tuple(c_collet[k] - d * m_sad[4 * k + 2] for k in range(3)) for d in (low, low * 2 / 3, low / 3)]
+    ptfe_cut_tgs: List[Tuple[float, float, float]] = [(m_sad[2], m_sad[6], m_sad[10])] * 3
     for deg in (30.0, 22.5, 15.0, 7.5, 0.0):
         a = math.radians(deg)
         dr = c.PTFE_ARC_R * (math.cos(a) - ct_r)
@@ -791,8 +792,7 @@ def build_crossing_and_umbilicals_v5(
         sc.fillet_edges([p_arm_l_root], 2.50, body="Crossing_Lower_Deck", tangent_chain=True, name="Mono_CPAPArmL_RootFil"),
         sc.fillet_edges([p_crown_deck_edge], 1.50, body="Crossing_Lower_Deck", tangent_chain=True, name="Mono_CrownDeckFil"),
 
-        # F. CONTINUOUS ENVELOPED PTFE GUIDE BORE (matched Ø4.6 mm -> eliminates 30-deg internal step knife-edge!)
-        *_sad_cyl_z("Mono_PTFEGuide", m_sad, 0.0, 0.0, 4.6, z_deck_bot - 0.5, 81.5 + s - 0.6, op="cut", target="Crossing_Lower_Deck"),
+        # F. Filament passage, from the hotend mount to the top of the deck in one cut
         *_loft_tube_3d_cmds("Mono_PTFE_ArchCut", ptfe_cut_pts, ptfe_cut_tgs, 4.6, op="cut", target="Crossing_Lower_Deck", color=None),
 
         # G. Goliath Head Clearances (`Ø5.6 x 2.25 mm`) + Thermal Ring Ear M3x3 Inserts (`3.0 mm` deep -> >= 2.6 mm solid wall to CPAP!)
@@ -891,7 +891,8 @@ def build_crossing_and_umbilicals_v5(
         *th.frustum_z_cmds("Upper_PTFE_M6Cone", ptfe_x, ptfe_y, 4.4, 5.2, c.CZ_UP_TOP + 3.0, c.CZ_UP_TOP + 3.85, op="cut", target="Crossing_Upper_Deck"),
         *th.cyl_z_cmds("Upper_PTFE_M6Tap", ptfe_x, ptfe_y, 5.2, c.CZ_UP_TOP + 3.8, c.CZ_UP_TOP + 9.5, op="cut", target="Crossing_Upper_Deck"),
         # Cut Shear-Dowel Sockets AFTER UpDeck_CPAPBoss join so they stay 100% open (`Ø5.05 x 3.25 mm` for McMaster 98381A261 Ø5x6 mm!)
-        *th.multi_hole_z_cmds("Upper_ShearDowelSkt", shear_dowels, 5.05, c.CZ_SPLIT - 0.5, c.CZ_SPLIT + 3.25, target="Crossing_Upper_Deck"),
+        # The pins press into the lower deck and slip into these. Printed holes come out about 0.08 mm small
+        *th.multi_hole_z_cmds("Upper_ShearDowelSkt", shear_dowels, 5.20, c.CZ_SPLIT - 0.5, c.CZ_SPLIT + 3.25, target="Crossing_Upper_Deck"),
         # Direct Full-Housing `14.0 x 10.6 mm` Wire Pass-Through Slot @ (56.5, 25.0) + Filleted Rims!
         *th.poly_z_cmds(
             "UpDeck_WirePass",

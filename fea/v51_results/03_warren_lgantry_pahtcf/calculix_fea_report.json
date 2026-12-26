@@ -125,7 +125,7 @@
   "max_deflection_mm": 0.05,
   "min_first_mode_hz": 100.0,
   "excitation_hz": null,
-  "elapsed_s": 155.14,
+  "elapsed_s": 163.3,
   "resonance_separation_pct": null,
   "plot_path": "fea/v51_results/03_warren_lgantry_pahtcf/calculix_fea_modal.png",
   "scene3d_path": "fea/v51_results/03_warren_lgantry_pahtcf/calculix_fea_scene3d.json",
