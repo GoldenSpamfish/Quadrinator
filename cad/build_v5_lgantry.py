@@ -222,10 +222,20 @@ def build_lgantry_box_v5() -> Path:
 
     # Integrated NEMA-17 Motor Deck polygons (North Z=55.1..71.2, East Z=166.8..182.9 — ZERO bolted bracket seam!)
     mot_deck_n_xy = [
-        (164.0, 209.0), (174.2, 209.0), (174.2, 184.5), (229.0, 184.5),
-        (229.0, 229.5), (227.0, 232.0), (164.0, 232.0),
+        (164.0, 209.0), (174.2, 209.0), (174.2, 184.5), (c.WALL_OUT, 184.5),
+        (c.WALL_OUT, c_cut), (c_cut, c.WALL_OUT), (164.0, 232.0),
     ]
+    mot_deck_radii = [3.0, 3.0, 3.0, 3.0, 3.5, 3.5, 3.0]  # deck, pier and wall share one outer face and one corner
     mot_deck_e_xy = [(y, x) for (x, y) in mot_deck_n_xy]
+    # The pier that carries each deck follows the deck's outline, so every round runs from the deck down to the wall.
+    # Its inner face lines up with the tool window's edge (214.5). At 216.5 the window left a 2 mm sliver standing.
+    mot_pier_n_xy = [
+        (164.0, 219.5), (214.5, 219.5), (214.5, 189.0), (c.WALL_OUT, 189.0), (c.WALL_OUT, c_cut), (c_cut, c.WALL_OUT), (164.0, 232.0),
+    ]
+    mot_pier_e_xy = [(y, x) for (x, y) in mot_pier_n_xy]
+    # Across the corner (u) and up (z - z_mid): full 36 mm width for the tab's four screws, then 45 deg down to the wall corner
+    flex_pad_uz = [(-5.0, -46.0), (5.0, -46.0), (18.0, -33.0), (18.0, 33.0), (5.0, 46.0), (-5.0, 46.0), (-18.0, 33.0), (-18.0, -33.0)]
+    mot_pier_radii = [2.0, 0.0, 2.0, 2.0, 3.5, 3.5, 3.0]
     mx_m3 = [(c.MX_X + sx * 15.5, c.MX_Y + sy * 15.5) for sx in (-1, 1) for sy in (-1, 1)]
     my_m3 = [(c.MY_X + sx * 15.5, c.MY_Y + sy * 15.5) for sx in (-1, 1) for sy in (-1, 1)]
 
@@ -233,6 +243,7 @@ def build_lgantry_box_v5() -> Path:
     # Includes a 2.7 mm solid bottom/top retaining floor w/ elongated Ø10.0 mm M5 slide slot -> cartridge CANNOT fall out!
     tens_n_xy = [(0.6, 194.5), (21.5, 194.5), (21.5, 223.8), (28.5, 223.8), (28.5, c.WALL_OUT), (0.6, c.WALL_OUT)]
     tens_e_xy = [(y, x) for (x, y) in tens_n_xy]
+    tens_radii = [2.0, 2.0, 2.0, 2.0, 2.0, 1.5]  # R1.5 where it lines up with the wall's own R1.5 corner
 
     pom_z_seat = 156.5
     # Exact standard off-the-shelf T8x8 2-flat POM nut datasheet: Ø16.0 mm PCD (r=8.0), Ø22 OD / 16 mm across flats, barrel-UP!
@@ -247,23 +258,27 @@ def build_lgantry_box_v5() -> Path:
 
         # --- 1. MONOLITHIC 23 mm THICK x 96 mm TALL L-GANTRY TORSION SHELL + 45° NE FLEX-TAB PAD ---
         *th.poly_z_cmds("Q1_LGantry_Box", lg_outer_pts, z_bot, z_top, radii=lg_outer_radii, color=c.COL_ASA_MID),
-        *th.poly_z_cmds(
-            "Q1_LG_NEFlexPad",
-            [(218.20, 243.68), (243.68, 218.20), (233.5, 208.02), (226.0, 200.52), (200.52, 226.0), (208.02, 233.5)],
-            84.0, 154.0, radii=[1.0, 1.0, 0.0, 0.0, 0.0, 0.0], op="join", target="Q1_LGantry_Box",
-        ),
+        # The pad is drawn on its own 45 deg face so its ends can taper into the wall. Square ends left two 11 mm ledges.
+        sc.cmd("construct.plane.three_points",
+               a={"point": [c.CORNER_LG_CHAMFER_XY, c.CORNER_LG_CHAMFER_XY, z_mid]},
+               b={"point": [c.CORNER_LG_CHAMFER_XY - 10.0 / math.sqrt(2.0), c.CORNER_LG_CHAMFER_XY + 10.0 / math.sqrt(2.0), z_mid]},
+               c={"point": [c.CORNER_LG_CHAMFER_XY, c.CORNER_LG_CHAMFER_XY, z_mid + 10.0]},
+               name="LG_FlexNE_Pl"),
+        sc.cmd("sketch.create", plane="LG_FlexNE_Pl", name="Q1_LG_NEFlexPad_Sk"),
+        *sc.rounded_polygon_cmds(flex_pad_uz, radii=[4.0, 4.0, 6.0, 6.0, 4.0, 4.0, 6.0, 6.0], constrain=True),
+        sc.cmd("sketch.finish"),
+        sc.cmd("solid.extrude", distance="25.0000 mm", direction="negative", operation="join", targets=["Q1_LGantry_Box"], name="Q1_LG_NEFlexPad_Ext"),
 
         # --- 2. INTEGRATED MONOLITHIC XY MOTOR DECKS (North Z=55.1..71.2 & East Z=166.8..182.9 -> -8 parts & -24 M4 bolts!) ---
-        *th.poly_z_cmds("Q1_LG_MotDeckN", mot_deck_n_xy, 55.1, 61.5, radii=3.0, op="join", target="Q1_LGantry_Box"),
-        *th.box_cmds("Q1_LG_MotPierNN", 164.0, 227.0, 219.5, c.WALL_OUT, 61.0, z_bot + 0.5, op="join", target="Q1_LGantry_Box"),
-        *th.box_cmds("Q1_LG_MotPierNE", 216.5, 229.0, 189.0, 229.5, 61.0, z_bot + 0.5, op="join", target="Q1_LGantry_Box"),
-        *th.poly_z_cmds("Q1_LG_MotDeckE", mot_deck_e_xy, 176.5, 182.9, radii=3.0, op="join", target="Q1_LGantry_Box"),
-        *th.box_cmds("Q1_LG_MotPierEE", 219.5, c.WALL_OUT, 164.0, 227.0, z_top - 0.5, 177.0, op="join", target="Q1_LGantry_Box"),
-        *th.box_cmds("Q1_LG_MotPierEN", 189.0, 229.5, 216.5, 229.0, z_top - 0.5, 177.0, op="join", target="Q1_LGantry_Box"),
+        *th.poly_z_cmds("Q1_LG_MotDeckN", mot_deck_n_xy, 55.1, 61.5, radii=mot_deck_radii, op="join", target="Q1_LGantry_Box"),
+        # One L-shaped pier with the deck's own corner radii. Two square boxes left the deck's R3 corners hanging over square blocks.
+        *th.poly_z_cmds("Q1_LG_MotPierN", mot_pier_n_xy, 61.0, z_bot + 0.5, radii=mot_pier_radii, op="join", target="Q1_LGantry_Box"),
+        *th.poly_z_cmds("Q1_LG_MotDeckE", mot_deck_e_xy, 176.5, 182.9, radii=mot_deck_radii, op="join", target="Q1_LGantry_Box"),
+        *th.poly_z_cmds("Q1_LG_MotPierE", mot_pier_e_xy, z_top - 0.5, 177.0, radii=mot_pier_radii, op="join", target="Q1_LGantry_Box"),
 
         # --- 3. INTEGRATED CLOSED-BOTTOM CAPTIVE TENSIONER C-CHANNELS (`-8` parts & `-16` M4 bolts! Zero hanging bolts!) ---
-        *th.poly_z_cmds("Q1_LG_TensHsgN", tens_n_xy, 51.8, z_bot + 0.5, radii=2.0, op="join", target="Q1_LGantry_Box"),
-        *th.poly_z_cmds("Q1_LG_TensHsgE", tens_e_xy, z_top - 0.5, 186.2, radii=2.0, op="join", target="Q1_LGantry_Box"),
+        *th.poly_z_cmds("Q1_LG_TensHsgN", tens_n_xy, 51.8, z_bot + 0.5, radii=tens_radii, op="join", target="Q1_LGantry_Box"),
+        *th.poly_z_cmds("Q1_LG_TensHsgE", tens_e_xy, z_top - 0.5, 186.2, radii=tens_radii, op="join", target="Q1_LGantry_Box"),
         # Extend the 2.5 mm bottom/top retention floors flush with housing side walls (ends cleanly at Y/X=223.8 -> 0 grazing crease!)
         *th.poly_z_cmds("Q1_LG_TensFloorExtN", [(12.0, 194.5), (26.0, 194.5), (26.0, 223.8), (12.0, 223.8)], 51.8, 54.3, radii=[0.0, 1.5, 0.0, 0.0], op="join", target="Q1_LGantry_Box"),
         *th.poly_z_cmds("Q1_LG_TensFloorExtE", [(194.5, 12.0), (223.8, 12.0), (223.8, 26.0), (194.5, 26.0)], 183.7, 186.2, radii=[0.0, 0.0, 1.5, 0.0], op="join", target="Q1_LGantry_Box"),
@@ -303,6 +318,9 @@ def build_lgantry_box_v5() -> Path:
             [(175.0, 61.5), (c.MX_X + 20.5, 61.5), (c.MX_X + 20.5, 102.0), (177.2, 102.0), (177.2, 76.0), (175.0, 74.0)],
             219.5, c.WALL_OUT + 1.5, radii=[0.0, 0.0, 4.5, 4.5, 1.5, 1.5], op="cut", target="Q1_LGantry_Box",
         ),
+        # Roots of the two columns that carry the deck. These come after the window: made before it, the cut left them as thin fins.
+        sc.fillet_edges([[169.0, 219.5, 61.5], [214.5, 204.0, 61.5], [169.0, 219.5, z_bot], [214.5, 200.0, z_bot]], 1.5, body="Q1_LGantry_Box", tangent_chain=True, corner="rolling", name="LG_DeckRootFilN"),
+        sc.fillet_edges([[195.0, 219.5, 102.0]], 1.5, body="Q1_LGantry_Box", tangent_chain=True, corner="rolling", name="LG_ToolWinX_FlFil"),
         *th.multi_hole_z_cmds("Q1_LG_MotRearDrvX", [(c.MX_X - 15.5, c.MX_Y + 15.5), (c.MX_X + 15.5, c.MX_Y + 15.5)], 6.2, 61.5, z_top + 1.0, target="Q1_LGantry_Box"),
         # Clean open-sided rounded U-notch driver clearance (eliminates 0.81 mm thin lip, 12.3 mm knife-edge & HOLE_BREACHED!)
         *th.poly_z_cmds(
@@ -321,6 +339,8 @@ def build_lgantry_box_v5() -> Path:
             [(177.2, 136.0), (c.MY_Y + 20.5, 136.0), (c.MY_Y + 20.5, 176.5), (175.0, 176.5), (175.0, 164.0), (177.2, 162.0)],
             219.5, c.WALL_OUT + 1.5, radii=[4.5, 4.5, 0.0, 0.0, 1.5, 1.5], op="cut", target="Q1_LGantry_Box",
         ),
+        sc.fillet_edges([[219.5, 169.0, 176.5], [204.0, 214.5, 176.5], [219.5, 169.0, z_top], [200.0, 214.5, z_top]], 1.5, body="Q1_LGantry_Box", tangent_chain=True, corner="rolling", name="LG_DeckRootFilE"),
+        sc.fillet_edges([[219.5, 195.0, 136.0]], 1.5, body="Q1_LGantry_Box", tangent_chain=True, corner="rolling", name="LG_ToolWinY_FlFil"),
         *th.multi_hole_z_cmds("Q1_LG_MotRearDrvY", [(c.MY_X + 15.5, c.MY_Y - 15.5), (c.MY_X + 15.5, c.MY_Y + 15.5)], 6.2, z_bot - 1.0, 176.5, target="Q1_LGantry_Box"),
         *th.poly_z_cmds(
             "Q1_LG_MotCornerDrvY",
@@ -374,11 +394,6 @@ def build_lgantry_box_v5() -> Path:
         *th.multi_hole_x_cmds("Q1_LG_MGN12E_CB", c.WALL_IN - 0.5, c.WALL_OUT - 7.0, mgn12_e_yz, 5.8, target="Q1_LGantry_Box"),
         *th.box_cmds("Q1_LG_MGN12E_CBSlot0", c.WALL_IN - 0.5, c.WALL_OUT - 7.0, 0.0, 4.0, z_mid - 12.9, z_mid - 7.1, op="cut", target="Q1_LGantry_Box"),
         *th.box_cmds("Q1_LG_MGN12E_CBSlot1", c.WALL_IN - 0.5, c.WALL_OUT - 7.0, 0.0, 4.0, z_mid + 7.1, z_mid + 12.9, op="cut", target="Q1_LGantry_Box"),
-        sc.cmd("construct.plane.three_points",
-               a={"point": [c.CORNER_LG_CHAMFER_XY, c.CORNER_LG_CHAMFER_XY, z_mid]},
-               b={"point": [c.CORNER_LG_CHAMFER_XY - 10.0 / math.sqrt(2.0), c.CORNER_LG_CHAMFER_XY + 10.0 / math.sqrt(2.0), z_mid]},
-               c={"point": [c.CORNER_LG_CHAMFER_XY, c.CORNER_LG_CHAMFER_XY, z_mid + 10.0]},
-               name="LG_FlexNE_Pl"),
         sc.cmd("sketch.create", plane="LG_FlexNE_Pl", name="LG_FlexNE_Sk"),
         *[sc.dim_circle([u, v], c.M3_INSERT) for (u, v) in [(-10.0, -27.0), (10.0, -27.0), (10.0, 27.0), (-10.0, 27.0)]],
         sc.cmd("sketch.finish"),

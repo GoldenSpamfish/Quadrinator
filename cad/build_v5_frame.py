@@ -188,9 +188,10 @@ def build_frame_base_v5() -> Path:
         ),
 
         # 8. INTEGRATED MONOLITHIC DUAL-Z MOTOR SHELVES (`Z=-35..-29`, `-8` parts & `-32` M4 bolts!) + BLADE-EDGE-FREE Z-THRUST DECKS!
+        # Each leg flares 3.5 mm where it meets the wall. Its inner face stays flat, because the motor has only 0.4 mm there.
         # North Z-Motor monolithic shelf + side piers (Z=-108..-29, 100% open below Z=-35 for Motor_Z!)
-        *th.box_cmds("Q1_ZMotN_LegL", 13.5, 22.4, 196.0, c.ZPOST_IN + 1.0, z_tp - 0.1, -29.0, op="join", target="Q1_Frame_Base"),
-        *th.box_cmds("Q1_ZMotN_LegR", 65.6, 74.5, 196.0, c.ZPOST_IN + 1.0, z_tp - 0.1, -29.0, op="join", target="Q1_Frame_Base"),
+        *th.poly_z_cmds("Q1_ZMotN_LegL", [(13.5, 196.0), (22.4, 196.0), (22.4, c.ZPOST_IN + 1.0), (10.0, c.ZPOST_IN + 1.0), (10.0, c.ZPOST_IN), (13.5, c.ZPOST_IN - 3.5)], z_tp - 0.1, -29.0, radii=[2.5, 0.0, 0.0, 0.0, 0.0, 5.0], op="join", target="Q1_Frame_Base"),
+        *th.poly_z_cmds("Q1_ZMotN_LegR", [(74.5, 196.0), (65.6, 196.0), (65.6, c.ZPOST_IN + 1.0), (78.0, c.ZPOST_IN + 1.0), (78.0, c.ZPOST_IN), (74.5, c.ZPOST_IN - 3.5)], z_tp - 0.1, -29.0, radii=[2.5, 0.0, 0.0, 0.0, 0.0, 5.0], op="join", target="Q1_Frame_Base"),
         *th.poly_z_cmds("Q1_ZMotN_Shelf", [(13.5, 196.0), (74.5, 196.0), (74.5, c.ZPOST_IN + 1.0), (13.5, c.ZPOST_IN + 1.0)], -35.0, -29.0, radii=2.5, op="join", target="Q1_Frame_Base"),
         *th.cyl_z_cmds("Q1_ZMotN_Pilot", c.LS_XY, c.LS_BACK, 22.8, -36.0, -28.0, op="cut", target="Q1_Frame_Base"),
         *th.multi_hole_z_cmds("Q1_ZMotN_M3", zmot_n_m3, c.M3_CLEAR, -36.0, -28.0, target="Q1_Frame_Base"),
@@ -210,9 +211,11 @@ def build_frame_base_v5() -> Path:
         *th.multi_hole_z_cmds("Q1_ZThrustN_CapM3", [(c.LS_XY - 15.6, c.LS_BACK), (c.LS_XY + 15.6, c.LS_BACK)], c.M3_TAP_PLASTIC, 3.5, 16.5, target="Q1_Frame_Base"),
         *th.multi_hole_z_cmds("Q1_ZThrustN_Drv", zmot_n_m3, 6.8, -26.0, 17.0, target="Q1_Frame_Base"),
 
+        # Roots of the thrust deck
+        sc.fillet_edges([[22.0, c.ZPOST_IN, 5.0], [66.0, c.ZPOST_IN, 5.0]], 3.0, body="Q1_Frame_Base", tangent_chain=False, corner="rolling", name="Base_ZThrustN_RootFil"),
         # Symmetric East Z-Motor monolithic shelf + Blade-Edge-Free Z-Thrust Deck!
-        *th.box_cmds("Q1_ZMotE_LegL", 196.0, c.ZPOST_IN + 1.0, 13.5, 22.4, z_tp - 0.1, -29.0, op="join", target="Q1_Frame_Base"),
-        *th.box_cmds("Q1_ZMotE_LegR", 196.0, c.ZPOST_IN + 1.0, 65.6, 74.5, z_tp - 0.1, -29.0, op="join", target="Q1_Frame_Base"),
+        *th.poly_z_cmds("Q1_ZMotE_LegL", [(196.0, 13.5), (196.0, 22.4), (c.ZPOST_IN + 1.0, 22.4), (c.ZPOST_IN + 1.0, 10.0), (c.ZPOST_IN, 10.0), (c.ZPOST_IN - 3.5, 13.5)], z_tp - 0.1, -29.0, radii=[2.5, 0.0, 0.0, 0.0, 0.0, 5.0], op="join", target="Q1_Frame_Base"),
+        *th.poly_z_cmds("Q1_ZMotE_LegR", [(196.0, 74.5), (196.0, 65.6), (c.ZPOST_IN + 1.0, 65.6), (c.ZPOST_IN + 1.0, 78.0), (c.ZPOST_IN, 78.0), (c.ZPOST_IN - 3.5, 74.5)], z_tp - 0.1, -29.0, radii=[2.5, 0.0, 0.0, 0.0, 0.0, 5.0], op="join", target="Q1_Frame_Base"),
         *th.poly_z_cmds("Q1_ZMotE_Shelf", [(196.0, 13.5), (c.ZPOST_IN + 1.0, 13.5), (c.ZPOST_IN + 1.0, 74.5), (196.0, 74.5)], -35.0, -29.0, radii=2.5, op="join", target="Q1_Frame_Base"),
         *th.cyl_z_cmds("Q1_ZMotE_Pilot", c.LS_BACK, c.LS_XY, 22.8, -36.0, -28.0, op="cut", target="Q1_Frame_Base"),
         *th.multi_hole_z_cmds("Q1_ZMotE_M3", zmot_e_m3, c.M3_CLEAR, -36.0, -28.0, target="Q1_Frame_Base"),
@@ -230,6 +233,8 @@ def build_frame_base_v5() -> Path:
         # Direct-tapped M3x0.5 into plastic (Ø2.80 pilot, hand-tap, 12.5 mm bore -> 11.7 mm = 3.90xD engagement w/ M3x16 SHCS!)
         *th.multi_hole_z_cmds("Q1_ZThrustE_CapM3", [(c.LS_BACK, c.LS_XY - 15.6), (c.LS_BACK, c.LS_XY + 15.6)], c.M3_TAP_PLASTIC, 3.5, 16.5, target="Q1_Frame_Base"),
         *th.multi_hole_z_cmds("Q1_ZThrustE_Drv", zmot_e_m3, 6.8, -26.0, 17.0, target="Q1_Frame_Base"),
+
+        sc.fillet_edges([[c.ZPOST_IN, 22.0, 5.0], [c.ZPOST_IN, 66.0, 5.0]], 3.0, body="Q1_Frame_Base", tangent_chain=False, corner="rolling", name="Base_ZThrustE_RootFil"),
 
         # 9. CLEAN ROUNDED-RECTANGLE BASE<->TOWER M5 TIE WINDOWS & BASE SEAM ACCESS POCKETS (ZERO 45° V-Gable Blade Edges!)
         *th.poly_y_cmds("Q1_TieWin_N", [(17.0, 2.0), (31.0, 2.0), (31.0, 56.0), (17.0, 56.0)], c.ZPOST_IN + 5.0, c.FRAME_OUT + 1.0, radii=2.5, op="cut", target="Q1_Frame_Base"),
@@ -286,7 +291,7 @@ def build_frame_base_v5() -> Path:
             c.ZPOST_IN - 2.0, 252.0, radii=[1.5, 1.5, 3.0, 3.0], op="cut", target="Q1_Frame_Base",
         ),
         # Concealed floor-level under-PCB harness entry channel into SKR bay (X=90..172, Z=-108..-101.0 -> full 10 mm clearance below PCB Z=-98!)
-        *th.poly_y_cmds("Base_BayFloorWireNotch", [(90.0, z_tp - 0.1), (172.0, z_tp - 0.1), (172.0, -101.0), (90.0, -101.0)], c.ZPOST_IN - 2.0, 256.0, radii=[0.0, 0.0, 2.5, 2.5], op="cut", target="Q1_Frame_Base"),
+        *th.poly_y_cmds("Base_BayFloorWireNotch", [(90.0, z_tp), (172.0, z_tp), (172.0, -101.0), (90.0, -101.0)], c.ZPOST_IN - 2.0, 256.0, radii=[0.0, 0.0, 2.5, 2.5], op="cut", target="Q1_Frame_Base"),
         # 2x Rev 7.6 Smooth Curved Jam-Free Circular Crescent Zip-Tie Bridges inside Base NE Corner Chase at Z=-45 & Z=+22 mm!
         *[cmd for idx, zz in enumerate([-45.0, 22.0]) for cmd in _curved_chase_zip_cmds(f"Base_ChaseZipCurve_{idx}", zz, "Q1_Frame_Base")],
         sc.chamfer_edges([[120.0, c.FRAME_OUT, z_fl]], 0.5, body="Q1_Frame_Base", tangent_chain=True, name="Base_BedCh"),
@@ -326,12 +331,15 @@ def build_frame_tower_v5() -> Path:
         *th.poly_z_cmds("Q1_Corner_Tower", top_l_xy, zt - 22.0, zt, radii=[0.0, 2.0, 0.0, 0.0, 2.0, 0.0, 0.0, 5.0, 0.0], color=c.COL_ASA_DARK),
         *th.poly_z_cmds("Q1_NE_Column", tower_col_xy, zb, zt - 21.5, radii=[5.0, 0.0, 0.0, 0.0, 0.0], op="join", target="Q1_Corner_Tower"),
         # Smoothly filleted knee gussets extended flush to u=230.0, bottom Z=zt-41 (344.0 -> +2.3 mm clear ABOVE MGN12H_NE @ Z=200!)
-        *th.poly_y_cmds("Q1_KneeGusset_N", [(190.0, zt - 22.0), (230.0, zt - 22.0), (230.0, zt - 41.0), (221.0, zt - 41.0), (190.0, zt - 27.0)], c.ZPOST_IN, c.FRAME_OUT, radii=[0.0, 0.0, 2.0, 2.0, 2.0], op="join", target="Q1_Corner_Tower"),
-        *th.poly_x_cmds("Q1_KneeGusset_E", [(190.0, zt - 22.0), (230.0, zt - 22.0), (230.0, zt - 41.0), (221.0, zt - 41.0), (190.0, zt - 27.0)], c.ZPOST_IN, c.FRAME_OUT, radii=[0.0, 0.0, 2.0, 2.0, 2.0], op="join", target="Q1_Corner_Tower"),
+        *th.poly_y_cmds("Q1_KneeGusset_N", [(179.0, zt - 21.5), (230.0, zt - 21.5), (230.0, zt - 41.0), (221.0, zt - 41.0), (179.0, zt - 22.0)], c.ZPOST_IN, c.FRAME_OUT, radii=[0.0, 0.0, 0.0, 4.0, 0.0], op="join", target="Q1_Corner_Tower"),
+        *th.poly_x_cmds("Q1_KneeGusset_E", [(179.0, zt - 21.5), (230.0, zt - 21.5), (230.0, zt - 41.0), (221.0, zt - 41.0), (179.0, zt - 22.0)], c.ZPOST_IN, c.FRAME_OUT, radii=[0.0, 0.0, 0.0, 4.0, 0.0], op="join", target="Q1_Corner_Tower"),
         *th.box_cmds("Q1_PostHalf_N", 0.0, 32.0, c.ZPOST_IN, c.FRAME_OUT, zb, zt - 21.5, op="join", target="Q1_Corner_Tower"),
-        *th.poly_y_cmds("Q1_PostKnee_N", [(32.0, zt - 22.0), (58.0, zt - 22.0), (58.0, zt - 26.5), (36.5, zt - 48.0), (32.0, zt - 48.0)], c.ZPOST_IN, c.FRAME_OUT, radii=[0.0, 0.0, 2.0, 2.0, 0.0], op="join", target="Q1_Corner_Tower"),
+        *th.poly_y_cmds("Q1_PostKnee_N", [(31.0, zt - 21.5), (62.5, zt - 21.5), (62.5, zt - 22.0), (32.0, zt - 52.5), (31.0, zt - 52.5)], c.ZPOST_IN, c.FRAME_OUT, radii=0.0, op="join", target="Q1_Corner_Tower"),
         *th.box_cmds("Q1_PostHalf_E", c.ZPOST_IN, c.FRAME_OUT, 0.0, 32.0, zb, zt - 21.5, op="join", target="Q1_Corner_Tower"),
-        *th.poly_x_cmds("Q1_PostKnee_E", [(32.0, zt - 22.0), (58.0, zt - 22.0), (58.0, zt - 26.5), (36.5, zt - 48.0), (32.0, zt - 48.0)], c.ZPOST_IN, c.FRAME_OUT, radii=[0.0, 0.0, 2.0, 2.0, 0.0], op="join", target="Q1_Corner_Tower"),
+        *th.poly_x_cmds("Q1_PostKnee_E", [(31.0, zt - 21.5), (62.5, zt - 21.5), (62.5, zt - 22.0), (32.0, zt - 52.5), (31.0, zt - 52.5)], c.ZPOST_IN, c.FRAME_OUT, radii=0.0, op="join", target="Q1_Corner_Tower"),
+        # The knees run out into the beam and posts. Rev 7.6 ended them in 4.5 mm steps, right where the bending is highest.
+        sc.fillet_edges([[62.5, 255.0, zt - 22.0], [32.0, 255.0, zt - 52.5], [255.0, 62.5, zt - 22.0], [255.0, 32.0, zt - 52.5]], 8.0, body="Q1_Corner_Tower", tangent_chain=False, corner="rolling", name="Tower_PostKneeFil"),
+        sc.fillet_edges([[179.0, 255.0, zt - 22.0], [255.0, 179.0, zt - 22.0]], 20.0, body="Q1_Corner_Tower", tangent_chain=False, corner="rolling", name="Tower_GussetRunFil"),
         *th.cyl_x_cmds("Q1_TowerKey_Male", -3.8, 0.5, 255.5, zb + 160.0, 8.0, op="join", target="Q1_Corner_Tower"),
         sc.chamfer_edges([[-3.8, 255.5, zb + 164.0]], 0.8, body="Q1_Corner_Tower", tangent_chain=True, name="Tower_KeyNoseCh"),
         *th.cyl_y_cmds("Q1_TowerKey_Fem", 255.5, zb + 160.0, -0.5, 4.2, 8.30, op="cut", target="Q1_Corner_Tower"),
@@ -608,9 +616,11 @@ def build_top_crown_arch_v73() -> Path:
     s2 = 1.0 / math.sqrt(2.0)
 
     # Sculpted corner base foot pad (Z=385.05..416.0) w/ R10.0 outer corner & R5.5 beam-end radii!
-    riser_xy = [
-        (c.FRAME_OUT, c.FRAME_OUT), (228.5, c.FRAME_OUT), (228.5, 254.0), (254.0, 228.5), (c.FRAME_OUT, 228.5),
-    ]
+    # The foot is a flare, seen along the diagonal: 53 mm wide on the tower, easing into the 28 mm arm by Z=452.
+    # Until Rev 7.7 it was a flat-topped block, and the arm's sharp corners stood on its rim.
+    flare_vz = [(-26.5, z0), (26.5, z0), (26.5, 402.0), (14.0, 444.0), (14.0, 454.0), (-14.0, 454.0), (-14.0, 444.0), (-26.5, 402.0)]
+    flare_radii = [0.0, 0.0, 60.0, 60.0, 0.0, 0.0, 60.0, 60.0]
+    trim_xy = [(c.FRAME_OUT, c.FRAME_OUT), (0.0, c.FRAME_OUT), (0.0, 0.0), (c.FRAME_OUT, 0.0)]
     riser_m5 = [(236.0, 257.5), (257.5, 236.0)]
 
     def _dpt(r_val: float, v_val: float) -> tuple[float, float]:
@@ -624,16 +634,17 @@ def build_top_crown_arch_v73() -> Path:
     p_b = [253.14 - 10.0 * s2, 253.14 - 10.0 * s2, 0.0]
     p_c = [253.14, 253.14, 10.0]
     diag_prof = [
-        (-3.8,  z0),
+        (-24.0, z0),         # Runs past the corner. Crown_CornerTrim then cuts it flush with the frame's own R10 corner
         (22.0,  z0),         # Solid bolted corner base pad (r=336..361.8)
         (36.0,  435.5),      # Raised steep swept arch clearing Motor_Y @ Z=200 (Z=425 @ s=44.4) by >= +8.0 mm!
         (254.0, z_hub0),     # Straight diagonal lower chord rising smoothly to hub lap (r=104)
         (298.6, z_hub0),     # Horizontal hub lap underside (r=59.4..104)
         (298.6, z_hub1),     # Horizontal hub lap top (Z=496.0 for vertical M4 bolts!)
         (254.0, z_hub1),     # Smooth knuckle into unbroken diagonal top spine
-        (-3.8,  458.5),      # Unbroken tapered diagonal aerospace spine flush inside 532 mm frame envelope!
+        (-24.0, 458.5 - (z_hub1 - 458.5) * 20.2 / 257.8),  # Same spine slope, carried past the corner
     ]
-    diag_radii = [0.0, 4.0, 14.0, 12.0, 2.0, 0.0, 12.0, 5.0]
+    # The hub end is rounded R3 on top, so the hub can carry an R2 fillet under its flange without touching the arm.
+    diag_radii = [0.0, 4.0, 14.0, 12.0, 2.0, 3.0, 12.0, 0.0]
 
     def _z_lo(s_v: float) -> float:
         return 435.5 + (z_hub0 - 435.5) * ((s_v - 36.0) / (254.0 - 36.0))
@@ -645,14 +656,21 @@ def build_top_crown_arch_v73() -> Path:
 
     cmds: List[sc.Cmd] = [
         sc.new_component("Q1_Top_Crown_Arch_V75", parent="root", activate=True, grounded=True),
-        # 1. Sculpted Corner Foot Base Pad (Z=385.05..416.0)
-        *th.poly_z_cmds("Crown_Arch_Arm", riser_xy, z0, 416.0, radii=[10.0, 5.5, 3.0, 3.0, 5.5], color=c.COL_ASA_DARK),
+        # 1. Flared corner foot (Z=385.05, easing into the arm by Z=452)
+        sc.cmd("construct.plane.three_points", a={"point": [*_dpt(341.2, 0.0), 0.0]}, b={"point": [*_dpt(341.2, -10.0), 0.0]}, c={"point": [*_dpt(341.2, 0.0), 10.0]}, name="Crown_FlarePl"),
+        sc.cmd("sketch.create", plane="Crown_FlarePl", name="Crown_FlareSk"),
+        *sc.rounded_polygon_cmds(flare_vz, radii=flare_radii, constrain=True),
+        sc.cmd("sketch.finish"),
+        sc.cmd("solid.extrude", distance="42.0000 mm", direction="negative", operation="new", body_name="Crown_Arch_Arm", name="Crown_FlareExt"),
+        sc.assign_appearance(color=c.COL_ASA_DARK, bodies=["Crown_Arch_Arm"]),
         # 2. Continuous 28 mm Wide Tapered Diagonal Pyramidal Vault Strut (symmetric ±14 mm on 45° plane!)
         sc.cmd("construct.plane.three_points", a={"point": p_orig}, b={"point": p_b}, c={"point": p_c}, name="Crown_DiagPl"),
         sc.cmd("sketch.create", plane="Crown_DiagPl", name="Crown_DiagVaultSk"),
         *sc.rounded_polygon_cmds(diag_prof, radii=diag_radii, constrain=True),
         sc.cmd("sketch.finish"),
         sc.cmd("solid.extrude", distance="28.0000 mm", direction="symmetric", operation="join", targets=["Crown_Arch_Arm"], name="Crown_DiagVaultExt"),
+        # Trim foot and arm together to the frame's outer corner, so one R10 corner runs from the tower to the spine
+        *th.poly_z_cmds("Crown_CornerTrim", trim_xy, z0 - 1.0, z_hub1 + 5.0, radii=[10.0, 0.0, 0.0, 0.0], op="intersect", target="Crown_Arch_Arm"),
         # 3. 3x Aerospace Tapered Side Truss Windows through the 28 mm Diagonal Web
         *[cmd for idx, (s0_w, s1_w) in enumerate(win_spans) for cmd in [
             sc.cmd("sketch.create", plane="Crown_DiagPl", name=f"Crown_WebWinSk_{idx}"),
@@ -670,6 +688,9 @@ def build_top_crown_arch_v73() -> Path:
                 0.50, body="Crown_Arch_Arm", tangent_chain=True, name=f"Crown_WebWinCh_{idx}",
             ),
         ]],
+        # Round the inside corner behind each flare (R2, all the foot has room for), then every outside edge of the flares (R2)
+        sc.fillet_edges([[*_dpt(341.2, -14.0), 415.0], [*_dpt(341.2, 14.0), 415.0]], 2.00, body="Crown_Arch_Arm", tangent_chain=False, corner="rolling", name="Crown_FlareRootFil"),
+        sc.fillet_edges([[c.FRAME_OUT, c.FRAME_OUT - 53.0 * s2, 395.0], [c.FRAME_OUT - 53.0 * s2, c.FRAME_OUT, 395.0]], 2.00, body="Crown_Arch_Arm", tangent_chain=True, corner="rolling", name="Crown_FlareEdgeFil"),
         # 4. Rev 7.6 Magnetic Quick-Detach Roof Hat Corner Foot (ZERO deep M5 knee bores -> even stiffer unbroken corner strut!):
         #    - Wing N (236.0, 257.5): Press-In Ø10x3 N52 Magnet Pocket (3.20 mm deep, 0.15 mm recessed face + 0.45 mm chamfer + Ø2.5 air vent)
         #    - Wing E (257.5, 236.0): Tight Press-In Ø6x14 Hardened Steel Shear Alignment Dowel Bore (7.2 mm deep + Ø2.5 air vent)
@@ -687,7 +708,7 @@ def build_top_crown_arch_v73() -> Path:
              [_dpt(210.0, +14.0)[0], _dpt(210.0, +14.0)[1], _z_lo(148.0)],
              [_dpt(210.0, -14.0)[0], _dpt(210.0, -14.0)[1], _z_hi(148.0)],
              [_dpt(210.0, +14.0)[0], _dpt(210.0, +14.0)[1], _z_hi(148.0)]],
-            2.00, body="Crown_Arch_Arm", tangent_chain=False, corner="rolling", name="Crown_DiagEdgeFil",
+            2.00, body="Crown_Arch_Arm", tangent_chain=True, corner="rolling", name="Crown_DiagEdgeFil",
         ),
         sc.chamfer_edges([[248.0, c.FRAME_OUT, z0]], 0.50, body="Crown_Arch_Arm", tangent_chain=True, name="Crown_FootBedCh"),
     ]
@@ -729,7 +750,7 @@ def build_top_crown_mid_arch_v73() -> Path:
         (y_in - 3.0,  465.0),
         (y_out - 0.5, 465.0),
     ]
-    mid_diag_radii = [0.0, 10.0, 12.0, 2.0, 0.0, 12.0, 10.0, 0.0]
+    mid_diag_radii = [0.0, 10.0, 12.0, 2.0, 3.0, 12.0, 10.0, 0.0]  # R3 at the hub end clears the hub's R2 flange fillet
 
     def _mz_lo(yv: float) -> float:
         return z_hub0 + (440.8 - z_hub0) * ((yv - 104.0) / ((y_in - 3.0) - 104.0))
@@ -836,6 +857,8 @@ def build_crown_center_hub_v73() -> Path:
         # 5. Generous rolling underside fillets on BOTH lower core (R2.5) & continuous 8-spoke spider flange underside (R1.8)!
         sc.fillet_edges([[r_flat, 0.0, z_core0]], 2.50, body="Crown_Center_Hub", tangent_chain=True, corner="rolling", name="Hub_CoreUnderFil"),
         sc.fillet_edges([[r_arm, 0.0, z_flange0]], 1.80, body="Crown_Center_Hub", tangent_chain=True, corner="rolling", name="Hub_FlangeUnderFil"),
+        # Inside corner between core and flange. The arms' R3 ends leave room for it.
+        sc.fillet_edges([[r_flat, 0.0, z_flange0]], 2.00, body="Crown_Center_Hub", tangent_chain=True, corner="rolling", name="Hub_CoreRootFil"),
         # 6. Crisp 0.50 mm 45° buildplate chamfer ONLY on +Z=478.05 print face & Ø44 center bore (0 bed fillets!)
         sc.chamfer_edges([[0.0, 22.0, z_top], [0.0, 22.0, z_core0]], 0.50, body="Crown_Center_Hub", tangent_chain=True, name="Hub_BoreCh"),
         sc.chamfer_edges([[r_arm, 0.0, z_top]], 0.50, body="Crown_Center_Hub", tangent_chain=True, name="Hub_TopBedCh"),
