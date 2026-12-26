@@ -2478,6 +2478,7 @@ sheets:
   - harness: H-CALIB-USB
     color: BLU
     path: [[794.2, 89.6], [794.2, 72], [1166, 72]]
+    leads: front USB port
   - harness: H-QUAD-CAN
     color: BLU
     path: [[1474, 409.1], [1474, 678], [1912, 678], [1912, 485.9], [1878.3, 485.9]]
@@ -2515,8 +2516,10 @@ sheets:
     path: [[1058.4, 1006.3], [1106, 1006.3], [1106, 948], [1244.7, 948], [1244.7, 967.7]]
   - harness: AIR-HOSE
     path: [[1182.2, 987.4], [1166.2, 1059.4], [1226, 1059.4]]
+    leads: toolhead ducts
   - harness: AIR-HOSE
     path: [[1211.6, 998.9], [1203.6, 1080.9], [1226, 1080.9]]
+    leads: toolhead ducts
 - title: Mains and bed
   boxes:
   - id: inlet
@@ -2685,6 +2688,7 @@ sheets:
   - harness: H-AC-BED
     color: PE
     path: [[401.9, 427.9], [480, 427.9], [480, 474]]
+    leads: electronics tray (earth)
   - harness: H-ESTOP-SSR
     color: RED
     path: [[1000, 694], [795.3, 694], [795.3, 696.9]]
@@ -3253,12 +3257,15 @@ sheets:
   - harness: H-CALIB-USB
     color: BLU
     path: [[142.3, 125.4], [142.3, 78], [286, 78]]
+    leads: front USB port
   - harness: AIR-HOSE
     path: [[1471.3, 626.2], [1548, 626.2], [1548, 347.3], [1547.9, 347.3]]
   - harness: AIR-HOSE
     path: [[1471.8, 371.5], [1425.8, 399.5], [1310, 399.5]]
+    leads: toolhead ducts
   - harness: AIR-HOSE
     path: [[1507.6, 385.4], [1475.6, 429.4], [1310, 429.4]]
+    leads: toolhead ducts
 - title: One quadrant
   boxes:
   - id: q1
