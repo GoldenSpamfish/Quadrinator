@@ -22,7 +22,7 @@ import time
 from typing import Any, Dict, Iterable, List, Optional, Tuple
 
 
-_VERIMENT_ROOT = Path(r"c:\Engineering\VeriMent")
+_VERIMENT_ROOT = Path(__file__).resolve().parents[2] / "VeriMent"  # beside this project
 if _VERIMENT_ROOT.exists() and str(_VERIMENT_ROOT) not in sys.path:
     sys.path.insert(0, str(_VERIMENT_ROOT))
 
@@ -367,7 +367,7 @@ def _collect_heights(geom: PCBGeometry) -> Tuple[List[str], float, List[str]]:
 
 def run_mechanical_envelope_audit(repo_root: Optional[Path] = None, *, write_json: bool = True) -> Dict[str, Any]:
     """Run live geometric & STEP envelope verification across both Quadrinator PCBs."""
-    root = (repo_root or Path(r"c:\Engineering\Quadrinator")).resolve()
+    root = (repo_root or Path(__file__).resolve().parents[1]).resolve()
     hat_pcb = root / "eda" / "central_spine_hat" / "central_spine_hat.kicad_pcb"
     hat_step = root / "eda" / "central_spine_hat" / "exports" / "central_spine_hat.step"
     th_pcb = root / "eda" / "toolhead_breakout" / "toolhead_breakout.kicad_pcb"

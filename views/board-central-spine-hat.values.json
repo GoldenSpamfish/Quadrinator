@@ -1,0 +1,10 @@
+{
+  "made_by": "env-pcb-export eda/central_spine_hat/central_spine_hat.kicad_pcb --view .",
+  "made_from": {
+    "eda/central_spine_hat/central_spine_hat.kicad_pcb": "858e35e9816cd8e11caa7a74769291c0d5d8cf75763be32ab49cd656583a9b23"
+  },
+  "headline": null,
+  "method": {},
+  "hand": [],
+  "items": {}
+}
