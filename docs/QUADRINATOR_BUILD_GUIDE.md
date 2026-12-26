@@ -21,7 +21,7 @@
 
 ### 1A. Bambu Lab H2D Printed Parts (29 Standalone Printable STLs — `100%` Watertight, ZERO PET-CF!)
 > **Print Settings:** `0.4 mm` hardened nozzle, `0.20 mm` layer height. **ASA:** `4` walls, `40%` gyroid (NO oven annealing!). **PAHT-CF:** `4` walls, `45%` gyroid. **PPA-CF:** `5` walls, `55%` gyroid.
-> **H2D Dual-Nozzle Support Policy (`CRIT-06` Authorized):** Monolithic `Frame_Base`, `Frame_Tower`, `LGantry_Box`, and the upright `Top_Crown_Arch` struts use Bambu H2D dual-extruder breakaway/soluble interface support on horizontal ledges. **Zero buildplate fillets** — every bed-contact edge carries a crisp `0.45–0.50 mm` 45° chamfer.
+> **H2D Dual-Nozzle Support Policy (`CRIT-06` Authorized):** Monolithic `Frame_Base`, `LGantry_Box`, `Spool_Arm_QD`, and the upright `Top_Crown_Arch` struts use Bambu H2D dual-extruder breakaway/soluble interface support on horizontal ledges. **Zero buildplate fillets** — every bed-contact edge carries a crisp `0.45–0.50 mm` 45° chamfer.
 
 | Group | Qty | Part STL (`manufacturing/stl/`) | Material | H2D Print Orientation (`+Z` Up) | Anneal? | Net Mass (Total) | Role & Notes |
 |---|---:|---|---|---|:---:|---:|---|

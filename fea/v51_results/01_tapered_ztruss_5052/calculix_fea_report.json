@@ -125,7 +125,7 @@
   "max_deflection_mm": 0.05,
   "min_first_mode_hz": 100.0,
   "excitation_hz": null,
-  "elapsed_s": 52.77,
+  "elapsed_s": 33.78,
   "resonance_separation_pct": null,
   "plot_path": "fea/v51_results/01_tapered_ztruss_5052/calculix_fea_modal.png",
   "scene3d_path": "fea/v51_results/01_tapered_ztruss_5052/calculix_fea_scene3d.json",

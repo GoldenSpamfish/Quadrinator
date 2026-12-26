@@ -89,10 +89,10 @@ def run_toolhead_voxel_fea(
 
     # PPA-CF Orthotropic Material (Bambu PPA-CF printed flat on Z!)
     mat = {
-        "E_xy_MPa": 5500.0,
+        "E_xy_MPa": 2750.0,  # half of solid: skins over gyroid, an estimate until a coupon is tested
         "nu_xy": 0.35,
         "fdm_z_factor": 0.55,
-        "E_z_MPa": 3025.0,
+        "E_z_MPa": 1512.5,
         "yield_MPa": 85.0,
         "interlayer_yield_MPa": 42.0,
     }

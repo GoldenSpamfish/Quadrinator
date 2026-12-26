@@ -1,35 +1,35 @@
 {
-  "n_nodes": 218534,
-  "n_elements": 122543,
+  "n_nodes": 220013,
+  "n_elements": 123409,
   "element_type": "C3D10",
   "mesh_size_mm": 9.5,
-  "volume_cm3": 869.127,
+  "volume_cm3": 868.559,
   "mass_g": 676.8,
-  "n_fixed_nodes": 14029,
+  "n_fixed_nodes": 13379,
   "n_loaded_nodes": 3163,
   "total_applied_force_N": [
     -80.0,
     -80.0,
     0.0
   ],
-  "u_max_mm": 0.09379,
+  "u_max_mm": 0.0938,
   "u_max_xyz_mm": [
     185.38,
     175.08,
     176.5
   ],
   "u_max_vec_mm": [
-    0.01032,
-    -0.04142,
-    0.08351
+    0.01034,
+    -0.04145,
+    0.0835
   ],
-  "vm_max_MPa": 3.1113,
-  "vm_p99_MPa": 0.7178,
-  "z_peel_max_MPa": 2.1705,
-  "z_peel_p99_MPa": 0.2148,
+  "vm_max_MPa": 3.1084,
+  "vm_p99_MPa": 0.7171,
+  "z_peel_max_MPa": 2.1703,
+  "z_peel_p99_MPa": 0.2135,
   "hotspots": [
     {
-      "vm_MPa": 3.111,
+      "vm_MPa": 3.108,
       "szz_MPa": 0.172,
       "u_mm": 0.0305,
       "xyz_mm": [
@@ -59,8 +59,8 @@
       ]
     },
     {
-      "vm_MPa": 2.456,
-      "szz_MPa": 2.055,
+      "vm_MPa": 2.504,
+      "szz_MPa": 2.09,
       "u_mm": 0.0099,
       "xyz_mm": [
         175.0,
@@ -69,8 +69,8 @@
       ]
     },
     {
-      "vm_MPa": 1.704,
-      "szz_MPa": -0.071,
+      "vm_MPa": 1.695,
+      "szz_MPa": -0.067,
       "u_mm": 0.0076,
       "xyz_mm": [
         219.5,
@@ -82,30 +82,30 @@
   "modes": [
     {
       "mode": 1,
-      "freq_hz": 797.501
+      "freq_hz": 795.034
     },
     {
       "mode": 2,
-      "freq_hz": 864.56
+      "freq_hz": 861.544
     },
     {
       "mode": 3,
-      "freq_hz": 946.11
+      "freq_hz": 940.936
     },
     {
       "mode": 4,
-      "freq_hz": 1041.517
+      "freq_hz": 1033.167
     },
     {
       "mode": 5,
-      "freq_hz": 1120.626
+      "freq_hz": 1119.434
     },
     {
       "mode": 6,
-      "freq_hz": 1128.294
+      "freq_hz": 1127.359
     }
   ],
-  "first_mode_hz": 797.501,
+  "first_mode_hz": 795.034,
   "part_name": "Rev 7.0 23 mm Warren-Truss PAHT-CF L-Gantry (80 N Belt Pull on Both Motor Decks)",
   "ran_on": "",
   "material": {
@@ -113,19 +113,19 @@
     "E_xy_MPa": 2100.0,
     "E_z_MPa": 1200.0,
     "nu": 0.36,
-    "density_kg_m3": 778.7123308752208,
+    "density_kg_m3": 779.2221165816619,
     "yield_MPa": 65.0,
     "interlayer_yield_MPa": 36.0,
     "orthotropic": true
   },
-  "safety_factor_p99": 90.554,
-  "safety_factor_peak": 20.892,
-  "safety_factor_z_peel": 167.598,
+  "safety_factor_p99": 90.643,
+  "safety_factor_peak": 20.911,
+  "safety_factor_z_peel": 168.618,
   "min_safety_factor": 2.0,
   "max_deflection_mm": 0.05,
   "min_first_mode_hz": 100.0,
   "excitation_hz": null,
-  "elapsed_s": 167.72,
+  "elapsed_s": 157.11,
   "resonance_separation_pct": null,
   "plot_path": "fea/v51_results/03_warren_lgantry_pahtcf/calculix_fea_modal.png",
   "scene3d_path": "fea/v51_results/03_warren_lgantry_pahtcf/calculix_fea_scene3d.json",

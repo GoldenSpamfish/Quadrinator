@@ -36,7 +36,8 @@
       }
     ],
     "plot_path": "fea/v51_results/01_tapered_ztruss_5052/calculix_fea_modal.png",
-    "mass_g": 43.7
+    "mass_g": 43.7,
+    "within_0.05_mm": false
   },
   "tapered_ztruss_composite": {
     "k_ztruss_3d_N_mm": 46.8,
@@ -82,45 +83,47 @@
       }
     ],
     "plot_path": "fea/v51_results/02_monolith_toolhead_pacf/calculix_fea_modal.png",
-    "mass_g": 65.4
+    "mass_g": 49.1,
+    "within_0.05_mm": false
   },
   "warren_lgantry_pahtcf": {
     "element_type": "C3D10",
-    "n_elements": 122543,
-    "n_nodes": 218534,
-    "u_max_mm": 0.09379,
-    "vm_p99_MPa": 0.7178,
-    "vm_max_MPa": 3.1113,
-    "safety_factor_p99": 90.554,
-    "safety_factor_z_peel": 167.598,
-    "first_mode_hz": 797.501,
+    "n_elements": 123409,
+    "n_nodes": 220013,
+    "u_max_mm": 0.0938,
+    "vm_p99_MPa": 0.7171,
+    "vm_max_MPa": 3.1084,
+    "safety_factor_p99": 90.643,
+    "safety_factor_z_peel": 168.618,
+    "first_mode_hz": 795.034,
     "modes": [
       {
         "mode": 1,
-        "freq_hz": 797.501
+        "freq_hz": 795.034
       },
       {
         "mode": 2,
-        "freq_hz": 864.56
+        "freq_hz": 861.544
       },
       {
         "mode": 3,
-        "freq_hz": 946.11
+        "freq_hz": 940.936
       },
       {
         "mode": 4,
-        "freq_hz": 1041.517
+        "freq_hz": 1033.167
       },
       {
         "mode": 5,
-        "freq_hz": 1120.626
+        "freq_hz": 1119.434
       },
       {
         "mode": 6,
-        "freq_hz": 1128.294
+        "freq_hz": 1127.359
       }
     ],
     "plot_path": "fea/v51_results/03_warren_lgantry_pahtcf/calculix_fea_modal.png",
-    "mass_g": 999.5
+    "mass_g": 676.8,
+    "within_0.05_mm": false
   }
 }

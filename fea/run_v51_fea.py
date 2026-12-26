@@ -48,9 +48,13 @@ MAT_PAHT_CF = {
 PRINT_STIFFNESS = 0.5
 
 
-def _as_printed(mat: Dict[str, Any], part: str, solid_g: float) -> Dict[str, Any]:
+def _print_g(part: str) -> float:
     rows = json.loads((PROJ_ROOT / "cad" / "v5_printability_mass.json").read_text(encoding="utf-8"))["printed_parts"]
-    ratio = next(q["mass_each_g"] for q in rows if q["part"] == part) / solid_g
+    return next(q["mass_each_g"] for q in rows if q["part"] == part)
+
+
+def _as_printed(mat: Dict[str, Any], part: str, solid_g: float) -> Dict[str, Any]:
+    ratio = _print_g(part) / solid_g
     return {**mat, "id": mat["id"] + "_printed", "name": mat["name"] + ", as printed",
             "E_xy_MPa": mat["E_xy_MPa"] * PRINT_STIFFNESS, "E_z_MPa": mat["E_z_MPa"] * PRINT_STIFFNESS,
             "density_kg_m3": mat["density_kg_m3"] * ratio}
@@ -131,7 +135,7 @@ def main() -> None:
         min_safety_factor=2.0, max_deflection_mm=0.05, min_first_mode_hz=100.0,
     )
     summary["monolith_toolhead_pacf"] = _pack(r_mono)
-    summary["monolith_toolhead_pacf"]["mass_g"] = round(mono_mass_g, 1)
+    summary["monolith_toolhead_pacf"]["mass_g"] = _print_g("01_crossing_lower_pacf.sc")
 
     # 3. Rev 5.3 Flat-Base 23 mm Warren-Truss PAHT-CF L-Gantry (`01_lgantry_box_q1.sc`, Z=71..167) — load on actual M4 motor-bracket pads Z=[71,79]! (`CRIT-05`!)
     m_lg = load_cached_sc_meshes(PARTS_DIR / "01_lgantry_box_q1.sc", ["Q1_LGantry_Box"], CACHE_DIR, chord=0.25)["Q1_LGantry_Box"]
@@ -153,7 +157,10 @@ def main() -> None:
         min_safety_factor=2.0, max_deflection_mm=0.05, min_first_mode_hz=100.0,
     )
     summary["warren_lgantry_pahtcf"] = _pack(r_lg)
-    summary["warren_lgantry_pahtcf"]["mass_g"] = round(lg_mass_g, 1)
+    summary["warren_lgantry_pahtcf"]["mass_g"] = _print_g("01_lgantry_box_q1.sc")
+    for q in summary.values():
+        if "u_max_mm" in q:
+            q["within_0.05_mm"] = q["u_max_mm"] <= 0.05  # each case has its own load, so read this next to it
 
     (FEA_OUT / "fea_v51_summary.json").write_text(json.dumps(summary, indent=2), encoding="utf-8")
     print("\n=== REV 5.1 CALCULIX C3D10 FEA SUMMARY ===", flush=True)
