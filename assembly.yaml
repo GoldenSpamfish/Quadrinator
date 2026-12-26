@@ -19,6 +19,7 @@ steps:
   - {id: tower, stage: Tower, title: Set the tower on the base and bolt it from below, place: [Q1_Frame_Tower_ASA], from: +z, screws: ["Bolt_BaseTower_*"], thread: insert, after: [z-motors, thrust-caps]}
   - {id: tie-plate, stage: Tower, title: Bolt on the aluminum tie plate, place: [Q1_SCS_TiePlate_N], from: +y, screws: ["Bolt_TiePlateN_*"], thread: insert}
   - {id: z-rails, stage: Tower, title: Bolt the three Z rails, place: ["Q1_Ref_MGN12_*"], screws: ["Bolt_MGN12*"], thread: plastic, note: Work from the center out. Slide each carriage along as you go. It should run without binding.}
+  - {id: flex-tab, stage: Tower, title: Bolt the corner flex tab to its carriage, place: [Q1_SCS_CornerFlexTab], screws: ["Bolt_FlexMGN12_*"], thread: metal, after: [z-rails], why: The gantry covers these screws once it is in.}
   # Phase E
   - {id: gantry-start, stage: Gantry, bench: gantry, title: Slide the belt tensioners into the gantry, place: [Q1_LGantry_Box_PACF, "Q1_BeltTensioner_*", "Q1_Idler*"], screws: ["Pin_Idler*", Bolt_TensX, Bolt_TensY], thread: insert}
   - {id: gantry-rails, stage: Gantry, bench: gantry, title: Bolt the outer rails to the gantry, place: ["Q1_Ref_MGN9H_*"], screws: ["Bolt_MGN9N_*", "Bolt_MGN9E_*"], thread: plastic}
@@ -26,22 +27,22 @@ steps:
   - {id: endstops, stage: Gantry, bench: gantry, title: Fit both endstop switches, place: ["Q1_Ref_Omron_*"], screws: ["Bolt_Omron*"], thread: plastic, do: [{what: solder, harness: H-Q-ENDSTOP, end: b, note: "Solder the leads to COM and NC before the switches go on, and cover them with heat shrink."}]}
   - {id: xy-motors, stage: Gantry, bench: gantry, title: Bolt on the X and Y motors, place: ["Q1_SCS_MotorShim_*", Q1_Ref_Motor_X, Q1_Ref_Motor_Y], screws: ["Bolt_MotX_*", "Bolt_MotY_*"], thread: metal, note: The rear access bores need a slim driver at least 115 mm long.}
   - {id: gantry-wires, stage: Gantry, bench: gantry, title: Plug in and tie the moving harnesses, wires: [H-Q-STEP-XY, H-Q-ENDSTOP]}
-  - {id: gantry-in, stage: Gantry, title: Lower the gantry into the tower, joins: [gantry], from: +z, screws: ["Bolt_LGMGN12*"], thread: metal, after: [z-rails]}
-  - {id: flex-tab, stage: Gantry, title: Bolt the corner flex tab, place: [Q1_SCS_CornerFlexTab], screws: ["Bolt_FlexMGN12_*", "Bolt_FlexLG_*"], thread: metal}
+  - {id: gantry-in, stage: Gantry, title: Lower the gantry into the tower, joins: [gantry], screws: ["Bolt_LGMGN12*"], thread: metal, after: [flex-tab], note: "Lower it about 5 mm toward the middle of the machine. At the right height push it outward, so the tab's screw heads drop into the pocket."}
+  - {id: flex-gantry, stage: Gantry, title: Bolt the flex tab to the gantry through the tower, screws: ["Bolt_FlexLG_*"], thread: insert, after: [gantry-in], why: The four driver holes in the tower corner are covered by wires later.}
   - {id: leadscrews, stage: Gantry, title: Thread the lead screws down through the nuts, place: ["Q1_Leadscrew_*"], from: +z, note: "Push down on the thrust bearing, lock the collar, then tighten the upper coupler through the window."}
   - {id: extruder-mount, stage: Extruder, title: Bolt on the extruder mount, place: [Q1_Bowden_Mount], from: +z, screws: ["Bolt_BowdenBase_*"], thread: plastic, after: [gantry-in], why: The extruder hangs over the gantry's way in.}
   - {id: extruder, stage: Extruder, title: Bolt the extruder and its motor together through the mount, place: [Q1_Ref_BMG_Extruder, Q1_Ref_Motor_E], screws: ["Bolt_BowdenMot_*"], thread: metal}
   # Phase F
   - {id: lower-arm, stage: Lower arm, bench: lower arm, title: Build the lower arm, place: [Q1_SCS_ZTruss_LowY, Q1_RootPlug_LowY, Q1_SCS_RootBrkt_LowY], screws: ["Bolt_RootWeb_Low_*", "Bolt_Plug*_Low"], thread: metal}
   - {id: lower-rail, stage: Lower arm, bench: lower arm, title: Bolt its rail on, place: [Q1_Ref_MGN9C_LowerY], screws: ["Bolt_RailLow_*"], thread: metal, note: One drop of Loctite 243 on each screw. Stop at 0.5 to 0.7 N·m.}
-  - {id: lower-deck, stage: Lower arm, bench: lower arm, title: Bolt the toolhead to the carriage, place: [Q1_Toolhead_Monolith], screws: ["Bolt_CrossMGN9CLow_*"], thread: insert, why: The upper deck covers these screws later.}
+  - {id: lower-on, stage: Lower arm, title: Bolt the lower arm to its carriage, joins: [lower arm], screws: ["Bolt_RootMGN9H_Low_*"], thread: metal, after: [gantry-in], why: The toolhead would stand in front of these screws.}
+  - {id: lower-deck, stage: Toolhead, title: Bolt the toolhead to the lower carriage, place: [Q1_Toolhead_Monolith], screws: ["Bolt_CrossMGN9CLow_*"], thread: insert, why: The upper deck covers these screws later.}
+  - {id: hotend, stage: Toolhead, bench: hotend, title: Clamp the hotend to its ring, place: [Q1_Ref_CHC_XL, Q1_SCS_ThermalRing], screws: ["Bolt_Goliath_*"], thread: metal, note: Clock the heater wires to point away from the fan shroud.}
+  - {id: shroud, stage: Toolhead, bench: hotend, title: Fit the shroud and small fan, place: [Q1_FanShroud_2510, Q1_Ref_Fan_2510], screws: ["Bolt_Fan2510_*"], thread: plastic}
+  - {id: hotend-in, stage: Toolhead, title: Slide the hotend onto the toolhead and lock it, joins: [hotend], screws: ["Bolt_ThermEar_*"], thread: insert, note: "Push the wires up through the slot first."}
   - {id: upper-arm, stage: Upper arm, bench: upper arm, title: Build the upper arm, place: [Q1_SCS_ZTruss_UpX, Q1_RootPlug_UpX, Q1_SCS_RootBrkt_UpX], screws: ["Bolt_RootWeb_Up_*", "Bolt_Plug*_Up"], thread: metal}
   - {id: upper-rail, stage: Upper arm, bench: upper arm, title: Bolt its rail on, place: [Q1_Ref_MGN9C_UpperX], screws: ["Bolt_RailUp_*"], thread: metal}
   - {id: upper-deck, stage: Upper arm, bench: upper arm, title: Bolt the upper deck to the carriage, place: [Q1_Crossing_Upper], screws: ["Bolt_CrossMGN9CUp_*"], thread: insert}
-  - {id: hotend, stage: Toolhead, bench: hotend, title: Clamp the hotend to its ring, place: [Q1_Ref_CHC_XL, Q1_SCS_ThermalRing], screws: ["Bolt_Goliath_*"], thread: metal}
-  - {id: shroud, stage: Toolhead, bench: hotend, title: Add the shroud and small fan, place: [Q1_FanShroud_2510, Q1_Ref_Fan_2510], screws: ["Bolt_Fan2510_*"], thread: plastic}
-  - {id: hotend-in, stage: Toolhead, bench: lower arm, title: Slide the hotend into the toolhead, joins: [hotend], screws: ["Bolt_ThermEar_*"], thread: insert}
-  - {id: lower-on, stage: Join the arms, title: Bolt the lower arm to its carriage, joins: [lower arm], screws: ["Bolt_RootMGN9H_Low_*"], thread: metal, after: [gantry-in]}
   - {id: upper-on, stage: Join the arms, title: Lower the upper arm onto the dowels, joins: [upper arm], screws: ["Dowel_CrossShear_*", "Bolt_RootMGN9H_Up_*", "Bolt_Crossing_*"], thread: insert}
   - {id: belts, stage: Join the arms, title: Loop the belts and clamp them, place: ["Belt_*", "Q1_BeltClamp_*"], screws: ["Bolt_BeltClamp*"], thread: insert, note: "Tension with the side screw to about 110 Hz over 150 mm."}
   - {id: head-board, stage: Toolhead, title: Fit the breakout board and tube, place: [Q1_Ref_Toolhead_PCB, Q1_Toolhead_PTFE, TH_PC4_M10], screws: ["Bolt_THPCB_*"], thread: insert}

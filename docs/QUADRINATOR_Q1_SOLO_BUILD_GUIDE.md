@@ -124,8 +124,8 @@ Print all `16` STL files listed in [HARDWARE_BOM_Q1_SOLO.md §3](file:///c:/Engi
    - Mount `2× 17HS16-2004S1` 48V steppers onto the L-Gantry outer pockets with `2×` `2.0 mm` Al Motor Shims (`8× M3×12 SHCS` -> `3.47 mm` engagement, zero bottom-out!) and fit the `2× GT2 20T` drive pulleys.
    - Assemble the `2×` SLS `01_belt_tensioner_q1` clevises with `2× GT2 20T` toothed idlers (`2× M5×20 SHCS + 2× M5 nuts` in hex traps) and tensioning bolts (`2× M3×12 BHCS`).
    - Mount the `2×` genuine **Omron D2F-L** microswitches (`4× M2×10 SHCS`) at the X and Y home stops.
-   - Mount `2×` barrel-UP T8×8 POM nuts (`8× M3×10 SHCS`) and pre-install the **`2.5 mm` Al Corner Flex Tab** onto the corner Z-pad (`4× M3×10 SHCS`).
-3. **Drop L-Gantry Onto Q1 Z-Rails & Thread Leadscrews:** Lower the L-Gantry onto the three `MGN12H` carriages (`8× M3×10 SHCS` on North/East carriages + `4× M3×6 SHCS` through the `2.5 mm` Corner Flex Tab onto the corner carriage). Thread the `2× 390 mm` `T8×8` leadscrews down through the top thrust caps and POM nuts into the `D19L25` couplers, seat the `2× 6436K11` shaft collars firmly down onto the `F8-16M` thrust bearings with slight downward preload, and lock the collar & coupler grub screws!
+   - Mount `2×` barrel-UP T8×8 POM nuts (`8× M3×10 SHCS`).
+3. **Drop L-Gantry Onto Q1 Z-Rails & Thread Leadscrews:** **First** bolt the **`2.5 mm` Al Corner Flex Tab** to the open corner carriage (`4× M3×6 SHCS`): the gantry covers these screws once it is in. Lower the L-Gantry about `5 mm` toward the machine center, then push it outward so the tab's screw heads drop into the gantry's pocket. Bolt it to the North/East carriages (`8× M3×10 SHCS`), then drive the `4× M3×10 SHCS` that join the tab and gantry **from outside, through the four `Ø7.6 mm` driver holes in the tower's NE corner**, before any wire goes in the raceway. Thread the `2× 390 mm` `T8×8` leadscrews down through the top thrust caps and POM nuts into the `D19L25` couplers, seat the `2× 6436K11` shaft collars firmly down onto the `F8-16M` thrust bearings with slight downward preload, and lock the collar & coupler grub screws!
 
 ---
 

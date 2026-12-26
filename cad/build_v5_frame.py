@@ -41,6 +41,9 @@ AGCAD_DFM_EXE = ENV_ROOT / ".venv" / "Scripts" / "agcad-dfm.exe"
 AGCAD_SKETCH_EXE = ENV_ROOT / ".venv" / "Scripts" / "agcad-sketch-audit.exe"
 
 
+FLEX_DRIVER_BORE = 7.6  # mm
+
+
 def _curved_chase_zip_cmds(prefix: str, z_center: float, target: str) -> List[sc.Cmd]:
     """Rev 7.6 Smooth Circular Crescent Zip-Tie Tunnel behind the 45° NE Corner Cable Chase (`X+Y=517.0`).
     Eliminates sharp 90° dead-end corners so a 2.5 mm zip tie glides smoothly around the `R7.2` outer arc with ZERO jamming,
@@ -67,6 +70,25 @@ def _curved_chase_zip_cmds(prefix: str, z_center: float, target: str) -> List[sc
     p_e_in  = (inner_pts[-1][0] + ext * s2, inner_pts[-1][1] + ext * s2)
     crescent_xy = [p_n_out, *outer_pts, p_e_out, p_e_in, *reversed(inner_pts), p_n_in]
     return th.poly_z_cmds(prefix, crescent_xy, z_center - 2.4, z_center + 2.4, radii=0.0, op="cut", target=target)
+
+
+def flex_driver_bore_cmds(target: str = "Q1_Corner_Tower", z_mid: float = 119.0) -> List[sc.Cmd]:
+    """4x driver bores through the NE corner, in line with the flex tab's L-gantry screws (u = +/-10, z = z_mid +/- 27).
+
+    The tab goes on the open carriage first, then the L-gantry goes in, and these screws are driven from outside.
+    7.6 mm lets a 1/4 in hex bit through (7.3 mm across corners). Pull the corner harnesses after this.
+    """
+    s2 = 1.0 / math.sqrt(2.0)
+    o = c.CORNER_CARR_FACE_XY
+    return [
+        sc.cmd("construct.plane.three_points",
+               a={"point": [o, o, z_mid]}, b={"point": [o - 10.0 * s2, o + 10.0 * s2, z_mid]}, c={"point": [o, o, z_mid + 10.0]},
+               name="Q1_FlexDrv_Pl"),
+        sc.cmd("sketch.create", plane="Q1_FlexDrv_Pl", name="Q1_FlexDrv_Sk"),
+        *[sc.dim_circle([u, v], FLEX_DRIVER_BORE) for u in (-10.0, 10.0) for v in (-27.0, 27.0)],
+        sc.cmd("sketch.finish"),
+        sc.cmd("solid.extrude", distance="42.0000 mm", direction="positive", operation="cut", targets=[target], name="Q1_FlexDrv_Bores"),
+    ]
 
 
 def build_frame_base_v5() -> Path:
@@ -355,6 +377,7 @@ def build_frame_tower_v5() -> Path:
         *[sc.dim_circle([0.0, z], c.M3_TAP_PLASTIC) for z in z_mgn12_pts],
         sc.cmd("sketch.finish"),
         sc.cmd("solid.extrude", distance="12.5000 mm", direction="positive", operation="cut", targets=["Q1_Corner_Tower"], name="Q1_PostNE_MGN12_TapM3"),
+        *flex_driver_bore_cmds(),
         *th.multi_hole_z_cmds("Q1_TowerBase_M5Ins", tower_tie_m5, c.M5_INSERT, zb - 0.5, zb + 11.0, target="Q1_Corner_Tower"),
         *th.multi_hole_y_cmds("Q1_TopTieN_M5", c.FRAME_OUT - 9.0, c.FRAME_OUT + 0.5, [(10.0, zt - 11.0), (28.0, zt - 11.0), (128.0, zt - 11.0), (220.0, zt - 11.0)], c.M5_INSERT, target="Q1_Corner_Tower"),
         *th.multi_hole_x_cmds("Q1_TopTieE_M5", c.FRAME_OUT - 9.0, c.FRAME_OUT + 0.5, [(10.0, zt - 11.0), (28.0, zt - 11.0), (128.0, zt - 11.0), (220.0, zt - 11.0)], c.M5_INSERT, target="Q1_Corner_Tower"),

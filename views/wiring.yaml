@@ -274,6 +274,14 @@ images:
       CTRL_2: [0.6397, 0.05]
       CTRL_3: [0.7397, 0.05]
 devices:
+  front_usb:
+    label: Front USB port
+    ports:
+      USB:
+        type: usb-a-1
+        label: USB-A socket
+        pins:
+          1: USB
   skr3_ez:
     label: SKR 3 EZ
     ports:
@@ -904,6 +912,7 @@ harnesses:
   type: twisted
   label: Q1 SKR 3 EZ HE0 (PB3) → E-Stop Pole 1 (NC) → Omron G3NB SSR Control
   gauge: 2× 22 AWG
+  wire: UL3135 silicone
   length: 820 mm
   colors: [RED, BLK]
   ends: ['Q1 SKR 3 EZ HE0 (22G Ferrules: +24V / PB3-)', E-Stop NC1 Forks (541 mm) → Omron SSR DC+(3)/DC-(4) (158 mm)]
@@ -923,6 +932,7 @@ harnesses:
   type: heatshrink
   label: Mean Well LRS-350-48 → Central Spine HAT 48V XT60 Trunk
   gauge: 2× 12 AWG
+  wire: UL3135 silicone
   length: 260 mm
   colors: [ORG, BLK]
   ends: [LRS-350-48 T1/T2 (+48V) & T4/T5 (0V) M4 Ring Lugs, Central Spine HAT XT60_48 (Pin 1 0V Top · Pin 2 +48V Bot)]
@@ -939,6 +949,7 @@ harnesses:
   type: heatshrink
   label: Mean Well LRS-600-24 → Central Spine HAT 24V XT60 Trunk
   gauge: 2× 10 AWG
+  wire: UL3135 silicone
   length: 260 mm
   colors: [RED, BLK]
   ends: [LRS-600-24 T1/T2 (+24V) & T4/T5 (0V) M4 Ring Lugs, Central Spine HAT XT60_24 (Pin 1 0V Top · Pin 2 +24V Bot)]
@@ -956,6 +967,7 @@ harnesses:
   label: Central Spine HAT → Quadrant SKR 3 EZ Dual-Rail Power
   count: ×4
   gauge: 6× 16 AWG
+  wire: UL3135 silicone
   length: 680 mm
   colors: [ORG, BLK, RED]
   ends: [Spine HAT PWR_Q1..Q4 (6P Molex Mini-Fit Jr. 39-01-2060), '90 mm Breakout: 2× Single 16G (48V MOT-PWR) + 2× Twin-16G (24V POWER)']
@@ -996,6 +1008,7 @@ harnesses:
   label: Central Spine HAT F5 (10A) → North & South Top-Manifold WS7040 Drivers
   count: ×2
   gauge: 2× 16 AWG
+  wire: UL3135 silicone
   length: 1,600 mm
   colors: [RED, BLK]
   ends: [Spine HAT CPAP_N / CPAP_S (2P Molex Mini-Fit Jr. 39-01-2020), WS7040 Top-Manifold Driver 2P Power Input (Tinned 6mm / Stock Jack)]
@@ -1047,12 +1060,13 @@ harnesses:
   pins:
   - color: BLU
     a: rpi4b.USB3.1
+    b: front_usb.USB.1
 - id: H-QUAD-CAN
   type: twisted
   label: Central Spine HAT → Quadrant SKR 3 EZ CAN-Bus (PB8/PB9) + Z_PROBE
   count: ×4
-  gauge: 4× 22 AWG
-  wire: UL3135 silicone
+  gauge: 4× 24 AWG
+  wire: UL1332 FEP thin wall
   length: 880 mm
   colors: [YLW, GRN, BLU, BLK]
   ends: [Spine HAT CAN_Q1..Q4 (4P Molex Micro-Fit 3.0 43025-0400), '120 mm Y-Breakout: JST XHP-6 (Pins 3,4,5) + JST XHP-3 Z-STOP (Pin 3 ONLY!)']
@@ -1100,7 +1114,7 @@ harnesses:
   type: twisted
   label: E-Stop Pole 2 (NC) → Central Spine HAT Klipper Emergency Halt
   gauge: 2× 22 AWG
-  wire: UL3135 silicone
+  wire: UL1332 FEP thin wall
   length: 680 mm
   colors: [VIO, BLK]
   ends: [Mushroom E-Stop NC2-1 / NC2-2 (Insulated M3.5/M4 Forks), Spine HAT ESTOP2 (2P Molex Micro-Fit 3.0 → RPi GPIO17)]
@@ -1118,7 +1132,7 @@ harnesses:
   label: WS7040 BLDC Driver → 3P Micro-Fit Service Break → WS7040 Blower + Air Hoses
   count: ×2
   gauge: 3× 20 AWG
-  wire: UL3135 silicone
+  wire: UL1332 FEP thin wall
   length: 450 mm
   colors: [RED, YLW, BLK]
   ends: [WS7040 Top-Manifold Driver U/V/W (3P Micro-Fit 3.0 43645-0300), 3P Micro-Fit Plug (43640-0300) → Blower → 4× ~550 mm Ø15 mm Hoses]
@@ -1139,7 +1153,7 @@ harnesses:
   label: SKR Q1 & Q3 (SERVOS PE5) → Inline BSS138 5V Shifter → WS7040 VSP
   count: ×2
   gauge: 3× 24 AWG
-  wire: UL3135 silicone
+  wire: UL1332 FEP thin wall
   length: 1,350 mm
   colors: [RED, BLK, YLW]
   ends: ['SKR Q1 (North) & Q3 (South) SERVOS XHP-3 (Loose Housing — Verify Silkscreen w/ DMM: +5V Center Pin 2!)', Inline BSS138 3.3V→5V Shifter (10k Fail-OFF Pull-Down) → WS7040 Driver VSP (0–5V)]
@@ -1160,8 +1174,8 @@ harnesses:
   type: ribbon
   label: SKR 3 EZ XM & YM (48V EZ5160 Pro) → X & Y NEMA-17 Steppers (Crossed)
   count: ×8
-  gauge: 4× 22 AWG
-  wire: UL3135 silicone
+  gauge: 4× 24 AWG
+  wire: UL1332 FEP thin wall
   length: 1,200 mm
   colors: [BLK, GRN, RED, BLU]
   ends: [SKR 3 EZ XM & YM (JST XHP-4 · RED 48V MOT-PWR Jumpers!), 17HS16-2004S1 NEMA-17 JST PHR-6 (Pre-Made Crossed Ribbon)]
@@ -1186,8 +1200,8 @@ harnesses:
   type: ribbon
   label: SKR 3 EZ ZMA (24V EZ2209) → North Z Stepper (Motor_Z_N)
   count: ×4
-  gauge: 4× 22 AWG
-  wire: UL3135 silicone
+  gauge: 4× 24 AWG
+  wire: UL1332 FEP thin wall
   length: 460 mm
   colors: [BLK, GRN, RED, BLU]
   ends: [SKR 3 EZ ZMA (JST XHP-4 · BLUE 24V MAIN Jumper · ZMB Empty!), 17HS4401 North Base Z Motor JST PHR-6 (Crossed Ribbon)]
@@ -1211,8 +1225,8 @@ harnesses:
   type: ribbon
   label: SKR 3 EZ E0M (24V EZ2209) → East Z Stepper (Motor_Z_E · Independent Z2)
   count: ×4
-  gauge: 4× 22 AWG
-  wire: UL3135 silicone
+  gauge: 4× 24 AWG
+  wire: UL1332 FEP thin wall
   length: 720 mm
   colors: [BLK, GRN, RED, BLU]
   ends: [SKR 3 EZ E0M (JST XHP-4 · BLUE 24V MAIN Jumper!), 17HS4401 East Base Z Motor JST PHR-6 (Crossed Ribbon)]
@@ -1236,8 +1250,8 @@ harnesses:
   type: ribbon
   label: SKR 3 EZ E1M (24V EZ2209) → Top-Beam BMG 3:1 Bowden Extruder
   count: ×4
-  gauge: 4× 22 AWG
-  wire: UL3135 silicone
+  gauge: 4× 24 AWG
+  wire: UL1332 FEP thin wall
   length: 1,080 mm
   colors: [BLK, GRN, RED, BLU]
   ends: [SKR 3 EZ E1M (JST XHP-4 · BLUE 24V MAIN Jumper!), Top-Beam BMG Motor_E JST PHR-6 (Crossed Ribbon)]
@@ -1262,6 +1276,7 @@ harnesses:
   label: SKR 3 EZ (HB PD7, TH0 PA2, FAN0 PB7) → ~3g Passive Toolhead Breakout PCB
   count: ×4
   gauge: 2×18G + 4×24G
+  wire: UL1332 FEP
   length: 1,500 mm
   colors: [RED, ORG, WHT, GRY, YLW, BLK]
   ends: ['140 mm 3-Way Breakout: SKR HB (18G Ferrules) · TH0 (XHP-2) · FAN0 (XHP-2)', Toolhead PCB 6P Molex Micro-Fit 3.0 (Genuine 43030-0038 18G on Pins 1 & 2!)]
@@ -1301,7 +1316,7 @@ harnesses:
   label: SKR 3 EZ X-STOP (PC1) & Y-STOP (PC3) → 2× Genuine Omron D2F-L Microswitches
   count: ×8
   gauge: 2× 24 AWG
-  wire: UL3135 silicone
+  wire: UL1332 FEP thin wall
   length: 1,300 mm
   colors: [BLK, GRN]
   ends: [SKR X-STOP (^PC1) & Y-STOP (^PC3) JST XHP-3 (Pin 1 +5V EMPTY! · Pin 2 GND · Pin 3 SIG), 'Omron D2F-L COM & NC Silver Tabs (Solder + 2:1 Heatshrink)']
