@@ -429,7 +429,7 @@ const HARNESSES = [
      prot:"Front Service Port (628 mm route + 122 mm slack)", sev:"warn",
      note:"Order a 750 mm panel-mount USB-A extension along the West + South deck channels so a temporary ADXL345 accelerometer or Axiscope puck plugs in from the front without dropping the tray.",
      rows:[{c:"BLU", a:"RPi 4B Native USB3 #1", b:"Front Skirt Panel-Mount USB-A"}]},
-  { id:"H-QUAD-CAN", s:"s3", qty:"4× (+1 sp)", awg:"4× 22 AWG", cut:"880 mm (0.88 m) ea",
+  { id:"H-QUAD-CAN", s:"s3", qty:"4× (+1 sp)", awg:"4× 24 AWG", cut:"880 mm (0.88 m) ea",
      mat:"Soft Silicone Stranded (Twisted YLW/GRN)", shortMat:"Twisted Sil.", sheath:"Twisted Signal Loom (PET)", shortSheath:"Twisted Loom", style:"twisted_sig", cols:["YLW","GRN","BLU","BLK"],
      title:"Central Spine HAT → Quadrant SKR 3 EZ CAN-Bus (PB8/PB9) + Z_PROBE",
      endA:"Spine HAT CAN_Q1..Q4 (4P Molex Micro-Fit 3.0 43025-0400)", endB:"120 mm Y-Breakout: JST XHP-6 (Pins 3,4,5) + JST XHP-3 Z-STOP (Pin 3 ONLY!)",
@@ -454,7 +454,7 @@ const HARNESSES = [
        {c:"GRN", a:"TAL220B S+ (Green)", b:"Spine LC_x Pin 4 (SIG+ AIN0)"}
      ]},
   { id:"H-ESTOP-P2", s:"s3", qty:"1×", awg:"2× 22 AWG", cut:"680 mm (0.68 m)",
-     mat:"Soft Silicone Stranded (UL3135)", shortMat:"Soft Silicone", sheath:"Twisted Signal Loom", shortSheath:"Twisted Loom", style:"twisted_sig", cols:["VIO","BLK"],
+     mat:"Thin-Wall FEP Stranded (UL1332)", shortMat:"Thin-Wall FEP", sheath:"Twisted Signal Loom", shortSheath:"Twisted Loom", style:"twisted_sig", cols:["VIO","BLK"],
      title:"E-Stop Pole 2 (NC) → Central Spine HAT Klipper Emergency Halt",
      endA:"Mushroom E-Stop NC2-1 / NC2-2 (Insulated M3.5/M4 Forks)", endB:"Spine HAT ESTOP2 (2P Molex Micro-Fit 3.0 → RPi GPIO17)",
      prot:"Opens on Press → Instant Klipper M112 Halt (576 mm route + 105 mm slack)", sev:"warn",
@@ -464,7 +464,7 @@ const HARNESSES = [
        {c:"BLK", a:"E-Stop NC2-2", b:"Spine ESTOP2 Pin 2 (GND)"}
      ]},
   { id:"H-CPAP-3PH-EXT", s:"s3", qty:"2×", awg:"3× 20 AWG", cut:"450 mm (0.45 m) ea",
-     mat:"Soft Silicone Stranded (UL3135)", shortMat:"Soft Silicone", sheath:"PET Braided Loom (4 mm)", shortSheath:"PET Braid", style:"pet_braid", cols:["RED","YLW","BLK"],
+     mat:"Thin-Wall FEP Stranded (UL1332)", shortMat:"Thin-Wall FEP", sheath:"PET Braided Loom (4 mm)", shortSheath:"PET Braid", style:"pet_braid", cols:["RED","YLW","BLK"],
      title:"WS7040 BLDC Driver → 3P Micro-Fit Service Break → WS7040 Blower + Air Hoses",
      endA:"WS7040 Top-Manifold Driver U/V/W (3P Micro-Fit 3.0 43645-0300)", endB:"3P Micro-Fit Plug (43640-0300) → Blower → 4× ~550 mm Ø15 mm Hoses",
      prot:"Locking Service Break for Blower Swap · Never Hot-Plug 3-Phase Wires!", sev:"ok",
@@ -476,7 +476,7 @@ const HARNESSES = [
        {c:"CYN", a:"WS7040 Air Outlet",   b:"CPAP Top Manifold → 4× ~550 mm Ø15 mm Hoses"}
      ]},
   { id:"H-CPAP-PWM", s:"s3", qty:"2× (Q1 & Q3)", awg:"3× 24 AWG", cut:"1,350 mm (1.35 m) ea",
-     mat:"Soft Silicone Stranded (UL3135)", shortMat:"Soft Silicone", sheath:"Twisted Signal Loom", shortSheath:"Twisted Loom", style:"twisted_sig", cols:["RED","BLK","YLW"],
+     mat:"Thin-Wall FEP Stranded (UL1332)", shortMat:"Thin-Wall FEP", sheath:"Twisted Signal Loom", shortSheath:"Twisted Loom", style:"twisted_sig", cols:["RED","BLK","YLW"],
      title:"SKR Q1 & Q3 (SERVOS PE5) → Inline BSS138 5V Shifter → WS7040 VSP",
      endA:"SKR Q1 (North) & Q3 (South) SERVOS XHP-3 (Loose Housing — Verify Silkscreen w/ DMM: +5V Center Pin 2!)", endB:"Inline BSS138 3.3V→5V Shifter (10k Fail-OFF Pull-Down) → WS7040 Driver VSP (0–5V)",
      prot:"Order XHP-3 Uninserted + Verify BTT SERVOS Pin Order w/ DMM Before Snap-In!", sev:"crit",
@@ -486,7 +486,7 @@ const HARNESSES = [
        {c:"RED", a:"SKR Q1/Q3 SERVOS Center Pin 2 (+5V)",        b:"Inline BSS138 HV / WS7040 +5V"},
        {c:"YLW", a:"SKR Q1/Q3 SERVOS Outer PE5 Pin (3.3V PWM)",  b:"BSS138 LV1→HV1 (0–5V) → WS7040 VSP"}
      ]},
-  { id:"H-Q-STEP-XY", s:"s4", qty:"8× (2/Q)", awg:"4× 22 AWG", cut:"1,200 mm (1.20 m) ea",
+  { id:"H-Q-STEP-XY", s:"s4", qty:"8× (2/Q)", awg:"4× 24 AWG", cut:"1,200 mm (1.20 m) ea",
      mat:"4-Wire Flat Ribbon (22G Stranded)", shortMat:"Flat Ribbon", sheath:"Bonded 4-Wire Ribbon (Zip-Tied)", shortSheath:"Flat Ribbon", style:"ribbon", cols:["BLK","GRN","RED","BLU"],
      title:"SKR 3 EZ XM & YM (48V EZ5160 Pro) → X & Y NEMA-17 Steppers (Crossed)",
      endA:"SKR 3 EZ XM & YM (JST XHP-4 · RED 48V MOT-PWR Jumpers!)", endB:"17HS16-2004S1 NEMA-17 JST PHR-6 (Pre-Made Crossed Ribbon)",
@@ -498,7 +498,7 @@ const HARNESSES = [
        {c:"RED", a:"SKR XM/YM XHP-4 Pin 3 (1A)", b:"NEMA-17 PHR-6 Pin 3 (Coil B+)"},
        {c:"BLU", a:"SKR XM/YM XHP-4 Pin 4 (1B)", b:"NEMA-17 PHR-6 Pin 6 (Coil B-)"}
      ]},
-  { id:"H-Q-STEP-ZN", s:"s4", qty:"4× (1/Q)", awg:"4× 22 AWG", cut:"460 mm (0.46 m) ea",
+  { id:"H-Q-STEP-ZN", s:"s4", qty:"4× (1/Q)", awg:"4× 24 AWG", cut:"460 mm (0.46 m) ea",
      mat:"4-Wire Flat Ribbon (22G Stranded)", shortMat:"Flat Ribbon", sheath:"Bonded 4-Wire Ribbon (Zip-Tied)", shortSheath:"Flat Ribbon", style:"ribbon", cols:["BLK","GRN","RED","BLU"],
      title:"SKR 3 EZ ZMA (24V EZ2209) → North Z Stepper (Motor_Z_N)",
      endA:"SKR 3 EZ ZMA (JST XHP-4 · BLUE 24V MAIN Jumper · ZMB Empty!)", endB:"17HS4401 North Base Z Motor JST PHR-6 (Crossed Ribbon)",
@@ -510,7 +510,7 @@ const HARNESSES = [
        {c:"RED", a:"SKR ZMA XHP-4 Pin 3", b:"Z_N Motor PHR-6 Pin 3 (Coil B+)"},
        {c:"BLU", a:"SKR ZMA XHP-4 Pin 4", b:"Z_N Motor PHR-6 Pin 6 (Coil B-)"}
      ]},
-  { id:"H-Q-STEP-ZE", s:"s4", qty:"4× (1/Q)", awg:"4× 22 AWG", cut:"720 mm (0.72 m) ea",
+  { id:"H-Q-STEP-ZE", s:"s4", qty:"4× (1/Q)", awg:"4× 24 AWG", cut:"720 mm (0.72 m) ea",
      mat:"4-Wire Flat Ribbon (22G Stranded)", shortMat:"Flat Ribbon", sheath:"Bonded 4-Wire Ribbon (Zip-Tied)", shortSheath:"Flat Ribbon", style:"ribbon", cols:["BLK","GRN","RED","BLU"],
      title:"SKR 3 EZ E0M (24V EZ2209) → East Z Stepper (Motor_Z_E · Independent Z2)",
      endA:"SKR 3 EZ E0M (JST XHP-4 · BLUE 24V MAIN Jumper!)", endB:"17HS4401 East Base Z Motor JST PHR-6 (Crossed Ribbon)",
@@ -522,7 +522,7 @@ const HARNESSES = [
        {c:"RED", a:"SKR E0M XHP-4 Pin 3", b:"Z_E Motor PHR-6 Pin 3 (Coil B+)"},
        {c:"BLU", a:"SKR E0M XHP-4 Pin 4", b:"Z_E Motor PHR-6 Pin 6 (Coil B-)"}
      ]},
-  { id:"H-Q-STEP-E", s:"s4", qty:"4× (1/Q)", awg:"4× 22 AWG", cut:"1,080 mm (1.08 m) ea",
+  { id:"H-Q-STEP-E", s:"s4", qty:"4× (1/Q)", awg:"4× 24 AWG", cut:"1,080 mm (1.08 m) ea",
      mat:"4-Wire Flat Ribbon (22G Stranded)", shortMat:"Flat Ribbon", sheath:"Bonded 4-Wire Ribbon (Zip-Tied)", shortSheath:"Flat Ribbon", style:"ribbon", cols:["BLK","GRN","RED","BLU"],
      title:"SKR 3 EZ E1M (24V EZ2209) → Top-Beam BMG 3:1 Bowden Extruder",
      endA:"SKR 3 EZ E1M (JST XHP-4 · BLUE 24V MAIN Jumper!)", endB:"Top-Beam BMG Motor_E JST PHR-6 (Crossed Ribbon)",
@@ -549,7 +549,7 @@ const HARNESSES = [
        {c:"BLK", a:"SKR FAN0 Pin 2 (PB7- · 24G PTFE)",b:"Toolhead UMB_6 (43030-0007) → FAN_2"}
      ]},
   { id:"H-Q-ENDSTOP", s:"s4", qty:"8× (+2 sp)", awg:"2× 24 AWG", cut:"1,300 mm (1.30 m) ea",
-     mat:"Soft Silicone Stranded (UL3135, Twisted)", shortMat:"Soft Silicone", sheath:"Twisted Signal Loom", shortSheath:"Twisted Loom", style:"twisted_sig", cols:["BLK","GRN"],
+     mat:"Thin-Wall FEP Stranded (UL1332, Twisted)", shortMat:"Thin-Wall FEP", sheath:"Twisted Signal Loom", shortSheath:"Twisted Loom", style:"twisted_sig", cols:["BLK","GRN"],
      title:"SKR 3 EZ X-STOP (PC1) & Y-STOP (PC3) → 2× Genuine Omron D2F-L Microswitches",
      endA:"SKR X-STOP (^PC1) & Y-STOP (^PC3) JST XHP-3 (Pin 1 +5V EMPTY! · Pin 2 GND · Pin 3 SIG)", endB:"Omron D2F-L COM & NC Silver Tabs (Solder + 2:1 Heatshrink)",
      prot:"CRITICAL: Leave XHP-3 Pin 1 (+5V) EMPTY! (Prevents +5V-to-GND Dead Short!)", sev:"crit",
