@@ -1,7 +1,7 @@
 {
-  "sc_path": "C:\\Engineering\\Quadrinator\\cad\\parts\\01_elec_door_bezel.sc",
+  "sc_path": "cad/parts/01_elec_door_bezel.sc",
   "pass": true,
-  "elapsed_s": 0.16,
+  "elapsed_s": 0.42,
   "summary": {
     "components_audited": 1,
     "sketches_audited": 9,

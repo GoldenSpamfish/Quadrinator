@@ -1,10 +1,10 @@
 {
-  "sc_path": "C:\\Engineering\\Quadrinator\\cad\\parts\\01_frame_tower_q1.sc",
+  "sc_path": "cad/parts/01_frame_tower_q1.sc",
   "pass": true,
-  "elapsed_s": 0.93,
+  "elapsed_s": 2.66,
   "summary": {
     "components_audited": 1,
-    "sketches_audited": 46,
+    "sketches_audited": 58,
     "offending_sketches": 0,
     "bad_fixed_pts": 0,
     "nonzero_dof_sketches": 0,
@@ -12,15 +12,15 @@
     "axis_aligned_custom_planes": 0,
     "compound_custom_planes_allowed": 0,
     "root_sketches": 0,
-    "visible_dims": 492,
-    "edge_or_local_dims": 158,
-    "origin_dims": 334,
+    "visible_dims": 755,
+    "edge_or_local_dims": 168,
+    "origin_dims": 587,
     "proj_curves": 5
   },
   "per_component": {
     "Q1_Frame_Tower_ASA_V6": {
-      "sketches_total": 46,
-      "sketches_audited": 46,
+      "sketches_total": 58,
+      "sketches_audited": 58,
       "procedural_sketches_skipped": 0,
       "custom_planes": 0,
       "axis_aligned_custom_planes": 0,
@@ -29,9 +29,9 @@
       "nonzero_dof_sketches": 0,
       "bad_status_sketches": 0,
       "zero_dim_no_proj_sketches": 0,
-      "visible_dims": 492,
-      "edge_or_local_dims": 158,
-      "origin_dims": 334,
+      "visible_dims": 755,
+      "edge_or_local_dims": 168,
+      "origin_dims": 587,
       "proj_curves": 5,
       "proj_pts": 10
     }

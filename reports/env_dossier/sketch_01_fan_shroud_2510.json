@@ -1,10 +1,10 @@
 {
-  "sc_path": "C:\\Engineering\\Quadrinator\\cad\\parts\\01_fan_shroud_2510.sc",
+  "sc_path": "cad/parts/01_fan_shroud_2510.sc",
   "pass": true,
-  "elapsed_s": 0.2,
+  "elapsed_s": 0.66,
   "summary": {
     "components_audited": 1,
-    "sketches_audited": 14,
+    "sketches_audited": 15,
     "offending_sketches": 0,
     "bad_fixed_pts": 0,
     "nonzero_dof_sketches": 0,
@@ -12,15 +12,15 @@
     "axis_aligned_custom_planes": 0,
     "compound_custom_planes_allowed": 0,
     "root_sketches": 0,
-    "visible_dims": 126,
-    "edge_or_local_dims": 43,
-    "origin_dims": 83,
-    "proj_curves": 2
+    "visible_dims": 130,
+    "edge_or_local_dims": 32,
+    "origin_dims": 98,
+    "proj_curves": 1
   },
   "per_component": {
-    "Fan_Shroud_2510_V62": {
-      "sketches_total": 14,
-      "sketches_audited": 14,
+    "Fan_Shroud_2510_V69": {
+      "sketches_total": 15,
+      "sketches_audited": 15,
       "procedural_sketches_skipped": 0,
       "custom_planes": 0,
       "axis_aligned_custom_planes": 0,
@@ -29,11 +29,11 @@
       "nonzero_dof_sketches": 0,
       "bad_status_sketches": 0,
       "zero_dim_no_proj_sketches": 0,
-      "visible_dims": 126,
-      "edge_or_local_dims": 43,
-      "origin_dims": 83,
-      "proj_curves": 2,
-      "proj_pts": 4
+      "visible_dims": 130,
+      "edge_or_local_dims": 32,
+      "origin_dims": 98,
+      "proj_curves": 1,
+      "proj_pts": 2
     }
   },
   "offenders": [],

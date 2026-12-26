@@ -1,7 +1,7 @@
 {
-  "sc_path": "C:\\Engineering\\Quadrinator\\cad\\parts\\01_belt_tensioner_q1.sc",
+  "sc_path": "cad/parts/01_belt_tensioner_q1.sc",
   "pass": true,
-  "elapsed_s": 0.1,
+  "elapsed_s": 0.14,
   "summary": {
     "components_audited": 1,
     "sketches_audited": 7,
@@ -12,8 +12,8 @@
     "axis_aligned_custom_planes": 0,
     "compound_custom_planes_allowed": 0,
     "root_sketches": 0,
-    "visible_dims": 40,
-    "edge_or_local_dims": 10,
+    "visible_dims": 38,
+    "edge_or_local_dims": 8,
     "origin_dims": 30,
     "proj_curves": 1
   },
@@ -29,8 +29,8 @@
       "nonzero_dof_sketches": 0,
       "bad_status_sketches": 0,
       "zero_dim_no_proj_sketches": 0,
-      "visible_dims": 40,
-      "edge_or_local_dims": 10,
+      "visible_dims": 38,
+      "edge_or_local_dims": 8,
       "origin_dims": 30,
       "proj_curves": 1,
       "proj_pts": 2

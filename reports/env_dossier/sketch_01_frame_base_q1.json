@@ -1,10 +1,10 @@
 {
-  "sc_path": "C:\\Engineering\\Quadrinator\\cad\\parts\\01_frame_base_q1.sc",
+  "sc_path": "cad/parts/01_frame_base_q1.sc",
   "pass": true,
-  "elapsed_s": 0.6,
+  "elapsed_s": 2.43,
   "summary": {
     "components_audited": 1,
-    "sketches_audited": 53,
+    "sketches_audited": 74,
     "offending_sketches": 0,
     "bad_fixed_pts": 0,
     "nonzero_dof_sketches": 0,
@@ -12,15 +12,15 @@
     "axis_aligned_custom_planes": 0,
     "compound_custom_planes_allowed": 0,
     "root_sketches": 0,
-    "visible_dims": 398,
-    "edge_or_local_dims": 124,
-    "origin_dims": 274,
+    "visible_dims": 727,
+    "edge_or_local_dims": 185,
+    "origin_dims": 542,
     "proj_curves": 4
   },
   "per_component": {
     "Q1_Frame_Base_ASA_V6": {
-      "sketches_total": 53,
-      "sketches_audited": 53,
+      "sketches_total": 74,
+      "sketches_audited": 74,
       "procedural_sketches_skipped": 0,
       "custom_planes": 0,
       "axis_aligned_custom_planes": 0,
@@ -29,9 +29,9 @@
       "nonzero_dof_sketches": 0,
       "bad_status_sketches": 0,
       "zero_dim_no_proj_sketches": 0,
-      "visible_dims": 398,
-      "edge_or_local_dims": 124,
-      "origin_dims": 274,
+      "visible_dims": 727,
+      "edge_or_local_dims": 185,
+      "origin_dims": 542,
       "proj_curves": 4,
       "proj_pts": 8
     }

@@ -1,0 +1,589 @@
+{
+  "status": "WARN",
+  "parts": [
+    {
+      "part": "01_cnc_root_saddle_6061_qty8",
+      "status": "WARN",
+      "extents_mm": [
+        28.92,
+        31.9,
+        26.1
+      ],
+      "volume_cm3": 11.49,
+      "buy_to_fly_ratio": 2.1,
+      "undercut_pct": 0.0,
+      "n_setups": 2,
+      "setups": [
+        "-Y (Front)",
+        "+X (Right)"
+      ],
+      "sharp_internal_corner_len_mm": 0.0,
+      "sharp_internal_corner_edges": 0,
+      "small_brep_radii_count": 2,
+      "min_wall_mm": null,
+      "brep_faces": 10,
+      "cnc_10gate_report": {
+        "verdict": "WARN",
+        "cnc_order_ready": true,
+        "counts": {
+          "CRIT": 0,
+          "FAIL": 0,
+          "WARN": 2,
+          "PASS": 8
+        },
+        "step_file": "manufacturing/cnc/01_cnc_root_saddle_6061_qty8.step",
+        "stl_file": "/tmp/ag_cnc_stp_avhyvpbh/01_cnc_root_saddle_6061_qty8.stl",
+        "material": "6061-T6 Aluminum",
+        "material_category": "aluminum",
+        "extents_mm": [
+          28.92,
+          31.9,
+          26.1
+        ],
+        "mass_g": 31.02,
+        "buy_to_fly_ratio": 2.1,
+        "cost_index": 1.0,
+        "setups": [
+          "-Y (Front)",
+          "+X (Right)"
+        ],
+        "n_setups": 2,
+        "undercut_pct": 0.0,
+        "tooling": [
+          "Flat Endmill <= \u00d85.0 mm (corners R3.00)",
+          "45\u00b0 Spot/Chamfer Mill",
+          "Taps: M4",
+          "Drills: \u00d83.40, \u00d84.40, \u00d85.60"
+        ],
+        "unmachinable_corners": [],
+        "internal_fillets": [
+          {
+            "face_id": 761,
+            "radius_mm": 3.0,
+            "height_mm": 24.7,
+            "sweep_deg": 50.2,
+            "flute_ld": 4.12,
+            "xyz": [
+              -8.64,
+              188.69,
+              88.64
+            ]
+          },
+          {
+            "face_id": 820,
+            "radius_mm": 3.0,
+            "height_mm": 24.7,
+            "sweep_deg": 39.8,
+            "flute_ld": 4.12,
+            "xyz": [
+              -5.74,
+              185.36,
+              88.8
+            ]
+          }
+        ],
+        "slots": [],
+        "holes": [
+          {
+            "id": 0,
+            "diameter_mm": 3.4,
+            "radius_mm": 1.7,
+            "depth_mm": 7.8,
+            "ld_ratio": 2.29,
+            "tap_ld_ratio": null,
+            "kind": "clearance",
+            "spec": "M3 CLR",
+            "nominal_mm": null,
+            "is_blind": false,
+            "axis": [
+              0.0,
+              1.0,
+              0.0
+            ],
+            "axis_label": "+Y (Back)",
+            "off_axis_deg": 0.0,
+            "angled_entry": false,
+            "p0": [
+              -17.0,
+              189.1,
+              95.75
+            ],
+            "p1": [
+              -17.0,
+              196.9,
+              95.75
+            ],
+            "center": [
+              -17.0,
+              193.0,
+              95.75
+            ],
+            "face_indices": [
+              4
+            ],
+            "min_wall_mm": 1.55,
+            "min_wall_ref": "Exterior Wall Face#1337"
+          },
+          {
+            "id": 1,
+            "diameter_mm": 3.4,
+            "radius_mm": 1.7,
+            "depth_mm": 7.8,
+            "ld_ratio": 2.29,
+            "tap_ld_ratio": null,
+            "kind": "clearance",
+            "spec": "M3 CLR",
+            "nominal_mm": null,
+            "is_blind": false,
+            "axis": [
+              0.0,
+              1.0,
+              0.0
+            ],
+            "axis_label": "+Y (Back)",
+            "off_axis_deg": 0.0,
+            "angled_entry": false,
+            "p0": [
+              -17.0,
+              189.1,
+              80.75
+            ],
+            "p1": [
+              -17.0,
+              196.9,
+              80.75
+            ],
+            "center": [
+              -17.0,
+              193.0,
+              80.75
+            ],
+            "face_indices": [
+              6
+            ],
+            "min_wall_mm": 2.8,
+            "min_wall_ref": "Exterior Wall Face#1288"
+          },
+          {
+            "id": 4,
+            "diameter_mm": 4.4,
+            "radius_mm": 2.2,
+            "depth_mm": 12.92,
+            "ld_ratio": 2.94,
+            "tap_ld_ratio": null,
+            "kind": "clearance",
+            "spec": "M4 CLR",
+            "nominal_mm": null,
+            "is_blind": false,
+            "axis": [
+              1.0,
+              0.0,
+              0.0
+            ],
+            "axis_label": "+X (Right)",
+            "off_axis_deg": 0.0,
+            "angled_entry": false,
+            "p0": [
+              -5.5,
+              171.5,
+              88.0
+            ],
+            "p1": [
+              7.42,
+              171.5,
+              88.0
+            ],
+            "center": [
+              0.96,
+              171.5,
+              88.0
+            ],
+            "face_indices": [
+              11
+            ],
+            "min_wall_mm": 2.51,
+            "min_wall_ref": "Hole#10 (M5 CLR)"
+          },
+          {
+            "id": 5,
+            "diameter_mm": 3.3,
+            "radius_mm": 1.65,
+            "depth_mm": 4.2,
+            "ld_ratio": 1.27,
+            "tap_ld_ratio": 1.05,
+            "kind": "tapped",
+            "spec": "M4",
+            "nominal_mm": 4.0,
+            "is_blind": true,
+            "axis": [
+              1.0,
+              0.0,
+              0.0
+            ],
+            "axis_label": "+X (Right)",
+            "off_axis_deg": 0.0,
+            "angled_entry": false,
+            "p0": [
+              3.22,
+              187.8,
+              93.0
+            ],
+            "p1": [
+              7.42,
+              187.8,
+              93.0
+            ],
+            "center": [
+              5.32,
+              187.8,
+              93.0
+            ],
+            "face_indices": [
+              13
+            ],
+            "min_wall_mm": 1.68,
+            "min_wall_ref": "Hole#8 (M5 CLR)"
+          },
+          {
+            "id": 6,
+            "diameter_mm": 3.3,
+            "radius_mm": 1.65,
+            "depth_mm": 4.2,
+            "ld_ratio": 1.27,
+            "tap_ld_ratio": 1.05,
+            "kind": "tapped",
+            "spec": "M4",
+            "nominal_mm": 4.0,
+            "is_blind": true,
+            "axis": [
+              1.0,
+              0.0,
+              0.0
+            ],
+            "axis_label": "+X (Right)",
+            "off_axis_deg": 0.0,
+            "angled_entry": false,
+            "p0": [
+              3.22,
+              187.8,
+              83.0
+            ],
+            "p1": [
+              7.42,
+              187.8,
+              83.0
+            ],
+            "center": [
+              5.32,
+              187.8,
+              83.0
+            ],
+            "face_indices": [
+              15
+            ],
+            "min_wall_mm": 1.59,
+            "min_wall_ref": "Hole#10 (M5 CLR)"
+          },
+          {
+            "id": 7,
+            "diameter_mm": 4.4,
+            "radius_mm": 2.2,
+            "depth_mm": 12.92,
+            "ld_ratio": 2.94,
+            "tap_ld_ratio": null,
+            "kind": "clearance",
+            "spec": "M4 CLR",
+            "nominal_mm": null,
+            "is_blind": false,
+            "axis": [
+              1.0,
+              0.0,
+              0.0
+            ],
+            "axis_label": "+X (Right)",
+            "off_axis_deg": 0.0,
+            "angled_entry": false,
+            "p0": [
+              -5.5,
+              180.5,
+              88.0
+            ],
+            "p1": [
+              7.42,
+              180.5,
+              88.0
+            ],
+            "center": [
+              0.96,
+              180.5,
+              88.0
+            ],
+            "face_indices": [
+              17
+            ],
+            "min_wall_mm": 2.33,
+            "min_wall_ref": "Hole#10 (M5 CLR)"
+          },
+          {
+            "id": 8,
+            "diameter_mm": 5.6,
+            "radius_mm": 2.8,
+            "depth_mm": 24.1,
+            "ld_ratio": 4.3,
+            "tap_ld_ratio": null,
+            "kind": "clearance",
+            "spec": "M5 CLR",
+            "nominal_mm": null,
+            "is_blind": false,
+            "axis": [
+              -0.0,
+              1.0,
+              -0.0
+            ],
+            "axis_label": "+Y (Back)",
+            "off_axis_deg": 0.0,
+            "angled_entry": false,
+            "p0": [
+              -1.0,
+              165.0,
+              95.75
+            ],
+            "p1": [
+              -1.0,
+              189.1,
+              95.75
+            ],
+            "center": [
+              -1.0,
+              177.05,
+              95.75
+            ],
+            "face_indices": [
+              28
+            ],
+            "min_wall_mm": 1.68,
+            "min_wall_ref": "Hole#5 (M4)"
+          },
+          {
+            "id": 9,
+            "diameter_mm": 3.4,
+            "radius_mm": 1.7,
+            "depth_mm": 7.8,
+            "ld_ratio": 2.29,
+            "tap_ld_ratio": null,
+            "kind": "clearance",
+            "spec": "M3 CLR",
+            "nominal_mm": null,
+            "is_blind": false,
+            "axis": [
+              0.0,
+              1.0,
+              0.0
+            ],
+            "axis_label": "+Y (Back)",
+            "off_axis_deg": 0.0,
+            "angled_entry": false,
+            "p0": [
+              -1.0,
+              189.1,
+              95.75
+            ],
+            "p1": [
+              -1.0,
+              196.9,
+              95.75
+            ],
+            "center": [
+              -1.0,
+              193.0,
+              95.75
+            ],
+            "face_indices": [
+              30
+            ],
+            "min_wall_mm": 2.77,
+            "min_wall_ref": "Hole#5 (M4)"
+          },
+          {
+            "id": 10,
+            "diameter_mm": 5.6,
+            "radius_mm": 2.8,
+            "depth_mm": 24.1,
+            "ld_ratio": 4.3,
+            "tap_ld_ratio": null,
+            "kind": "clearance",
+            "spec": "M5 CLR",
+            "nominal_mm": null,
+            "is_blind": false,
+            "axis": [
+              -0.0,
+              1.0,
+              -0.0
+            ],
+            "axis_label": "+Y (Back)",
+            "off_axis_deg": 0.0,
+            "angled_entry": false,
+            "p0": [
+              -1.0,
+              165.0,
+              80.75
+            ],
+            "p1": [
+              -1.0,
+              189.1,
+              80.75
+            ],
+            "center": [
+              -1.0,
+              177.05,
+              80.75
+            ],
+            "face_indices": [
+              31
+            ],
+            "min_wall_mm": 1.59,
+            "min_wall_ref": "Hole#6 (M4)"
+          },
+          {
+            "id": 11,
+            "diameter_mm": 3.4,
+            "radius_mm": 1.7,
+            "depth_mm": 7.8,
+            "ld_ratio": 2.29,
+            "tap_ld_ratio": null,
+            "kind": "clearance",
+            "spec": "M3 CLR",
+            "nominal_mm": null,
+            "is_blind": false,
+            "axis": [
+              0.0,
+              1.0,
+              0.0
+            ],
+            "axis_label": "+Y (Back)",
+            "off_axis_deg": 0.0,
+            "angled_entry": false,
+            "p0": [
+              -1.0,
+              189.1,
+              80.75
+            ],
+            "p1": [
+              -1.0,
+              196.9,
+              80.75
+            ],
+            "center": [
+              -1.0,
+              193.0,
+              80.75
+            ],
+            "face_indices": [
+              33
+            ],
+            "min_wall_mm": 2.65,
+            "min_wall_ref": "Hole#6 (M4)"
+          }
+        ],
+        "knife_edges": [],
+        "slender_bosses": [],
+        "checks": [
+          {
+            "gate": "C1",
+            "title": "Solid Integrity & Billet Envelope",
+            "status": "PASS",
+            "measured": "28.9\u00d731.9\u00d726.1 mm | 31.0g | BtF=2.1:1",
+            "limit": "1 watertight solid, <=600\u00d7400\u00d7200 mm std, BtF<=8:1",
+            "detail": "Single watertight billet solid (31.0 g in 6061-T6 Aluminum, Buy-to-Fly 2.10:1)."
+          },
+          {
+            "gate": "C2",
+            "title": "3-Axis Accessibility & Setup Count",
+            "status": "PASS",
+            "measured": "2 setups (-Y (Front), +X (Right)) | 0.0% undercut",
+            "limit": "<=0.5% undercut, <=3 setups (3-axis)",
+            "detail": "100% 3-axis reachable (0.0% undercut) in 2 setup(s): -Y (Front), +X (Right)."
+          },
+          {
+            "gate": "C3",
+            "title": "Internal Pocket Corner Machinability",
+            "status": "PASS",
+            "measured": "0 sharp 3-way corners | 2 open flat-mill steps",
+            "limit": "0 unmachinable sharp 3-way concave corners",
+            "detail": "0 unmachinable sharp 3-way pocket corners (2 machinable open 2.5D shoulder step(s))."
+          },
+          {
+            "gate": "C4",
+            "title": "Internal Corner Radii & Flute L:D",
+            "status": "WARN",
+            "measured": "min R=3.00 mm | max L:D=4.1:1 (2 fillets)",
+            "limit": "R>=0.5 mm (1.5 rec), L:D<=6.0:1",
+            "detail": "max corner flute L:D=4.1:1 (>4.0:1)."
+          },
+          {
+            "gate": "C5",
+            "title": "Pocket & Slot Depth-to-Width",
+            "status": "PASS",
+            "measured": "max D/W=0.0:1 | min W=n/a (0 slots)",
+            "limit": "W>=1.5 mm, D/W<=6.0:1 (4.0 rec)",
+            "detail": "All 0 detected recessed channel(s)/pocket(s) within safe D/W <= 4.0:1."
+          },
+          {
+            "gate": "C6",
+            "title": "Min CNC Wall Thickness (6061-T6 Aluminum)",
+            "status": "PASS",
+            "measured": "min=>=1.00 mm | 0 fail / 0 warn samples",
+            "limit": ">=0.80 mm hard (1.00 mm rec)",
+            "detail": "All walls/floors >= 1.00 mm recommended for 6061-T6 Aluminum (min=>=1.00 mm, 0 thin fail samples)."
+          },
+          {
+            "gate": "C7",
+            "title": "Drilled & Tapped Holes (Charts & L/D)",
+            "status": "WARN",
+            "measured": "10 holes (2 tapped) | max L/D=4.3\u00d7 | 0 off-axis",
+            "limit": "\u00d8>=1.0 mm, drill L/D<=10\u00d7, blind tap<=3.0\u00d7\u00d8",
+            "detail": "2 deep hole(s) L/D>4\u00d7 (peck drilling)."
+          },
+          {
+            "gate": "C8",
+            "title": "Hole-to-Wall & Cross-Hole Clearance",
+            "status": "PASS",
+            "measured": "min bridge=1.55 mm across 10 holes",
+            "limit": ">=1.00 mm solid wall (6061-T6 Aluminum)",
+            "detail": "All 10 holes maintain >= 1.00 mm solid wall to edges & cross-holes (min=1.55 mm)."
+          },
+          {
+            "gate": "C9",
+            "title": "Knife-Edges, Bosses & 3D Surfacing",
+            "status": "PASS",
+            "measured": "0 knife | 0 slender bosses | 0 3D splines",
+            "limit": "0 wedges <30\u00b0, boss H/D<=4:1, 2.5D chamfers preferred",
+            "detail": "0 razor knife-edges, 0 slender bosses, pure 2.5D prismatic/chamfered toolpaths (0 freeform faces)."
+          },
+          {
+            "gate": "C10",
+            "title": "Machine-Shop Quote Readiness",
+            "status": "PASS",
+            "measured": "ORDER-READY=YES | CostIdx=1.00\u00d7 | 4 tool groups",
+            "limit": "0 CRIT & 0 FAIL gates",
+            "detail": "CNC Quote Ready (2 setups, cost index 1.00\u00d7 vs 2-op 6061 baseline). Tooling: Flat Endmill <= \u00d85.0 mm (corners R3.00); 45\u00b0 Spot/Chamfer Mill; Taps: M4; Drills: \u00d83.40, \u00d84.40, \u00d85.60."
+          }
+        ]
+      },
+      "issues": [
+        {
+          "severity": "WARN",
+          "entity": "01_cnc_root_saddle_6061_qty8:C4_Internal Corner Radii & Flute L:D",
+          "message": "min R=3.00 mm | max L:D=4.1:1 (2 fillets) \u2014 max corner flute L:D=4.1:1 (>4.0:1).",
+          "fix": "Meet C4 limit (R>=0.5 mm (1.5 rec), L:D<=6.0:1)."
+        },
+        {
+          "severity": "WARN",
+          "entity": "01_cnc_root_saddle_6061_qty8:C7_Drilled & Tapped Holes (Charts & L/D)",
+          "message": "10 holes (2 tapped) | max L/D=4.3\u00d7 | 0 off-axis \u2014 2 deep hole(s) L/D>4\u00d7 (peck drilling).",
+          "fix": "Meet C7 limit (\u00d8>=1.0 mm, drill L/D<=10\u00d7, blind tap<=3.0\u00d7\u00d8)."
+        }
+      ]
+    }
+  ]
+}

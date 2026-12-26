@@ -1,10 +1,10 @@
 {
-  "sc_path": "C:\\Engineering\\Quadrinator\\cad\\parts\\02_scs_frame_tie_plate.sc",
+  "sc_path": "cad/parts/02_scs_frame_tie_plate.sc",
   "pass": true,
-  "elapsed_s": 0.09,
+  "elapsed_s": 0.08,
   "summary": {
     "components_audited": 1,
-    "sketches_audited": 2,
+    "sketches_audited": 3,
     "offending_sketches": 0,
     "bad_fixed_pts": 0,
     "nonzero_dof_sketches": 0,
@@ -12,15 +12,15 @@
     "axis_aligned_custom_planes": 0,
     "compound_custom_planes_allowed": 0,
     "root_sketches": 0,
-    "visible_dims": 20,
-    "edge_or_local_dims": 8,
-    "origin_dims": 12,
-    "proj_curves": 1
+    "visible_dims": 38,
+    "edge_or_local_dims": 12,
+    "origin_dims": 26,
+    "proj_curves": 2
   },
   "per_component": {
-    "SCS_FrameTiePlate_5052_0125": {
-      "sketches_total": 2,
-      "sketches_audited": 2,
+    "SCS_FrameTieAngle_5052_0080": {
+      "sketches_total": 3,
+      "sketches_audited": 3,
       "procedural_sketches_skipped": 0,
       "custom_planes": 0,
       "axis_aligned_custom_planes": 0,
@@ -29,11 +29,11 @@
       "nonzero_dof_sketches": 0,
       "bad_status_sketches": 0,
       "zero_dim_no_proj_sketches": 0,
-      "visible_dims": 20,
-      "edge_or_local_dims": 8,
-      "origin_dims": 12,
-      "proj_curves": 1,
-      "proj_pts": 2
+      "visible_dims": 38,
+      "edge_or_local_dims": 12,
+      "origin_dims": 26,
+      "proj_curves": 2,
+      "proj_pts": 4
     }
   },
   "offenders": [],

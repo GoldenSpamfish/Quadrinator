@@ -1,0 +1,42 @@
+{
+  "sc_path": "cad/parts/01_front_door_latch_frame.sc",
+  "pass": true,
+  "elapsed_s": 0.14,
+  "summary": {
+    "components_audited": 1,
+    "sketches_audited": 5,
+    "offending_sketches": 0,
+    "bad_fixed_pts": 0,
+    "nonzero_dof_sketches": 0,
+    "custom_planes": 0,
+    "axis_aligned_custom_planes": 0,
+    "compound_custom_planes_allowed": 0,
+    "root_sketches": 0,
+    "visible_dims": 44,
+    "edge_or_local_dims": 12,
+    "origin_dims": 32,
+    "proj_curves": 2
+  },
+  "per_component": {
+    "Front_Door_Latch_Frame_V76": {
+      "sketches_total": 5,
+      "sketches_audited": 5,
+      "procedural_sketches_skipped": 0,
+      "custom_planes": 0,
+      "axis_aligned_custom_planes": 0,
+      "bad_fixed_sketches": 0,
+      "bad_fixed_pts": 0,
+      "nonzero_dof_sketches": 0,
+      "bad_status_sketches": 0,
+      "zero_dim_no_proj_sketches": 0,
+      "visible_dims": 44,
+      "edge_or_local_dims": 12,
+      "origin_dims": 32,
+      "proj_curves": 2,
+      "proj_pts": 4
+    }
+  },
+  "offenders": [],
+  "custom_plane_offenders": [],
+  "compound_custom_planes_allowed": []
+}

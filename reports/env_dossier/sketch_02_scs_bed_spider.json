@@ -1,7 +1,7 @@
 {
-  "sc_path": "C:\\Engineering\\Quadrinator\\cad\\parts\\02_scs_bed_spider.sc",
+  "sc_path": "cad/parts/02_scs_bed_spider.sc",
   "pass": true,
-  "elapsed_s": 0.13,
+  "elapsed_s": 0.17,
   "summary": {
     "components_audited": 1,
     "sketches_audited": 6,

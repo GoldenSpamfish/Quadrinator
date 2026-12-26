@@ -34,7 +34,7 @@
       "01_lgantry_box_q1.sc": {
         "qty": 4,
         "fits_bed": true,
-        "overhang_gt48_pct": 10.53
+        "overhang_gt48_pct": 10.58
       },
       "01_belt_tensioner_q1.sc": {
         "qty": 8,
@@ -260,10 +260,10 @@
       ],
       "h2d_fit": true,
       "watertight": true,
-      "overhang_gt45_pct": 10.53,
-      "vol_cm3": 867.7,
-      "mass_each_g": 676.8,
-      "mass_total_g": 2707.3
+      "overhang_gt45_pct": 10.58,
+      "vol_cm3": 867.2,
+      "mass_each_g": 676.4,
+      "mass_total_g": 2705.6
     },
     {
       "part": "01_belt_tensioner_q1.sc",
