@@ -1,0 +1,13 @@
+<body><h1 id="t">Reading the CAD…</h1><p>Rough: CAD volume × density × fill. Real prints depend on walls and infill.</p>
+<label>How solid the prints are <output id="o"></output><input id="f" type="range" min="25" max="100" step="5" value="55"></label>
+<div id="b"></div>
+<script>
+const D={'ASA':1.07,'PAHT-CF':1.06,'PPA-CF':1.17},C=['#d6452f','#ee7d18','#e8c400','#2f9e4f','#2c6fd6'],$=i=>document.getElementById(i);let P=[];
+veriment.onModel=m=>{P=m.filter(p=>D[p.material]&&p.volume_cm3).map(p=>({...p,g:p.volume_cm3*D[p.material]})).sort((a,b)=>b.g-a.g);run()};
+function run(){const f=$('f').value/100,all=P.reduce((s,p)=>s+p.g*f,0);$('o').textContent=$('f').value+'%';if(!P.length)return;
+$('t').textContent=(all/1000).toFixed(2)+' kg per quadrant';
+$('b').replaceChildren(...P.slice(0,8).map((p,i)=>{const r=document.createElement('div');r.style.cssText='margin:0 0 9px;cursor:pointer';r.innerHTML='<label><span></span><output></output></label><div style="height:6px;border-radius:3px;background:var(--line);margin-top:4px"><div style="height:100%;border-radius:3px"></div></div>';
+r.querySelector('span').textContent=p.label;r.querySelector('output').textContent=Math.round(p.g*f)+' g';const b=r.lastChild.firstChild;b.style.width=100*p.g/P[0].g+'%';b.style.background=C[Math.min(i,4)];r.onclick=()=>veriment.show(p.bodies);return r}));
+const c={};P.forEach((p,i)=>p.bodies.forEach(b=>c[b]=C[Math.min(i,4)]));veriment.paint(c)}
+$('f').oninput=run;
+</script></body>
