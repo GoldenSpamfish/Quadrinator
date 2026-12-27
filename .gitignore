@@ -72,3 +72,7 @@ scratch/
 cad/_*/
 renders_v*/
 reports/**/*_4d_cad_replay.html
+
+# Written by env-make
+/make/
+/make.zip

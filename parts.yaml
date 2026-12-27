@@ -1,4 +1,5 @@
 # Materials come from docs/QUADRINATOR_BUILD_GUIDE.md, sections 1A and 1B. Groups are a first proposal.
+copies: 4  # the machine has four of this corner
 groups:
   - {name: Frame, parts: [Q1_Frame_*, Q1_Top_Crown_Arch, Q1_ElecDoor_Bezel, Q1_SCS_TiePlate_N]}
   - {name: Z drive, parts: [Q1_ZThrust_*, Q1_Ref_MGN12_*, Q1_Ref_Motor_Z_*, Q1_SCS_CornerFlexTab]}
