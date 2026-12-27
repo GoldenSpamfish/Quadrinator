@@ -7,11 +7,17 @@ BUD=dict(base=620,tower=560,arm=170,mid=170,hub=260,gantry=520,beam=130,brkt=60,
 simp={}
 for n,r in b.R.items():
     if n=='panel': continue
-    X=r['X']; T=r['tri']; k=BUD.get(n,100)*2; P,F_=fs.simplify(X.astype(np.float32),T.astype(np.int32),target_count=max(12,k)) if len(T)>k else (X,T); i=cKDTree(X).query(P)[1]; simp[n]=(P,F_,i)
+    X=r['X']; T=r['tri']; k=BUD.get(n,100)*2*3; P,F_=fs.simplify(X.astype(np.float32),T.astype(np.int32),target_count=max(12,k)) if len(T)>k else (X,T); i=cKDTree(X).query(P)[1]; simp[n]=(P,F_,i)
 print({n:(len(p),len(f)) for n,(p,f,_) in simp.items()})
+e_=lambda a:base64.b64encode(np.ascontiguousarray(a.astype(np.uint16)).tobytes()).decode()
 def boxm(c,s): m=trimesh.creation.box(s); return m.vertices+c,m.faces
 RB=dict(hot=((26,26,60),4),mX=((42,42,40),1),mY=((42,42,40),1),ext=((90,42,45),0),c9hN=((30,8,20),2),c9hE=((8,30,20),2),c9cL=((20,29,8),4),c9cU=((29,20,8),4))
 out={'poses':[]}
+def creases(X,F_,deg=32):
+    """Edges where the surface turns sharply, so parts read as CAD."""
+    _,w=np.unique(X.round(4),axis=0,return_inverse=True); G=w.ravel()[F_]; n=np.cross(X[F_[:,1]]-X[F_[:,0]],X[F_[:,2]]-X[F_[:,0]]); L=np.linalg.norm(n,axis=1); n/=np.maximum(L,1e-12)[:,None]
+    E=np.concatenate([F_[:,[0,1]],F_[:,[1,2]],F_[:,[2,0]]]); g=np.sort(np.concatenate([G[:,[0,1]],G[:,[1,2]],G[:,[2,0]]]),1); t=np.tile(np.arange(len(F_)),3); o=np.lexsort(g.T[::-1]); g,E,t=g[o],E[o],t[o]
+    same=(g[1:]==g[:-1]).all(1); i=np.flatnonzero(same); return E[i[(np.einsum('ij,ij->i',n[t[i]],n[t[i+1]])<np.cos(np.radians(deg)))&(L[t[i]]>1e-6)&(L[t[i+1]]>1e-6)]]
 for P,label in (((51.,51.,0.),'Center'),((117.,117.,0.),'Middle'),((176.,176.,0.),'Corner')):
     m=b.solve(P); pts=[];tri=[];grp=[];rows=[];nv=0
     r=m.adxl(); wX=(r[0]@m.V)*m.V[m.off['sX',0]]*KM/m.w**2; wY=(r[1]@m.V)*m.V[m.off['sY',0]]*KM/m.w**2; w=np.abs(wX)+np.abs(wY); near=[]
@@ -33,7 +39,7 @@ for P,label in (((51.,51.,0.),'Center'),((117.,117.,0.),'Middle'),((176.,176.,0.
     X,F_,i=simp['hub']; rr=m.R['hub']; o=m.off['hub',0]; add(X,F_,np.einsum('vcn,nm->vcm',rr['Phi'].reshape(len(rr['X']),3,-1)[i],U[o:o+len(rr['k'])]),0)
     X,F_,i=simp['spider']; rr=m.R['spider']; o=m.off['spider',0]; add(X,F_,np.einsum('vcn,nm->vcm',rr['Phi'].reshape(len(rr['X']),3,-1)[i],U[o:o+len(rr['k'])]),5)
     X,F_=boxm(np.array([0,0,6.]),(257,257,8)); o=m.off['bed',0]; u=U[o:o+3]; w_=U[o+3:o+6]; add(X,F_,u[None]+np.stack([np.cross(w_[:,j],X) for j in range(len(near))],2),5)
-    X=np.concatenate(pts); F_=np.concatenate(tri); D=np.concatenate(rows); G=np.concatenate(grp); D=D/np.abs(D).max((0,1))
+    X=np.concatenate(pts); F_=np.concatenate(tri); assert len(X)<65536; out.setdefault('t',e_(F_)); out.setdefault('e',e_(creases(X,F_))); D=np.concatenate(rows); G=np.concatenate(grp); D=D/np.abs(D).max((0,1))
     e=lambda a,t:base64.b64encode(np.ascontiguousarray(a.astype(t)).tobytes()).decode(); mm=[]
     for j,t in enumerate(near):
         en=m.energy(m.V[:,t]); grpE={}
@@ -44,7 +50,7 @@ for P,label in (((51.,51.,0.),'Center'),((117.,117.,0.),'Middle'),((176.,176.,0.
     for ax,i in(('x',0),('y',1)):
         H=m.frf(r[i],ax.upper(),0,F); B,a=pick(H); s=F<=150; fr[ax]=dict(f=[float(v) for v in F[s][::2]],a=[round(float(v),2) for v in np.abs(H)[s][::2]],pick=B.name,hz=round(float(B.freq),1),all={k:[round(float(v[0]),1),round(float(v[1]),1),round(float(v[3])/100)*100] for k,v in a.items()})
     K=m.K+1e-9*np.eye(m.n); cf=la.cho_factor(K); u=la.cho_solve(cf,m.nozzle()[:2].T); soft=[round(float(m.nozzle()[i]@u[:,i])*1e3) for i in(0,1)]; push=[{k:round(float(x*(m.nozzle()[i]@u[:,i])*1e3),2) for k,x in m.energy(u[:,i]).items()} for i in(0,1)]  # µm per N, part by part
-    out['poses'].append(dict(name=label,at=[P[0]-49,P[1]-49],n=len(X),v=e((X*20).round(),np.int16),t=e(F_,np.uint32 if len(X)>65535 else np.uint16),g=e(G,np.uint8),d=e((D*32767).round().transpose(2,0,1),np.int16) if 0 else e((D*127).round().transpose(2,0,1),np.int8),modes=mm,fr=fr,soft=soft,push=push)); print(label,len(X),len(F_),[x['hz'] for x in mm],{k:(v['pick'],v['hz'],v['all']['mzv']) for k,v in fr.items()},soft,flush=True)
+    out['poses'].append(dict(name=label,at=[P[0]-49,P[1]-49],n=len(X),v=e((X*20).round(),np.int16),d=e((D*32767).round().transpose(2,0,1),np.int16) if 0 else e((D*127).round().transpose(2,0,1),np.int8),modes=mm,fr=fr,soft=soft,push=push)); print(label,len(X),len(F_),[x['hz'] for x in mm],{k:(v['pick'],v['hz'],v['all']['mzv']) for k,v in fr.items()},soft,flush=True)
 json.dump(out,open(OUT,'w'),separators=(',',':'))
 
 # Write the view

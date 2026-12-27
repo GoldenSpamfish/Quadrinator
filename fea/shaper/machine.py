@@ -11,6 +11,7 @@ SH={'ASA':(1.68,.17,.40),'PAHT':(1.68,.21,.45),'PPA':(2.10,.30,.55)}
 FE=dict(base=('01_frame_base_q1',ASA,'ASA',13.),tower=('01_frame_tower_q1',ASA,'ASA',12.),arm=('01_top_crown_arch',ASA,'ASA',10.),mid=('01_top_crown_mid_arch',ASA,'ASA',10.),hub=('01_crown_center_hub',ASA,'ASA',10.),
  gantry=('01_lgantry_box_q1',PAHT,'PAHT',11.),beam=('02_scs_ztruss_beam',AL,None,6.),brkt=('02_scs_root_bracket',AL,None,5.),plug=('01_ztruss_root_plug',AL6,None,5.),tab=('02_scs_corner_flex_tab',AL,None,4.),tie=('02_scs_frame_tie_plate',AL,None,8.),low=('01_crossing_lower_pacf',PPA,'PPA',4.5),up=('01_crossing_upper_pacf',PPA,'PPA',4.),panel=('02_panel_side_pc',PC,None,14.),spider=('02_scs_bed_spider',AL,None,8.))
 BAR=dict(rail9c=(191.,9.,6.5,.83),rail9h=(200.,18. if os.environ.get('WIDE') else 9.,7. if os.environ.get('WIDE') else 6.5,.83),rail12=(300.,12.,8.,.86))
+FINE=float(os.environ.get('MESH','0.7'))   # element size relative to the list above: small CAD details already set the size in most parts, so 0.7 adds about 16% more nodes than 1
 # (the middle values are only for reading: x along the bar, y across, z up from its base)
 KB=5.0e4     # per point, two points per screw across a rail; one tight screw into plastic or metal, N/mm, on top of the flexing of the parts themselves
 K9C,K9H,K12=37e3,56e3,63e3  # carriages at light preload, HIWIN catalogue, N/mm
@@ -118,7 +119,7 @@ class Machine:
         for n,pts in need.items():
             if n in BAR: s.R[n]=bar(n,pts)
             else:
-                f,mat,sh,h=FE[n]; 
+                f,mat,sh,h=FE[n]; h*=FINE; 
                 s.R[n]=reduce(n,(parts or {}).get(n,f'{PARTS}/{f}.sc'),mat,pts,h,shell=SH.get(sh))
     def scale(s,**k):
         """Trial change: part=(stiffness factor, mass factor)."""

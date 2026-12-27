@@ -1,9 +1,9 @@
 """The shaper results again with a calculator, and how the solver got its own. Both show in the Shaper view."""
 from math import pi, sqrt
 METHOD=dict(
- solver='VeriMent script on gmsh, PARDISO and SciPy, then Klipper\'s own shaper code',
+ solver='Veriment script on gmsh, PARDISO and SciPy, then Klipper\'s own shaper code',
  analysis='Natural frequencies and forced vibration of the whole machine, linear',
- mesh='About 590,000 nodes in 18 parts. Ten-node tets from the real CAD: 4 to 5 mm on the toolhead, 5 to 6 mm on the arms, 10 to 13 mm on the frame',
+ mesh='About 690,000 nodes in 17 parts. Ten-node tets from the real CAD, up to 3 mm on the toolhead, 4 mm on the arms and 12 mm on the frame. A coarser mesh gave the same frequencies at the center within 1%',
  loads='Each motor shakes its belt, and an accelerometer on the toolhead listens, as Klipper does it',
  held='Rubber feet on a table. Screws, rails, belts and motors are springs with catalogue stiffness',
  assumes='4% damping. Printed walls are solid skin over softer infill. Each part is reduced to its slowest 30 shapes plus its exact stretch at every joint',
