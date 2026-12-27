@@ -1,0 +1,62 @@
+# Links to the exact parts in docs/hardware_bom.csv, by part number. See env_core/buying.py in Veriment.
+# checked: the day the shop’s own page was read and compared with the BOM line. Leave it out if nobody has.
+links:
+  91290A111:
+    - {shop: McMaster-Carr, url: "https://www.mcmaster.com/91290A111/", title: "Black-oxide alloy steel socket head screw, class 12.9, M3 x 0.5, 6 mm", checked: 2026-12-26, price: 11.59, pack: 100}
+  91290A113:
+    - {shop: McMaster-Carr, url: "https://www.mcmaster.com/91290A113/", title: "Black-oxide alloy steel socket head screw, class 12.9, M3 x 0.5, 8 mm", checked: 2026-12-26, price: 13.28, pack: 100}
+  91290A115:
+    - {shop: McMaster-Carr, url: "https://www.mcmaster.com/91290A115/", title: "Black-oxide alloy steel socket head screw, class 12.9, M3 x 0.5, 10 mm", checked: 2026-12-26, price: 13.23, pack: 100}
+  91290A117:
+    - {shop: McMaster-Carr, url: "https://www.mcmaster.com/91290A117/", title: "Black-oxide alloy steel socket head screw, class 12.9, M3 x 0.5, 12 mm", checked: 2026-12-26, price: 12.03, pack: 100}
+  91290A119:
+    - {shop: McMaster-Carr, url: "https://www.mcmaster.com/91290A119/", title: "Black-oxide alloy steel socket head screw, class 12.9, M3 x 0.5, 14 mm", checked: 2026-12-26, price: 15.37, pack: 100}
+  91290A120:
+    - {shop: McMaster-Carr, url: "https://www.mcmaster.com/91290A120/", title: "Black-oxide alloy steel socket head screw, class 12.9, M3 x 0.5, 16 mm", checked: 2026-12-26, price: 12.22, pack: 100}
+  91290A135:
+    - {shop: McMaster-Carr, url: "https://www.mcmaster.com/91290A135/", title: "Black-oxide alloy steel socket head screw, class 12.9, M3 x 0.5, 35 mm, partly threaded", checked: 2026-12-26, price: 13.74, pack: 50}
+  91290A139:
+    - {shop: McMaster-Carr, url: "https://www.mcmaster.com/91290A139/", title: "Black-oxide alloy steel socket head screw, class 12.9, M4 x 0.7, 6 mm", checked: 2026-12-26, price: 11.71, pack: 100}
+  91290A140:
+    - {shop: McMaster-Carr, url: "https://www.mcmaster.com/91290A140/", title: "Black-oxide alloy steel socket head screw, class 12.9, M4 x 0.7, 8 mm", checked: 2026-12-26, price: 13.24, pack: 100}
+  91290A144:
+    - {shop: McMaster-Carr, url: "https://www.mcmaster.com/91290A144/", title: "Black-oxide alloy steel socket head screw, class 12.9, M4 x 0.7, 10 mm", checked: 2026-12-26, price: 13.55, pack: 100}
+  91290A148:
+    - {shop: McMaster-Carr, url: "https://www.mcmaster.com/91290A148/", title: "Black-oxide alloy steel socket head screw, class 12.9, M4 x 0.7, 12 mm", checked: 2026-12-26, price: 12.30, pack: 100}
+  91290A150:
+    - {shop: McMaster-Carr, url: "https://www.mcmaster.com/91290A150/", title: "Black-oxide alloy steel socket head screw, class 12.9, M4 x 0.7, 14 mm", checked: 2026-12-26, price: 14.23, pack: 100}
+  91290A154:
+    - {shop: McMaster-Carr, url: "https://www.mcmaster.com/91290A154/", title: "Black-oxide alloy steel socket head screw, class 12.9, M4 x 0.7, 16 mm", checked: 2026-12-26, price: 13.72, pack: 100}
+  91290A230:
+    - {shop: McMaster-Carr, url: "https://www.mcmaster.com/91290A230/", title: "Black-oxide alloy steel socket head screw, class 12.9, M5 x 0.8, 14 mm", checked: 2026-12-26, price: 17.43, pack: 100}
+  91290A232:
+    - {shop: McMaster-Carr, url: "https://www.mcmaster.com/91290A232/", title: "Black-oxide alloy steel socket head screw, class 12.9, M5 x 0.8, 16 mm", checked: 2026-12-26, price: 17.27, pack: 100}
+  91290A242:
+    - {shop: McMaster-Carr, url: "https://www.mcmaster.com/91290A242/", title: "Black-oxide alloy steel socket head screw, class 12.9, M5 x 0.8, 20 mm", checked: 2026-12-26, price: 17.51, pack: 100}
+  91290A252:
+    - {shop: McMaster-Carr, url: "https://www.mcmaster.com/91290A252/", title: "Black-oxide alloy steel socket head screw, class 12.9, M5 x 0.8, 25 mm", checked: 2026-12-26, price: 10.96, pack: 50}
+  91290A258:
+    - {shop: McMaster-Carr, url: "https://www.mcmaster.com/91290A258/", title: "Black-oxide alloy steel socket head screw, class 12.9, M5 x 0.8, 40 mm, partly threaded", checked: 2026-12-26, price: 16.58, pack: 50}
+  91290A260:
+    - {shop: McMaster-Carr, url: "https://www.mcmaster.com/91290A260/", title: "Black-oxide alloy steel socket head screw, class 12.9, M5 x 0.8, 45 mm, partly threaded", checked: 2026-12-26, price: 17.01, pack: 50}
+  94500A221:
+    - {shop: McMaster-Carr, url: "https://www.mcmaster.com/94500A221/", title: "316 stainless button head hex-drive screw, M3 x 0.5, 6 mm", checked: 2026-12-26, price: 8.32, pack: 100}
+  94500A264:
+    - {shop: McMaster-Carr, url: "https://www.mcmaster.com/94500A264/", title: "316 stainless button head hex-drive screw, M3 x 0.5, 12 mm", checked: 2026-12-26, price: 8.25, pack: 100}
+  94500A265:
+    - {shop: McMaster-Carr, url: "https://www.mcmaster.com/94500A265/", title: "316 stainless button head hex-drive screw, M3 x 0.5, 16 mm", checked: 2026-12-26, price: 12.87, pack: 100}
+  94500A266:
+    - {shop: McMaster-Carr, url: "https://www.mcmaster.com/94500A266/", title: "316 stainless button head hex-drive screw, M3 x 0.5, 20 mm", checked: 2026-12-26, price: 11.62, pack: 100}
+  94500A297:
+    - {shop: McMaster-Carr, url: "https://www.mcmaster.com/94500A297/", title: "316 stainless button head hex-drive screw, M5 x 0.8, 10 mm", checked: 2026-12-26, price: 18.30, pack: 100}
+  91292A833:
+    - {shop: McMaster-Carr, url: "https://www.mcmaster.com/91292A833/", title: "18-8 stainless socket head screw, M2 x 0.4, 10 mm", checked: 2026-12-26}
+  93070A057:
+    - {shop: McMaster-Carr, url: "https://www.mcmaster.com/93070A057/", title: "Alloy steel low-profile socket head screw, M3 x 0.5, 5 mm", checked: 2026-12-26}
+  17HS16-2004S1:
+    - {shop: StepperOnline, url: "https://www.omc-stepperonline.com/nema-17-bipolar-45ncm-64ozin-2a-42x40mm-4wires-w-1m-cable-and-connector-17hs16-2004s1", title: "NEMA 17, 45 Ncm, 2 A, 42 x 42 x 40 mm, 17HS16-2004S1", checked: 2026-12-26}
+  CHC:
+    - {shop: West3D, url: "https://west3d.com/products/chc-xl-extreme-high-flow-hot-end-wear-resistant-air-or-water-cooled", title: "Trianglelab CHC XL hot end, PT1000. Pick the air cooled one", checked: 2026-12-26, price: 83.99, pack: 1}
+wrong:
+  98381A261: McMaster has no part with this number
+  94500A340: McMaster has no 35 mm M5 button head in this family. It has 30 and 40 mm
