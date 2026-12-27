@@ -1,0 +1,7 @@
+title: Airflow
+area: Thermal
+kind: page
+layout: full
+order: 14
+page: airflow.html
+summary: Cooling air from the hose, through the toolhead, to the plastic just laid down.
